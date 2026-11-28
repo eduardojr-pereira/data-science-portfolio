@@ -5,8 +5,8 @@
     "pt-BR": "Bike Sharing — Demanda e Análise Operacional"
   },
   "description": {
-    "en": "Explore historical daily and hourly bicycle rental demand, rider segments, seasonal patterns, and time-aware model validation. Results are retrospective, not production forecasts.",
-    "pt-BR": "Explore a demanda histórica diária e horária por aluguel de bicicletas, os segmentos de usuários, os padrões sazonais e a validação de modelos com respeito à ordem temporal. Os resultados são retrospectivos, não previsões em produção."
+    "en": "An analysis of more than 3.29 million Capital Bikeshare rentals in 2011–2012, examining daily and hourly demand, seasonality and rider behavior. Chronological model validation assesses demand estimation and its limitations for operational planning.",
+    "pt-BR": "Análise de mais de 3,29 milhões de aluguéis do Capital Bikeshare em 2011–2012, investigando a demanda diária e horária, a sazonalidade e o comportamento dos usuários. A validação cronológica dos modelos avalia a estimativa de demanda e suas limitações para o planejamento operacional."
   },
   "topics": [
     {
@@ -42,10 +42,7 @@
         "en": "Overview",
         "pt-BR": "Visão geral"
       },
-      "title": {
-        "en": "Bike Sharing — Demand & Operational Insights",
-        "pt-BR": "Bike Sharing — Demanda e Análise Operacional"
-      },
+      "title": null,
       "description": null
     },
     {
@@ -121,6 +118,18 @@
       "description": null
     },
     {
+      "id": "outputs",
+      "label": {
+        "en": "Outputs",
+        "pt-BR": "Arquivos gerados"
+      },
+      "title": {
+        "en": "Outputs",
+        "pt-BR": "Arquivos gerados"
+      },
+      "description": null
+    },
+    {
       "id": "references",
       "label": {
         "en": "References",
@@ -138,112 +147,178 @@
       {
         "path": "outputs/figures/correlation_matrix.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_correlation_matrix_png.description",
+        "title": "content.bike.artifact.figures_correlation_matrix_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/cross_validation_comparison.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_cross_validation_comparison_png.description",
+        "title": "content.bike.artifact.figures_cross_validation_comparison_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/demand_patterns.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_demand_patterns_png.description",
+        "title": "content.bike.artifact.figures_demand_patterns_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/distributions.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_distributions_png.description",
+        "title": "content.bike.artifact.figures_distributions_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/holdout_predictions.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_holdout_predictions_png.description",
+        "title": "content.bike.artifact.figures_holdout_predictions_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/random_forest_importances.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_random_forest_importances_png.description",
+        "title": "content.bike.artifact.figures_random_forest_importances_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/random_forest_tree_excerpt.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_random_forest_tree_excerpt_png.description",
+        "title": "content.bike.artifact.figures_random_forest_tree_excerpt_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/rentals_by_weather.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_rentals_by_weather_png.description",
+        "title": "content.bike.artifact.figures_rentals_by_weather_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/rider_type_mix.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_rider_type_mix_png.description",
+        "title": "content.bike.artifact.figures_rider_type_mix_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/figures/weekday_and_season.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.figures_weekday_and_season_png.description",
+        "title": "content.bike.artifact.figures_weekday_and_season_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/hourly/figures/hourly_holdout.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_figures_hourly_holdout_png.description",
+        "title": "content.bike.artifact.hourly_figures_hourly_holdout_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/hourly/figures/hourly_rider_segments.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_figures_hourly_rider_segments_png.description",
+        "title": "content.bike.artifact.hourly_figures_hourly_rider_segments_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/hourly/figures/weekday_hour_heatmap.png",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_figures_weekday_hour_heatmap_png.description",
+        "title": "content.bike.artifact.hourly_figures_weekday_hour_heatmap_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/hourly/figures/workingday_hourly_profiles.png",
         "role": "artifact",
-        "label": null
-      },
-      {
-        "path": "outputs/hourly/metrics.json",
-        "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_figures_workingday_hourly_profiles_png.description",
+        "title": "content.bike.artifact.hourly_figures_workingday_hourly_profiles_png.title",
+        "type": "shared.artifacts.figures",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/hourly/tables/hourly_holdout_predictions.csv",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_tables_hourly_holdout_predictions_csv.description",
+        "title": "content.bike.artifact.hourly_tables_hourly_holdout_predictions_csv.title",
+        "type": "shared.artifacts.tables",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/hourly/tables/hourly_model_comparison.csv",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_tables_hourly_model_comparison_csv.description",
+        "title": "content.bike.artifact.hourly_tables_hourly_model_comparison_csv.title",
+        "type": "shared.artifacts.tables",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/hourly/tables/mean_rentals_by_hour.csv",
         "role": "artifact",
-        "label": null
-      },
-      {
-        "path": "outputs/metrics.json",
-        "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.hourly_tables_mean_rentals_by_hour_csv.description",
+        "title": "content.bike.artifact.hourly_tables_mean_rentals_by_hour_csv.title",
+        "type": "shared.artifacts.tables",
+        "category": "content.bike.artifact.category.hourly"
       },
       {
         "path": "outputs/tables/holdout_predictions.csv",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.tables_holdout_predictions_csv.description",
+        "title": "content.bike.artifact.tables_holdout_predictions_csv.title",
+        "type": "shared.artifacts.tables",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/tables/model_comparison.csv",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.tables_model_comparison_csv.description",
+        "title": "content.bike.artifact.tables_model_comparison_csv.title",
+        "type": "shared.artifacts.tables",
+        "category": "content.bike.artifact.category.daily"
       },
       {
         "path": "outputs/tables/random_forest_feature_importance.csv",
         "role": "artifact",
-        "label": null
+        "label": "content.bike.artifact.tables_random_forest_feature_importance_csv.description",
+        "title": "content.bike.artifact.tables_random_forest_feature_importance_csv.title",
+        "type": "shared.artifacts.tables",
+        "category": "content.bike.artifact.category.daily"
+      },
+      {
+        "path": "outputs/hourly/metrics.json",
+        "role": "artifact",
+        "label": "content.bike.artifact.hourly_metrics_json.description",
+        "title": "content.bike.artifact.hourly_metrics_json.title",
+        "type": "shared.artifacts.metrics",
+        "category": "content.bike.artifact.category.hourly"
+      },
+      {
+        "path": "outputs/metrics.json",
+        "role": "artifact",
+        "label": "content.bike.artifact.metrics_json.description",
+        "title": "content.bike.artifact.metrics_json.title",
+        "type": "shared.artifacts.metrics",
+        "category": "content.bike.artifact.category.daily"
       }
     ],
     "charts": [
@@ -348,6 +423,201 @@
       "mit",
       "cc_by_nc_4_0",
       "cc_by_4_0_data"
+    ],
+    "metrics": {
+      "content.bike.report.days_value": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "data",
+              "records"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.hours_value": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/hourly/metrics.json",
+            "keys": [
+              "hourly_rows"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.rentals_value": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "data",
+              "total_rentals"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.daily_rmse": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "validation",
+              "holdout",
+              "rmse"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.daily_mae": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "validation",
+              "holdout",
+              "mae"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.daily_r2": {
+        "format": "number",
+        "decimals": 3,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "validation",
+              "holdout",
+              "r2"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.hourly_rmse": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/hourly/metrics.json",
+            "keys": [
+              "holdout_rmse"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.hourly_mae": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/hourly/metrics.json",
+            "keys": [
+              "holdout_mae"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.bike.report.hourly_r2": {
+        "format": "number",
+        "decimals": 3,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/hourly/metrics.json",
+            "keys": [
+              "holdout_r2"
+            ],
+            "divisor": 1
+          }
+        ]
+      }
+    }
+  },
+  "showcase": {
+    "frames": [
+      {
+        "chart": "plot-hourly-profile",
+        "caption": "content.bike.showcase.frame.0"
+      },
+      {
+        "chart": "plot-seasonality",
+        "caption": "content.bike.showcase.frame.1"
+      },
+      {
+        "chart": "plot-holdout",
+        "caption": "content.bike.showcase.frame.2"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "content.bike.showcase.metric.0",
+        "format": "signed_percent",
+        "decimals": 1,
+        "operation": "relative_change",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "data",
+              "annual_totals",
+              "2012"
+            ],
+            "divisor": 366
+          },
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "data",
+              "annual_totals",
+              "2011"
+            ],
+            "divisor": 365
+          }
+        ]
+      },
+      {
+        "label": "content.bike.showcase.metric.1",
+        "format": "number",
+        "decimals": 1,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/hourly/tables/mean_rentals_by_hour.csv",
+            "match": {
+              "hr": "17"
+            },
+            "column": "cnt"
+          }
+        ]
+      }
     ]
   }
 }

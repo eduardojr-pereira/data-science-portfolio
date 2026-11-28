@@ -1,3 +1,10 @@
+# Historical selected-project evidence provenance
+
+**Responsibility:** preserve the provenance of the twelve superseded study SVGs removed during direct evidence integration. **Boundaries:** historical documentation only; no runtime references, asset ownership or permission grant.
+
+The records below describe the retired study files (paths relative to the former Portfolio landing directory). The original study bytes remain in the reversible local backup. Rights review remains pending; no study assets are published by the new implementation. The three selected chart IDs now refer to the original report specifications; analytical provenance remains in the project documentation and outputs.
+
+```json
 {
   "schema_version": 1,
   "assets": {
@@ -72,36 +79,7 @@
       "source_study": "ep_selected_preview_05.html",
       "study_sha256": "c7bed44bba868e6e39b3779959cfa87d3e5ad2e4a0e497a90cb1e42799982076",
       "rights_review": "pending"
-    },
-    "assets/contact-base.webp": {
-      "sha256": "11f09777d869acecf8acbed2f8ca9ae1e968e46855de74e7147eda675594b438",
-      "source_study": "ep_contact_preview_07.html",
-      "study_sha256": "98d8306959a6e8f74924bd76ab2d89c522766cbb0c483382f6833f8840213960",
-      "rights_review": "pending"
-    },
-    "assets/contact-lit.webp": {
-      "sha256": "d9018cac20dc0b5d7c6191b5c958f5dd9358ee3c6ed763450f45532a30ea9e00",
-      "source_study": "ep_contact_preview_07.html",
-      "study_sha256": "98d8306959a6e8f74924bd76ab2d89c522766cbb0c483382f6833f8840213960",
-      "rights_review": "pending"
-    },
-    "assets/cta-poster.jpg": {
-      "sha256": "6c6de794dc6a8fd3a5bcb60814623a61fe73df2486edad21fce7b0bc96c660db",
-      "source_study": "ep_cta_preview_02.html",
-      "study_sha256": "d2ec27341c9046adf7282bf60a176a51010821380624d6e5686c56d9f39c88ff",
-      "rights_review": "pending"
-    },
-    "assets/cta-video.mp4": {
-      "sha256": "8e81f0685b886258b5876a368d7910facc8066c901d0b193114ba4721087ab02",
-      "source_study": "ep_cta_preview_02.html",
-      "study_sha256": "d2ec27341c9046adf7282bf60a176a51010821380624d6e5686c56d9f39c88ff",
-      "rights_review": "pending"
-    },
-    "assets/portrait.png": {
-      "sha256": "ca6f1583b45272e20ff38f9605819d1ddaba0728fbcd896a4c46e41bae815809",
-      "source_study": "ep_about_preview_04.html",
-      "study_sha256": "a73a45261754d07ac3ac40e8f28e23cc2acab71f09b60c9ff667f57fb98a9ab9",
-      "rights_review": "pending"
     }
   }
 }
+```

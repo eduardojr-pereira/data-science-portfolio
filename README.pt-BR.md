@@ -27,7 +27,7 @@
 
 Este portfólio reúne projetos de Ciência de Dados e Analytics que conectam minha formação em Ciências Econômicas (UFV) e pós-graduação em Ciência de Dados (PUC) à resolução de problemas práticos. É o complemento aplicado da Base de Conhecimento em Ciência de Dados.
 
-Os projetos são organizados conforme sua finalidade e maturidade. A documentação está disponível em inglês e português brasileiro. As experiências interativas vinculadas pertencem à versão publicada anterior; sua reconstrução com o builder canônico do EP Brand permanece pendente. A infraestrutura de build usa um checkout isolado e imutável do EP Brand; nenhuma cópia da biblioteca ou site gerado é mantido neste repositório. Cada projeto documenta suas dependências, metodologia, validação e limitações; não há um ambiente Python único para todo o repositório. Novos trabalhos são revisados quanto à autoria, procedência e direitos dos dados, informações sensíveis, reprodutibilidade e documentação antes da inclusão.
+Os projetos são organizados conforme sua finalidade e maturidade. A documentação está disponível em inglês e português brasileiro. As experiências interativas vinculadas pertencem à versão publicada anterior; a integração canônica local foi implementada, com validação integrada e publicação pendentes. A infraestrutura de build usa um checkout isolado e imutável do EP Brand; nenhuma cópia da biblioteca ou site gerado é mantido neste repositório. Cada projeto documenta suas dependências, metodologia, validação e limitações; não há um ambiente Python único para todo o repositório. Novos trabalhos são revisados quanto à autoria, procedência e direitos dos dados, informações sensíveis, reprodutibilidade e documentação antes da inclusão.
 
 
 ---
@@ -86,7 +86,8 @@ data-science-portfolio/
 ├── README.md
 ├── README.pt-BR.md
 ├── config/
-│   └── projects.json
+│   ├── projects.json
+│   └── site-plan.json
 ├── independent_experiments/
 │   └── .gitkeep
 ├── learning_labs/
@@ -97,10 +98,10 @@ data-science-portfolio/
 
 </details>
 
-Cada projeto possui documentação e estrutura próprias.
+Cada projeto possui documentação e estrutura próprias. **Responsibility — `config/site-plan.json`:** selects publication routes, report projects and institutional content. **Boundaries:** no institutional editorial text, media or runtime logic. O EP Brand é a fonte institucional canônica. Projetos Selecionados consome diretamente metadados, especificações originais de gráficos e outputs salvos dos projetos registrados. O conteúdo institucional pertence ao EP Brand; o Portfolio não possui diretório separado de evidências da Landing.
 
 - `config/` — Contém o registro ordenado de projetos (`projects.json`); os arquivos individuais `project.json` definem metadados bilíngues e referências à documentação e aos notebooks existentes.
-- A infraestrutura compartilhada de apresentação e a composição do site pertencem ao EP Brand Assets. A nova integração está pendente.
+- A infraestrutura compartilhada de apresentação e a composição do site pertencem ao EP Brand Assets. A integração local foi implementada; validação integrada e publicação permanecem pendentes.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

@@ -39,13 +39,16 @@
 
 **Problema de negócio:** Como a demanda por bicicletas varia ao longo do dia, do calendário e entre segmentos de usuários, e como esses padrões podem orientar decisões operacionais? O estudo analisa o Capital Bikeshare (Washington, D.C., 2011–2012) com **731 observações diárias e 17.379 registros horários** provenientes da mesma base UCI.
 
-**Situação no portfólio:** Publicado como Projeto Selecionado no repositório GitHub. O relatório HTML interativo vinculado pertence à versão publicada anterior; a migração para o builder canônico do EP Brand está pendente. As bases diária e horária foram conciliadas, e uma versão anterior do notebook de 57 células foi executada sem erros. A reexecução integral após a remoção da dependência legada de geração do relatório ainda precisa ser verificada; a publicação não significa que essa reexecução ocorreu.
+**Situação no portfólio:** Publicado como Projeto Selecionado no repositório GitHub. O relatório HTML interativo vinculado pertence à versão publicada anterior; a migração canônica local foi implementada, com validação integrada e publicação pendentes. As bases diária e horária foram conciliadas, e uma versão anterior do notebook de 57 células foi executada sem erros. A reexecução integral após a remoção da dependência legada de geração do relatório ainda precisa ser verificada; a publicação não significa que essa reexecução ocorreu.
 
 **Evidências dos modelos:** O modelo diário Polynomial ridge (degree 2) apresentou R² **-0.257** no teste cronológico, enquanto o modelo horário Random forest obteve R² **0.695**. Os erros RMSE/MAE têm unidades diferentes (aluguéis por dia versus por hora) e não podem ser comparados diretamente.
 
 **Limite do estudo:** Os modelos utilizam informações meteorológicas observadas no mesmo dia ou na mesma hora. Trata-se de **estimação retrospectiva condicional da demanda**, não de previsão operacional validada nem de inferência causal. A reutilização de um período de teste já inspecionado limita as alegações de generalização independente.
 
 **Knowledge Base:** [Machine Learning](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) · [Data Analysis & Visualization](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization).
+
+
+**Responsibility — `project.json` `showcase`:** selects the three existing report chart IDs and two output-derived metrics; caption and metric labels belong to `translations.json`. **Boundaries:** no duplicate evidence images, saved result values, institutional content or runtime. A variação da média diária normaliza os totais anuais por 365 e 366 dias; a média no pico seleciona `hr=17`, coluna `cnt`, no CSV horário salvo. Sem retreinamento ou regeneração de gráficos. O aceite visual integrado permanece pendente.
 
 <p align="right"><a href="#readme-top">↑ VOLTAR AO TOPO</a></p>
 
@@ -165,7 +168,7 @@ A execução controlada foi realizada com **Python 3.13.5, pandas 2.2.3, scikit-
 | Melhor validação | **Polynomial ridge (degree 2)**, RMSE médio **1,431.31** |
 | Teste final | RMSE **2,101.41**, MAE **1,968.90**, R² **-0.257** |
 | Execução do notebook | Versão anterior: 57 células, 25 de código sem erros. Nova execução pendente após a remoção da dependência legada de geração do HTML |
-| Relatório HTML | Versão publicada anterior gerada a partir dos resultados analíticos; migração para o builder canônico pendente |
+| Relatório HTML | Versão publicada anterior gerada a partir dos resultados analíticos; migração canônica local implementada; validação integrada e publicação pendentes |
 | Execução local | Execução histórica concluída em ambiente Python local; versão exata do Python a conferir separadamente |
 
 **Ressalva entre versões:** O mesmo conjunto cronológico de teste já havia sido examinado no piloto v1. Embora a seleção de modelos nesta versão use apenas a validação no desenvolvimento, esse período não constitui mais um teste completamente inédito entre revisões. É necessária validação externa futura.

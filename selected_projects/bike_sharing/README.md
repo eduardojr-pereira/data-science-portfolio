@@ -39,13 +39,16 @@
 
 **Business problem:** How do bike rentals vary across the day, calendar and rider segments, and which patterns could inform fleet operations? This case study examines the Capital Bikeshare system (Washington, D.C., 2011–2012) using **731 daily observations and 17,379 hourly records** from the same UCI source.
 
-**Portfolio status:** Published as a Selected Project in the GitHub repository. The linked interactive HTML report belongs to the previous published version; migration to the canonical EP Brand builder is pending. The daily and hourly datasets were reconciled, and an earlier version of the 57-cell notebook executed without errors. A complete rerun after removal of the legacy report-building dependency remains to be verified; publication does not imply that this rerun has occurred.
+**Portfolio status:** Published as a Selected Project in the GitHub repository. The linked interactive HTML report belongs to the previous published version; the canonical local migration is implemented, with integrated validation and publication pending. The daily and hourly datasets were reconciled, and an earlier version of the 57-cell notebook executed without errors. A complete rerun after removal of the legacy report-building dependency remains to be verified; publication does not imply that this rerun has occurred.
 
 **Model evidence:** The daily Polynomial ridge (degree 2) model has a chronological holdout R² of **-0.257**. The hourly Random forest reaches R² **0.695** on its historical holdout. Their RMSE/MAE values have different units (rentals per day versus rentals per hour) and should not be compared directly.
 
 **Scope:** Models use observed same-day or same-hour weather. This is **retrospective conditional demand estimation**, not verified day-ahead/hour-ahead forecasting or a causal model. Reuse of a previously inspected holdout across revisions limits independent generalization claims.
 
 **Knowledge Base:** [Machine Learning](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) · [Data Analysis & Visualization](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization).
+
+
+**Responsibility — `project.json` `showcase`:** selects the three existing report chart IDs and two output-derived metrics; caption and metric labels belong to `translations.json`. **Boundaries:** no duplicate evidence images, saved result values, institutional content or runtime. The daily mean change normalizes annual totals by 365 and 366 days; peak-hour mean selects `hr=17`, column `cnt`, from the saved hourly CSV. No retraining or chart regeneration. The canonical integrated visual acceptance remains pending.
 
 <p align="right"><a href="#readme-top">↑ BACK TO TOP</a></p>
 
