@@ -32,7 +32,24 @@
           0.0036731489232873
         ],
         "orientation": "h",
-        "hovertemplate": "%{y}<br>Importance: %{x:.3f}<extra></extra>"
+        "hovertemplate": "%{y}<br>Importance: %{x:.3f}<extra></extra>",
+        "marker": {
+          "color": [
+            0.6785227808541343,
+            0.1517129140004528,
+            0.0667233311918155,
+            0.0179840402759841,
+            0.0140994033249658,
+            0.0105053429108977,
+            0.0077672027839175,
+            0.0075650101499522,
+            0.0063520079691615,
+            0.006087724431893,
+            0.0055698513018656,
+            0.0036731489232873
+          ],
+          "showscale": false
+        }
       }
     ],
     "layout": {
@@ -74,9 +91,8 @@
   "colors": [
     {
       "trace": 0,
-      "path": "marker.color",
-      "palette": "ep-muted-pastel",
-      "index": 1
+      "path": "marker.colorscale",
+      "palette": "nuuk"
     }
   ],
   "palette": "ep-muted-pastel",

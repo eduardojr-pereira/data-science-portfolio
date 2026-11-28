@@ -15,6 +15,41 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + '\n', encoding='utf-8')
 
 
+def apply_chart_presentation(specs):
+    """Resolve semantic color bindings; preserve all coordinates, estimates and intervals.
+
+    Color scale values are supplied by the EP Brand catalog at render time.
+    Numeric marker encodings duplicate an existing semantic axis; no new result is computed.
+    """
+    def paint(ident, palette, axis, *, bounds=None, symmetric=False, hide_labels=False, selected=False):
+        spec=specs['plot-'+ident]
+        trace=spec['figure']['data'][0]
+        values=list(trace[axis])
+        marker=trace.setdefault('marker', {})
+        marker['color']=values
+        marker['showscale']=False
+        if symmetric:
+            extent=max(abs(v) for v in values)
+            marker.update(cmin=-extent,cmax=extent)
+        elif bounds:
+            marker.update(cmin=bounds[0],cmax=bounds[1])
+        if selected:
+            old=next((item.get('index') for item in spec['colors'] if item['path']=='marker.color'), None)
+            if isinstance(old,list):
+                marker['pattern']={'shape':['/' if i==0 else '' for i in old]}
+        spec['colors']=[item for item in spec['colors'] if item['path']!='marker.color']
+        spec['colors'].append({'trace':0,'path':'marker.colorscale','palette':palette})
+        if hide_labels:
+            trace['textposition']='none'  # Preserve translated text used by hover.
+    paint('weather','nuuk','x',bounds=(1,4))
+    paint('weekday','vikO','x',bounds=(0,7))
+    paint('cv','nuuk','x',hide_labels=True,selected=True)
+    paint('hourly-cv','nuuk','x',hide_labels=True)
+    paint('importance','nuuk','x')
+    paint('residuals','vik','y',symmetric=True)
+    paint('hourly-errors','nuuk','y')
+
+
 def prepare(root):
     """Return chart specs and locale dictionaries; preserve source identifiers and numerical values."""
     def csv(path, **kwargs):
@@ -144,6 +179,7 @@ def prepare(root):
     model_chart('hourly-cv',hm,('Hourly models: expanding-window CV RMSE','Modelos horários: RMSE na CV com janela expansiva'),('RMSE · rentals per recorded hour','RMSE · aluguéis por hora registrada'),350)
     holdout('hourly-holdout',hp,dates(hp.date+pd.to_timedelta(hp.hour,unit='h'),True),hourly,('Hourly chronological holdout: observed vs estimated','Holdout cronológico horário: observado versus estimado'),440)
     s=chart('hourly-errors',('Hourly holdout: mean absolute error by hour','Holdout horário: erro absoluto médio por hora'),('MAE · rentals/hour','MAE · aluguéis/hora'),height=350,xaxis=hour_axis);a=hp.assign(abs_error=(hp.observed_rentals-hp.estimated_rentals).abs()).groupby('hour').abs_error.mean();hover=msg('hourly-errors.hover','%{x}:00 — MAE %{y:.1f}<extra></extra>','%{x}:00 — MAE %{y:.1f}<extra></extra>');trace(s,{'type':'bar','x':a.index.tolist(),'y':a.tolist()},hover=hover,color=2);s['figure']['layout']['xaxis']['dtick']=2
+    apply_chart_presentation(specs)
     require(len(specs)==16,'Unexpected chart count')
     for ident in specs:
         title_key='content.bike.chart.'+ident.removeprefix('plot-')+'.title'

@@ -168,7 +168,7 @@ The last controlled execution used **Python 3.13.5, pandas 2.2.3, scikit-learn 1
 | Best development CV | **Polynomial ridge (degree 2)**, mean RMSE **1,431.31** |
 | Final holdout | RMSE **2,101.41**, MAE **1,968.90**, R² **-0.257** |
 | Notebook execution | Previous version: 57 cells, 25 code cells executed without errors. Fresh rerun remains pending after removal of the legacy HTML build dependency |
-| HTML report | Previous published version generated from analytical outputs; canonical builder migration pending |
+| HTML report | Previous published version generated from analytical outputs; canonical builder migration implemented; integrated acceptance and publication pending |
 | Local execution | Historical execution completed in a local Python environment; exact Python version should be checked separately |
 
 **Cross-version caution:** The same chronological holdout was inspected in the earlier v1 pilot. Thus, while this notebook keeps model selection inside development CV, this period is no longer an entirely unseen independent test across revisions. Future external validation is necessary.
@@ -185,7 +185,7 @@ The last controlled execution used **Python 3.13.5, pandas 2.2.3, scikit-learn 1
 
 1. Read the single notebook top-to-bottom: daily EDA and models, followed by hourly patterns and independent hourly model evaluation.
 2. Inspect the generated CSVs and `outputs/metrics.json` for auditable numerical results.
-3. [Open the published interactive HTML report](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) in your browser. It belongs to the previous published version; no local HTML report is included in this checkpoint. GitHub's source-file viewer does not render the report as a web application.
+3. [Open the published interactive HTML report](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) in your browser. It belongs to the previous published version; no local HTML report is included in the repository. GitHub's source-file viewer does not render the report as a web application.
 4. Review the limitations before citing metrics or describing the work in a résumé.
 
 ### Practical Conclusions

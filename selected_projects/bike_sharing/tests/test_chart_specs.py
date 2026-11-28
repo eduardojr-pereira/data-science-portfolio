@@ -44,6 +44,17 @@ def main():
                 with self.subTest(chart=ident):
                     chart_payload(ident,local=messages,**spec)
                     go.Figure(spec['figure'])
+        def test_semantic_palettes(self):
+            choices={'weather':('nuuk','x'),'weekday':('vikO','x'),'cv':('nuuk','x'),'hourly-cv':('nuuk','x'),'importance':('nuuk','x'),'residuals':('vik','y'),'hourly-errors':('nuuk','y')}
+            for ident,(palette,axis) in choices.items():
+                with self.subTest(chart=ident):
+                    spec=specs['plot-'+ident];trace=data(ident)[0]
+                    self.assertEqual(trace['marker']['color'],trace[axis])
+                    self.assertIn({'trace':0,'path':'marker.colorscale','palette':palette},spec['colors'])
+            marker=data('residuals')[0]['marker']
+            self.assertEqual(marker['cmin'],-marker['cmax'])
+            for ident in ('cv','hourly-cv'):
+                self.assertEqual(data(ident)[0]['textposition'],'none')
         def test_demand(self):
             for t,col in zip(data('demand'),['cnt','registered','casual'],strict=True):
                 self.assertEqual(t['x'],d.dteday.tolist());close(t['y'],d[col])

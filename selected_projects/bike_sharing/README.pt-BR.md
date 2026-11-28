@@ -185,7 +185,7 @@ A execução controlada foi realizada com **Python 3.13.5, pandas 2.2.3, scikit-
 
 1. Percorra o notebook único: EDA e modelos diários, padrões horários e avaliação independente dos modelos horários.
 2. Consulte os CSVs gerados e `outputs/metrics.json` para verificar as métricas.
-3. [Abra o relatório HTML interativo publicado](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) no navegador. Ele pertence à versão publicada anterior; este checkpoint não inclui um relatório HTML local. O visualizador de código do GitHub não executa o relatório como uma aplicação web.
+3. [Abra o relatório HTML interativo publicado](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) no navegador. Ele pertence à versão publicada anterior; o repositório não inclui um relatório HTML local. O visualizador de código do GitHub não executa o relatório como uma aplicação web.
 4. Leia as limitações antes de divulgar métricas no portfólio ou currículo.
 
 ### Conclusões Práticas

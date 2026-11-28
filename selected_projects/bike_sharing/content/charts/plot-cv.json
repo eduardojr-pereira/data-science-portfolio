@@ -44,7 +44,31 @@
           "SVR",
           "Linear regression",
           "Median baseline"
-        ]
+        ],
+        "marker": {
+          "color": [
+            1431.306667889472,
+            1516.7544439542537,
+            1532.971826665443,
+            1574.8128045012668,
+            1584.9689681278378,
+            1596.9366999172191,
+            2054.654143575984
+          ],
+          "showscale": false,
+          "pattern": {
+            "shape": [
+              "/",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          }
+        },
+        "textposition": "none"
       }
     ],
     "layout": {
@@ -123,17 +147,8 @@
   "colors": [
     {
       "trace": 0,
-      "path": "marker.color",
-      "palette": "ep-muted-pastel",
-      "index": [
-        0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
+      "path": "marker.colorscale",
+      "palette": "nuuk"
     }
   ],
   "palette": "ep-muted-pastel",

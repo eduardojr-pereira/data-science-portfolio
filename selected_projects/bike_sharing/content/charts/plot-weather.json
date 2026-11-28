@@ -29,7 +29,17 @@
           "Clear / partly cloudy",
           "Mist / cloudy",
           "Light rain / snow"
-        ]
+        ],
+        "marker": {
+          "color": [
+            1,
+            2,
+            3
+          ],
+          "showscale": false,
+          "cmin": 1,
+          "cmax": 4
+        }
       }
     ],
     "layout": {
@@ -91,9 +101,8 @@
   "colors": [
     {
       "trace": 0,
-      "path": "marker.color",
-      "palette": "ep-muted-pastel",
-      "index": 0
+      "path": "marker.colorscale",
+      "palette": "nuuk"
     }
   ],
   "palette": "ep-muted-pastel",

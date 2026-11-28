@@ -28,7 +28,16 @@
           "Random forest",
           "Histogram gradient boosting",
           "Ridge"
-        ]
+        ],
+        "marker": {
+          "color": [
+            102.65318015508892,
+            104.31812550470454,
+            121.46296793311916
+          ],
+          "showscale": false
+        },
+        "textposition": "none"
       }
     ],
     "layout": {
@@ -91,9 +100,8 @@
   "colors": [
     {
       "trace": 0,
-      "path": "marker.color",
-      "palette": "ep-muted-pastel",
-      "index": 0
+      "path": "marker.colorscale",
+      "palette": "nuuk"
     }
   ],
   "palette": "ep-muted-pastel",

@@ -83,3 +83,7 @@ The records below describe the retired study files (paths relative to the former
   }
 }
 ```
+
+## Semantic color presentation (08E)
+
+The seven affected chart specifications and the preparation script use canonical palette identifiers, not project hex values. Nuuk: weather severity codes 1–4, CV RMSE, feature importance and hourly MAE. VikO: weekday code 0–6 on a 0–7 periodic domain. Vik: signed residuals with symmetric zero-centered limits. Existing categorical series, correlations and hourly heatmap retain their previous documented bindings. CV text stays in the hover template but is not drawn on bars; the daily selected model retains a pattern cue. Coordinates, error bars, translations, original data and outputs are unchanged. No notebook or analytical computation was executed for this adjustment.
