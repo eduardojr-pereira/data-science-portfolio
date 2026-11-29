@@ -87,6 +87,9 @@
 
 ### Estrutura de Diretórios
 
+<details>
+<summary><strong>Árvore do repositório</strong></summary>
+
 ```text
 bike_sharing/
 ├── README.md / README.pt-BR.md
@@ -105,6 +108,8 @@ bike_sharing/
         └── tables/
 
 ```
+
+</details>
 
 Os dois arquivos UCI são usados e foram reconciliados. Checkpoints do Jupyter, backups locais e arquivos redundantes não devem ser publicados. O Plotly estava incorporado ao relatório publicado anteriormente; a identidade visual externa pode precisar de conexão.
 

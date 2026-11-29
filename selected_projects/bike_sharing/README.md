@@ -87,6 +87,9 @@
 
 ### Directory Structure
 
+<details>
+<summary><strong>Repository tree</strong></summary>
+
 ```text
 bike_sharing/
 ├── README.md / README.pt-BR.md
@@ -105,6 +108,8 @@ bike_sharing/
         └── tables/
 
 ```
+
+</details>
 
 Both UCI aggregation files are included and verified against each other. Jupyter checkpoints, local backups and duplicate archives are excluded from publication. Plotly was bundled offline in the previous published report; externally linked brand artwork may require network access.
 
