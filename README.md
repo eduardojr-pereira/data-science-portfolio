@@ -27,8 +27,9 @@
 
 This portfolio brings together Data Science and Analytics projects that connect my background in Economics (UFV) and postgraduate studies in Data Science (PUC) with practical problem solving. It is the applied companion to the Data Science Knowledge Base.
 
-Projects are organized by purpose and maturity. Documentation is available in English and Brazilian Portuguese. The linked interactive experiences belong to the previous published version; their canonical local integration is implemented, with integrated validation and publication pending. The builder infrastructure uses an isolated, immutable EP Brand checkout; no library copy or generated site is maintained in this repository. Each project documents its dependencies, methodology, validation and limitations; there is no shared Python environment for the entire repository. New work is reviewed for authorship, data provenance and rights, sensitive information, reproducibility and documentation before inclusion.
+Projects are organized by purpose and maturity. Documentation is available in English and Brazilian Portuguese. The linked interactive experiences belong to the previous published version; their canonical local integration is implemented and validated through builds and browser tests; coordinated GitHub Pages publication remains pending. The builder infrastructure uses an isolated, immutable EP Brand checkout; no library copy or generated site is maintained in this repository. Each project documents its dependencies, methodology, validation and limitations; there is no shared Python environment for the entire repository. New work is reviewed for authorship, data provenance and rights, sensitive information, reproducibility and documentation before inclusion.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -80,10 +81,9 @@ No individual experiment has been published in this collection yet.
 
 ```text
 data-science-portfolio/
-├── .gitignore
-├── LICENSE-CODE.txt
-├── README.md
-├── README.pt-BR.md
+├── .github/
+│   └── workflows/
+│       └── pages.yml
 ├── config/
 │   ├── projects.json
 │   └── site-plan.json
@@ -91,8 +91,71 @@ data-science-portfolio/
 │   └── .gitkeep
 ├── learning_labs/
 │   └── .gitkeep
-└── selected_projects/
-    └── bike_sharing/
+├── selected_projects/
+│   └── bike_sharing/
+│       ├── content/
+│       │   ├── charts/
+│       │   │   ├── plot-composition.json
+│       │   │   ├── plot-corr.json
+│       │   │   ├── plot-cv.json
+│       │   │   ├── plot-demand.json
+│       │   │   ├── plot-holdout.json
+│       │   │   ├── plot-hourly-cv.json
+│       │   │   ├── plot-hourly-errors.json
+│       │   │   ├── plot-hourly-heatmap.json
+│       │   │   ├── plot-hourly-holdout.json
+│       │   │   ├── plot-hourly-profile.json
+│       │   │   ├── plot-hourly-workday.json
+│       │   │   ├── plot-importance.json
+│       │   │   ├── plot-residuals.json
+│       │   │   ├── plot-seasonality.json
+│       │   │   ├── plot-weather.json
+│       │   │   └── plot-weekday.json
+│       │   └── project_content.html
+│       ├── datasets/
+│       │   ├── day.csv
+│       │   └── hour.csv
+│       ├── outputs/
+│       │   ├── figures/
+│       │   │   ├── correlation_matrix.png
+│       │   │   ├── cross_validation_comparison.png
+│       │   │   ├── demand_patterns.png
+│       │   │   ├── distributions.png
+│       │   │   ├── holdout_predictions.png
+│       │   │   ├── random_forest_importances.png
+│       │   │   ├── random_forest_tree_excerpt.png
+│       │   │   ├── rentals_by_weather.png
+│       │   │   ├── rider_type_mix.png
+│       │   │   └── weekday_and_season.png
+│       │   ├── hourly/
+│       │   │   ├── figures/
+│       │   │   │   ├── hourly_holdout.png
+│       │   │   │   ├── hourly_rider_segments.png
+│       │   │   │   ├── weekday_hour_heatmap.png
+│       │   │   │   └── workingday_hourly_profiles.png
+│       │   │   ├── tables/
+│       │   │   │   ├── hourly_holdout_predictions.csv
+│       │   │   │   ├── hourly_model_comparison.csv
+│       │   │   │   └── mean_rentals_by_hour.csv
+│       │   │   └── metrics.json
+│       │   ├── tables/
+│       │   │   ├── holdout_predictions.csv
+│       │   │   ├── model_comparison.csv
+│       │   │   └── random_forest_feature_importance.csv
+│       │   └── metrics.json
+│       ├── tests/
+│       │   └── test_chart_specs.py
+│       ├── README.md
+│       ├── README.pt-BR.md
+│       ├── bike_sharing_analysis.ipynb
+│       ├── prepare_charts.py
+│       ├── project.json
+│       ├── requirements.txt
+│       └── translations.json
+├── .gitignore
+├── LICENSE-CODE.txt
+├── README.md
+└── README.pt-BR.md
 ```
 
 </details>
@@ -100,7 +163,7 @@ data-science-portfolio/
 Each project has its own documentation and structure. **Responsibility — `config/site-plan.json`:** selects publication routes, report projects and institutional content. **Boundaries:** no institutional editorial text, media or runtime logic. The EP Brand repository is the canonical institutional source. Selected Projects consumes the registered project metadata, original chart specifications and saved output artifacts directly. Institutional content belongs to EP Brand; the Portfolio has no separate landing evidence directory.
 
 - `config/` — Holds the ordered project registry (`projects.json`); individual `project.json` files own bilingual project metadata and references to existing documentation and notebooks.
-- Shared presentation infrastructure and site composition belong to EP Brand Assets. The local integration is implemented; integrated validation and publication remain pending.
+- Shared presentation infrastructure and site composition belong to EP Brand Assets. The local integration is implemented and validated; coordinated publication remains pending.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
