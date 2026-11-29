@@ -1,5 +1,6 @@
 {
   "schema_version": 2,
+  "translation_namespace": "bike",
   "name": {
     "en": "Bike Sharing — Demand & Operational Insights",
     "pt-BR": "Bike Sharing — Demanda e Análise Operacional"
@@ -420,8 +421,6 @@
       }
     ],
     "badges": [
-      "mit",
-      "cc_by_nc_4_0",
       "cc_by_4_0_data"
     ],
     "metrics": {

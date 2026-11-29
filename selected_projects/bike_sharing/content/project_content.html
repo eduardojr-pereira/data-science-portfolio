@@ -12,7 +12,7 @@
 {% macro content(sections, report) %}
 {% set prefix='content.bike.report.' %}
 {% set overview=[{'label':message(prefix+'days'),'value':message(prefix+'days_value')},{'label':message(prefix+'hours'),'value':message(prefix+'hours_value')},{'label':message(prefix+'rentals'),'value':message(prefix+'rentals_value'),'note':message(prefix+'rentals_period')}] %}
-{{ h.hero_projects({'category':message(prefix+'category'),'licenses':[report.badges.mit,report.badges.cc_by_nc_4_0],'title':report.intro_title,'subtitle':report.intro_subtitle,'description':report.description,'business_context':message(prefix+'context'),'objectives':[message(prefix+'objective1'),message(prefix+'objective2'),message(prefix+'objective3')],'notebook_href':report.links.notebook,'documentation_href':report.links.documentation.en,'documentation_href_pt':report.links.documentation['pt-BR'],'technologies':report.technologies},sections[0].id) }}
+{{ h.hero_projects({'category':message(prefix+'category'),'licenses':report.licenses,'title':report.intro_title,'subtitle':report.intro_subtitle,'description':report.description,'business_context':message(prefix+'context'),'objectives':[message(prefix+'objective1'),message(prefix+'objective2'),message(prefix+'objective3')],'notebook_href':report.links.notebook,'documentation_href':report.links.documentation.en,'documentation_href_pt':report.links.documentation['pt-BR'],'technologies':report.technologies},sections[0].id) }}
 {% call r.section(sections[1]) %}
 {{ a.metrics([overview[2],overview[0],overview[1]],protagonist=true) }}
 {% call a.prose() %}{{ paragraph('explore') }}{% endcall %}
