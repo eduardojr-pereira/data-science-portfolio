@@ -229,7 +229,7 @@ O Random Forest horário (Random forest) alcançou R² **0.695** no teste histó
 
 O **dataset** está atribuído a Fanaee-T e Gama pela UCI e atualmente é apresentado com licença **CC BY 4.0** ([detalhes da licença](https://creativecommons.org/licenses/by/4.0/)). A atribuição e o link de origem devem ser mantidos caso `day.csv` seja redistribuído.
 
-O código autoral está sujeito à [licença MIT](../../LICENSE-CODE.txt) e o conteúdo editorial e analítico autoral à [CC BY-NC 4.0](../../LICENSE-CONTENT.md), somente quando o autor detém os direitos necessários. Dados, bibliotecas, marcas e demais ativos de terceiros mantêm seus respectivos termos.
+O código autoral está sujeito à [licença MIT](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit) e o conteúdo editorial e analítico autoral à [CC BY-NC 4.0](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0), somente quando o autor detém os direitos necessários. Dados, bibliotecas, marcas e demais ativos de terceiros mantêm seus respectivos termos.
 
 <p align="right"><a href="#readme-top">↑ VOLTAR AO TOPO</a></p>
 

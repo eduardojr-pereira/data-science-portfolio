@@ -229,7 +229,7 @@ The hourly Random Forest (Random forest) attained historical holdout R² **0.695
 
 The **dataset** is attributed to Fanaee-T and Gama via UCI and is currently listed as **CC BY 4.0** ([license details](https://creativecommons.org/licenses/by/4.0/)). Retain the attribution and the source link when redistributing `day.csv`.
 
-Original code is subject to the [MIT License](../../LICENSE-CODE.txt) and original editorial and analytical content to [CC BY-NC 4.0](../../LICENSE-CONTENT.md), only where the author holds the necessary rights. Third-party data, libraries, trademarks and other assets retain their respective terms.
+Original code is subject to the [MIT License](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit) and original editorial and analytical content to [CC BY-NC 4.0](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0), only where the author holds the necessary rights. Third-party data, libraries, trademarks and other assets retain their respective terms.
 
 <p align="right"><a href="#readme-top">↑ BACK TO TOP</a></p>
 
