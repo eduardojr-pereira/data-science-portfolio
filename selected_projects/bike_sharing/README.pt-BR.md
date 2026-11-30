@@ -56,16 +56,14 @@ O relatório vinculado no cabeçalho ainda corresponde à versão pública anter
 
 ### Tecnologias utilizadas
 
-![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg)
-
 | Tecnologia | Finalidade |
-|---|---|
-| Python | Análise e scripts |
-| pandas / NumPy | Validação e processamento numérico |
-| scikit-learn | Pipelines, regressão e validação temporal |
-| Matplotlib | Figuras PNG |
-| Plotly | Visualizações interativas |
-| JupyterLab | Execução e inspeção do notebook |
+|:---:|---|
+| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Análise e scripts |
+| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Validação e processamento numérico |
+| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Pipelines, regressão e validação temporal |
+| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Figuras PNG |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Visualizações interativas |
+| ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Execução e inspeção do notebook |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -363,12 +361,12 @@ Estas licenças se aplicam somente aos materiais sobre os quais o autor detém o
 <td valign="middle"><strong>Conteúdo editorial e analítico</strong> | READMEs, explicações, estudos de caso, narrativas dos relatórios e conteúdo visual autoral.</td>
 </tr>
 <tr>
-<td align="center" valign="middle">Termos de terceiros</td>
-<td valign="middle"><strong>Conteúdo externo</strong> | Datasets, imagens, marcas e outros recursos; aplicam-se os respectivos termos de uso.</td>
-</tr>
-<tr>
 <td align="center" valign="middle"><a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_4_0_data.svg" alt="CC BY 4.0"></a></td>
 <td valign="middle"><strong>Dados UCI</strong> | Fanaee-T e Gama; preservar atribuição e <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">fonte original</a> ao redistribuir day.csv e hour.csv.</td>
+</tr>
+<tr>
+<td align="center" valign="middle">Termos de terceiros</td>
+<td valign="middle"><strong>Conteúdo externo</strong> | Datasets, imagens, marcas e outros recursos; aplicam-se os respectivos termos de uso.</td>
 </tr>
 </table>
 
