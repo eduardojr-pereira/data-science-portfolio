@@ -6,24 +6,16 @@
 
 # Bike Sharing Demand Analysis
 
-![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg)
-
 *Historical daily and hourly demand, rider behavior, chronological model validation, and interactive operational insights.*
 
 </div>
 
-<p align="center">
-  <a href="../../README.md#selected-projects">Back to Selected Projects</a> &nbsp;·&nbsp; <a href="../../README.md">Portfolio home</a> &nbsp;·&nbsp; <a href="https://eduardojr-pereira.github.io/data-science-portfolio/">Interactive showcase</a>
-</p>
-
-<p align="center">
-  <a href="https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html"><strong>▶ Open interactive HTML report in browser</strong></a>
-</p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html"><strong>Explore the interactive project</strong></a></p>
 
 <div align="center">
 
-[Overview](#overview) · [Business Context](#business-context) · [Contents](#contents) · [Technologies](#technologies) · [Setup and Installation](#installation) · [Testing and Validation](#validation)
-[How to Use](#usage) · [References](#references) · [License](#license) · [Contact](#contact)
+[Overview](#overview) · [Methodology](#methodology) · [Results and Operational Insights](#results) · [Project Resources](#resources) · [Setup and Installation](#installation)<br>
+[Testing and Validation](#validation) · [References](#references) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -33,62 +25,113 @@
 
 ## Overview
 
-**Business problem:** How do bike rentals vary across the day, calendar and rider segments, and which patterns could inform fleet operations? This case study examines the Capital Bikeshare system (Washington, D.C., 2011–2012) using **731 daily observations and 17,379 hourly records** from the same UCI source.
+This case study examines Capital Bikeshare (Washington, D.C., 2011–2012) to understand how demand varies across the day, calendar and casual/registered rider segments, and how these patterns could inform operational planning hypotheses. The analysis combines exploratory data analysis with retrospective demand estimation and chronological validation.
 
-**Portfolio status:** Published as a Selected Project in the GitHub repository. The linked interactive HTML report belongs to the previous published version; the canonical local migration is implemented and validated through builds and browser tests; coordinated publication remains pending. The daily and hourly datasets were reconciled, and an earlier version of the 57-cell notebook executed without errors. A complete rerun after removal of the legacy report-building dependency remains to be verified; publication does not imply that this rerun has occurred.
+| Indicator | Value |
+|---|---:|
+| Total rentals | 3,292,679 |
+| Daily observations | 731 |
+| Hourly records | 17,379 |
+| Period | 2011–2012 |
+| Interactive charts | 16 |
 
-**Model evidence:** The daily Polynomial ridge (degree 2) model has a chronological holdout R² of **-0.257**. The hourly Random forest reaches R² **0.695** on its historical holdout. Their RMSE/MAE values have different units (rentals per day versus rentals per hour) and should not be compared directly.
-
-**Scope:** Models use observed same-day or same-hour weather. This is **retrospective conditional demand estimation**, not verified day-ahead/hour-ahead forecasting or a causal model. Reuse of a previously inspected holdout across revisions limits independent generalization claims.
-
-**Knowledge Base:** [Machine Learning](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) · [Data Analysis & Visualization](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization).
-
-
-**Responsibility — `project.json` `showcase`:** selects the three existing report chart IDs and two output-derived metrics; caption and metric labels belong to `translations.json`. **Boundaries:** no duplicate evidence images, saved result values, institutional content or runtime. The daily mean change normalizes annual totals by 365 and 366 days; peak-hour mean selects `hr=17`, column `cnt`, from the saved hourly CSV. No retraining or chart regeneration. The local composition has been validated; coordinated publication remains pending.
+The report linked in the header still corresponds to the previous public version; canonical integration has been validated locally and awaits publication.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
+
+<a id="methodology"></a>
+
+<a id="technologies"></a>
+
+## Methodology
+
+1. **Data preparation:** reconcile daily and hourly UCI aggregations; check integrity and the identity `casual + registered = cnt`.
+2. **Exploratory analysis:** seasonality, weather, calendar, hourly profiles and rider segments.
+3. **Preprocessing:** fit `Pipeline` and `ColumnTransformer` within each fold; exclude target components from features.
+4. **Chronological validation:** 584 development days and 147 holdout days; 13,891 hourly development rows and 3,488 holdout rows. Holdout starts on 2012-08-07; `TimeSeriesSplit(n_splits=4)` on development data only.
+5. **Model selection:** compare mean cross-validation RMSE; evaluate the selected model on the chronological holdout. The separate GridSearch demonstration does not evaluate tuned estimators on the holdout.
+6. **Visualization:** saved results and interactive chart specifications, without recomputing report predictions.
+
+### Technologies
+
+![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg)
+
+| Technology | Purpose |
+|---|---|
+| Python | Analysis and scripts |
+| pandas / NumPy | Validation and numerical processing |
+| scikit-learn | Pipelines, regression and time-aware validation |
+| Matplotlib | PNG figures |
+| Plotly | Interactive visualizations |
+| JupyterLab | Notebook execution and inspection |
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="results"></a>
 
 <a id="business-context"></a>
 
-## Business Context and Operational Insights
+## Results and Operational Insights
 
-| Business question | Evidence and potential decision support |
+### Demand and operational decisions
+
+| Evidence | Potential application |
 |---|---|
-| When is system-wide activity concentrated? | The largest average rental count per recorded hour occurs at **17:00–18:00**, averaging **461.5** rentals over recorded observations at that clock hour. Examine peak windows when planning *when* to rebalance fleets, subject to station-level validation. |
-| Is demand changing over time? | Average daily rentals increased **64.4%** from 2011 to 2012. Capacity planning based only on early-period volume may undershoot later needs; this difference is descriptive, not causal. |
-| Do rider segments matter? | Daily and hourly breakdowns distinguish casual and registered activity. Compare time-of-day and workday patterns before deciding whether commuting-oriented service or recreational availability deserves attention. |
-| Can predictive models be deployed? | **Not on this evidence alone.** Daily RMSE 2,101.4, MAE 1,968.9, R² -0.257; hourly RMSE 121.8, MAE 84.9, R² 0.695. Weather is contemporaneously observed, and holdout reuse is acknowledged. |
+| **64.4%** increase in mean daily rentals from 2011 to 2012 | Investigate capacity during higher-demand periods. |
+| Mean peak of **461.5** rentals between 17:00 and 18:00 over recorded hours | Investigate rebalancing windows, subject to station-level validation. |
+| Distinct casual and registered rider profiles | Examine time-of-day and workday needs associated with leisure and commuting. |
 
-**Decision boundaries:** Data describe system-level activity and do **not** identify individual stations, operational stockouts, actual rebalancing costs or customer wait times. Proposed staffing and redistribution actions are hypotheses to validate—not measured business impacts. Missing recorded clock hours are not automatically imputed as zero-demand observations.
+### Model evaluation
+
+| Indicator | Daily | Hourly |
+|---|---:|---:|
+| Selected model | Polynomial ridge (degree 2) | Random forest |
+| Mean RMSE — CV | 1,431.31 | 102.65 |
+| RMSE — holdout | 2,101.41 | 121.83 |
+| MAE — holdout | 1,968.90 | 84.95 |
+| R² — holdout | −0.257 | 0.695 |
+
+Absolute errors use different units (rentals per day and hour). Negative daily R² indicates performance below the constant holdout mean; the model systematically underestimated late-2012 volume. Daily Random Forest feature importances are illustrative, not from the selected model. See [daily](./outputs/metrics.json) and [hourly](./outputs/hourly/metrics.json) metrics.
+
+<details>
+<summary><strong>Limitations and next steps</strong></summary>
+
+- Retrospective conditional estimation using contemporaneously observed weather; neither validated operational forecasting nor causal inference.
+- The chronological holdout was inspected in an earlier revision; it is not entirely independent across versions. Earlier results with different splits and preprocessing are not directly comparable.
+- 76 incomplete days and 165 missing recorded clock hours; missing hours were not imputed as zero demand.
+- No station-level data, stockouts, rebalancing costs or wait times; operational decisions are hypotheses, not measured impacts.
+- Prioritize independent data, features available at prediction time and prospective validation rather than repeatedly tuning on the same holdout.
+
+</details>
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
+<a id="resources"></a>
+
 <a id="contents"></a>
 
-## Contents
+## Project Resources
 
-### Project Files
-
-| Resource | Description |
+| Resource | Purpose |
 |---|---|
-| [Notebook](./bike_sharing_analysis.ipynb) | One notebook for daily and hourly analyses |
-| [Interactive HTML report](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) | Previously published daily and hourly Plotly dashboard with limitations |
-| [Daily dataset](./datasets/day.csv) | Original UCI daily records (731 days) |
-| [Hourly dataset](./datasets/hour.csv) | Original UCI hourly records (17,379 hours) |
-| [Dependencies](./requirements.txt) | Python dependencies |
-| [Daily model metrics](./outputs/metrics.json) | Daily model and method details |
-| [Hourly model metrics](./outputs/hourly/metrics.json) | Hourly model and method details |
-| [Hourly comparisons](./outputs/hourly/tables/hourly_model_comparison.csv) | Chronological cross-validation scores |
-| [Daily comparison](./outputs/tables/model_comparison.csv) | Chronological cross-validation scores |
-
-### Directory Structure
+| [Notebook](./bike_sharing_analysis.ipynb) | Daily and hourly analyses |
+| [Interactive report](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) | Explore evidence and results |
+| [Datasets](./datasets/) | UCI [daily](./datasets/day.csv) and [hourly](./datasets/hour.csv) data |
+| [Outputs](./outputs/) | Saved figures, metrics and tables; [daily](./outputs/tables/model_comparison.csv) and [hourly](./outputs/hourly/tables/hourly_model_comparison.csv) comparisons |
+| [Chart specifications](./content/charts/) | 16 JSON specifications |
+| [Chart preparation](./prepare_charts.py) | Generate specifications from saved results |
+| [Tests](./tests/) | Specification validation |
+| [Dependencies](./requirements.txt) | Python libraries |
+| [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
 <details>
-<summary><strong>Repository tree</strong></summary>
+<summary><strong>Directory structure</strong></summary>
 
 ```text
 bike_sharing/
@@ -155,47 +198,53 @@ bike_sharing/
 
 </details>
 
-Both UCI aggregation files are included and verified against each other. Jupyter checkpoints, local backups and duplicate archives are excluded from publication. Plotly was bundled offline in the previous published report; externally linked brand artwork may require network access.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="technologies"></a>
-
-## Technologies
-
-| Technology | Purpose |
-|---|---|
-| Python 3 | Executable analysis |
-| pandas / NumPy | Data validation and numerical processing |
-| scikit-learn | Time-series CV, preprocessing pipelines and regression |
-| Matplotlib | Reproducible PNG figures |
-| Plotly | Interactive HTML visuals in the previous published report |
-| JupyterLab | Execution and inspection of the notebook |
-
-No unneeded machine-learning frameworks or external dashboards are required.
-
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
 <a id="installation"></a>
 
+<a id="usage"></a>
+
 ## Setup and Installation
 
-Run these commands **from the project directory**, using an activated Python environment of your choice. JupyterLab is a separate notebook execution dependency:
+Run the steps in order. If the repository is already fully cloned, open the project directory; if using Sparse Checkout, add `selected_projects/bike_sharing` from the repository root with `git sparse-checkout add selected_projects/bike_sharing`.
+
+**1. Clone only this project**
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eduardojr-pereira/data-science-portfolio.git
+cd data-science-portfolio
+git sparse-checkout set selected_projects/bike_sharing
+cd selected_projects/bike_sharing
+```
+
+**2. Create and activate a virtual environment**
+
+Use Python 3.13 to match the historical environment, or activate an existing compatible environment and skip this step.
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
+
+**3. Install dependencies**
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pip install jupyterlab
 python -m pip check
-jupyter lab
 ```
 
-Open `bike_sharing_analysis.ipynb` and choose **Restart Kernel → Run All Cells** when a fresh execution is required. The notebook also supports execution from the repository root and does not require an internet connection for the analysis. Installation may require internet access.
+**4. Open the notebook**
 
-The last controlled execution used **Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0, Matplotlib 3.10.8 and Plotly 6.5.2**. Python 3.14 must be validated separately in the user's local environment.
+```bash
+jupyter lab bike_sharing_analysis.ipynb
+```
+
+Inspect saved results; choose Restart Kernel → Run All Cells only if you intend to recompute the results. Analysis requires no internet after dependencies are installed. The historical controlled execution used Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0, Matplotlib 3.10.8 and Plotly 6.5.2; dependency ranges are not a lockfile. A full rerun of the current version, including on Python 3.14, has not been established. To build the full site, follow the [builder contract](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.md) with a full Portfolio checkout.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -205,28 +254,45 @@ The last controlled execution used **Python 3.13.5, pandas 2.2.3, scikit-learn 1
 
 ## Testing and Validation
 
-| Check | Recorded result |
+| Check | Recorded evidence |
 |---|---|
-| Source data integrity | 731 daily + 17,379 hourly records (2011–2012); no missing values or duplicate date-hour pairs; sums agree |
-| Target consistency | `casual + registered = cnt` for all rows |
-| Source dataset hash | SHA-256 `a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be` |
-| Train/test method | Chronological 584-day development / 147-day holdout |
-| Model selection | `TimeSeriesSplit(n_splits=4)` on each development period only |
-| Hourly validation | 13,891 training rows; 3,488 chronological holdout rows; Random Forest R² 0.695 |
-| Preprocessing | `Pipeline` and fold-local `ColumnTransformer` |
-| Best development CV | **Polynomial ridge (degree 2)**, mean RMSE **1,431.31** |
-| Final holdout | RMSE **2,101.41**, MAE **1,968.90**, R² **-0.257** |
-| Notebook execution | Previous version: 57 cells, 25 code cells executed without errors. Fresh rerun remains pending after removal of the legacy HTML build dependency |
-| HTML report | Previous published version generated from analytical outputs; canonical builder migration implemented and validated through builds and browser tests; coordinated publication pending |
-| Local execution | Historical execution completed in a local Python environment; exact Python version should be checked separately |
-
-**Cross-version caution:** The same chronological holdout was inspected in the earlier v1 pilot. Thus, while this notebook keeps model selection inside development CV, this period is no longer an entirely unseen independent test across revisions. Future external validation is necessary.
-
-**Interpretation:** A negative final R² means the selected estimator performs worse than the constant holdout mean on this period. The result is reported transparently rather than tuned against the same holdout. The historical notebook's numbers are not comparable because it used a different split and preprocessing method.
+| Data integrity | No nulls or duplicate date-hour pairs; totals reconciled and target identity checked |
+| Original archive hash | SHA-256 `a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be` |
+| Notebook | Earlier version: 57 cells, 25 code cells executed without errors; current full rerun pending |
+| Report | Integrated build and browser tests passed locally; not equivalent to a notebook rerun |
 
 ### Chart preparation and validation
 
-`prepare_charts.py` reads the existing daily/hourly datasets, exported predictions, metrics and model tables. It emits 16 build-only JSON chart specifications in `content/charts/` and chart locale dictionaries. Metadata in `project.json` (schema v2) declares charts and authorized resources; `translations.json` also contains report copy. Intentional regeneration must target a new external directory, compare chart keys and reconcile copy without overwriting the current dictionary. It does not execute the notebook, train models, build pages or publish raw datasets or notebooks. EP Brand Assets owns shared presentation infrastructure.
+From the project directory with the environment active, prepare an external copy of the specifications. The script reads existing data, exported predictions, metrics and model tables; it does not train models or publish data. `project.json` (schema v2) declares authorized resources and `translations.json` also contains editorial copy; never overwrite it with generated chart translations without reconciling keys.
+
+**1. Prepare the EP Brand dependency**
+
+Use a separate immutable checkout at the compatible test reference. Publication requires the approved workflow revision, which may be later than this test reference.
+
+```bash
+mkdir -p "$HOME/Downloads"
+WORK=$(mktemp -d "$HOME/Downloads/bike-validation-XXXXXXXX")
+git clone https://github.com/eduardojr-pereira/ep-brand-assets.git "$WORK/ep-brand-assets"
+git -C "$WORK/ep-brand-assets" checkout --detach a3c02e9d5488473970f00d5463f99e106a16899b
+python -m pip install -r "$WORK/ep-brand-assets/requirements.txt"
+python -m pip check
+```
+
+**2. Generate candidate specifications**
+
+```bash
+python -B prepare_charts.py --output "$WORK/charts-candidate"
+```
+
+**3. Run validation**
+
+```bash
+python -B tests/test_chart_specs.py --project . \
+  --prepared "$WORK/charts-candidate" \
+  --brand "$WORK/ep-brand-assets"
+```
+
+The suite compares the 16 figures against CSVs, checks holdout metrics within 0.001 and validates specifications through the canonical adapter and Plotly schema. Run the three blocks in the same terminal session. Candidate files remain outside the repository.
 
 <details>
 <summary><strong>Analytical definitions and colour presentation</strong></summary>
@@ -245,40 +311,11 @@ CV text remains in hover rather than on bars; the selected daily model retains a
 </details>
 
 <details>
-<summary><strong>Reproduce preparation and validation</strong></summary>
+<summary><strong>Showcase integration</strong></summary>
 
-From the project directory in the existing Python environment, use a new output directory:
-
-```bash
-python -B prepare_charts.py --output "$HOME/Downloads/bike-charts-candidate"
-python -B tests/test_chart_specs.py --project . \
-  --prepared "$HOME/Downloads/bike-charts-candidate" \
-  --brand /path/to/ep-brand-assets
-```
-
-The suite compares all 16 figures with existing CSVs, verifies holdout metrics within 0.001 (rounding of exported predictions), and validates each specification through the canonical adapter and Plotly Python schema. Integrated builds and browser tests passed; these do not constitute a full notebook rerun.
+`project.json` selects three original charts and two derived metrics; `translations.json` owns labels and captions. Daily change normalizes annual totals by 365 and 366 days; peak mean uses `hr=17`, column `cnt`, in the hourly CSV. No duplicate results, images or institutional content. EP Brand Assets owns presentation infrastructure.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="usage"></a>
-
-## How to Use
-
-1. Read the single notebook top-to-bottom: daily EDA and models, followed by hourly patterns and independent hourly model evaluation.
-2. Inspect the generated CSVs and `outputs/metrics.json` for auditable numerical results.
-3. [Open the published interactive HTML report](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/index.html) in your browser. It belongs to the previous published version; no local HTML report is included in the repository. GitHub's source-file viewer does not render the report as a web application.
-4. Review the limitations before citing metrics or describing the work in a résumé.
-
-### Practical Conclusions
-
-Demand rose strongly in 2012 (**64.4%** increase in mean daily rentals) and shows pronounced intraday variation. This supports **investigating** operating-hour coverage, supply distribution and segment-specific demand, but provides no direct measurement of station-level service quality.
-
-The hourly Random Forest (Random forest) attained historical holdout R² **0.695**; the daily model attained **-0.257** and systematically underestimated late-2012 volume. These are not operational forecasts. Future work should prioritize independent data, feature availability at prediction time and prospective validation—not tuning to the same previously examined holdout.
-
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -299,9 +336,12 @@ The hourly Random Forest (Random forest) attained historical holdout R² **0.695
 | Data leakage and pipelines | [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) |
 | Time-aware cross-validation | [scikit-learn TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) |
 
-### Evidence provenance
+<details>
+<summary><strong>Evidence provenance</strong></summary>
 
 The three Selected Projects charts reference the original report specifications. The 12 superseded study SVGs are not distributed by the current implementation; their rights review remains pending. Their hashes and historical provenance remain in the [immutable Git record](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). This reference grants no rights. Original analytical data and outputs remain preserved.
+
+</details>
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -311,9 +351,29 @@ The three Selected Projects charts reference the original report specifications.
 
 ## License
 
-The **dataset** is attributed to Fanaee-T and Gama via UCI and is currently listed as **CC BY 4.0** ([license details](https://creativecommons.org/licenses/by/4.0/)). Retain the attribution and the source link when redistributing `day.csv` and `hour.csv`.
+These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
 
-Original code is subject to the [MIT License](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit) and original editorial and analytical content to [CC BY-NC 4.0](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0), only where the author holds the necessary rights. Third-party data, libraries, trademarks and other assets retain their respective terms.
+<table>
+<tr>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td valign="middle"><strong>Source code</strong> | Original scripts, notebook code, tests and report implementation.</td>
+</tr>
+<tr>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td valign="middle"><strong>Editorial and analytical content</strong> | Original READMEs, explanations, case studies, report narratives and visual content.</td>
+</tr>
+<tr>
+<td align="center" valign="middle">Third-party terms</td>
+<td valign="middle"><strong>External content</strong> | Datasets, images, trademarks and other assets; their respective terms apply.</td>
+</tr>
+<tr>
+<td align="center" valign="middle"><a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_4_0_data.svg" alt="CC BY 4.0"></a></td>
+<td valign="middle"><strong>UCI data</strong> | Fanaee-T and Gama; retain attribution and <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">original source</a> when redistributing day.csv and hour.csv.</td>
+</tr>
+</table>
+
+> [!WARNING]
+> Third-party data, libraries and EP Brand components retain their respective license terms. Review provenance, redistribution rights and applicable notices before releasing additional projects or data.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
