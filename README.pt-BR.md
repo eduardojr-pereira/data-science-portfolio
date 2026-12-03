@@ -49,7 +49,7 @@ Explore o portfólio por meio de três coleções de projetos, organizadas confo
 
 | Projeto | Área e tecnologias | Recursos |
 |---|---|---|
-| **Bike Sharing — Demanda e Insights Operacionais** | Análise de demanda · Regressão e avaliação de modelos · Python, pandas, scikit-learn, Plotly | [Documentação](./selected_projects/bike_sharing/README.pt-BR.md) · [Código-fonte](./selected_projects/bike_sharing/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
+| **Bike Sharing — Demanda e Análise Operacional** | Análise de demanda · Regressão e avaliação de modelos · Python, pandas, scikit-learn, Plotly | [Documentação](./selected_projects/bike_sharing/README.pt-BR.md) · [Código-fonte](./selected_projects/bike_sharing/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
 
 O estudo analisa padrões históricos de demanda diária e horária, segmentos de usuários e avaliação temporal de modelos.
 
@@ -151,6 +151,8 @@ data-science-portfolio/
 │       ├── prepare_charts.py
 │       ├── project.json
 │       ├── requirements.txt
+│       ├── requirements_interactive.txt
+│       ├── requirements_validation.txt
 │       └── translations.json
 ├── .gitignore
 ├── LICENSE-CODE.txt
@@ -187,6 +189,8 @@ Cada projeto possui documentação e estrutura próprias. **Responsabilidade —
 ## Licença
 
 Estas licenças se aplicam somente aos materiais sobre os quais o autor detém os direitos necessários; código e conteúdo editorial podem estar sujeitos a licenças distintas.
+
+Arquivos de conteúdo misto seguem a licença aplicável a cada parte: código executável autoral sob MIT e conteúdo editorial autoral sob CC BY-NC 4.0, quando o autor detém os direitos necessários. Materiais de terceiros mantêm seus respectivos termos. Os ativos da identidade visual EP estão sujeitos aos [termos da identidade visual](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#brand-identity).
 
 <table>
 <tr>

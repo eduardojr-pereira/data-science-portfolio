@@ -151,6 +151,8 @@ data-science-portfolio/
 │       ├── prepare_charts.py
 │       ├── project.json
 │       ├── requirements.txt
+│       ├── requirements_interactive.txt
+│       ├── requirements_validation.txt
 │       └── translations.json
 ├── .gitignore
 ├── LICENSE-CODE.txt
@@ -187,6 +189,8 @@ Each project has its own documentation and structure. **Responsibility — `conf
 ## License
 
 These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
+
+Mixed files follow the applicable license for each part: original executable code under MIT and original editorial content under CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their respective terms. EP visual identity assets are subject to the [brand identity terms](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#brand-identity).
 
 <table>
 <tr>

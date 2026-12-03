@@ -3,7 +3,6 @@ Boundaries: No model fitting, notebook execution, HTML rendering, shared UI, pub
 """
 import argparse
 import json
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -15,7 +14,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + '\n', encoding='utf-8')
 
 
-def apply_chart_presentation(specs):
+def apply_chart_presentation(specs, selected_model):
     """Resolve semantic color bindings; preserve all coordinates, estimates and intervals.
 
     Color scale values are supplied by the EP Brand catalog at render time.
@@ -34,10 +33,19 @@ def apply_chart_presentation(specs):
         elif bounds:
             marker.update(cmin=bounds[0],cmax=bounds[1])
         if selected:
-            old=next((item.get('index') for item in spec['colors'] if item['path']=='marker.color'), None)
-            if isinstance(old,list):
-                marker['pattern']={'shape':['/' if i==0 else '' for i in old]}
-        spec['colors']=[item for item in spec['colors'] if item['path']!='marker.color']
+            marker['pattern'] = {
+                'shape': [
+                    '/' if name == selected_model else ''
+                    for name in trace['y']
+                ]
+            }
+        if any(
+            item['path'] == 'marker.color'
+            for item in spec['colors']
+        ):
+            raise ValueError(
+                'Unexpected categorical binding: ' + ident
+            )
         spec['colors'].append({'trace':0,'path':'marker.colorscale','palette':palette})
         if hide_labels:
             trace['textposition']='none'  # Preserve translated text used by hover.
@@ -99,7 +107,8 @@ def prepare(root):
         if xaxis: axis_title(spec,'xaxis',xaxis)
         return spec
     def axis_title(s, axis, pair):
-        key=msg('axis.'+re.sub(r'[^a-z0-9]+', '_', pair[0].lower()).strip('_'),*pair)
+        axis_id, en, pt = pair
+        key=msg('axis.'+axis_id,en,pt)
         s['figure']['layout'].setdefault(axis,{})['title']={'text':val(key)}
         s['translations']['layout'][axis+'.title.text']=key
     def ticks(s,axis,values,keys):
@@ -114,7 +123,7 @@ def prepare(root):
         if fields: s['translations']['traces'].append({'index':i,'fields':fields})
         if color is not None: s['colors'].append({'trace':i,'path':path,'palette':PALETTE,'index':color})
     def continuous(s,palette): s['colors'].append({'trace':0,'path':'colorscale','palette':palette})
-    daily=('Rentals per day','Aluguéis por dia'); mean_daily=('Mean daily rentals','Média diária de aluguéis'); hourly=('Rentals per hour','Aluguéis por hora'); hour_axis=('Hour of day','Hora do dia'); mean_hour=('Mean rentals per recorded hour','Média de aluguéis por hora registrada')
+    daily=('rentals_per_day','Rentals per day','Aluguéis por dia'); mean_daily=('mean_daily_rentals','Mean daily rentals','Média diária de aluguéis'); hourly=('rentals_per_hour','Rentals per hour','Aluguéis por hora'); hour_axis=('hour_of_day','Hour of day','Hora do dia'); mean_hour=('mean_rentals_per_recorded_hour','Mean rentals per recorded hour','Média de aluguéis por hora registrada')
     all_r=msg('series.all','All rentals','Todos os aluguéis'); reg=msg('series.registered','Registered','Cadastrados'); casual=msg('series.casual','Casual','Casuais'); observed=msg('series.observed','Observed','Observado'); estimated=msg('series.estimated','Estimated','Estimado')
     day_names=[('Sun','Dom'),('Mon','Seg'),('Tue','Ter'),('Wed','Qua'),('Thu','Qui'),('Fri','Sex'),('Sat','Sáb')]
     full_days=[('Sunday','Domingo'),('Monday','Segunda-feira'),('Tuesday','Terça-feira'),('Wednesday','Quarta-feira'),('Thursday','Quinta-feira'),('Friday','Sexta-feira'),('Saturday','Sábado')]
@@ -122,7 +131,6 @@ def prepare(root):
     full_keys=[msg('weekday.full.'+str(i),*pair) for i,pair in enumerate(full_days)]
     month_names=[('Jan','Jan'),('Feb','Fev'),('Mar','Mar'),('Apr','Abr'),('May','Mai'),('Jun','Jun'),('Jul','Jul'),('Aug','Ago'),('Sep','Set'),('Oct','Out'),('Nov','Nov'),('Dec','Dez')]
     month_keys=[msg('month.'+str(i),*pair) for i,pair in enumerate(month_names,1)]
-    rental_hover=msg('hover.rentals','%{x}<br>Rentals: %{y:,.0f}<extra></extra>','%{x}<br>Aluguéis: %{y:,.0f}<extra></extra>')
     category_hover=msg('hover.category','%{text}<br>Mean rentals: %{y:,.1f}<extra></extra>','%{text}<br>Média de aluguéis: %{y:,.1f}<extra></extra>')
     count_hover=msg('hover.count','%{text}<br>Mean rentals: %{y:,.1f}<br>Days: %{customdata[0]:.0f}<extra></extra>','%{text}<br>Média de aluguéis: %{y:,.1f}<br>Dias: %{customdata[0]:.0f}<extra></extra>')
     s=chart('demand',('Daily rental demand','Demanda diária de aluguéis'),daily,height=420)
@@ -140,24 +148,35 @@ def prepare(root):
     for i,year in enumerate((2011,2012)):
         a=monthly.loc[year];trace(s,{'type':'scatter','x':a.index.tolist(),'y':a.tolist(),'mode':'lines+markers','name':str(year),'line':{'width':3,'dash':['solid','dash'][i]}},text=[month_keys[n-1] for n in a.index],hover=category_hover,color=[1,0][i],path='line.color')
     ticks(s,'xaxis',range(1,13),month_keys)
-    s=chart('composition',('Annual rentals by rider type','Aluguéis anuais por tipo de usuário'),('Recorded rentals','Aluguéis registrados'))
+    s=chart('composition',('Annual rentals by rider type','Aluguéis anuais por tipo de usuário'),('recorded_rentals','Recorded rentals','Aluguéis registrados'))
     for col,key,i in [('registered',reg,1),('casual',casual,2)]:
         a=d.groupby('year')[col].sum();trace(s,{'type':'bar','x':a.index.astype(str).tolist(),'y':a.tolist()},name=key,color=i)
     s['figure']['layout']['barmode']='stack'
     s=chart('weather',('Mean rentals by recorded weather conditions','Média de aluguéis por condição meteorológica registrada'),daily)
     weather=d.groupby('weathersit').cnt.agg(['mean','count']);weather_names={1:('Clear / partly cloudy','Céu limpo / parcialmente nublado'),2:('Mist / cloudy','Neblina / nublado'),3:('Light rain / snow','Chuva leve / neve'),4:('Severe weather','Tempo severo')};keys=[msg('weather.'+str(i),*weather_names[i]) for i in weather.index]
-    trace(s,{'type':'bar','x':weather.index.tolist(),'y':weather['mean'].tolist(),'customdata':weather[['count']].values.tolist()},text=keys,hover=count_hover,color=0);ticks(s,'xaxis',weather.index,keys)
+    trace(s,{'type':'bar','x':weather.index.tolist(),'y':weather['mean'].tolist(),'customdata':weather[['count']].values.tolist()},text=keys,hover=count_hover);ticks(s,'xaxis',weather.index,keys)
     s=chart('weekday',('Daily rentals by day of the week','Aluguéis diários por dia da semana'),mean_daily)
-    a=d.groupby('weekday').cnt.agg(['mean','count']).reindex(range(7));trace(s,{'type':'bar','x':list(range(7)),'y':a['mean'].tolist(),'customdata':a[['count']].values.tolist()},text=day_keys,hover=count_hover,color=2);ticks(s,'xaxis',range(7),day_keys)
+    a=d.groupby('weekday').cnt.agg(['mean','count']).reindex(range(7));trace(s,{'type':'bar','x':list(range(7)),'y':a['mean'].tolist(),'customdata':a[['count']].values.tolist()},text=day_keys,hover=count_hover);ticks(s,'xaxis',range(7),day_keys)
     s=chart('corr',('Pairwise Pearson correlations','Correlações de Pearson entre pares'),height=440)
     c=d[['cnt','temp','atemp','hum','windspeed','casual','registered']].corr();trace(s,{'type':'heatmap','x':c.columns.tolist(),'y':c.columns.tolist(),'z':c.values.tolist(),'zmin':-1,'zmax':1,'text':c.round(2).values.tolist(),'texttemplate':'%{text}','hovertemplate':'%{x} / %{y}: %{z:.2f}<extra></extra>'});continuous(s,'vik')
-    model_names={'Polynomial ridge (degree 2)':'Ridge polinomial (grau 2)','Ridge regression':'Regressão Ridge','Decision tree':'Árvore de decisão','Random forest':'Floresta aleatória','SVR':'SVR','Linear regression':'Regressão linear','Median baseline':'Baseline da mediana','Histogram gradient boosting':'Gradient boosting por histogramas','Ridge':'Ridge'}
-    def model_chart(ident,frame,title,axis,height,highlight=None):
-        s=chart(ident,title,height=height,xaxis=axis);keys=[msg('model.'+str(list(model_names).index(n)),n,model_names[n]) for n in frame.model]
-        hover=msg(ident+'.hover','%{text}<br>Mean CV RMSE: %{x:,.1f}<extra></extra>','%{text}<br>RMSE médio na CV: %{x:,.1f}<extra></extra>')
-        trace(s,{'type':'bar','y':frame.model.tolist(),'x':frame.cv_mean_rmse.tolist(),'orientation':'h','error_x':{'type':'data','array':frame.cv_std_rmse.tolist(),'visible':True}},text=keys,hover=hover,color=[0 if n==highlight else 1 for n in frame.model] if highlight else 0)
+    # Stable translation IDs; independent of dictionary order.
+    model_names = {
+        'Polynomial ridge (degree 2)': ('0', 'Ridge polinomial (grau 2)'),
+        'Ridge regression': ('1', 'Regressão Ridge'),
+        'Decision tree': ('2', 'Árvore de decisão'),
+        'Random forest': ('3', 'Floresta aleatória'),
+        'SVR': ('4', 'SVR'),
+        'Linear regression': ('5', 'Regressão linear'),
+        'Median baseline': ('6', 'Baseline da mediana'),
+        'Histogram gradient boosting': ('7', 'Gradient boosting por histogramas'),
+        'Ridge': ('8', 'Ridge'),
+    }
+    def model_chart(ident,frame,title,axis,height):
+        s=chart(ident,title,height=height,xaxis=axis);keys=[msg('model.'+model_names[n][0],n,model_names[n][1]) for n in frame.model]
+        hover=msg('hover.cv_rmse','%{text}<br>Mean CV RMSE: %{x:,.1f}<extra></extra>','%{text}<br>RMSE médio na CV: %{x:,.1f}<extra></extra>')
+        trace(s,{'type':'bar','y':frame.model.tolist(),'x':frame.cv_mean_rmse.tolist(),'orientation':'h','error_x':{'type':'data','array':frame.cv_std_rmse.tolist(),'visible':True}},text=keys,hover=hover)
         ticks(s,'yaxis',frame.model,keys);s['figure']['layout']['yaxis']['autorange']='reversed';s['figure']['layout']['margin']['l']=205
-    model_chart('cv',m,('Expanding-window cross-validation · lower RMSE is better','Validação cruzada com janela expansiva · menor RMSE é melhor'),('RMSE (rentals / day)','RMSE (aluguéis / dia)'),460,selected)
+    model_chart('cv',m,('Expanding-window cross-validation · lower RMSE is better','Validação cruzada com janela expansiva · menor RMSE é melhor'),('rmse_rentals_day','RMSE (rentals / day)','RMSE (aluguéis / dia)'),460)
     def holdout(ident,frame,x,axis,title,height):
         s=chart(ident,title,axis,height=height)
         for key,col,i in [(observed,'observed_rentals',0),(estimated,'estimated_rentals',2)]:
@@ -165,21 +184,21 @@ def prepare(root):
         s['figure']['layout']['xaxis']={'type':'date','rangeslider':{'visible':True}}
     holdout('holdout',p,dates(p.date),daily,('Chronological holdout · observed vs estimated','Holdout cronológico · observado versus estimado'),370)
     s=chart('residuals',('Holdout residuals · observed − estimated','Resíduos no holdout · observado − estimado'),daily)
-    a=p.observed_rentals-p.estimated_rentals;hover=msg('residuals.hover','%{x|%Y-%m-%d}<br>Residual: %{y:,.1f}<extra></extra>','%{x|%Y-%m-%d}<br>Resíduo: %{y:,.1f}<extra></extra>');trace(s,{'type':'bar','x':dates(p.date),'y':a.tolist()},hover=hover,color=[4 if n>0 else 3 for n in a]);s['figure']['layout']['shapes']=[{'type':'line','xref':'paper','x0':0,'x1':1,'y0':0,'y1':0,'line':{'dash':'dash'}}]
-    s=chart('importance',('Random forest feature importance · illustrative model','Importância das variáveis na floresta aleatória · modelo ilustrativo'),height=430,xaxis=('Impurity-based importance','Importância por impureza'));hover=msg('importance.hover','%{y}<br>Importance: %{x:.3f}<extra></extra>','%{y}<br>Importância: %{x:.3f}<extra></extra>');trace(s,{'type':'bar','y':imp.feature.tolist(),'x':imp.importance.tolist(),'orientation':'h'},hover=hover,color=1);s['figure']['layout']['yaxis']={'autorange':'reversed'};s['figure']['layout']['margin']['l']=205
+    a=p.observed_rentals-p.estimated_rentals;hover=msg('residuals.hover','%{x|%Y-%m-%d}<br>Residual: %{y:,.1f}<extra></extra>','%{x|%Y-%m-%d}<br>Resíduo: %{y:,.1f}<extra></extra>');trace(s,{'type':'bar','x':dates(p.date),'y':a.tolist()},hover=hover);s['figure']['layout']['shapes']=[{'type':'line','xref':'paper','x0':0,'x1':1,'y0':0,'y1':0,'line':{'dash':'dash'}}]
+    s=chart('importance',('Random forest feature importance · illustrative model','Importância das variáveis na floresta aleatória · modelo ilustrativo'),height=430,xaxis=('impurity_based_importance','Impurity-based importance','Importância por impureza'));hover=msg('importance.hover','%{y}<br>Importance: %{x:.3f}<extra></extra>','%{y}<br>Importância: %{x:.3f}<extra></extra>');trace(s,{'type':'bar','y':imp.feature.tolist(),'x':imp.importance.tolist(),'orientation':'h'},hover=hover);s['figure']['layout']['yaxis']={'autorange':'reversed'};s['figure']['layout']['margin']['l']=205
     s=chart('hourly-profile',('Mean recorded rentals by hour and rider type','Média de aluguéis registrados por hora e tipo de usuário'),mean_hour,height=400,xaxis=hour_axis)
     a=h.groupby('hr')[['cnt','registered','casual']].mean().reindex(range(24))
     for i,(col,key) in enumerate([('cnt',all_r),('registered',reg),('casual',casual)]):trace(s,{'type':'scatter','x':list(range(24)),'y':a[col].tolist(),'mode':'lines+markers','line':{'width':2.6,'dash':['solid','dash','dot'][i]}},name=key,color=i,path='line.color')
     s['figure']['layout']['xaxis'].update(dtick=2,range=[0,23])
-    s=chart('hourly-heatmap',('Hour × weekday: mean recorded demand','Hora × dia da semana: demanda média registrada'),height=450,xaxis=hour_axis,axis=('Day of week','Dia da semana'))
+    s=chart('hourly-heatmap',('Hour × weekday: mean recorded demand','Hora × dia da semana: demanda média registrada'),height=450,xaxis=hour_axis,axis=('day_of_week','Day of week','Dia da semana'))
     a=h.groupby(['weekday','hr']).cnt.mean().unstack('hr').reindex(index=range(7),columns=range(24));hover=msg('heatmap.hover','Day code (0=Sun): %{y}<br>%{x}:00 — %{z:.1f} mean rentals<extra></extra>','Código do dia (0=dom): %{y}<br>%{x}:00 — %{z:.1f} aluguéis em média<extra></extra>');bar=msg('heatmap.colorbar','Mean rentals','Média de aluguéis');trace(s,{'type':'heatmap','x':list(range(24)),'y':list(range(7)),'z':a.values.tolist(),'colorbar':{'title':{'text':val(bar)}}},hover=hover);s['translations']['traces'][0]['fields']['colorbar.title.text']=bar;continuous(s,'nuuk');ticks(s,'yaxis',range(7),full_keys);s['figure']['layout']['yaxis']['autorange']='reversed';s['figure']['layout']['xaxis']['dtick']=2
-    s=chart('hourly-workday',('Working vs non-working day hourly patterns','Padrões horários em dias úteis e não úteis'),('Mean recorded rentals','Média de aluguéis registrados'),height=400,xaxis=hour_axis);a=h.groupby(['workingday','hr']).cnt.mean().unstack(0).reindex(range(24))
+    s=chart('hourly-workday',('Working vs non-working day hourly patterns','Padrões horários em dias úteis e não úteis'),('mean_recorded_rentals','Mean recorded rentals','Média de aluguéis registrados'),height=400,xaxis=hour_axis);a=h.groupby(['workingday','hr']).cnt.mean().unstack(0).reindex(range(24))
     for flag,pair,i in [(1,('Working day','Dia útil'),0),(0,('Non-working day','Dia não útil'),2)]:trace(s,{'type':'scatter','x':list(range(24)),'y':a[flag].tolist(),'mode':'lines+markers','line':{'width':2.5,'dash':'solid' if flag else 'dash'}},name=msg('workday.'+str(flag),*pair),color=i,path='line.color')
     s['figure']['layout']['xaxis']['dtick']=2
-    model_chart('hourly-cv',hm,('Hourly models: expanding-window CV RMSE','Modelos horários: RMSE na CV com janela expansiva'),('RMSE · rentals per recorded hour','RMSE · aluguéis por hora registrada'),350)
+    model_chart('hourly-cv',hm,('Hourly models: expanding-window CV RMSE','Modelos horários: RMSE na CV com janela expansiva'),('rmse_rentals_per_recorded_hour','RMSE · rentals per recorded hour','RMSE · aluguéis por hora registrada'),350)
     holdout('hourly-holdout',hp,dates(hp.date+pd.to_timedelta(hp.hour,unit='h'),True),hourly,('Hourly chronological holdout: observed vs estimated','Holdout cronológico horário: observado versus estimado'),440)
-    s=chart('hourly-errors',('Hourly holdout: mean absolute error by hour','Holdout horário: erro absoluto médio por hora'),('MAE · rentals/hour','MAE · aluguéis/hora'),height=350,xaxis=hour_axis);a=hp.assign(abs_error=(hp.observed_rentals-hp.estimated_rentals).abs()).groupby('hour').abs_error.mean();hover=msg('hourly-errors.hover','%{x}:00 — MAE %{y:.1f}<extra></extra>','%{x}:00 — MAE %{y:.1f}<extra></extra>');trace(s,{'type':'bar','x':a.index.tolist(),'y':a.tolist()},hover=hover,color=2);s['figure']['layout']['xaxis']['dtick']=2
-    apply_chart_presentation(specs)
+    s=chart('hourly-errors',('Hourly holdout: mean absolute error by hour','Holdout horário: erro absoluto médio por hora'),('mae_rentals_hour','MAE · rentals/hour','MAE · aluguéis/hora'),height=350,xaxis=hour_axis);a=hp.assign(abs_error=(hp.observed_rentals-hp.estimated_rentals).abs()).groupby('hour').abs_error.mean();hover=msg('hourly-errors.hover','%{x}:00 — MAE %{y:.1f}<extra></extra>','%{x}:00 — MAE %{y:.1f}<extra></extra>');trace(s,{'type':'bar','x':a.index.tolist(),'y':a.tolist()},hover=hover);s['figure']['layout']['xaxis']['dtick']=2
+    apply_chart_presentation(specs, selected)
     require(len(specs)==16,'Unexpected chart count')
     for ident in specs:
         title_key='content.bike.chart.'+ident.removeprefix('plot-')+'.title'
@@ -192,8 +211,15 @@ def main():
     parser.add_argument('--project', type=Path,default=Path(__file__).resolve().parent)
     parser.add_argument('--output', type=Path,required=True,help='New external candidate directory; never the source project')
     args=parser.parse_args();root=args.project.resolve(strict=True);out=args.output.resolve()
-    if out.exists() or root==out or root in out.parents:
-        raise SystemExit('Output must be a new directory outside the source project')
+    repository = next(
+        (parent for parent in (root, *root.parents)
+         if (parent / '.git').exists()),
+        root,
+    )
+    if out.exists() or out.is_relative_to(repository):
+        raise SystemExit(
+            'Output must be a new directory outside the source repository'
+        )
     specs,messages=prepare(root)
     (out/'content/charts').mkdir(parents=True)
     for ident,spec in specs.items():write_json(out/'content/charts'/f'{ident}.json',spec)

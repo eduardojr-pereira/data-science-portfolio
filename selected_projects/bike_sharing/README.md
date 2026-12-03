@@ -125,7 +125,7 @@ Absolute errors use different units (rentals per day and hour). Negative daily R
 | [Chart specifications](./content/charts/) | 16 JSON specifications |
 | [Chart preparation](./prepare_charts.py) | Generate specifications from saved results |
 | [Tests](./tests/) | Specification validation |
-| [Dependencies](./requirements.txt) | Python libraries |
+| [Analysis](./requirements.txt) · [Validation](./requirements_validation.txt) · [Interactive](./requirements_interactive.txt) | Python dependency profiles |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
 <details>
@@ -191,6 +191,8 @@ bike_sharing/
 ├── prepare_charts.py
 ├── project.json
 ├── requirements.txt
+├── requirements_interactive.txt
+├── requirements_validation.txt
 └── translations.json
 ```
 
@@ -217,32 +219,43 @@ git sparse-checkout set selected_projects/bike_sharing
 cd selected_projects/bike_sharing
 ```
 
-**2. Create and activate a virtual environment**
+**2. Prepare an isolated reference environment**
 
-Use Python 3.13 to match the historical environment, or activate an existing compatible environment and skip this step.
+The audited reference interpreter is CPython 3.14.4. The three requirements files pin the direct and transitive dependencies of their respective profiles. Install the reference pip separately before installing project dependencies.
 
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-```
-
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
-
-**3. Install dependencies**
+The following commands use Linux/Bash and keep virtual environments outside the source repository.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install jupyterlab
-python -m pip check
+PROJECT="$(pwd -P)"
+mkdir -p "$HOME/Downloads"
+WORK=$(mktemp -d "$HOME/Downloads/bike-environment-XXXXXXXX")
+python3.14 --version
+python3.14 -m venv "$WORK/analysis"
+"$WORK/analysis/bin/python" -m pip install --only-binary=:all: pip==26.2
+"$WORK/analysis/bin/python" -m pip install --only-binary=:all: -r requirements.txt
+"$WORK/analysis/bin/python" -m pip check
 ```
 
-**4. Open the notebook**
+**3. Install the optional interactive profile**
 
 ```bash
-jupyter lab bike_sharing_analysis.ipynb
+"$WORK/analysis/bin/python" -m pip install --only-binary=:all: -r requirements_interactive.txt
+"$WORK/analysis/bin/python" -m pip check
 ```
 
-Inspect saved results; choose Restart Kernel → Run All Cells only if you intend to recompute the results. Analysis requires no internet after dependencies are installed. The historical controlled execution used Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0, Matplotlib 3.10.8 and Plotly 6.5.2; dependency ranges are not a lockfile. A full rerun of the current version, including on Python 3.14, has not been established. To build the full site, follow the [builder contract](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.md) with a full Portfolio checkout.
+This profile includes the analytical requirements and adds JupyterLab and ipykernel. The validation profile is separate and is documented below.
+
+**4. Inspect the notebook**
+
+```bash
+"$WORK/analysis/bin/python" -m jupyterlab bike_sharing_analysis.ipynb
+```
+
+Inspect the saved results without running the cells. Any future analytical rerun must use a separate project copy outside Git repositories; the notebook protects versioned outputs by blocking normal initialization inside a repository. Analysis requires no internet after dependencies are installed.
+
+The reference environment was resolved and checked on Linux. Its requirements were verified against the audited installed packages using offline dry-runs. Clean installation on other platforms and full notebook execution have not been established.
+
+The previously documented controlled execution reported Python 3.13.5, pandas 2.2.3, scikit-learn 1.8.0, Matplotlib 3.10.8 and Plotly 6.5.2. The saved notebook contains separate environment evidence: Python 3.14.4, pandas 3.1.1 and scikit-learn 1.9.1. The corresponding Matplotlib and Plotly versions have not been established. These records do not identify the exact environment that generated each exported artifact. Current requirements pin the audited candidate environment, not the historical output-generation environment. A full rerun of the current version remains unverified. To build the full site, follow the [builder contract](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.md) with a full Portfolio checkout.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -255,47 +268,51 @@ Inspect saved results; choose Restart Kernel → Run All Cells only if you inten
 | Check | Recorded evidence |
 |---|---|
 | Data integrity | No nulls or duplicate date-hour pairs; totals reconciled and target identity checked |
-| Original archive hash | SHA-256 `a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be` |
-| Notebook | Earlier version: 57 cells, 25 code cells executed without errors; current full rerun pending |
+| Original `day.csv` | SHA-256 `a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be` |
+| Original `hour.csv` | SHA-256 `e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f` |
+| UCI archive retrieved on 2026-12-01 (UTC) | SHA-256 `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401` |
+| Source verification | Both versioned CSV files are byte-identical to the retrieved UCI distribution. |
+| Analytical output integrity | All 22 declared outputs (14 PNG, 6 CSV and 2 JSON files) were verified individually by SHA-256 and match the audited Git revision `8f4cb75`. |
+| Evidence lineage | The notebook documents the analytical workflow and exports; `prepare_charts.py` reads the datasets and selected CSV/JSON outputs to prepare the 16 chart specifications. `project.json` declares the report resources and showcase references. |
+| Provenance limitation | File integrity does not establish the historical execution date, the exact generating notebook revision or full reproducibility of the current version. |
+| Notebook | 57 cells, including 25 code cells; 18 have saved execution counters and 7 do not. No error outputs are stored. Full execution of the current version remains unverified. |
 | Report | Integrated build and browser tests passed locally; not equivalent to a notebook rerun |
 
 ### Chart preparation and validation
 
 From the project directory with the environment active, prepare an external copy of the specifications. The script reads existing data, exported predictions, metrics and model tables; it does not train models or publish data. `project.json` (schema v2) declares authorized resources and `translations.json` also contains editorial copy; never overwrite it with generated chart translations without reconciling keys.
 
-**1. Prepare the EP Brand dependency**
+**Prepare and validate in a separate environment**
 
-Use a separate immutable checkout at the compatible test reference. Publication requires the approved workflow revision, which may be later than this test reference.
+The validation profile includes the libraries required by the chart generator, Plotly, JSON Schema validation and the tested EP Python dependencies. It does not require the complete analytical environment.
+
+Run the following commands from the project directory. The EP revision is the immutable C04–C05 reference; it is not the final publication revision. The integrated acceptance remains a separate verification.
 
 ```bash
+PROJECT="$(pwd -P)"
 mkdir -p "$HOME/Downloads"
 WORK=$(mktemp -d "$HOME/Downloads/bike-validation-XXXXXXXX")
-git clone https://github.com/eduardojr-pereira/ep-brand-assets.git "$WORK/ep-brand-assets"
-git -C "$WORK/ep-brand-assets" checkout --detach a3c02e9d5488473970f00d5463f99e106a16899b
-python -m pip install -r "$WORK/ep-brand-assets/requirements.txt"
-python -m pip check
+python3.14 -m venv "$WORK/validation"
+PY="$WORK/validation/bin/python"
+"$PY" -m pip install --only-binary=:all: pip==26.2
+"$PY" -m pip install --only-binary=:all: -r requirements_validation.txt
+"$PY" -m pip check
+
+git clone --no-checkout https://github.com/eduardojr-pereira/ep-brand-assets.git "$WORK/ep-brand-assets"
+git -C "$WORK/ep-brand-assets" checkout --detach ced42f08e23cd04ae9e0c03827cf43f571bb10ca
+
+"$PY" -I -B prepare_charts.py --project "$PROJECT" --output "$WORK/charts-candidate"
+"$PY" -I -B tests/test_chart_specs.py --project "$PROJECT" --prepared "$WORK/charts-candidate" --brand "$WORK/ep-brand-assets"
 ```
 
-**2. Generate candidate specifications**
-
-```bash
-python -B prepare_charts.py --output "$WORK/charts-candidate"
-```
-
-**3. Run validation**
-
-```bash
-python -B tests/test_chart_specs.py --project . \
-  --prepared "$WORK/charts-candidate" \
-  --brand "$WORK/ep-brand-assets"
-```
-
-The suite compares the 16 figures against CSVs, checks holdout metrics within 0.001 and validates specifications through the canonical adapter and Plotly schema. Run the three blocks in the same terminal session. Candidate files remain outside the repository.
+The suite compares the 16 figures against saved evidence, checks holdout metrics within 0.001 and validates the specifications through the canonical adapter and Plotly. Candidates remain outside the source repository. Preserve the editorial translation keys.
 
 <details>
 <summary><strong>Analytical definitions and colour presentation</strong></summary>
 
-The 16 chart identifiers and definitions are preserved: daily rider selector and date range, monthly/yearly daily means, annual rider totals, weather/weekday means and counts, Pearson correlations, CV means and standard deviations, chronological holdouts, observed-minus-estimated residuals, top 12 illustrative Random Forest impurity importances, hourly profiles, weekday/hour means, working-day profiles and hourly MAE. Missing hours are not imputed; exported predictions are not recomputed. The selected daily model is Polynomial ridge, not the illustrative Random Forest. The hourly heatmap uses localized numerical weekday codes in hover (0=Sunday); the contract does not translate two-dimensional per-cell text. Correlation and importance feature identifiers are preserved; display labels are localized.
+The 16 chart identifiers and definitions are preserved: daily rider selector and date range, monthly/yearly daily means, annual rider totals, weather/weekday means and counts, Pearson correlations, CV means and standard deviations, chronological holdouts, observed-minus-estimated residuals, top 12 illustrative Random Forest impurity importances, hourly profiles, weekday/hour means, working-day profiles and hourly MAE. Missing hours are not imputed; exported predictions are not recomputed. The selected daily model is Polynomial ridge, not the illustrative Random Forest. The hourly heatmap uses localized numerical weekday codes in hover (0=Sunday); the contract does not translate two-dimensional per-cell text. Technical feature identifiers in the correlation and importance charts are preserved.
+
+The static figures and interactive charts are complementary evidence, not one-to-one reproductions. The notebook uses an eight-variable correlation matrix, cross-validation fold boxplots, up to 15 feature importances, combined monthly means, overall rider proportions and up to 168 initial hourly holdout records. The report uses seven correlation variables, CV means and standard deviations, 12 importances, monthly means by year, annual rider totals and all 3,488 hourly holdout records. Technical variable identifiers in the correlation and importance charts remain unchanged.
 
 | Palette | Applications |
 |---|---|
@@ -325,12 +342,13 @@ CV text remains in hover rather than on bars; the selected daily model retains a
 
 | Resource | Link |
 |---|---|
-| Original dataset and attribution | [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) — Fanaee-T & Gama, DOI: 10.24432/C5W894 |
+| Original dataset and attribution | Fanaee-T, H. (2013). [Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5W894](https://doi.org/10.24432/C5W894). |
+| Associated scientific paper | Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
 | Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Data Analysis & Visualization | [Knowledge Base — Area 02](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
-| Linear Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/12_regressao_linear.pdf) · [Cheat Sheet](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/cheat_sheets/cheat_sheet_regressao_linear.pdf) |
+| Linear Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/12_regressao_linear.pdf) |
 | Data leakage and pipelines | [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) |
 | Time-aware cross-validation | [scikit-learn TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) |
 
@@ -351,6 +369,10 @@ The three Selected Projects charts reference the original report specifications.
 
 These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
 
+Mixed files follow the applicable license for each part: original executable code under MIT and original editorial content under CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their respective terms. EP visual identity assets are subject to the [brand identity terms](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#brand-identity).
+
+The distributed UCI CSV files are unmodified, as verified on 2026-12-01. Their CC BY 4.0 license is independent of the license applied to original project content.
+
 <table>
 <tr>
 <td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
@@ -362,7 +384,7 @@ These licenses apply only where the author holds the necessary rights; code and 
 </tr>
 <tr>
 <td align="center" valign="middle"><a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_4_0_data.svg" alt="CC BY 4.0"></a></td>
-<td valign="middle"><strong>UCI data</strong> | Fanaee-T and Gama; retain attribution and <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">original source</a> when redistributing day.csv and hour.csv.</td>
+<td valign="middle"><strong>UCI data</strong> | Hadi Fanaee-T (2013), UCI dataset; retain attribution and <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">original source</a> when redistributing day.csv and hour.csv.</td>
 </tr>
 <tr>
 <td align="center" valign="middle">Third-party terms</td>

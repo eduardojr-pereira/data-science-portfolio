@@ -87,7 +87,7 @@
       {
         "index": 0,
         "fields": {
-          "hovertemplate": "content.bike.chart.hourly-cv.hover",
+          "hovertemplate": "content.bike.chart.hover.cv_rmse",
           "text": [
             "content.bike.chart.model.3",
             "content.bike.chart.model.7",
