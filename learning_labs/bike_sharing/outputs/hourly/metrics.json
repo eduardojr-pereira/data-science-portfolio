@@ -1,0 +1,233 @@
+{
+  "model": "Random forest",
+  "cv_mean_rmse": 102.65318015508893,
+  "holdout_rmse": 121.8317423175351,
+  "holdout_mae": 84.94894691042572,
+  "holdout_r2": 0.6946961551242019,
+  "holdout_bias": -74.73491975900161,
+  "temporal_protocol": {
+    "version": "common_date_cv_v1",
+    "holdout_fraction": 0.2,
+    "n_splits": 4,
+    "cv_gap_days": 1,
+    "cv_std_ddof": 1,
+    "cv_selection_metric": "mean_fold_rmse",
+    "bias_definition": "mean(estimated - observed)",
+    "holdout_independence": "previously_inspected_retrospective",
+    "missing_hour_policy": "recorded_rows_only_no_zero_imputation",
+    "unseen_reference_group": "training_mean",
+    "folds": [
+      {
+        "train_start": "2011-01-01",
+        "train_end": "2011-04-29",
+        "validation_start": "2011-05-01",
+        "validation_end": "2011-08-24",
+        "train_dates": 119,
+        "validation_dates": 116
+      },
+      {
+        "train_start": "2011-01-01",
+        "train_end": "2011-08-23",
+        "validation_start": "2011-08-25",
+        "validation_end": "2011-12-18",
+        "train_dates": 235,
+        "validation_dates": 116
+      },
+      {
+        "train_start": "2011-01-01",
+        "train_end": "2011-12-17",
+        "validation_start": "2011-12-19",
+        "validation_end": "2012-04-12",
+        "train_dates": 351,
+        "validation_dates": 116
+      },
+      {
+        "train_start": "2011-01-01",
+        "train_end": "2012-04-11",
+        "validation_start": "2012-04-13",
+        "validation_end": "2012-08-06",
+        "train_dates": 467,
+        "validation_dates": 116
+      }
+    ]
+  },
+  "candidate_cv": [
+    {
+      "model": "Random forest",
+      "cv_mean_rmse": 102.65318015508893,
+      "cv_std_rmse": 18.109774023731124,
+      "fold_rmse": [
+        107.30916326105636,
+        76.25747672553364,
+        109.7038331037417,
+        117.34224753002403
+      ]
+    },
+    {
+      "model": "Histogram gradient boosting",
+      "cv_mean_rmse": 104.31812550470454,
+      "cv_std_rmse": 26.911042509961927,
+      "fold_rmse": [
+        115.63624323675296,
+        64.04870308487911,
+        117.41583838442249,
+        120.17171731276356
+      ]
+    },
+    {
+      "model": "Ridge",
+      "cv_mean_rmse": 121.46296793311916,
+      "cv_std_rmse": 29.782155936179574,
+      "fold_rmse": [
+        110.55209676165025,
+        87.8569753255879,
+        129.20167173625546,
+        158.24112790898303
+      ]
+    }
+  ],
+  "reference_baselines": [
+    {
+      "reference": "mean",
+      "group_fields": [],
+      "cv_mean_rmse": 182.73739512901645,
+      "cv_std_rmse": 45.77309610876328,
+      "fold_rmse": [
+        181.2812302291045,
+        139.11733593807736,
+        164.25864470932177,
+        246.2923696395621
+      ],
+      "fold_metrics": [
+        {
+          "rmse": 181.2812302291045,
+          "mae": 137.662366985859,
+          "r2": -0.4774445760894386,
+          "bias": -103.05254526746405
+        },
+        {
+          "rmse": 139.11733593807736,
+          "mae": 109.0667066660513,
+          "r2": -0.02155196921052349,
+          "bias": -20.206658359102164
+        },
+        {
+          "rmse": 164.25864470932177,
+          "mae": 122.87483640544912,
+          "r2": -0.019181665600248365,
+          "bias": -22.534378865181758
+        },
+        {
+          "rmse": 246.2923696395621,
+          "mae": 188.4239427799747,
+          "r2": -0.29056605461968354,
+          "bias": -116.86468062689984
+        }
+      ],
+      "holdout": {
+        "rmse": 232.55875344587955,
+        "mae": 174.97113521542894,
+        "r2": -0.11244038117651556,
+        "bias": -73.93591857294572
+      }
+    },
+    {
+      "reference": "median",
+      "group_fields": [],
+      "cv_mean_rmse": 195.88531833355046,
+      "cv_std_rmse": 50.3921970914872,
+      "fold_rmse": [
+        195.85457178792097,
+        149.31116843048494,
+        172.48145000391463,
+        265.8940831118813
+      ],
+      "fold_metrics": [
+        {
+          "rmse": 195.85457178792097,
+          "mae": 148.52047413793105,
+          "r2": -0.7245387039803453,
+          "bias": -126.94863505747126
+        },
+        {
+          "rmse": 149.31116843048494,
+          "mae": 111.5177151120752,
+          "r2": -0.17674550622757024,
+          "bias": -57.866232827187275
+        },
+        {
+          "rmse": 172.48145000391463,
+          "mae": 122.27859978347168,
+          "r2": -0.1237764354473303,
+          "bias": -57.24287260916637
+        },
+        {
+          "rmse": 265.8940831118813,
+          "mae": 201.16774425287358,
+          "r2": -0.504165660613836,
+          "bias": -153.9385775862069
+        }
+      ],
+      "holdout": {
+        "rmse": 250.34677612108405,
+        "mae": 182.83572247706422,
+        "r2": -0.28912600581871284,
+        "bias": -118.55991972477064
+      }
+    },
+    {
+      "reference": "calendar_mean",
+      "group_fields": [
+        "hr",
+        "workingday"
+      ],
+      "cv_mean_rmse": 118.56318626710218,
+      "cv_std_rmse": 42.04870837922414,
+      "fold_rmse": [
+        137.9279055108665,
+        71.79831810131546,
+        97.86157252349636,
+        166.6649489327304
+      ],
+      "fold_metrics": [
+        {
+          "rmse": 137.9279055108665,
+          "mae": 105.66009058158235,
+          "r2": 0.14471707636246844,
+          "bias": -104.88049500874607
+        },
+        {
+          "rmse": 71.79831810131546,
+          "mae": 48.60113686015376,
+          "r2": 0.7279012778832747,
+          "bias": -21.311658103994155
+        },
+        {
+          "rmse": 97.86157252349636,
+          "mae": 61.74882620890594,
+          "r2": 0.6382408602551501,
+          "bias": -23.18669732562664
+        },
+        {
+          "rmse": 166.6649489327304,
+          "mae": 124.5643003683973,
+          "r2": 0.40902804646505175,
+          "bias": -118.06752198792722
+        }
+      ],
+      "holdout": {
+        "rmse": 144.8916339467628,
+        "mae": 101.51929015609926,
+        "r2": 0.5681847424133214,
+        "bias": -74.71147524122398
+      }
+    }
+  ],
+  "hourly_rows": 17379,
+  "train_rows": 13891,
+  "holdout_rows": 3488,
+  "holdout_start_date": "2012-08-07",
+  "incomplete_days": 76,
+  "missing_recorded_clock_hours": 165,
+  "scope": "Retrospective conditional demand estimation using observed same-hour weather"
+}

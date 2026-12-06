@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "legal": {
+    "privacy": "legal/privacy.html",
+    "terms": "legal/terms.html"
+  },
+  "collections": [
+    {
+      "id": "selected",
+      "label": {
+        "en": "Selected Project",
+        "pt-BR": "Projeto Selecionado"
+      },
+      "filter_label": {
+        "en": "Selected",
+        "pt-BR": "Selecionados"
+      }
+    },
+    {
+      "id": "learning",
+      "label": {
+        "en": "Learning Lab",
+        "pt-BR": "Laboratório"
+      },
+      "filter_label": {
+        "en": "Learning Labs",
+        "pt-BR": "Laboratórios"
+      }
+    },
+    {
+      "id": "independent",
+      "label": {
+        "en": "Independent Experiment",
+        "pt-BR": "Experimento Independente"
+      },
+      "filter_label": {
+        "en": "Independent",
+        "pt-BR": "Independentes"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "bike_sharing",
+      "source_path": "learning_labs/bike_sharing",
+      "collection_id": "learning",
+      "published": true,
+      "featured_order": 1,
+      "route": "selected_projects/bike_sharing/reports/index.html",
+      "primary_domain_id": "data_analytics",
+      "secondary_domain_ids": [
+        "predictive_modeling"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "data_analytics",
+      "label": {
+        "en": "Data Analytics",
+        "pt-BR": "Análise de Dados"
+      }
+    },
+    {
+      "id": "machine_learning",
+      "label": {
+        "en": "Machine Learning",
+        "pt-BR": "Aprendizado de Máquina"
+      }
+    }
+  ],
+  "domains": [
+    {
+      "id": "data_analytics",
+      "label": {
+        "en": "Data Analytics",
+        "pt-BR": "Análise de Dados"
+      }
+    },
+    {
+      "id": "econometrics",
+      "label": {
+        "en": "Econometrics",
+        "pt-BR": "Econometria"
+      }
+    },
+    {
+      "id": "market_intelligence",
+      "label": {
+        "en": "Market Intelligence",
+        "pt-BR": "Inteligência de Mercado"
+      }
+    },
+    {
+      "id": "predictive_modeling",
+      "label": {
+        "en": "Predictive Modeling",
+        "pt-BR": "Modelagem Preditiva"
+      }
+    }
+  ]
+}

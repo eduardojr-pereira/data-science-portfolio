@@ -1,0 +1,320 @@
+{
+  "data": {
+    "records": 731,
+    "date_start": "2011-01-01",
+    "date_end": "2012-12-31",
+    "total_rentals": 3292679,
+    "annual_totals": {
+      "2011": 1243103,
+      "2012": 2049576
+    },
+    "rider_totals": {
+      "casual": 620017,
+      "registered": 2672662
+    },
+    "weather_daily_means": {
+      "1": 4876.7861771058315,
+      "2": 4035.862348178138,
+      "3": 1803.2857142857142
+    }
+  },
+  "methodology": {
+    "task": "retrospective conditional demand estimation using same-day weather",
+    "train_size": 584,
+    "holdout_size": 147,
+    "train_end_date": "2012-08-06",
+    "holdout_start_date": "2012-08-07",
+    "cv": "TimeSeriesSplit(n_splits=4, gap=1)",
+    "temporal_protocol": {
+      "version": "common_date_cv_v1",
+      "holdout_fraction": 0.2,
+      "n_splits": 4,
+      "cv_gap_days": 1,
+      "cv_std_ddof": 1,
+      "cv_selection_metric": "mean_fold_rmse",
+      "bias_definition": "mean(estimated - observed)",
+      "holdout_independence": "previously_inspected_retrospective",
+      "missing_hour_policy": "recorded_rows_only_no_zero_imputation",
+      "unseen_reference_group": "training_mean",
+      "folds": [
+        {
+          "train_start": "2011-01-01",
+          "train_end": "2011-04-29",
+          "validation_start": "2011-05-01",
+          "validation_end": "2011-08-24",
+          "train_dates": 119,
+          "validation_dates": 116
+        },
+        {
+          "train_start": "2011-01-01",
+          "train_end": "2011-08-23",
+          "validation_start": "2011-08-25",
+          "validation_end": "2011-12-18",
+          "train_dates": 235,
+          "validation_dates": 116
+        },
+        {
+          "train_start": "2011-01-01",
+          "train_end": "2011-12-17",
+          "validation_start": "2011-12-19",
+          "validation_end": "2012-04-12",
+          "train_dates": 351,
+          "validation_dates": 116
+        },
+        {
+          "train_start": "2011-01-01",
+          "train_end": "2012-04-11",
+          "validation_start": "2012-04-13",
+          "validation_end": "2012-08-06",
+          "train_dates": 467,
+          "validation_dates": 116
+        }
+      ]
+    },
+    "features": [
+      "temp",
+      "hum",
+      "windspeed",
+      "mnth",
+      "weekday",
+      "weathersit",
+      "holiday",
+      "workingday"
+    ],
+    "excluded_target_components": [
+      "casual",
+      "registered"
+    ],
+    "tuning_note": "Separate training-only GridSearch demonstration; tuned estimators not evaluated on holdout"
+  },
+  "validation": {
+    "selected_model": "Polynomial ridge (degree 2)",
+    "candidate_cv": [
+      {
+        "model": "Polynomial ridge (degree 2)",
+        "cv_mean_rmse": 1427.1314339658547,
+        "cv_std_rmse": 563.9897765086251,
+        "fold_rmse": [
+          1090.195940244734,
+          840.1782788468801,
+          1702.7578136546676,
+          2075.3937031171376
+        ]
+      },
+      {
+        "model": "Ridge regression",
+        "cv_mean_rmse": 1530.5020150509977,
+        "cv_std_rmse": 534.1662856885125,
+        "fold_rmse": [
+          1133.6157930149147,
+          1013.5775115084268,
+          1904.503139098619,
+          2070.31161658203
+        ]
+      },
+      {
+        "model": "Decision tree",
+        "cv_mean_rmse": 1537.7304773190194,
+        "cv_std_rmse": 564.308097988504,
+        "fold_rmse": [
+          948.7985206504089,
+          1182.94269941774,
+          1873.0030049193679,
+          2146.1776842885615
+        ]
+      },
+      {
+        "model": "Random forest",
+        "cv_mean_rmse": 1580.8680858688374,
+        "cv_std_rmse": 448.47233917913866,
+        "fold_rmse": [
+          1207.8540669010304,
+          1195.212630346032,
+          1842.4678611370914,
+          2077.937785091196
+        ]
+      },
+      {
+        "model": "SVR",
+        "cv_mean_rmse": 1593.172591319688,
+        "cv_std_rmse": 545.7679314314718,
+        "fold_rmse": [
+          1515.8919355484077,
+          854.2857565888795,
+          1935.6927629731485,
+          2066.8199101683167
+        ]
+      },
+      {
+        "model": "Linear regression",
+        "cv_mean_rmse": 1607.9728696930194,
+        "cv_std_rmse": 667.2612334747267,
+        "fold_rmse": [
+          1078.2473018850583,
+          985.9033904359475,
+          2232.9475348509363,
+          2134.7932516001356
+        ]
+      },
+      {
+        "model": "Median baseline",
+        "cv_mean_rmse": 2059.7744776495306,
+        "cv_std_rmse": 912.6319082233172,
+        "fold_rmse": [
+          2803.8858611601495,
+          1026.394946503,
+          1558.158614275639,
+          2850.6584886593337
+        ]
+      }
+    ],
+    "holdout": {
+      "rmse": 2101.4066959063475,
+      "mae": 1968.8964649426603,
+      "r2": -0.256590172601149,
+      "bias": -1826.1555794729486
+    },
+    "reference_baselines": [
+      {
+        "reference": "mean",
+        "group_fields": [],
+        "cv_mean_rmse": 2114.8152752391024,
+        "cv_std_rmse": 873.4480684029638,
+        "fold_rmse": [
+          2606.680163619815,
+          1148.5035928620348,
+          1644.7567735208886,
+          3059.3205709536705
+        ],
+        "fold_metrics": [
+          {
+            "rmse": 2606.680163619815,
+            "mae": 2541.9016951608237,
+            "r2": -19.373103716142992,
+            "bias": -2541.9016951608237
+          },
+          {
+            "rmse": 1148.5035928620348,
+            "mae": 963.5584005869409,
+            "r2": -0.2526217292896853,
+            "bias": -515.7719735876743
+          },
+          {
+            "rmse": 1644.7567735208886,
+            "mae": 1290.817246291384,
+            "r2": -0.1356597648291138,
+            "bias": -568.4641664210632
+          },
+          {
+            "rmse": 3059.3205709536705,
+            "mae": 2908.500166137488,
+            "r2": -6.402642162513978,
+            "bias": -2845.1896736321346
+          }
+        ],
+        "holdout": {
+          "rmse": 2560.5558481236217,
+          "mae": 2290.4127061783615,
+          "r2": -0.8657005548327481,
+          "bias": -1744.2034060199417
+        }
+      },
+      {
+        "reference": "median",
+        "group_fields": [],
+        "cv_mean_rmse": 2059.7744776495306,
+        "cv_std_rmse": 912.6319082233172,
+        "fold_rmse": [
+          2803.8858611601495,
+          1026.394946503,
+          1558.158614275639,
+          2850.6584886593337
+        ],
+        "fold_metrics": [
+          {
+            "rmse": 2803.8858611601495,
+            "mae": 2743.7672413793102,
+            "r2": -22.572321912055344,
+            "bias": -2743.7672413793102
+          },
+          {
+            "rmse": 1026.394946503,
+            "mae": 810.4137931034483,
+            "r2": -0.00042430698195561334,
+            "bias": -21.137931034482758
+          },
+          {
+            "rmse": 1558.158614275639,
+            "mae": 1250.4396551724137,
+            "r2": -0.019220622228655504,
+            "bias": -213.97413793103448
+          },
+          {
+            "rmse": 2850.6584886593337,
+            "mae": 2694.5086206896553,
+            "r2": -5.427279196382745,
+            "bias": -2619.5258620689656
+          }
+        ],
+        "holdout": {
+          "rmse": 2529.1767058716578,
+          "mae": 2259.1632653061224,
+          "r2": -0.8202531105583053,
+          "bias": -1697.8027210884354
+        }
+      },
+      {
+        "reference": "calendar_mean",
+        "group_fields": [
+          "weekday"
+        ],
+        "cv_mean_rmse": 2117.244332885961,
+        "cv_std_rmse": 873.3561527594552,
+        "fold_rmse": [
+          2611.1092585368206,
+          1147.0915084809055,
+          1651.9223058472435,
+          3058.8542586788735
+        ],
+        "fold_metrics": [
+          {
+            "rmse": 2611.1092585368206,
+            "mae": 2541.8022312373223,
+            "r2": -19.44239573860244,
+            "bias": -2541.8022312373223
+          },
+          {
+            "rmse": 1147.0915084809055,
+            "mae": 961.3589649025754,
+            "r2": -0.24954342772140858,
+            "bias": -515.2878326879342
+          },
+          {
+            "rmse": 1651.9223058472435,
+            "mae": 1295.1105172413793,
+            "r2": -0.14557652942254928,
+            "bias": -569.497271805274
+          },
+          {
+            "rmse": 3058.8542586788735,
+            "mae": 2906.1857873641197,
+            "r2": -6.40038566160295,
+            "bias": -2845.5769350738474
+          }
+        ],
+        "holdout": {
+          "rmse": 2550.80736020276,
+          "mae": 2287.174666596415,
+          "r2": -0.8515214949762258,
+          "bias": -1743.7879886894516
+        }
+      }
+    ]
+  },
+  "source": {
+    "name": "UCI Machine Learning Repository — Bike Sharing",
+    "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "doi": "10.24432/C5W894",
+    "license": "CC BY 4.0"
+  }
+}
