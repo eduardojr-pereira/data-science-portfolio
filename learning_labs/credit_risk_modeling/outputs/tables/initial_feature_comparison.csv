@@ -1,0 +1,5 @@
+family,augmented,raw,augmented_minus_raw_ap
+decision_tree,0.52108,0.49804,0.02305
+hist_gradient_boosting,0.54852,0.54324,0.00528
+logistic_regression,0.53878,0.53344,0.00533
+random_forest,0.55206,0.54146,0.01060

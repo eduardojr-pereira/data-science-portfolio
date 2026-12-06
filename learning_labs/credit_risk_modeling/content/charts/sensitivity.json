@@ -1,0 +1,441 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "y": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Expected loss",
+        "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+        "z": [
+          [
+            19.5045,
+            27.95249,
+            36.40049
+          ],
+          [
+            39.009,
+            55.90499,
+            72.80098
+          ],
+          [
+            58.51349,
+            83.85748,
+            109.2015
+          ]
+        ],
+        "zmin": 0,
+        "zmax": 167.1123,
+        "showscale": false,
+        "showlegend": false,
+        "texttemplate": "%{z:.1f}",
+        "type": "heatmap"
+      },
+      {
+        "x": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "y": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Expected loss",
+        "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+        "z": [
+          [
+            22.21805,
+            32.10288,
+            41.9877
+          ],
+          [
+            44.4361,
+            64.20576,
+            83.97541
+          ],
+          [
+            66.65416,
+            96.30863,
+            125.9631
+          ]
+        ],
+        "zmin": 0,
+        "zmax": 167.1123,
+        "showscale": false,
+        "showlegend": false,
+        "texttemplate": "%{z:.1f}",
+        "type": "heatmap"
+      },
+      {
+        "x": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "y": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "xaxis": "x3",
+        "yaxis": "y3",
+        "name": "Expected loss",
+        "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+        "z": [
+          [
+            24.61637,
+            35.80468,
+            46.993
+          ],
+          [
+            49.23273,
+            71.60937,
+            93.986
+          ],
+          [
+            73.8491,
+            107.4141,
+            140.979
+          ]
+        ],
+        "zmin": 0,
+        "zmax": 167.1123,
+        "showscale": false,
+        "showlegend": false,
+        "texttemplate": "%{z:.1f}",
+        "type": "heatmap"
+      },
+      {
+        "x": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "y": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "xaxis": "x4",
+        "yaxis": "y4",
+        "name": "Expected loss",
+        "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+        "z": [
+          [
+            28.73506,
+            42.21959,
+            55.70411
+          ],
+          [
+            57.47012,
+            84.43917,
+            111.4082
+          ],
+          [
+            86.20518,
+            126.6588,
+            167.1123
+          ]
+        ],
+        "zmin": 0,
+        "zmax": 167.1123,
+        "showscale": true,
+        "showlegend": false,
+        "texttemplate": "%{z:.1f}",
+        "colorbar": {
+          "len": 0.9,
+          "x": 1.04,
+          "title": {
+            "text": "Simulated EL (NTD million)"
+          }
+        },
+        "type": "heatmap"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Holdout: expected loss sensitivity"
+      },
+      "height": 760,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 105,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          0.415
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "title": {
+          "text": "CCF"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.59,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "autorange": "reversed",
+        "title": {
+          "text": "LGD"
+        }
+      },
+      "xaxis2": {
+        "domain": [
+          0.585,
+          1.0
+        ],
+        "anchor": "y2",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "title": {
+          "text": "CCF"
+        }
+      },
+      "yaxis2": {
+        "domain": [
+          0.59,
+          1.0
+        ],
+        "anchor": "x2",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "autorange": "reversed",
+        "title": {
+          "text": "LGD"
+        }
+      },
+      "xaxis3": {
+        "domain": [
+          0.0,
+          0.415
+        ],
+        "anchor": "y3",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "title": {
+          "text": "CCF"
+        }
+      },
+      "yaxis3": {
+        "domain": [
+          -0.0,
+          0.41
+        ],
+        "anchor": "x3",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "autorange": "reversed",
+        "title": {
+          "text": "LGD"
+        }
+      },
+      "xaxis4": {
+        "domain": [
+          0.585,
+          1.0
+        ],
+        "anchor": "y4",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "title": {
+          "text": "CCF"
+        }
+      },
+      "yaxis4": {
+        "domain": [
+          -0.0,
+          0.41
+        ],
+        "anchor": "x4",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.3,
+          0.6,
+          0.9
+        ],
+        "autorange": "reversed",
+        "title": {
+          "text": "LGD"
+        }
+      },
+      "annotations": [
+        {
+          "xref": "paper",
+          "yref": "paper",
+          "x": 0.2075,
+          "y": 1.035,
+          "text": "PD odds × 1",
+          "showarrow": false,
+          "yanchor": "bottom"
+        },
+        {
+          "xref": "paper",
+          "yref": "paper",
+          "x": 0.7925,
+          "y": 1.035,
+          "text": "PD odds × 1.25",
+          "showarrow": false,
+          "yanchor": "bottom"
+        },
+        {
+          "xref": "paper",
+          "yref": "paper",
+          "x": 0.2075,
+          "y": 0.44499999999999995,
+          "text": "PD odds × 1.5",
+          "showarrow": false,
+          "yanchor": "bottom"
+        },
+        {
+          "xref": "paper",
+          "yref": "paper",
+          "x": 0.7925,
+          "y": 0.44499999999999995,
+          "text": "PD odds × 2",
+          "showarrow": false,
+          "yanchor": "bottom"
+        }
+      ]
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.sensitivity.title",
+      "annotations[0].text": "content.credit_risk.chart.sensitivity.panel_1",
+      "xaxis.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+      "yaxis.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
+      "annotations[1].text": "content.credit_risk.chart.sensitivity.panel_2",
+      "xaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_2_x",
+      "yaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_2_y",
+      "annotations[2].text": "content.credit_risk.chart.sensitivity.panel_3",
+      "xaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_3_x",
+      "yaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_3_y",
+      "annotations[3].text": "content.credit_risk.chart.sensitivity.panel_4",
+      "xaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_4_x",
+      "yaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_4_y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.sensitivity.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_1_hover"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.credit_risk.chart.sensitivity.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_2_hover"
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "name": "content.credit_risk.chart.sensitivity.trace_3_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_3_hover",
+          "colorbar.title.text": "content.credit_risk.chart.sensitivity.colorbar_3"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "colorscale",
+      "palette": "nuuk"
+    },
+    {
+      "trace": 1,
+      "path": "colorscale",
+      "palette": "nuuk"
+    },
+    {
+      "trace": 2,
+      "path": "colorscale",
+      "palette": "nuuk"
+    },
+    {
+      "trace": 3,
+      "path": "colorscale",
+      "palette": "nuuk"
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "y": [
+          0.17231,
+          0.325056,
+          0.517682
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Probability of default",
+        "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "circle"
+        },
+        "line": {
+          "dash": "solid"
+        },
+        "customdata": [
+          300.0,
+          600.0,
+          1200.0
+        ],
+        "legendgroup": "pd",
+        "showlegend": true,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "y": [
+          0.120391,
+          0.226486,
+          0.37848
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Expected loss",
+        "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "square"
+        },
+        "line": {
+          "dash": "dash"
+        },
+        "customdata": [
+          300.0,
+          600.0,
+          1200.0
+        ],
+        "legendgroup": "expected_loss",
+        "showlegend": true,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "y": [
+          0.039127,
+          0.079007,
+          0.14447
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Exposure",
+        "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "triangle-up"
+        },
+        "line": {
+          "dash": "dot"
+        },
+        "customdata": [
+          300.0,
+          600.0,
+          1200.0
+        ],
+        "legendgroup": "exposure",
+        "showlegend": true,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "y": [
+          0.18089,
+          0.336468,
+          0.469692
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Probability of default",
+        "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "circle"
+        },
+        "line": {
+          "dash": "solid"
+        },
+        "customdata": [
+          300.0,
+          600.0,
+          1200.0
+        ],
+        "legendgroup": "pd",
+        "showlegend": false,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "y": [
+          0.300842,
+          0.449689,
+          0.607781
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Expected loss",
+        "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "square"
+        },
+        "line": {
+          "dash": "dash"
+        },
+        "customdata": [
+          300.0,
+          600.0,
+          1200.0
+        ],
+        "legendgroup": "expected_loss",
+        "showlegend": false,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "y": [
+          0.177732,
+          0.288971,
+          0.423567
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Exposure",
+        "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "triangle-up"
+        },
+        "line": {
+          "dash": "dot"
+        },
+        "customdata": [
+          300.0,
+          600.0,
+          1200.0
+        ],
+        "legendgroup": "exposure",
+        "showlegend": false,
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Operational capacity and risk coverage"
+      },
+      "height": 680,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "title": {
+          "text": "Account capacity"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.59,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "range": [
+          0,
+          1
+        ],
+        "tickformat": ".0%",
+        "title": {
+          "text": "Default count capture"
+        }
+      },
+      "xaxis2": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y2",
+        "automargin": true,
+        "tickformat": ".0%",
+        "tickvals": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "title": {
+          "text": "Account capacity"
+        }
+      },
+      "yaxis2": {
+        "domain": [
+          -0.0,
+          0.41
+        ],
+        "anchor": "x2",
+        "automargin": true,
+        "range": [
+          0,
+          1
+        ],
+        "tickformat": ".0%",
+        "title": {
+          "text": "Loss-proxy capture"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.capacity_tradeoff.title",
+      "yaxis.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_y",
+      "xaxis.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_x",
+      "yaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_2_y",
+      "xaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_2_x"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_1_hover"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_2_hover"
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_3_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_3_hover"
+        }
+      },
+      {
+        "index": 4,
+        "fields": {
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_4_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_4_hover"
+        }
+      },
+      {
+        "index": 5,
+        "fields": {
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_5_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_5_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 3,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 3,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 4,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 4,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 5,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 5,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

@@ -1,0 +1,5 @@
+partition,records,share_pct,financial_groups
+model_development,18000,60.0000,17493
+probability_calibration,2997,9.9900,2924
+threshold_selection,2999,9.9967,2926
+final_holdout,6004,20.0133,5840

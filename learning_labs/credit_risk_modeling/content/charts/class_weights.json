@@ -1,0 +1,409 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          1.0,
+          2.0,
+          5.0
+        ],
+        "y": [
+          0.220234,
+          0.322708,
+          0.48852
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "CatBoost",
+        "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "circle"
+        },
+        "line": {
+          "dash": "solid"
+        },
+        "legendgroup": "catboost",
+        "showlegend": true,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          1.0,
+          2.0,
+          5.0
+        ],
+        "y": [
+          0.220639,
+          0.323589,
+          0.487751
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "LightGBM",
+        "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "square"
+        },
+        "line": {
+          "dash": "dash"
+        },
+        "legendgroup": "lightgbm",
+        "showlegend": true,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          1.0,
+          2.0,
+          5.0
+        ],
+        "y": [
+          0.220829,
+          0.321379,
+          0.481487
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "XGBoost",
+        "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "triangle-up"
+        },
+        "line": {
+          "dash": "dot"
+        },
+        "legendgroup": "xgboost",
+        "showlegend": true,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          1.0,
+          2.0,
+          5.0
+        ],
+        "y": [
+          0.134411,
+          0.146073,
+          0.212628
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "CatBoost",
+        "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "circle"
+        },
+        "line": {
+          "dash": "solid"
+        },
+        "legendgroup": "catboost",
+        "showlegend": false,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          1.0,
+          2.0,
+          5.0
+        ],
+        "y": [
+          0.134392,
+          0.146577,
+          0.213079
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "LightGBM",
+        "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "square"
+        },
+        "line": {
+          "dash": "dash"
+        },
+        "legendgroup": "lightgbm",
+        "showlegend": false,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          1.0,
+          2.0,
+          5.0
+        ],
+        "y": [
+          0.134568,
+          0.146281,
+          0.209993
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "XGBoost",
+        "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+        "mode": "lines+markers",
+        "marker": {
+          "symbol": "triangle-up"
+        },
+        "line": {
+          "dash": "dot"
+        },
+        "legendgroup": "xgboost",
+        "showlegend": false,
+        "type": "scatter"
+      },
+      {
+        "x": [
+          1,
+          5
+        ],
+        "y": [
+          0.2212222222222222,
+          0.2212222222222222
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Observed prevalence",
+        "hovertemplate": "%{y:.2%}<extra></extra>",
+        "mode": "lines",
+        "line": {
+          "dash": "dash"
+        },
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Class weighting in cross-validation"
+      },
+      "height": 680,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "tickmode": "array",
+        "tickvals": [
+          1,
+          2,
+          5
+        ],
+        "title": {
+          "text": "Positive-class weight"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.59,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickformat": ".0%",
+        "title": {
+          "text": "Mean raw score"
+        }
+      },
+      "xaxis2": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y2",
+        "automargin": true,
+        "tickmode": "array",
+        "tickvals": [
+          1,
+          2,
+          5
+        ],
+        "title": {
+          "text": "Positive-class weight"
+        }
+      },
+      "yaxis2": {
+        "domain": [
+          -0.0,
+          0.41
+        ],
+        "anchor": "x2",
+        "automargin": true,
+        "tickformat": ".3f",
+        "title": {
+          "text": "Mean Brier score"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.class_weights.title",
+      "yaxis.title.text": "content.credit_risk.chart.class_weights.axis_1_y",
+      "xaxis.title.text": "content.credit_risk.chart.class_weights.axis_1_x",
+      "yaxis2.title.text": "content.credit_risk.chart.class_weights.axis_2_y",
+      "xaxis2.title.text": "content.credit_risk.chart.class_weights.axis_2_x"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_1_hover"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_2_hover"
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_3_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_3_hover"
+        }
+      },
+      {
+        "index": 4,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_4_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_4_hover"
+        }
+      },
+      {
+        "index": 5,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_5_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_5_hover"
+        }
+      },
+      {
+        "index": 6,
+        "fields": {
+          "name": "content.credit_risk.chart.class_weights.trace_6_name",
+          "hovertemplate": "content.credit_risk.chart.class_weights.trace_6_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 3,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 3,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 4,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 4,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 5,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 5,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 6,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    },
+    {
+      "trace": 6,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

@@ -51,6 +51,18 @@
       "secondary_domain_ids": [
         "predictive_modeling"
       ]
+    },
+    {
+      "id": "credit_risk_modeling",
+      "source_path": "learning_labs/credit_risk_modeling",
+      "collection_id": "learning",
+      "published": true,
+      "featured_order": null,
+      "route": "learning_labs/credit_risk_modeling/reports/index.html",
+      "primary_domain_id": "predictive_modeling",
+      "secondary_domain_ids": [
+        "econometrics"
+      ]
     }
   ],
   "topics": [

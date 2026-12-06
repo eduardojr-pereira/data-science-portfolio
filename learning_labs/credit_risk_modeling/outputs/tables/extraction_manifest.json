@@ -1,0 +1,397 @@
+{
+  "notebook_sha256": "76c2f2119f24b3a7b15b80f038b229ae41c71d90e1af9bd5adee33378418cf09",
+  "source": "saved_notebook_html_outputs",
+  "precision": "original displayed values",
+  "notebook_executed": false,
+  "tables": {
+    "partitions": {
+      "cell": 14,
+      "output": 0,
+      "rows": 4,
+      "columns": [
+        "partition",
+        "records",
+        "share_pct",
+        "financial_groups"
+      ],
+      "unique_keys": [
+        "partition"
+      ],
+      "source_html_sha256": "ff52e1eb8b13710f071d55620b70ef67a2b70b3758a3c19b4d0caa5523d646d9",
+      "csv_sha256": "9d50ab6ad1b100f6903396274c61abc7ac1449e074d7b664c941e8047c2846cb"
+    },
+    "monthly_finances": {
+      "cell": 21,
+      "output": 0,
+      "rows": 6,
+      "columns": [
+        "month",
+        "mean_bill_ntd",
+        "median_bill_ntd",
+        "mean_payment_ntd",
+        "median_payment_ntd",
+        "positive_delay_pct"
+      ],
+      "unique_keys": [
+        "month"
+      ],
+      "source_html_sha256": "3aa7dc8e91f22b18b6cc2361d0805311607c3d9ba00096d13d3432e2e2493fce",
+      "csv_sha256": "ee443bc5579f54dabb3d81452e9b49e7044a76047232007ad0eee499f3ad1be1"
+    },
+    "status_rates": {
+      "cell": 26,
+      "output": 0,
+      "rows": 11,
+      "columns": [
+        "pay_0",
+        "records",
+        "defaults",
+        "default_rate_pct"
+      ],
+      "unique_keys": [
+        "pay_0"
+      ],
+      "source_html_sha256": "5280d90087d138fec0fda7353cf19b31e2c17c3bea0c5d61a76927a614ec81f4",
+      "csv_sha256": "e9f5bb65a7225e1f374719ec5d633f6679decab38ecf853b037deebce330d1e9"
+    },
+    "odds_ratios": {
+      "cell": 44,
+      "output": 0,
+      "rows": 9,
+      "columns": [
+        "feature",
+        "coefficient",
+        "odds_ratio",
+        "ci_lower_95",
+        "ci_upper_95",
+        "p_value_nominal"
+      ],
+      "unique_keys": [
+        "feature"
+      ],
+      "source_html_sha256": "e76c4ce0c3bf211734fcc6ef4114fddbf3f45d53f58fdf602cb021867f81a197",
+      "csv_sha256": "c8ca0b76198a49f7e96858ee69edc94eeb0187b3381b60afd0423d25a0c15166"
+    },
+    "initial_feature_comparison": {
+      "cell": 54,
+      "output": 0,
+      "rows": 4,
+      "columns": [
+        "family",
+        "augmented",
+        "raw",
+        "augmented_minus_raw_ap"
+      ],
+      "unique_keys": [
+        "family"
+      ],
+      "source_html_sha256": "9ac39b0f0657e7b0955cfe7013e292d9757fbd34cea5b1ee74ab79c62c3dad1d",
+      "csv_sha256": "21423011e9ccd1bb88922c7ab47a34373e3da849eb15fc7f0cea9e023dc6d42c"
+    },
+    "ablation": {
+      "cell": 61,
+      "output": 10,
+      "rows": 10,
+      "columns": [
+        "family",
+        "configuration",
+        "specification",
+        "ap_mean",
+        "ap_std",
+        "roc_auc_mean",
+        "brier_mean"
+      ],
+      "unique_keys": [
+        "family",
+        "specification"
+      ],
+      "source_html_sha256": "d5f07e07d39ccb80b835a88a277263376ad4dd8453ee7904f33e8ff656c6662b",
+      "csv_sha256": "3c190ac4cc86b25ebea3276c53049be658c46381544687f653760445f364ecc2"
+    },
+    "class_weights": {
+      "cell": 79,
+      "output": 6,
+      "rows": 9,
+      "columns": [
+        "family",
+        "configuration",
+        "specification",
+        "positive_weight",
+        "ap_mean",
+        "ap_std",
+        "roc_auc_mean",
+        "brier_mean",
+        "log_loss_mean",
+        "mean_score"
+      ],
+      "unique_keys": [
+        "family",
+        "positive_weight"
+      ],
+      "source_html_sha256": "0ef2ee7e1f0f74d8c811a36425efe67b18f242d8cee1f60833c2934af2541e3c",
+      "csv_sha256": "ef7241673c14d9bac89101a26cadf680015ad9ecb1feda3739e8cbde82348663"
+    },
+    "ensemble_comparison": {
+      "cell": 85,
+      "output": 0,
+      "rows": 9,
+      "columns": [
+        "candidate",
+        "ap_mean",
+        "ap_std",
+        "roc_auc_mean",
+        "brier_mean",
+        "log_loss_mean",
+        "delta_ap_vs_champion",
+        "folds_beating_champion"
+      ],
+      "unique_keys": [
+        "candidate"
+      ],
+      "source_html_sha256": "8fa1c872501d10363833db983f41c83049bc2fd3b1052fe46bbda7ff5811ab27",
+      "csv_sha256": "652fd7d252c0bfdaf8a68672901a64817c8a00a6f59c10ec0711d8f7139088c0"
+    },
+    "ensemble_differences": {
+      "cell": 85,
+      "output": 1,
+      "rows": 5,
+      "columns": [
+        "fold",
+        "catboost_alternative",
+        "catboost_initial",
+        "catboost_lightgbm",
+        "catboost_tuned",
+        "catboost_two_specifications",
+        "catboost_xgboost",
+        "lightgbm_tuned",
+        "three_family_vote",
+        "xgboost_tuned"
+      ],
+      "unique_keys": [
+        "fold"
+      ],
+      "source_html_sha256": "9a354e2bda6b7978cf9e45c7195b43cb5fff56bbf23cbb80a7bbe8a4f78a98d8",
+      "csv_sha256": "fdecf7212c9e4a33e8dbde05c4b68a4bcf1ca1afb7dc41e3d7685a348580af5f"
+    },
+    "permutation_importance": {
+      "cell": 117,
+      "output": 0,
+      "rows": 4,
+      "columns": [
+        "block",
+        "ap_drop_mean",
+        "ap_drop_std",
+        "brier_increase_mean",
+        "brier_increase_std"
+      ],
+      "unique_keys": [
+        "block"
+      ],
+      "source_html_sha256": "70442a6c4626cc92bcfc6e489f1b3a4a4a5b87a4f0c18c9b657b900b020fa7e5",
+      "csv_sha256": "00ce6725562cf769ef5f7e812489ec07e34badd25e0457aafc0843f4769dbe1b"
+    },
+    "holdout_metrics": {
+      "cell": 123,
+      "output": 0,
+      "rows": 4,
+      "columns": [
+        "method",
+        "ap",
+        "roc_auc",
+        "brier",
+        "log_loss",
+        "mean_pd",
+        "observed_rate"
+      ],
+      "unique_keys": [
+        "method"
+      ],
+      "source_html_sha256": "029a5e56a6b5ec705a4c2c4e9976d9378b0328e3def84d418da589c321eb993e",
+      "csv_sha256": "4ea9f2fc6f2f2af7af8d903bf88c532dca314bd2bb24693ad625ff4258ab78e9"
+    },
+    "holdout_reliability": {
+      "cell": 123,
+      "output": 1,
+      "rows": 20,
+      "columns": [
+        "method",
+        "bin",
+        "records",
+        "mean_pd",
+        "observed_rate"
+      ],
+      "unique_keys": [
+        "method",
+        "bin"
+      ],
+      "source_html_sha256": "a5a55bd7a38197756f8350e7aed26ca6bafb5bab1e48de3217ff58a185e568ab",
+      "csv_sha256": "f327b766629ce63e9f99849e1e83920b3d1e2bd008480234195a7685b5ed918f"
+    },
+    "holdout_policy_costs": {
+      "cell": 123,
+      "output": 2,
+      "rows": 12,
+      "columns": [
+        "fn_to_fp_cost_ratio",
+        "policy",
+        "threshold",
+        "tn",
+        "fp",
+        "fn",
+        "tp",
+        "flag_rate",
+        "precision",
+        "recall",
+        "cost_per_record",
+        "total_cost"
+      ],
+      "unique_keys": [
+        "fn_to_fp_cost_ratio",
+        "policy"
+      ],
+      "source_html_sha256": "11a26bc327d7789d0dfc1e9a9b6bcf7ec00b5f1f1379c3de45d48be274ef5597",
+      "csv_sha256": "e6a033950d8697bdcb3fab1e5bbc65c963223f28eb1b38cbd1bc408dd9e46376"
+    },
+    "holdout_scenarios": {
+      "cell": 128,
+      "output": 1,
+      "rows": 3,
+      "columns": [
+        "scenario",
+        "lgd",
+        "ccf",
+        "records",
+        "defaults",
+        "mean_pd",
+        "observed_rate",
+        "total_ead",
+        "exposure_weighted_pd",
+        "expected_loss",
+        "observed_default_loss_proxy"
+      ],
+      "unique_keys": [
+        "scenario"
+      ],
+      "source_html_sha256": "50cd72b94219fc65d6536a05bb31d0ffbda9e9bf9179c417e19e06d251920d7a",
+      "csv_sha256": "64c69634bb8d620267a5e0a6336e5ac9d6ecbaa85d13aeb0d0540f120dd84187"
+    },
+    "holdout_sensitivity": {
+      "cell": 128,
+      "output": 3,
+      "rows": 36,
+      "columns": [
+        "lgd",
+        "ccf",
+        "pd_odds_multiplier",
+        "records",
+        "defaults",
+        "mean_pd",
+        "observed_rate",
+        "total_ead",
+        "exposure_weighted_pd",
+        "expected_loss",
+        "observed_default_loss_proxy"
+      ],
+      "unique_keys": [
+        "lgd",
+        "ccf",
+        "pd_odds_multiplier"
+      ],
+      "source_html_sha256": "a9e513d238ea8ce0ce7ef2522ec4f6a04e9b6002b40b74c1e47f2a5fa72174d9",
+      "csv_sha256": "5c57e9729bc03ab18ef5a74aa011a4a9581a876118a3f218a81dfcb447b696dd"
+    },
+    "holdout_ratings": {
+      "cell": 128,
+      "output": 5,
+      "rows": 6,
+      "columns": [
+        "rating",
+        "records",
+        "defaults",
+        "mean_pd",
+        "observed_rate",
+        "total_ead",
+        "exposure_weighted_pd",
+        "expected_loss",
+        "observed_default_loss_proxy",
+        "expected_loss_share"
+      ],
+      "unique_keys": [
+        "rating"
+      ],
+      "source_html_sha256": "8be2d860e5ab9ff2912a53136d19a31ea9feda49cb278ee3a40511da17a3c518",
+      "csv_sha256": "6d3ae0235994302f514b92909b32b9f0d620bb26ed4b24f176f2ecd54a7cb7cc"
+    },
+    "holdout_capacity": {
+      "cell": 128,
+      "output": 7,
+      "rows": 9,
+      "columns": [
+        "method",
+        "capacity",
+        "selected",
+        "defaults_captured",
+        "default_capture",
+        "expected_loss_captured",
+        "expected_loss_capture",
+        "default_loss_proxy_captured",
+        "default_loss_proxy_capture"
+      ],
+      "unique_keys": [
+        "method",
+        "capacity"
+      ],
+      "source_html_sha256": "9f40c34fa3edf6748ba8131c8a35f75917ac31aba47492767ba0b7a8a24524d7",
+      "csv_sha256": "9fed53372c90339f9e429cae555234762fb77f089dab3d6047181e1799d783a5"
+    },
+    "holdout_subgroup_gaps": {
+      "cell": 128,
+      "output": 13,
+      "rows": 20,
+      "columns": [
+        "attribute",
+        "metric",
+        "eligible_groups",
+        "max_minus_min"
+      ],
+      "unique_keys": [
+        "attribute",
+        "metric"
+      ],
+      "source_html_sha256": "91bb25776a8c96d67f417b8941ec3c74d977c63d369efe6ce8c8afaf853dda8c",
+      "csv_sha256": "26bca9c8bf8808914216e639d1775f9918699167dc3ea75a8a5a79ff1d71b04b"
+    },
+    "development_class_distribution": {
+      "cell": 19,
+      "output": 0,
+      "rows": 2,
+      "columns": [
+        "class_label",
+        "records",
+        "share_pct"
+      ],
+      "unique_keys": [
+        "class_label"
+      ],
+      "source_html_sha256": "2e6767cb24164b9ef1dc5746f09c442dac69b3081a7307436b8b59613c7ed792",
+      "csv_sha256": "745e3439b513c2d9be362f47344101bcf5cfca63dfdd4f1da2eabafa0fac5459"
+    },
+    "threshold_subgroup_gaps": {
+      "cell": 117,
+      "output": 2,
+      "rows": 20,
+      "columns": [
+        "attribute",
+        "metric",
+        "eligible_groups",
+        "max_minus_min"
+      ],
+      "unique_keys": [
+        "attribute",
+        "metric"
+      ],
+      "source_html_sha256": "07d10827d7db21e1a24b7ae6a417426c2cecf55f188108cc1ee7a169f7a3c66f",
+      "csv_sha256": "08a9eda8b496c25231df9c7fcc24e07d9e32f17d1c4e4e9070947d75f65e9304"
+    }
+  }
+}

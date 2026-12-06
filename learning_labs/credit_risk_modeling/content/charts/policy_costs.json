@@ -1,0 +1,193 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          "1:1",
+          "2:1",
+          "5:1",
+          "10:1"
+        ],
+        "y": [
+          1.0,
+          0.9382845188284519,
+          0.7383156468728833,
+          0.47912801484230055
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Theoretical cutoff",
+        "hovertemplate": "%{x}<br>Relative cost: %{y:.2%}<br>Cost units: %{customdata}<extra></extra>",
+        "customdata": [
+          1073,
+          1794,
+          3270,
+          4132
+        ],
+        "marker": {
+          "pattern": {
+            "shape": ""
+          }
+        },
+        "type": "bar"
+      },
+      {
+        "x": [
+          "1:1",
+          "2:1",
+          "5:1",
+          "10:1"
+        ],
+        "y": [
+          1.0027958993476236,
+          0.9367154811715481,
+          0.7365093700609618,
+          0.47762059369202226
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Frozen empirical cutoff",
+        "hovertemplate": "%{x}<br>Relative cost: %{y:.2%}<br>Cost units: %{customdata}<extra></extra>",
+        "customdata": [
+          1076,
+          1791,
+          3262,
+          4119
+        ],
+        "marker": {
+          "pattern": {
+            "shape": "/"
+          }
+        },
+        "type": "bar"
+      },
+      {
+        "x": [
+          "1:1",
+          "2:1",
+          "5:1",
+          "10:1"
+        ],
+        "y": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Conventional cutoff (0.50)",
+        "hovertemplate": "%{y:.0%}<extra></extra>",
+        "mode": "lines",
+        "line": {
+          "dash": "dash"
+        },
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Holdout: relative classification cost"
+      },
+      "height": 460,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Assumed FN:FP cost ratio"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickformat": ".0%",
+        "rangemode": "tozero",
+        "title": {
+          "text": "Relative cost"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.policy_costs.title",
+      "xaxis.title.text": "content.credit_risk.chart.policy_costs.axis_1_x",
+      "yaxis.title.text": "content.credit_risk.chart.policy_costs.axis_1_y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.policy_costs.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.policy_costs.trace_0_hover"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.policy_costs.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.policy_costs.trace_1_hover"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.credit_risk.chart.policy_costs.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.policy_costs.trace_2_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

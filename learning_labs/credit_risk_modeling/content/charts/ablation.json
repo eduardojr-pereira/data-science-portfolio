@@ -1,0 +1,224 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0.548521,
+          0.552479,
+          0.550842,
+          0.550783,
+          0.553542
+        ],
+        "y": [
+          -0.11,
+          0.89,
+          1.89,
+          2.89,
+          3.89
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Hist. gradient boosting",
+        "hovertemplate": "%{text}<br>Mean AP: %{x:.6f}<br>SD: %{customdata:.6f}<extra></extra>",
+        "mode": "markers",
+        "marker": {
+          "symbol": "circle",
+          "size": 9
+        },
+        "error_x": {
+          "type": "data",
+          "array": [
+            0.022001,
+            0.023427,
+            0.02213,
+            0.024797,
+            0.024514
+          ],
+          "visible": true
+        },
+        "customdata": [
+          0.022001,
+          0.023427,
+          0.02213,
+          0.024797,
+          0.024514
+        ],
+        "text": [
+          "Baseline",
+          "Advanced",
+          "Without bill",
+          "Without payment",
+          "Without delay"
+        ],
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.552056,
+          0.550826,
+          0.550418,
+          0.551485,
+          0.552035
+        ],
+        "y": [
+          0.11,
+          1.11,
+          2.11,
+          3.11,
+          4.11
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Random forest",
+        "hovertemplate": "%{text}<br>Mean AP: %{x:.6f}<br>SD: %{customdata:.6f}<extra></extra>",
+        "mode": "markers",
+        "marker": {
+          "symbol": "square",
+          "size": 9
+        },
+        "error_x": {
+          "type": "data",
+          "array": [
+            0.026919,
+            0.024601,
+            0.027158,
+            0.025585,
+            0.02656
+          ],
+          "visible": true
+        },
+        "customdata": [
+          0.026919,
+          0.024601,
+          0.027158,
+          0.025585,
+          0.02656
+        ],
+        "text": [
+          "Baseline",
+          "Advanced",
+          "Without bill",
+          "Without payment",
+          "Without delay"
+        ],
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Financial feature ablation"
+      },
+      "height": 480,
+      "autosize": true,
+      "margin": {
+        "l": 150,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Mean AP ± fold SD"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ticktext": [
+          "Baseline",
+          "Advanced",
+          "Without bill",
+          "Without payment",
+          "Without delay"
+        ],
+        "autorange": "reversed"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.ablation.title",
+      "xaxis.title.text": "content.credit_risk.chart.ablation.axis_1_x",
+      "yaxis.ticktext": [
+        "content.credit_risk.chart.ablation.ablation_label_0",
+        "content.credit_risk.chart.ablation.ablation_label_1",
+        "content.credit_risk.chart.ablation.ablation_label_2",
+        "content.credit_risk.chart.ablation.ablation_label_3",
+        "content.credit_risk.chart.ablation.ablation_label_4"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.ablation.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.ablation.trace_0_hover",
+          "text": [
+            "content.credit_risk.chart.ablation.trace_0_point_0",
+            "content.credit_risk.chart.ablation.trace_0_point_1",
+            "content.credit_risk.chart.ablation.trace_0_point_2",
+            "content.credit_risk.chart.ablation.trace_0_point_3",
+            "content.credit_risk.chart.ablation.trace_0_point_4"
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.ablation.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.ablation.trace_1_hover",
+          "text": [
+            "content.credit_risk.chart.ablation.trace_1_point_0",
+            "content.credit_risk.chart.ablation.trace_1_point_1",
+            "content.credit_risk.chart.ablation.trace_1_point_2",
+            "content.credit_risk.chart.ablation.trace_1_point_3",
+            "content.credit_risk.chart.ablation.trace_1_point_4"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

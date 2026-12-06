@@ -1,0 +1,5 @@
+block,ap_drop_mean,ap_drop_std,brier_increase_mean,brier_increase_std
+repayment_status,0.314222,0.014837,0.059095,0.003260
+bill_history,0.033928,0.007312,0.004960,0.000449
+payment_history,0.021723,0.011317,0.003726,0.001073
+credit_limit,0.013895,0.002279,0.002198,0.000222

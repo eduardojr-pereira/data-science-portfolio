@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><strong>Data Science Portfolio</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/credit_risk_modeling/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
 
 <div align="center">
 

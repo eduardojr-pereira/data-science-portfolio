@@ -8,7 +8,7 @@ import unittest
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_SHA = '76c2f2119f24b3a7b15b80f038b229ae41c71d90e1af9bd5adee33378418cf09'
+NOTEBOOK_SHA = 'd64f9b8e9dfeed82bc60e36eaffc9c78af7b7e5a723c8344b24ee3f46943d7f6'
 DATASET_SHA = '30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933'
 FIGURES = ('monthly_finances', 'status_rates', 'odds_ratios', 'initial_benchmark',
            'ablation', 'class_weights', 'ensemble_differences', 'permutation_importance',
