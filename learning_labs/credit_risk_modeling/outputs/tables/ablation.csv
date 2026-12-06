@@ -1,0 +1,11 @@
+family,configuration,specification,ap_mean,ap_std,roc_auc_mean,brier_mean
+hist_gradient_boosting,leaves_15,without_delay,0.553542,0.024514,0.785100,0.134788
+hist_gradient_boosting,leaves_15,advanced,0.552479,0.023427,0.785343,0.134922
+random_forest,depth_12,baseline,0.552056,0.026919,0.784954,0.134911
+random_forest,depth_12,without_delay,0.552035,0.026560,0.785095,0.135013
+random_forest,depth_12,without_payment,0.551485,0.025585,0.784661,0.134940
+hist_gradient_boosting,leaves_15,without_bill,0.550842,0.022130,0.784227,0.134986
+random_forest,depth_12,advanced,0.550826,0.024601,0.784533,0.135017
+hist_gradient_boosting,leaves_15,without_payment,0.550783,0.024797,0.783933,0.135084
+random_forest,depth_12,without_bill,0.550418,0.027158,0.783433,0.135154
+hist_gradient_boosting,leaves_15,baseline,0.548521,0.022001,0.783385,0.135140

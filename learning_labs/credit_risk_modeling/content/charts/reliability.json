@@ -1,0 +1,275 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Ideal",
+        "hovertemplate": "%{x:.1%}<extra></extra>",
+        "mode": "lines",
+        "line": {
+          "dash": "dot"
+        },
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.06692,
+          0.14395,
+          0.241936,
+          0.351668,
+          0.445203,
+          0.553888,
+          0.651735,
+          0.750394,
+          0.821761,
+          0.908075
+        ],
+        "y": [
+          0.061686,
+          0.143122,
+          0.228612,
+          0.374101,
+          0.463054,
+          0.504854,
+          0.682836,
+          0.746544,
+          0.897959,
+          1.0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Raw",
+        "hovertemplate": "Mean PD: %{x:.2%}<br>Observed: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+        "customdata": [
+          1767.0,
+          2159.0,
+          713.0,
+          417.0,
+          203.0,
+          206.0,
+          268.0,
+          217.0,
+          49.0,
+          5.0
+        ],
+        "mode": "lines+markers",
+        "marker": {
+          "size": [
+            18.665431466715738,
+            20.0,
+            14.045378478853213,
+            12.152756699801127,
+            10.29288973414986,
+            10.324494257016854,
+            10.932522914961819,
+            10.438452550921426,
+            8.109112543284699,
+            6.673731288426008
+          ],
+          "symbol": "square"
+        },
+        "line": {
+          "dash": "dash"
+        },
+        "type": "scatter"
+      },
+      {
+        "x": [
+          0.069591,
+          0.14522,
+          0.241528,
+          0.350095,
+          0.445731,
+          0.554316,
+          0.650932,
+          0.746554,
+          0.828973,
+          0.904205
+        ],
+        "y": [
+          0.05915,
+          0.138815,
+          0.22649,
+          0.374713,
+          0.463415,
+          0.551282,
+          0.708812,
+          0.736318,
+          1.0,
+          1.0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Sigmoid",
+        "hovertemplate": "Mean PD: %{x:.2%}<br>Observed: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+        "customdata": [
+          1623.0,
+          2262.0,
+          755.0,
+          435.0,
+          205.0,
+          234.0,
+          261.0,
+          201.0,
+          27.0,
+          1.0
+        ],
+        "mode": "lines+markers",
+        "marker": {
+          "size": [
+            17.858806842796117,
+            20.0,
+            14.088262008400447,
+            12.139406135149205,
+            10.214622350358926,
+            10.502872646318739,
+            10.755563543407302,
+            10.173301525572072,
+            7.529549785531382,
+            6.294361993471826
+          ],
+          "symbol": "circle"
+        },
+        "line": {
+          "dash": "solid"
+        },
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Holdout: probability reliability"
+      },
+      "height": 520,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "range": [
+          0,
+          1.02
+        ],
+        "tickformat": ".0%",
+        "title": {
+          "text": "Mean estimated probability"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "range": [
+          0,
+          1.02
+        ],
+        "tickformat": ".0%",
+        "scaleanchor": "x",
+        "scaleratio": 1,
+        "title": {
+          "text": "Observed default rate"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.reliability.title",
+      "xaxis.title.text": "content.credit_risk.chart.reliability.axis_1_x",
+      "yaxis.title.text": "content.credit_risk.chart.reliability.axis_1_y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.reliability.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.reliability.trace_0_hover"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.reliability.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.reliability.trace_1_hover"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.credit_risk.chart.reliability.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.reliability.trace_2_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    },
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

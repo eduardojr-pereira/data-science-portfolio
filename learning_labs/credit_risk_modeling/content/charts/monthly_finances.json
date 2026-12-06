@@ -1,0 +1,441 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "y": [
+          38439.78,
+          39947.05,
+          42717.93,
+          46532.22,
+          48984.02,
+          51025.9
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Mean",
+        "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+        "mode": "lines+markers",
+        "line": {
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle"
+        },
+        "legendgroup": "mean",
+        "showlegend": true,
+        "text": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "type": "scatter"
+      },
+      {
+        "x": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "y": [
+          16909.5,
+          17904.0,
+          18936.0,
+          20038.0,
+          21143.5,
+          22195.5
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Median",
+        "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+        "mode": "lines+markers",
+        "line": {
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square"
+        },
+        "legendgroup": "median",
+        "showlegend": true,
+        "text": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "type": "scatter"
+      },
+      {
+        "x": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "y": [
+          5318.51,
+          4810.62,
+          4921.62,
+          5081.17,
+          5671.26,
+          5525.49
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Mean",
+        "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+        "mode": "lines+markers",
+        "line": {
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle"
+        },
+        "legendgroup": "mean",
+        "showlegend": false,
+        "text": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "type": "scatter"
+      },
+      {
+        "x": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "y": [
+          1500.0,
+          1505.0,
+          1500.0,
+          1807.0,
+          2012.5,
+          2100.0
+        ],
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Median",
+        "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+        "mode": "lines+markers",
+        "line": {
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square"
+        },
+        "legendgroup": "median",
+        "showlegend": false,
+        "text": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Monthly financial summaries"
+      },
+      "height": 680,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "type": "category",
+        "categoryorder": "array",
+        "categoryarray": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "tickmode": "array",
+        "tickvals": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "ticktext": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ]
+      },
+      "yaxis": {
+        "domain": [
+          0.59,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickformat": ",.0f",
+        "title": {
+          "text": "NTD per account"
+        }
+      },
+      "xaxis2": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y2",
+        "automargin": true,
+        "type": "category",
+        "categoryorder": "array",
+        "categoryarray": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "tickmode": "array",
+        "tickvals": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "ticktext": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ]
+      },
+      "yaxis2": {
+        "domain": [
+          -0.0,
+          0.41
+        ],
+        "anchor": "x2",
+        "automargin": true,
+        "tickformat": ",.0f",
+        "title": {
+          "text": "NTD per account"
+        }
+      },
+      "annotations": [
+        {
+          "xref": "paper",
+          "yref": "paper",
+          "x": 0.5,
+          "y": 1.035,
+          "text": "Bill balances",
+          "showarrow": false,
+          "yanchor": "bottom"
+        },
+        {
+          "xref": "paper",
+          "yref": "paper",
+          "x": 0.5,
+          "y": 0.44499999999999995,
+          "text": "Payments",
+          "showarrow": false,
+          "yanchor": "bottom"
+        }
+      ]
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.monthly_finances.title",
+      "xaxis.ticktext": [
+        "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+        "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+        "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+        "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+        "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+        "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+      ],
+      "yaxis.title.text": "content.credit_risk.chart.monthly_finances.axis_1_y",
+      "annotations[0].text": "content.credit_risk.chart.monthly_finances.panel_1",
+      "xaxis2.ticktext": [
+        "content.credit_risk.chart.monthly_finances.tick_2_x_0",
+        "content.credit_risk.chart.monthly_finances.tick_2_x_1",
+        "content.credit_risk.chart.monthly_finances.tick_2_x_2",
+        "content.credit_risk.chart.monthly_finances.tick_2_x_3",
+        "content.credit_risk.chart.monthly_finances.tick_2_x_4",
+        "content.credit_risk.chart.monthly_finances.tick_2_x_5"
+      ],
+      "yaxis2.title.text": "content.credit_risk.chart.monthly_finances.axis_2_y",
+      "annotations[1].text": "content.credit_risk.chart.monthly_finances.panel_2"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.monthly_finances.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_0_hover",
+          "text": [
+            "content.credit_risk.chart.monthly_finances.trace_0_point_0",
+            "content.credit_risk.chart.monthly_finances.trace_0_point_1",
+            "content.credit_risk.chart.monthly_finances.trace_0_point_2",
+            "content.credit_risk.chart.monthly_finances.trace_0_point_3",
+            "content.credit_risk.chart.monthly_finances.trace_0_point_4",
+            "content.credit_risk.chart.monthly_finances.trace_0_point_5"
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.credit_risk.chart.monthly_finances.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_1_hover",
+          "text": [
+            "content.credit_risk.chart.monthly_finances.trace_1_point_0",
+            "content.credit_risk.chart.monthly_finances.trace_1_point_1",
+            "content.credit_risk.chart.monthly_finances.trace_1_point_2",
+            "content.credit_risk.chart.monthly_finances.trace_1_point_3",
+            "content.credit_risk.chart.monthly_finances.trace_1_point_4",
+            "content.credit_risk.chart.monthly_finances.trace_1_point_5"
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.credit_risk.chart.monthly_finances.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_2_hover",
+          "text": [
+            "content.credit_risk.chart.monthly_finances.trace_2_point_0",
+            "content.credit_risk.chart.monthly_finances.trace_2_point_1",
+            "content.credit_risk.chart.monthly_finances.trace_2_point_2",
+            "content.credit_risk.chart.monthly_finances.trace_2_point_3",
+            "content.credit_risk.chart.monthly_finances.trace_2_point_4",
+            "content.credit_risk.chart.monthly_finances.trace_2_point_5"
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "name": "content.credit_risk.chart.monthly_finances.trace_3_name",
+          "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_3_hover",
+          "text": [
+            "content.credit_risk.chart.monthly_finances.trace_3_point_0",
+            "content.credit_risk.chart.monthly_finances.trace_3_point_1",
+            "content.credit_risk.chart.monthly_finances.trace_3_point_2",
+            "content.credit_risk.chart.monthly_finances.trace_3_point_3",
+            "content.credit_risk.chart.monthly_finances.trace_3_point_4",
+            "content.credit_risk.chart.monthly_finances.trace_3_point_5"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 3,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 3,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

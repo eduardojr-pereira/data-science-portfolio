@@ -1,0 +1,10 @@
+feature,coefficient,odds_ratio,ci_lower_95,ci_upper_95,p_value_nominal
+credit_limit_per_100k_ntd,-0.18106,0.83438,0.79527,0.87542,0.00000
+latest_bill_to_limit_per_0_1,0.01749,1.01764,1.00480,1.03065,0.00697
+mean_payment_to_limit_per_0_1,-0.27433,0.76008,0.68738,0.84047,0.00000
+prior_positive_delay_months,0.26014,1.29711,1.25010,1.34588,0.00000
+recent_status_minus_2,0.34541,1.41257,1.08786,1.83420,0.00954
+recent_status_minus_1,0.52638,1.69280,1.49165,1.92108,0.00000
+recent_status_1,1.00168,2.72285,2.33540,3.17457,0.00000
+recent_status_2,2.15099,8.59336,7.45974,9.89926,0.00000
+recent_status_3_or_more,1.92423,6.84987,5.01350,9.35888,0.00000

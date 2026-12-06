@@ -1,0 +1,256 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0.83438,
+          1.01764,
+          0.76008,
+          1.29711,
+          1.41257,
+          1.6928,
+          2.72285,
+          8.59336,
+          6.84987
+        ],
+        "y": [
+          "credit_limit_per_100k_ntd",
+          "latest_bill_to_limit_per_0_1",
+          "mean_payment_to_limit_per_0_1",
+          "prior_positive_delay_months",
+          "recent_status_minus_2",
+          "recent_status_minus_1",
+          "recent_status_1",
+          "recent_status_2",
+          "recent_status_3_or_more"
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Odds ratio",
+        "hovertemplate": "%{text}<br>OR: %{x:.5f}<br>95% CI: [%{customdata[0]:.5f}, %{customdata[1]:.5f}]<extra></extra>",
+        "mode": "markers",
+        "marker": {
+          "size": 9
+        },
+        "customdata": [
+          [
+            0.79527,
+            0.87542
+          ],
+          [
+            1.0048,
+            1.03065
+          ],
+          [
+            0.68738,
+            0.84047
+          ],
+          [
+            1.2501,
+            1.34588
+          ],
+          [
+            1.08786,
+            1.8342
+          ],
+          [
+            1.49165,
+            1.92108
+          ],
+          [
+            2.3354,
+            3.17457
+          ],
+          [
+            7.45974,
+            9.89926
+          ],
+          [
+            5.0135,
+            9.35888
+          ]
+        ],
+        "error_x": {
+          "type": "data",
+          "array": [
+            0.041039999999999965,
+            0.013009999999999966,
+            0.08039000000000007,
+            0.04876999999999998,
+            0.42162999999999995,
+            0.22827999999999982,
+            0.4517199999999999,
+            1.3058999999999994,
+            2.509009999999999
+          ],
+          "visible": true,
+          "symmetric": false,
+          "arrayminus": [
+            0.03910999999999998,
+            0.012840000000000185,
+            0.07269999999999999,
+            0.047009999999999996,
+            0.32471000000000005,
+            0.20115000000000016,
+            0.3874500000000003,
+            1.1336200000000005,
+            1.8363700000000005
+          ]
+        },
+        "showlegend": false,
+        "text": [
+          "Credit limit (+100k NTD)",
+          "Bill / limit (+0.10)",
+          "Payment / limit (+0.10)",
+          "Prior delay months (+1)",
+          "Recent status -2 vs 0",
+          "Recent status -1 vs 0",
+          "Recent status 1 vs 0",
+          "Recent status 2 vs 0",
+          "Recent status 3+ vs 0"
+        ],
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Conditional odds ratios"
+      },
+      "height": 540,
+      "autosize": true,
+      "margin": {
+        "l": 110,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "type": "log",
+        "title": {
+          "text": "Odds ratio (nominal 95% CI)"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "type": "category",
+        "categoryorder": "array",
+        "categoryarray": [
+          "credit_limit_per_100k_ntd",
+          "latest_bill_to_limit_per_0_1",
+          "mean_payment_to_limit_per_0_1",
+          "prior_positive_delay_months",
+          "recent_status_minus_2",
+          "recent_status_minus_1",
+          "recent_status_1",
+          "recent_status_2",
+          "recent_status_3_or_more"
+        ],
+        "tickmode": "array",
+        "tickvals": [
+          "credit_limit_per_100k_ntd",
+          "latest_bill_to_limit_per_0_1",
+          "mean_payment_to_limit_per_0_1",
+          "prior_positive_delay_months",
+          "recent_status_minus_2",
+          "recent_status_minus_1",
+          "recent_status_1",
+          "recent_status_2",
+          "recent_status_3_or_more"
+        ],
+        "ticktext": [
+          "Limit +100k",
+          "Bill/limit +.1",
+          "Pay/limit +.1",
+          "Delay months +1",
+          "Status -2 vs 0",
+          "Status -1 vs 0",
+          "Status 1 vs 0",
+          "Status 2 vs 0",
+          "Status 3+ vs 0"
+        ],
+        "autorange": "reversed"
+      },
+      "shapes": [
+        {
+          "type": "line",
+          "xref": "x",
+          "yref": "paper",
+          "x0": 1,
+          "x1": 1,
+          "y0": 0,
+          "y1": 1,
+          "line": {
+            "dash": "dash"
+          }
+        }
+      ]
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.odds_ratios.title",
+      "yaxis.ticktext": [
+        "content.credit_risk.chart.odds_ratios.tick_1_y_0",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_1",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_2",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_3",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_4",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_5",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_6",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_7",
+        "content.credit_risk.chart.odds_ratios.tick_1_y_8"
+      ],
+      "xaxis.title.text": "content.credit_risk.chart.odds_ratios.axis_1_x"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.odds_ratios.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.odds_ratios.trace_0_hover",
+          "text": [
+            "content.credit_risk.chart.odds_ratios.trace_0_point_0",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_1",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_2",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_3",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_4",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_5",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_6",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_7",
+            "content.credit_risk.chart.odds_ratios.trace_0_point_8"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

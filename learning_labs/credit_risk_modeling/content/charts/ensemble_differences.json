@@ -1,0 +1,99 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "y": [
+          0.002696,
+          0.000306,
+          0.000324,
+          0.000439,
+          0.001696
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "AP difference",
+        "hovertemplate": "Fold %{x}<br>Δ AP: %{y:.6f}<extra></extra>",
+        "showlegend": false,
+        "type": "bar"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Selected ensemble vs. individual reference"
+      },
+      "height": 460,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 35,
+        "t": 95,
+        "b": 100
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.16
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Development validation fold"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1.0
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "zeroline": true,
+        "title": {
+          "text": "Paired AP difference"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.credit_risk.chart.ensemble_differences.title",
+      "xaxis.title.text": "content.credit_risk.chart.ensemble_differences.axis_1_x",
+      "yaxis.title.text": "content.credit_risk.chart.ensemble_differences.axis_1_y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.credit_risk.chart.ensemble_differences.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.ensemble_differences.trace_0_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

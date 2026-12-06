@@ -1,0 +1,140 @@
+{# Responsibility: Compose the Credit Risk report using canonical EP components.
+   Boundaries: No page shell, shared styles, browser controllers or analytical execution. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/localization.html' as t %}
+{% import 'components/web/plotly.html' as p %}
+
+{% macro paragraph(key) %}
+<p{{ t.binding(message('content.credit_risk.report.'+key)) }}>{{ t.value(message('content.credit_risk.report.'+key)) }}</p>
+{% endmacro %}
+
+{% macro content(sections, report) %}
+{% set prefix='content.credit_risk.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.hero_projects({
+    'category': report.collection_label,
+    'licenses': report.licenses,
+    'title': report.intro_title,
+    'subtitle': report.intro_subtitle,
+    'description': report.description,
+    'business_context': message(prefix+'context'),
+    'objectives': [
+        message(prefix+'objective1'),
+        message(prefix+'objective2'),
+        message(prefix+'objective3')
+    ],
+    'notebook_href': report.links.notebook,
+    'documentation_href': report.links.documentation.en,
+    'documentation_href_pt': report.links.documentation['pt-BR'],
+    'technologies': report.technologies
+}, section.fragment, section.navigable) }}
+
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+
+{% elif section.id == 'references' %}
+{{ r.references(
+    section,
+    [{
+        'label': message(prefix+'data_source'),
+        'href': 'https://doi.org/10.24432/C55S3H',
+        'description': message(prefix+'data_description'),
+        'note': message(prefix+'data_license'),
+        'licenses': [
+            dict(report.badges.cc_by_4_0_data,
+                 href='https://creativecommons.org/licenses/by/4.0/')
+        ]
+    }],
+    [
+        {
+            'label': message(prefix+'study'),
+            'href': 'https://doi.org/10.1016/j.eswa.2007.12.020'
+        },
+        {
+            'label': message(prefix+'calibration_reference'),
+            'href': 'https://scikit-learn.org/stable/modules/calibration.html'
+        },
+        {
+            'label': message(prefix+'glm_reference'),
+            'href': 'https://www.statsmodels.org/stable/glm.html'
+        },
+        {
+            'label': message('shared.project.notebook'),
+            'href': report.links.notebook
+        }
+    ],
+    [message(prefix+'provenance')]
+) }}
+
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(
+    section,
+    [{
+        'label': message(prefix+'cost_change'),
+        'comment': message(prefix+'cost_change_value'),
+        'body': [
+            message(prefix+'calibration_decisions'),
+            message(prefix+'portfolio_risk')
+        ]
+    }],
+    limitations=[message(prefix+'limitations')],
+    next_steps=[message(prefix+'next_steps')],
+    columns=1
+) }}
+
+{% else %}
+{% call r.section(section) %}
+
+{% if section.id == 'explore' %}
+{{ a.metrics([
+    {'label':message(prefix+'development_records'),'value':message(prefix+'development_records_value')},
+    {'label':message(prefix+'holdout_records'),'value':message(prefix+'holdout_records_value')}
+], protagonist=true, section_motion=true) }}
+{% endif %}
+
+{% if section.id == 'predictive_modeling' %}
+{{ a.metrics([
+    {'label':message(prefix+'ap'),'value':message(prefix+'ap_value')},
+    {'label':message(prefix+'roc_auc'),'value':message(prefix+'roc_auc_value')},
+    {'label':message(prefix+'brier'),'value':message(prefix+'brier_value')}
+], band=true, integrated=true) }}
+{% endif %}
+
+{% call a.prose(section_motion=true) %}
+{{ paragraph(section.id) }}
+{% endcall %}
+
+{% if section.id == 'financial_profile' %}
+{{ p.prepared_chart(report.charts['plot-monthly-finances']) }}
+{{ p.prepared_chart(report.charts['plot-status-rates']) }}
+{% endif %}
+{% if section.id == 'econometric_analysis' %}
+{{ p.prepared_chart(report.charts['plot-odds-ratios']) }}
+{% endif %}
+{% if section.id == 'predictive_modeling' %}
+{{ p.prepared_chart(report.charts['plot-initial-benchmark']) }}
+{{ p.prepared_chart(report.charts['plot-ablation']) }}
+{{ p.prepared_chart(report.charts['plot-class-weights']) }}
+{{ p.prepared_chart(report.charts['plot-ensemble-differences']) }}
+{% endif %}
+{% if section.id == 'governance' %}
+{{ p.prepared_chart(report.charts['plot-permutation-importance']) }}
+{{ p.prepared_chart(report.charts['plot-subgroup-gaps']) }}
+{% endif %}
+{% if section.id == 'calibration_decisions' %}
+{{ p.prepared_chart(report.charts['plot-reliability']) }}
+{{ p.prepared_chart(report.charts['plot-policy-costs']) }}
+{% endif %}
+{% if section.id == 'portfolio_risk' %}
+{{ p.prepared_chart(report.charts['plot-sensitivity']) }}
+{{ p.prepared_chart(report.charts['plot-rating-diagnostics']) }}
+{{ p.prepared_chart(report.charts['plot-capacity-tradeoff']) }}
+{% endif %}
+
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}
