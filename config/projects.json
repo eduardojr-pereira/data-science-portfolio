@@ -1,9 +1,0 @@
-{
-  "schema_version": 2,
-  "projects": [
-    {
-      "path": "selected_projects/bike_sharing",
-      "featured": true
-    }
-  ]
-}

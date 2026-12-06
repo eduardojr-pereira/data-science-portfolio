@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
 
-| [English](./README.md) · [Português](./README.pt-BR.md) |
+<div align="center">
 
 # Data Science Portfolio
 
@@ -47,20 +47,20 @@ Explore the portfolio through three project collections, organized by purpose, t
 
 ### Selected Projects
 
-| Project | Area and technologies | Resources |
-|---|---|---|
-| **Bike Sharing — Demand & Operational Insights** | Demand analytics · Regression and model evaluation · Python, pandas, scikit-learn, Plotly | [Documentation](./selected_projects/bike_sharing/README.md) · [Source Code](./selected_projects/bike_sharing/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
-
-The study examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation.
-
-> [!CAUTION]
-> Results are retrospective, not validated production forecasts. Notebook rerun limitations are documented in the project README.
+No selected project is currently registered for this collection.
 
 <a id="learning-labs"></a>
 
 ### Learning Labs
 
-No learning lab has been published in this collection yet.
+| Project | Area and technologies | Resources |
+|---|---|---|
+| **Bike Sharing — Demand & Operational Insights** | Demand analytics · Regression and model evaluation · Python, pandas, scikit-learn, Plotly | [Documentation](./learning_labs/bike_sharing/README.md) · [Source Code](./learning_labs/bike_sharing/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
+
+The study examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation.
+
+> [!CAUTION]
+> Results are retrospective, not validated production forecasts. Notebook rerun limitations are documented in the project README.
 
 <a id="independent-experiments"></a>
 
@@ -85,13 +85,12 @@ data-science-portfolio/
 │   └── workflows/
 │       └── pages.yml
 ├── config/
-│   ├── projects.json
-│   └── site-plan.json
+│   └── registry.json
 ├── independent_experiments/
 │   └── .gitkeep
-├── learning_labs/
-│   └── .gitkeep
 ├── selected_projects/
+│   └── .gitkeep
+├── learning_labs/
 │   └── bike_sharing/
 │       ├── content/
 │       │   ├── charts/
@@ -162,9 +161,9 @@ data-science-portfolio/
 
 </details>
 
-Each project has its own documentation and structure. **Responsibility — `config/site-plan.json`:** selects publication routes, report projects and institutional content. **Boundaries:** no institutional editorial text, media or runtime logic. The EP Brand repository is the canonical institutional source. Selected Projects consumes the registered project metadata, original chart specifications and saved output artifacts directly. Institutional content belongs to EP Brand; the Portfolio has no separate landing evidence directory.
+Each project has its own documentation and structure. **Responsibility — `config/registry.json`:** declares stable IDs, source paths, collections, publication selection, feature order and public routes. **Boundaries:** no institutional editorial copy, media, evidence or runtime logic. EP Brand owns institutional content. The builder derives the site plan in memory; no independent authorial plan is maintained. Featured projects consume the original declared charts and saved artifacts.
 
-- `config/` — Holds the ordered project registry (`projects.json`); individual `project.json` files own bilingual project metadata and references to existing documentation and notebooks.
+- `config/` — Holds the single ordered project registry (`registry.json`); individual `project.json` files own bilingual metadata and references to existing documentation and notebooks.
 - Shared presentation infrastructure and site composition belong to EP Brand Assets. The local integration is implemented and validated; coordinated publication remains pending.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
