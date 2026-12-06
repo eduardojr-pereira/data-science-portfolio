@@ -45,7 +45,7 @@
       "source_path": "learning_labs/bike_sharing",
       "collection_id": "learning",
       "published": true,
-      "featured_order": 1,
+      "featured_order": null,
       "route": "selected_projects/bike_sharing/reports/index.html",
       "primary_domain_id": "data_analytics",
       "secondary_domain_ids": [
