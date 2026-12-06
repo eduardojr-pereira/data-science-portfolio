@@ -1,0 +1,159 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "y": [
+          "Polynomial ridge (degree 2)",
+          "Ridge regression",
+          "Decision tree",
+          "Random forest",
+          "SVR",
+          "Linear regression",
+          "Median baseline"
+        ],
+        "x": [
+          1427.1314339658547,
+          1530.5020150509977,
+          1537.7304773190194,
+          1580.8680858688374,
+          1593.172591319688,
+          1607.9728696930194,
+          2059.7744776495306
+        ],
+        "orientation": "h",
+        "error_x": {
+          "type": "data",
+          "array": [
+            563.9897765086251,
+            534.1662856885125,
+            564.308097988504,
+            448.47233917913866,
+            545.7679314314718,
+            667.2612334747267,
+            912.6319082233172
+          ],
+          "visible": true
+        },
+        "hovertemplate": "%{text}<br>Mean CV RMSE: %{x:,.1f}<extra></extra>",
+        "text": [
+          "Polynomial ridge (degree 2)",
+          "Ridge regression",
+          "Decision tree",
+          "Random forest",
+          "SVR",
+          "Linear regression",
+          "Median baseline"
+        ],
+        "marker": {
+          "color": [
+            1427.1314339658547,
+            1530.5020150509977,
+            1537.7304773190194,
+            1580.8680858688374,
+            1593.172591319688,
+            1607.9728696930194,
+            2059.7744776495306
+          ],
+          "showscale": false,
+          "pattern": {
+            "shape": [
+              "/",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          }
+        },
+        "textposition": "none"
+      }
+    ],
+    "layout": {
+      "height": 460,
+      "autosize": true,
+      "title": {
+        "text": "Expanding-window cross-validation · lower RMSE is better"
+      },
+      "margin": {
+        "l": 205,
+        "r": 24,
+        "t": 75,
+        "b": 65
+      },
+      "xaxis": {
+        "title": {
+          "text": "RMSE (rentals / day)"
+        }
+      },
+      "yaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          "Polynomial ridge (degree 2)",
+          "Ridge regression",
+          "Decision tree",
+          "Random forest",
+          "SVR",
+          "Linear regression",
+          "Median baseline"
+        ],
+        "ticktext": [
+          "Polynomial ridge (degree 2)",
+          "Ridge regression",
+          "Decision tree",
+          "Random forest",
+          "SVR",
+          "Linear regression",
+          "Median baseline"
+        ],
+        "autorange": "reversed"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.bike.chart.cv.title",
+      "xaxis.title.text": "content.bike.chart.axis.rmse_rentals_day",
+      "yaxis.ticktext": [
+        "content.bike.chart.model.0",
+        "content.bike.chart.model.1",
+        "content.bike.chart.model.2",
+        "content.bike.chart.model.3",
+        "content.bike.chart.model.4",
+        "content.bike.chart.model.5",
+        "content.bike.chart.model.6"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "hovertemplate": "content.bike.chart.hover.cv_rmse",
+          "text": [
+            "content.bike.chart.model.0",
+            "content.bike.chart.model.1",
+            "content.bike.chart.model.2",
+            "content.bike.chart.model.3",
+            "content.bike.chart.model.4",
+            "content.bike.chart.model.5",
+            "content.bike.chart.model.6"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.colorscale",
+      "palette": "nuuk"
+    }
+  ],
+  "palette": "ep-muted-pastel",
+  "config": {
+    "responsive": true,
+    "displaylogo": false
+  }
+}

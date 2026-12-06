@@ -80,7 +80,6 @@ jobs:
         run: |
           python -B ep-brand-assets/tools/builder.py \
             --source "$GITHUB_WORKSPACE/portfolio" \
-            --plan "$GITHUB_WORKSPACE/portfolio/config/site-plan.json" \
             --output "$RUNNER_TEMP/portfolio-pages" \
             --complete-site
 
