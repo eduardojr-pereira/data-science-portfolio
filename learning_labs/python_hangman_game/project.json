@@ -1,0 +1,137 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "hangman",
+  "title": "content.hangman.metadata.title",
+  "subtitle": "content.hangman.metadata.subtitle",
+  "description": "content.hangman.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "natural_language_processing",
+    "probability"
+  ],
+  "technologies": [
+    "python",
+    "javascript",
+    "html5",
+    "css",
+    "matplotlib",
+    "plotly"
+  ],
+  "notebook": "hangman.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.hangman.metadata.section.project_intro",
+      "title": null
+    },
+    {
+      "id": "play",
+      "label": "content.hangman.metadata.section.play"
+    },
+    {
+      "id": "vocabulary",
+      "label": "content.hangman.metadata.section.vocabulary"
+    },
+    {
+      "id": "linguistic_analysis",
+      "label": "content.hangman.metadata.section.linguistic_analysis"
+    },
+    {
+      "id": "guessing_algorithms",
+      "label": "content.hangman.metadata.section.guessing_algorithms"
+    },
+    {
+      "id": "algorithm_evaluation",
+      "label": "content.hangman.metadata.section.algorithm_evaluation"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.hangman.metadata.section.conclusion"
+    },
+    {
+      "id": "outputs",
+      "label": "content.hangman.metadata.section.outputs"
+    },
+    {
+      "id": "references",
+      "label": "content.hangman.metadata.section.references"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "content/game.css",
+        "role": "style"
+      },
+      {
+        "path": "content/game.js",
+        "role": "script"
+      },
+      {
+        "path": "content/vocabulary/en.json",
+        "role": "asset"
+      },
+      {
+        "path": "content/vocabulary/pt_br.json",
+        "role": "asset"
+      },
+      {
+        "path": "outputs/tables/algorithm_evaluation.csv",
+        "role": "artifact",
+        "title": "content.hangman.artifact.algorithm_evaluation",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/paired_comparisons.csv",
+        "role": "artifact",
+        "title": "content.hangman.artifact.paired_comparisons",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "content/licenses/THIRD-PARTY-NOTICES.txt",
+        "role": "asset"
+      }
+    ],
+    "chart_fallback": "content.hangman.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-vocabulary",
+        "path": "content/charts/vocabulary.json",
+        "label": "content.hangman.chart.vocabulary.title"
+      },
+      {
+        "id": "plot-lengths",
+        "path": "content/charts/lengths.json",
+        "label": "content.hangman.chart.lengths.title"
+      },
+      {
+        "id": "plot-presence",
+        "path": "content/charts/presence.json",
+        "label": "content.hangman.chart.presence.title"
+      },
+      {
+        "id": "plot-zipf",
+        "path": "content/charts/zipf.json",
+        "label": "content.hangman.chart.zipf.title"
+      },
+      {
+        "id": "plot-difficulty",
+        "path": "content/charts/difficulty.json",
+        "label": "content.hangman.chart.difficulty.title"
+      },
+      {
+        "id": "plot-wins",
+        "path": "content/charts/wins.json",
+        "label": "content.hangman.chart.wins.title"
+      },
+      {
+        "id": "plot-cost",
+        "path": "content/charts/cost.json",
+        "label": "content.hangman.chart.cost.title"
+      }
+    ],
+    "badges": [
+      "cc_by_sa_4_0_data"
+    ]
+  }
+}

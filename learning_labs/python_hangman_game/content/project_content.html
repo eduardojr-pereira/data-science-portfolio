@@ -1,0 +1,36 @@
+{# Responsibility: Compose the Hangman report with canonical EP components.
+Boundaries: No shared shell, preference handling or analytical execution. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{# Responsibility: Mount the game with explicitly declared report asset URLs.
+   Boundaries: No document shell, inline scripts, or locale preferences. #}
+{% macro game(report) %}
+<div data-hangman data-en-url="{{ report.files['content/vocabulary/en.json'] }}" data-pt-url="{{ report.files['content/vocabulary/pt_br.json'] }}"></div>
+{% endmacro %}
+
+{% macro content(sections, report) %}
+{% set prefix='content.hangman.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section, [{'label':message('content.hangman.reference.wordfreq'),'href':'https://pypi.org/project/wordfreq/3.1.1/','description':message(prefix+'vocabulary'),'note':message(prefix+'provenance'),'licenses':[dict(report.badges.cc_by_sa_4_0_data, href='https://creativecommons.org/licenses/by-sa/4.0/')]}], [{'label':message('content.hangman.reference.notice'),'href':report.files['content/licenses/THIRD-PARTY-NOTICES.txt']},{'label':message('content.hangman.reference.shannon'),'href':'https://doi.org/10.1002/j.1538-7305.1948.tb01338.x'},{'label':message('content.hangman.reference.license'),'href':'https://creativecommons.org/licenses/by-sa/4.0/'},{'label':message('shared.project.notebook'),'href':report.links.notebook}], []) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section, [{'label':message('content.hangman.metadata.section.conclusion'),'comment':none,'body':[message(prefix+'conclusion')]}], limitations=[message(prefix+'limitations')], columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+section.id)) }}{% endcall %}
+{% if section.id == 'play' %}{{ game(report) }}{% endif %}
+{% if section.id == 'vocabulary' %}{{ p.prepared_chart(report.charts['plot-vocabulary']) }}{% endif %}
+{% if section.id == 'linguistic_analysis' %}{% for id in ['plot-lengths','plot-presence','plot-zipf'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}{% endif %}
+{% if section.id == 'guessing_algorithms' %}{{ p.prepared_chart(report.charts['plot-difficulty']) }}{% endif %}
+{% if section.id == 'algorithm_evaluation' %}{% for id in ['plot-wins','plot-cost'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}

@@ -57,8 +57,9 @@ No selected project is currently registered for this collection.
 |---|---|---|
 | **Bike Sharing — Demand & Operational Insights** | Demand analytics · Regression and model evaluation · Python, pandas, scikit-learn, Plotly | [Documentation](./learning_labs/bike_sharing/README.md) · [Source Code](./learning_labs/bike_sharing/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
 | **Credit Risk Modeling** | Predictive Modeling · Econometrics · Python, pandas, NumPy, scikit-learn, statsmodels, Matplotlib, Plotly | [Documentation](./learning_labs/credit_risk_modeling/README.md) · [Source Code](./learning_labs/credit_risk_modeling/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/credit_risk_modeling/reports/) |
+| **Hangman — Natural Language Processing & Probability** | Natural Language Processing · Probability · Python, JavaScript, Matplotlib, Plotly | [Documentation](./learning_labs/python_hangman_game/README.md) · [Source Code](./learning_labs/python_hangman_game/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/python_hangman_game/reports/) |
 
-Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs.
+Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs. Hangman compares four probabilistic guessing strategies in 24,000 controlled games.
 
 > [!CAUTION]
 > Results are retrospective. They are not validated production forecasts or real credit decisions. Consult the project READMEs for methodology, evidence and reproducibility limitations.
@@ -156,73 +157,109 @@ data-science-portfolio/
 │   │   │       └── random_forest_feature_importance.csv
 │   │   └── tests/
 │   │       └── test_chart_specs.py
-│   └── credit_risk_modeling/
-│       ├── credit_risk_modeling.ipynb
-│       ├── prepare_charts.py
-│       ├── project.json
+│   ├── credit_risk_modeling/
+│   │   ├── credit_risk_modeling.ipynb
+│   │   ├── prepare_charts.py
+│   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── requirements.txt
+│   │   ├── translations.json
+│   │   ├── content/
+│   │   │   ├── project_content.html
+│   │   │   └── charts/
+│   │   │       ├── ablation.json
+│   │   │       ├── capacity_tradeoff.json
+│   │   │       ├── class_weights.json
+│   │   │       ├── ensemble_differences.json
+│   │   │       ├── initial_benchmark.json
+│   │   │       ├── monthly_finances.json
+│   │   │       ├── odds_ratios.json
+│   │   │       ├── permutation_importance.json
+│   │   │       ├── policy_costs.json
+│   │   │       ├── rating_diagnostics.json
+│   │   │       ├── reliability.json
+│   │   │       ├── sensitivity.json
+│   │   │       ├── status_rates.json
+│   │   │       └── subgroup_gaps.json
+│   │   ├── datasets/
+│   │   │   └── credit_card_default.xls
+│   │   ├── outputs/
+│   │   │   ├── figures/
+│   │   │   │   ├── ablation.png
+│   │   │   │   ├── capacity_tradeoff.png
+│   │   │   │   ├── class_weights.png
+│   │   │   │   ├── ensemble_differences.png
+│   │   │   │   ├── initial_benchmark.png
+│   │   │   │   ├── monthly_finances.png
+│   │   │   │   ├── odds_ratios.png
+│   │   │   │   ├── permutation_importance.png
+│   │   │   │   ├── policy_costs.png
+│   │   │   │   ├── rating_diagnostics.png
+│   │   │   │   ├── reliability.png
+│   │   │   │   ├── sensitivity.png
+│   │   │   │   ├── status_rates.png
+│   │   │   │   └── subgroup_gaps.png
+│   │   │   └── tables/
+│   │   │       ├── ablation.csv
+│   │   │       ├── class_weights.csv
+│   │   │       ├── development_class_distribution.csv
+│   │   │       ├── ensemble_comparison.csv
+│   │   │       ├── ensemble_differences.csv
+│   │   │       ├── extraction_manifest.json
+│   │   │       ├── holdout_capacity.csv
+│   │   │       ├── holdout_metrics.csv
+│   │   │       ├── holdout_policy_costs.csv
+│   │   │       ├── holdout_ratings.csv
+│   │   │       ├── holdout_reliability.csv
+│   │   │       ├── holdout_scenarios.csv
+│   │   │       ├── holdout_sensitivity.csv
+│   │   │       ├── holdout_subgroup_gaps.csv
+│   │   │       ├── initial_feature_comparison.csv
+│   │   │       ├── monthly_finances.csv
+│   │   │       ├── odds_ratios.csv
+│   │   │       ├── partitions.csv
+│   │   │       ├── permutation_importance.csv
+│   │   │       ├── status_rates.csv
+│   │   │       └── threshold_subgroup_gaps.csv
+│   │   └── tests/
+│   │       └── test_saved_evidence.py
+│   └── python_hangman_game/
+│       ├── content/
+│       │   ├── charts/
+│       │   │   ├── cost.json
+│       │   │   ├── difficulty.json
+│       │   │   ├── lengths.json
+│       │   │   ├── presence.json
+│       │   │   ├── vocabulary.json
+│       │   │   ├── wins.json
+│       │   │   └── zipf.json
+│       │   ├── licenses/
+│       │   │   └── THIRD-PARTY-NOTICES.txt
+│       │   ├── vocabulary/
+│       │   │   ├── en.json
+│       │   │   └── pt_br.json
+│       │   ├── game.css
+│       │   ├── game.html
+│       │   ├── game.js
+│       │   └── project_content.html
+│       ├── outputs/
+│       │   └── tables/
+│       │       ├── algorithm_evaluation.csv
+│       │       └── paired_comparisons.csv
+│       ├── tests/
+│       │   ├── test_hangman.py
+│       │   └── test_web.py
 │       ├── README.md
 │       ├── README.pt-BR.md
-│       ├── requirements.txt
+│       ├── benchmark.py
+│       ├── engine.py
+│       ├── hangman.ipynb
+│       ├── hangman.py
+│       ├── project.json
+│       ├── strategies.py
 │       ├── translations.json
-│       ├── content/
-│       │   ├── project_content.html
-│       │   └── charts/
-│       │       ├── ablation.json
-│       │       ├── capacity_tradeoff.json
-│       │       ├── class_weights.json
-│       │       ├── ensemble_differences.json
-│       │       ├── initial_benchmark.json
-│       │       ├── monthly_finances.json
-│       │       ├── odds_ratios.json
-│       │       ├── permutation_importance.json
-│       │       ├── policy_costs.json
-│       │       ├── rating_diagnostics.json
-│       │       ├── reliability.json
-│       │       ├── sensitivity.json
-│       │       ├── status_rates.json
-│       │       └── subgroup_gaps.json
-│       ├── datasets/
-│       │   └── credit_card_default.xls
-│       ├── outputs/
-│       │   ├── figures/
-│       │   │   ├── ablation.png
-│       │   │   ├── capacity_tradeoff.png
-│       │   │   ├── class_weights.png
-│       │   │   ├── ensemble_differences.png
-│       │   │   ├── initial_benchmark.png
-│       │   │   ├── monthly_finances.png
-│       │   │   ├── odds_ratios.png
-│       │   │   ├── permutation_importance.png
-│       │   │   ├── policy_costs.png
-│       │   │   ├── rating_diagnostics.png
-│       │   │   ├── reliability.png
-│       │   │   ├── sensitivity.png
-│       │   │   ├── status_rates.png
-│       │   │   └── subgroup_gaps.png
-│       │   └── tables/
-│       │       ├── ablation.csv
-│       │       ├── class_weights.csv
-│       │       ├── development_class_distribution.csv
-│       │       ├── ensemble_comparison.csv
-│       │       ├── ensemble_differences.csv
-│       │       ├── extraction_manifest.json
-│       │       ├── holdout_capacity.csv
-│       │       ├── holdout_metrics.csv
-│       │       ├── holdout_policy_costs.csv
-│       │       ├── holdout_ratings.csv
-│       │       ├── holdout_reliability.csv
-│       │       ├── holdout_scenarios.csv
-│       │       ├── holdout_sensitivity.csv
-│       │       ├── holdout_subgroup_gaps.csv
-│       │       ├── initial_feature_comparison.csv
-│       │       ├── monthly_finances.csv
-│       │       ├── odds_ratios.csv
-│       │       ├── partitions.csv
-│       │       ├── permutation_importance.csv
-│       │       ├── status_rates.csv
-│       │       └── threshold_subgroup_gaps.csv
-│       └── tests/
-│           └── test_saved_evidence.py
+│       └── vocabulary.py
 └── selected_projects/
     └── .gitkeep
 ```
@@ -254,6 +291,8 @@ Each project has its own documentation and structure. **Responsibility — `conf
 <a id="license"></a>
 
 ### License
+
+**Hangman lexical data:** adaptations of wordfreq data are governed by CC BY-SA 4.0 to the extent of licensable rights, with original third-party notices. The noncommercial restriction for original editorial content does not apply to these data. See the [project data license and notices](./learning_labs/python_hangman_game/content/licenses/THIRD-PARTY-NOTICES.txt).
 
 These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
 

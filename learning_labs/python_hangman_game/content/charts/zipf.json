@@ -1,0 +1,115 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "y": [
+          36.77678749253137,
+          35.235759808803024,
+          20.07194781915953,
+          6.705586536546504,
+          1.114070902210715,
+          0.09086835291774546,
+          0.004979087831109341
+        ],
+        "name": "English",
+        "marker": {},
+        "hovertemplate": "%{y:.3~g}<extra></extra>"
+      },
+      {
+        "type": "bar",
+        "x": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "y": [
+          50.570203448590455,
+          29.24763555636651,
+          15.097466776145728,
+          4.385244655293008,
+          0.6485113888635465,
+          0.04789708968159839,
+          0.0030410850591491042
+        ],
+        "name": "Portuguese (Brazil)",
+        "marker": {},
+        "hovertemplate": "%{y:.3~g}<extra></extra>"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Zipf frequency bands"
+      },
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 25,
+        "t": 70,
+        "b": 95
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h"
+      },
+      "xaxis": {
+        "automargin": true
+      },
+      "yaxis": {
+        "title": {
+          "text": "Share of entries (%)"
+        },
+        "automargin": true
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.hangman.chart.zipf.title",
+      "yaxis.title.text": "content.hangman.chart.zipf.axis"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.hangman.chart.language.en"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.hangman.chart.language.pt"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
