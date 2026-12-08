@@ -224,7 +224,7 @@
         "index": 2,
         "fields": {
           "name": "content.credit_risk.chart.reliability.trace_2_name",
-          "hovertemplate": "content.credit_risk.chart.reliability.trace_2_hover"
+          "hovertemplate": "content.credit_risk.chart.reliability.trace_1_hover"
         }
       }
     ]
@@ -267,9 +267,5 @@
       "index": 1
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

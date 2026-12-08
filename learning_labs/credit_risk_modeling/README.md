@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -23,7 +23,7 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 An applied study of next-month default among credit card clients in Taiwan in 2005. The analysis combines econometrics, probabilistic classification and economic decision analysis. It examines whether risk estimates can inform flagging and financial prioritization under assumed costs and exposure, without treating default classification as prediction of realized credit losses.
 
@@ -42,7 +42,7 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 
 <a id="methodology"></a>
 
-## Methodology
+### Methodology
 
 1. **Data integrity:** verify the original XLS, missing values, undocumented codes and repeated financial profiles. Retain records with conflicting outcomes within identical profiles.
 2. **Experimental design:** group-isolated development (18,000), calibration (2,997), threshold selection (2,999) and holdout (6,004); five development folds.
@@ -53,7 +53,7 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 
 <a id="technologies"></a>
 
-### Technologies
+#### Technologies
 
 | Technology | Purpose |
 |:---:|---|
@@ -74,9 +74,9 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 
 <a id="business-context"></a>
 
-## Results and Economic Implications
+### Results and Economic Implications
 
-### Predictive performance
+#### Predictive performance
 
 | Metric | Development CV¹ | Threshold selection | Holdout |
 |---|---:|---:|---:|
@@ -87,7 +87,7 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 
 ¹ Mean fold AP of the ensemble before calibration. These are not direct cross-partition comparisons. The best individual CV classifier achieved AP 0.558396; the combination yielded a marginal gain and component score correlation of 0.995051. On the holdout, the second component alone achieved AP 0.575722. The ensemble is retained because it was selected before final evaluation. Sigmoid calibration marginally increased Brier score and log loss relative to the raw ensemble, despite a mean PD of 22.3251% versus 22.1352% observed defaults on the holdout.
 
-### Economic decisions (holdout)
+#### Economic decisions (holdout)
 
 | Policy (5:1 FN:FP cost) | Threshold | FN | FP | Recall | Total cost |
 |---|---:|---:|---:|---:|---:|
@@ -97,7 +97,7 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 
 The 26.35% reduction refers to hypothetical misclassification cost units, not monetary losses avoided. More false positives and flagging 40.69% of the sample require assessment of actual costs and operational capacity. Under equal costs, the empirical policy performed slightly worse.
 
-### Portfolio risk (holdout)
+#### Portfolio risk (holdout)
 
 | Scenario | LGD | CCF | EL (NT$ million) |
 |---|---:|---:|---:|
@@ -125,7 +125,7 @@ Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss
 
 <a id="resources"></a>
 
-## Project Resources
+### Project Resources
 
 <a id="contents"></a>
 
@@ -135,23 +135,88 @@ Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss
 | [Dataset](./datasets/credit_card_default.xls) | Original UCI XLS with normalized filename |
 | [Dependencies](./requirements.txt) | Reference analytical profile |
 | [Saved figures](./outputs/figures/) | 14 PNGs extracted unchanged from the frozen notebook |
-| [Tests](./tests/test_saved_evidence.py) | Verify saved notebook and figures without fitting models |
+| [Saved tables](./outputs/tables/) | 20 CSV tables and extraction provenance |
+| [Interactive specifications](./content/charts/) | 14 chart specifications derived from saved tables |
+| [Chart preparation](./prepare_charts.py) | Reconstruct chart data without fitting models |
+| [Tests](./tests/test_saved_evidence.py) | Verify notebook, dataset, figures, tables and chart data |
+| [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
-The public report and web resources will be integrated separately. Run `python -B tests/test_saved_evidence.py` from the project directory with the reference environment active. This checks the published artifacts without executing notebook cells.
+Run `python -B tests/test_saved_evidence.py` from the project directory with the reference environment active. This validates stored evidence without executing notebook cells. For chart data alone, run `python -B prepare_charts.py --check`. The generator retains the existing editorial specifications and reconstructs values from the saved CSVs.
+
+<details>
+<summary><strong>Project tree</strong></summary>
 
 ```text
 credit_risk_modeling/
+├── content/
+│   ├── charts/
+│   │   ├── ablation.json
+│   │   ├── capacity_tradeoff.json
+│   │   ├── class_weights.json
+│   │   ├── ensemble_differences.json
+│   │   ├── initial_benchmark.json
+│   │   ├── monthly_finances.json
+│   │   ├── odds_ratios.json
+│   │   ├── permutation_importance.json
+│   │   ├── policy_costs.json
+│   │   ├── rating_diagnostics.json
+│   │   ├── reliability.json
+│   │   ├── sensitivity.json
+│   │   ├── status_rates.json
+│   │   └── subgroup_gaps.json
+│   └── project_content.html
 ├── datasets/
 │   └── credit_card_default.xls
 ├── outputs/
-│   └── figures/
+│   ├── figures/
+│   │   ├── ablation.png
+│   │   ├── capacity_tradeoff.png
+│   │   ├── class_weights.png
+│   │   ├── ensemble_differences.png
+│   │   ├── initial_benchmark.png
+│   │   ├── monthly_finances.png
+│   │   ├── odds_ratios.png
+│   │   ├── permutation_importance.png
+│   │   ├── policy_costs.png
+│   │   ├── rating_diagnostics.png
+│   │   ├── reliability.png
+│   │   ├── sensitivity.png
+│   │   ├── status_rates.png
+│   │   └── subgroup_gaps.png
+│   └── tables/
+│       ├── ablation.csv
+│       ├── class_weights.csv
+│       ├── development_class_distribution.csv
+│       ├── ensemble_comparison.csv
+│       ├── ensemble_differences.csv
+│       ├── extraction_manifest.json
+│       ├── holdout_capacity.csv
+│       ├── holdout_metrics.csv
+│       ├── holdout_policy_costs.csv
+│       ├── holdout_ratings.csv
+│       ├── holdout_reliability.csv
+│       ├── holdout_scenarios.csv
+│       ├── holdout_sensitivity.csv
+│       ├── holdout_subgroup_gaps.csv
+│       ├── initial_feature_comparison.csv
+│       ├── monthly_finances.csv
+│       ├── odds_ratios.csv
+│       ├── partitions.csv
+│       ├── permutation_importance.csv
+│       ├── status_rates.csv
+│       └── threshold_subgroup_gaps.csv
 ├── tests/
 │   └── test_saved_evidence.py
 ├── credit_risk_modeling.ipynb
+├── prepare_charts.py
+├── project.json
 ├── README.md
 ├── README.pt-BR.md
-└── requirements.txt
+├── requirements.txt
+└── translations.json
 ```
+
+</details>
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -159,11 +224,11 @@ credit_risk_modeling/
 
 <a id="installation"></a>
 
-## Setup and Installation
+### Setup and Installation
 
 <a id="usage"></a>
 
-From an isolated copy of the project directory, use CPython 3.14.4 on Linux. Keep the environment outside the repository. The dependency profile is a local post-reproduction inventory, not a complete immutable record of the historical execution environment. Clean installation on other platforms has not been validated.
+From an isolated copy of the project directory, use CPython 3.14.4 on Linux. Keep the environment outside the repository. The dependency profile records the locally verified environment; it is not a complete immutable record of the analytical execution environment. Clean installation on other platforms has not been validated.
 
 ```bash
 python3.14 -m venv "$HOME/credit-risk-env"
@@ -200,7 +265,7 @@ Full execution includes 405 CV fits, final fits and the already frozen evaluatio
 
 <a id="validation"></a>
 
-## Testing and Validation
+### Testing and Validation
 
 | Check | Evidence |
 |---|---|
@@ -210,13 +275,14 @@ Full execution includes 405 CV fits, final fits and the already frozen evaluatio
 | Notebook | 134 cells, 14 chapters; no error outputs |
 | Limitation | Local reproduction with the same data and partitions; not external validation |
 
-The following hashes identify the analytical freeze on 2026-12-06 and original inputs. The notebook hash may change in a subsequent editorial revision without changing the results.
+The hashes identify the analytical freeze on 2026-12-06, the original inputs and the distributed notebook. The analytical freeze identifies the recorded execution; the distributed hash identifies the repository artifact.
 
 | Artifact | SHA-256 |
 |---|---|
 | UCI ZIP | `56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602` |
 | XLS | `30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933` |
 | Notebook — analytical freeze | `76c2f2119f24b3a7b15b80f038b229ae41c71d90e1af9bd5adee33378418cf09` |
+| Distributed notebook | `d64f9b8e9dfeed82bc60e36eaffc9c78af7b7e5a723c8344b24ee3f46943d7f6` |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -224,7 +290,7 @@ The following hashes identify the analytical freeze on 2026-12-06 and original i
 
 <a id="references"></a>
 
-## References
+### References
 
 - [Yeh, I.-C. (2016). *Default of Credit Card Clients* [Dataset]. UCI Machine Learning Repository.](https://doi.org/10.24432/C55S3H)
 - [Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480.](https://doi.org/10.1016/j.eswa.2007.12.020)
@@ -240,7 +306,7 @@ The following hashes identify the analytical freeze on 2026-12-06 and original i
 
 <a id="license"></a>
 
-## License
+### License
 
 Licenses apply only where the author holds the necessary rights. Original executable code: MIT; original editorial and analytical content: CC BY-NC 4.0. Third-party data and materials retain their respective terms. The UCI XLS is distributed under CC BY 4.0, with attribution to I.-C. Yeh and unchanged workbook contents.
 
@@ -259,7 +325,7 @@ Licenses apply only where the author holds the necessary rights. Original execut
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

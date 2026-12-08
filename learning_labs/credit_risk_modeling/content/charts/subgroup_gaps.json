@@ -279,10 +279,10 @@
       ],
       "xaxis.title.text": "content.credit_risk.chart.subgroup_gaps.axis_1_x",
       "yaxis2.ticktext": [
-        "content.credit_risk.chart.subgroup_gaps.tick_2_y_0",
-        "content.credit_risk.chart.subgroup_gaps.tick_2_y_1",
-        "content.credit_risk.chart.subgroup_gaps.tick_2_y_2",
-        "content.credit_risk.chart.subgroup_gaps.tick_2_y_3"
+        "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+        "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+        "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+        "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
       ],
       "xaxis2.title.text": "content.credit_risk.chart.subgroup_gaps.axis_2_x"
     },
@@ -293,10 +293,10 @@
           "name": "content.credit_risk.chart.subgroup_gaps.trace_0_name",
           "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.subgroup_gaps.trace_0_point_0",
-            "content.credit_risk.chart.subgroup_gaps.trace_0_point_1",
-            "content.credit_risk.chart.subgroup_gaps.trace_0_point_2",
-            "content.credit_risk.chart.subgroup_gaps.trace_0_point_3"
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
           ]
         }
       },
@@ -304,38 +304,38 @@
         "index": 1,
         "fields": {
           "name": "content.credit_risk.chart.subgroup_gaps.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_1_hover",
+          "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.subgroup_gaps.trace_1_point_0",
-            "content.credit_risk.chart.subgroup_gaps.trace_1_point_1",
-            "content.credit_risk.chart.subgroup_gaps.trace_1_point_2",
-            "content.credit_risk.chart.subgroup_gaps.trace_1_point_3"
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
           ]
         }
       },
       {
         "index": 2,
         "fields": {
-          "name": "content.credit_risk.chart.subgroup_gaps.trace_2_name",
-          "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_2_hover",
+          "name": "content.credit_risk.chart.subgroup_gaps.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.subgroup_gaps.trace_2_point_0",
-            "content.credit_risk.chart.subgroup_gaps.trace_2_point_1",
-            "content.credit_risk.chart.subgroup_gaps.trace_2_point_2",
-            "content.credit_risk.chart.subgroup_gaps.trace_2_point_3"
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
           ]
         }
       },
       {
         "index": 3,
         "fields": {
-          "name": "content.credit_risk.chart.subgroup_gaps.trace_3_name",
-          "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_3_hover",
+          "name": "content.credit_risk.chart.subgroup_gaps.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.subgroup_gaps.trace_3_point_0",
-            "content.credit_risk.chart.subgroup_gaps.trace_3_point_1",
-            "content.credit_risk.chart.subgroup_gaps.trace_3_point_2",
-            "content.credit_risk.chart.subgroup_gaps.trace_3_point_3"
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+            "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
           ]
         }
       }
@@ -367,9 +367,5 @@
       "index": 1
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

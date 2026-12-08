@@ -129,7 +129,7 @@ def prepare(root):
     def chart(ident, axis=None, *, height=370, xaxis=None):
         key=msg(ident+'.title')
         layout={'height':height,'autosize':True,'title':{'text':val(key)},'margin':{'l':65,'r':24,'t':75,'b':65}}
-        spec={'figure':{'data':[],'layout':layout},'translations':{'layout':{'title.text':key},'traces':[]},'colors':[],'palette':PALETTE,'config':{'responsive':True,'displaylogo':False}}
+        spec={'figure':{'data':[],'layout':layout},'translations':{'layout':{'title.text':key},'traces':[]},'colors':[],'palette':PALETTE}
         specs['plot-'+ident]=spec
         if axis: axis_title(spec,'yaxis',axis)
         if xaxis: axis_title(spec,'xaxis',xaxis)
@@ -247,7 +247,8 @@ def main():
         )
     specs,messages=prepare(root)
     (out/'content/charts').mkdir(parents=True)
-    for ident,spec in specs.items():write_json(out/'content/charts'/f'{ident}.json',spec)
+    for ident, spec in specs.items():
+        write_json(out / 'content/charts' / (ident.replace('-', '_') + '.json'), spec)
     write_json(out/'translations.json',messages)
     print(f'Prepared {len(specs)} specifications and the complete canonical dictionary ({len(messages["en"])} bilingual keys); source files unchanged')
 

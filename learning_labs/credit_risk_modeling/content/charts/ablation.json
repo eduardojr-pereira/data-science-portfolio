@@ -175,28 +175,28 @@
       {
         "index": 0,
         "fields": {
-          "name": "content.credit_risk.chart.ablation.trace_0_name",
+          "name": "content.credit_risk.model.hist_gradient_boosting",
           "hovertemplate": "content.credit_risk.chart.ablation.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.ablation.trace_0_point_0",
-            "content.credit_risk.chart.ablation.trace_0_point_1",
-            "content.credit_risk.chart.ablation.trace_0_point_2",
-            "content.credit_risk.chart.ablation.trace_0_point_3",
-            "content.credit_risk.chart.ablation.trace_0_point_4"
+            "content.credit_risk.chart.ablation.ablation_label_0",
+            "content.credit_risk.chart.ablation.ablation_label_1",
+            "content.credit_risk.chart.ablation.ablation_label_2",
+            "content.credit_risk.chart.ablation.ablation_label_3",
+            "content.credit_risk.chart.ablation.ablation_label_4"
           ]
         }
       },
       {
         "index": 1,
         "fields": {
-          "name": "content.credit_risk.chart.ablation.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.ablation.trace_1_hover",
+          "name": "content.credit_risk.model.random_forest",
+          "hovertemplate": "content.credit_risk.chart.ablation.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.ablation.trace_1_point_0",
-            "content.credit_risk.chart.ablation.trace_1_point_1",
-            "content.credit_risk.chart.ablation.trace_1_point_2",
-            "content.credit_risk.chart.ablation.trace_1_point_3",
-            "content.credit_risk.chart.ablation.trace_1_point_4"
+            "content.credit_risk.chart.ablation.ablation_label_0",
+            "content.credit_risk.chart.ablation.ablation_label_1",
+            "content.credit_risk.chart.ablation.ablation_label_2",
+            "content.credit_risk.chart.ablation.ablation_label_3",
+            "content.credit_risk.chart.ablation.ablation_label_4"
           ]
         }
       }
@@ -216,9 +216,5 @@
       "index": 1
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

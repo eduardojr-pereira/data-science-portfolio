@@ -3,34 +3,15 @@
 {% import 'components/web/hero_projects.html' as h %}
 {% import 'components/web/report_sections.html' as r %}
 {% import 'components/web/analytical.html' as a %}
-{% import 'components/web/localization.html' as t %}
+{% import 'components/web/editorial.html' as e %}
 {% import 'components/web/plotly.html' as p %}
 
-{% macro paragraph(key) %}
-<p{{ t.binding(message('content.credit_risk.report.'+key)) }}>{{ t.value(message('content.credit_risk.report.'+key)) }}</p>
-{% endmacro %}
 
 {% macro content(sections, report) %}
 {% set prefix='content.credit_risk.report.' %}
 {% for section in sections.values() %}
 {% if section.id == 'project_intro' %}
-{{ h.hero_projects({
-    'category': report.collection_label,
-    'licenses': report.licenses,
-    'title': report.intro_title,
-    'subtitle': report.intro_subtitle,
-    'description': report.description,
-    'business_context': message(prefix+'context'),
-    'objectives': [
-        message(prefix+'objective1'),
-        message(prefix+'objective2'),
-        message(prefix+'objective3')
-    ],
-    'notebook_href': report.links.notebook,
-    'documentation_href': report.links.documentation.en,
-    'documentation_href_pt': report.links.documentation['pt-BR'],
-    'technologies': report.technologies
-}, section.fragment, section.navigable) }}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
 
 {% elif section.id == 'outputs' %}
 {{ r.outputs(section, report.artifacts) }}
@@ -104,7 +85,9 @@
 {% endif %}
 
 {% call a.prose(section_motion=true) %}
-{{ paragraph(section.id) }}
+
+{{ e.paragraph(message(prefix+section.id)) }}
+
 {% endcall %}
 
 {% if section.id == 'financial_profile' %}

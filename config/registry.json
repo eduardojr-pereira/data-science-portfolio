@@ -45,7 +45,6 @@
       "source_path": "learning_labs/bike_sharing",
       "collection_id": "learning",
       "published": true,
-      "featured_order": null,
       "route": "selected_projects/bike_sharing/reports/index.html",
       "primary_domain_id": "data_analytics",
       "secondary_domain_ids": [
@@ -57,8 +56,6 @@
       "source_path": "learning_labs/credit_risk_modeling",
       "collection_id": "learning",
       "published": true,
-      "featured_order": null,
-      "route": "learning_labs/credit_risk_modeling/reports/index.html",
       "primary_domain_id": "predictive_modeling",
       "secondary_domain_ids": [
         "econometrics"

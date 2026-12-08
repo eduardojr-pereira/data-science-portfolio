@@ -147,7 +147,7 @@
         "index": 1,
         "fields": {
           "name": "content.credit_risk.chart.policy_costs.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.policy_costs.trace_1_hover"
+          "hovertemplate": "content.credit_risk.chart.policy_costs.trace_0_hover"
         }
       },
       {
@@ -185,9 +185,5 @@
       "index": 4
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

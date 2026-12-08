@@ -511,9 +511,5 @@
       "palette": "vik"
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

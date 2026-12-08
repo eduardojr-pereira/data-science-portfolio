@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
 <div align="center">
 
@@ -23,7 +23,7 @@
 
 <a id="overview"></a>
 
-## Visão Geral
+### Visão Geral
 
 Este estudo analisa o sistema Capital Bikeshare (Washington, D.C., 2011–2012) para entender como a demanda varia ao longo do dia, do calendário e entre usuários ocasionais e registrados, e como esses padrões podem orientar hipóteses de planejamento operacional. A análise combina exploração de dados e estimação retrospectiva da demanda com validação cronológica.
 
@@ -35,8 +35,6 @@ Este estudo analisa o sistema Capital Bikeshare (Washington, D.C., 2011–2012) 
 | Período | 2011–2012 |
 | Gráficos interativos | 16 |
 
-O relatório vinculado no cabeçalho ainda corresponde à versão pública anterior; a integração canônica foi validada localmente e aguarda publicação.
-
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
@@ -45,7 +43,7 @@ O relatório vinculado no cabeçalho ainda corresponde à versão pública anter
 
 <a id="technologies"></a>
 
-## Metodologia
+### Metodologia
 
 1. **Preparação dos dados:** conciliação das agregações diária e horária da UCI; verificação de integridade e da identidade `casual + registered = cnt`.
 2. **Análise exploratória:** sazonalidade, clima, calendário, perfis horários e segmentos de usuários.
@@ -54,7 +52,7 @@ O relatório vinculado no cabeçalho ainda corresponde à versão pública anter
 5. **Seleção de modelos:** comparação por RMSE médio de validação cruzada; avaliação do modelo selecionado no teste cronológico. A demonstração de ajuste por GridSearch é separada e não avalia estimadores ajustados no teste.
 6. **Visualização:** resultados salvos e especificações de gráficos interativos, sem recalcular previsões para o relatório.
 
-### Tecnologias utilizadas
+#### Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
 |:---:|---|
@@ -73,9 +71,9 @@ O relatório vinculado no cabeçalho ainda corresponde à versão pública anter
 
 <a id="business-context"></a>
 
-## Resultados e Insights Operacionais
+### Resultados e Insights Operacionais
 
-### Demanda e decisões operacionais
+#### Demanda e decisões operacionais
 
 | Evidência | Aplicação potencial |
 |---|---|
@@ -83,7 +81,7 @@ O relatório vinculado no cabeçalho ainda corresponde à versão pública anter
 | Pico médio de **461,5** aluguéis entre 17h e 18h, nas horas registradas | Investigar janelas de redistribuição, sujeitas à validação por estação. |
 | Perfis distintos de usuários ocasionais e registrados | Avaliar necessidades por horário e dia útil, relacionadas a lazer e deslocamento. |
 
-### Avaliação dos modelos
+#### Avaliação dos modelos
 
 | Indicador | Diário | Horário |
 |---|---:|---:|
@@ -105,7 +103,7 @@ Os erros absolutos têm unidades distintas (aluguéis por dia e por hora). O R²
 <summary><strong>Limitações e próximos passos</strong></summary>
 
 - Estimação retrospectiva condicional com clima observado no mesmo período; não é previsão operacional validada nem inferência causal.
-- O teste cronológico já foi inspecionado em revisão anterior; não é uma avaliação completamente independente entre versões. Os resultados antigos com outro particionamento e pré-processamento não são diretamente comparáveis.
+- O teste cronológico já foi consultado repetidamente; é retrospectivo, não uma avaliação independente.
 - Há 76 dias incompletos e 165 horas sem registro; não foram imputadas como demanda zero.
 - Não há dados de estação, rupturas de estoque, custos de redistribuição ou espera; decisões de operação são hipóteses, não impactos medidos.
 - Priorizar dados independentes, variáveis disponíveis no momento da previsão e validação prospectiva, sem otimizar repetidamente no mesmo teste.
@@ -120,7 +118,7 @@ Os erros absolutos têm unidades distintas (aluguéis por dia e por hora). O R²
 
 <a id="contents"></a>
 
-## Recursos do Projeto
+### Recursos do Projeto
 
 | Recurso | Finalidade |
 |---|---|
@@ -135,28 +133,28 @@ Os erros absolutos têm unidades distintas (aluguéis por dia e por hora). O R²
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
 <details>
-<summary><strong>Estrutura de diretórios</strong></summary>
+<summary><strong>Árvore do projeto</strong></summary>
 
 ```text
 bike_sharing/
 ├── content/
 │   ├── charts/
-│   │   ├── plot-composition.json
-│   │   ├── plot-corr.json
-│   │   ├── plot-cv.json
-│   │   ├── plot-demand.json
-│   │   ├── plot-holdout.json
-│   │   ├── plot-hourly-cv.json
-│   │   ├── plot-hourly-errors.json
-│   │   ├── plot-hourly-heatmap.json
-│   │   ├── plot-hourly-holdout.json
-│   │   ├── plot-hourly-profile.json
-│   │   ├── plot-hourly-workday.json
-│   │   ├── plot-importance.json
-│   │   ├── plot-residuals.json
-│   │   ├── plot-seasonality.json
-│   │   ├── plot-weather.json
-│   │   └── plot-weekday.json
+│   │   ├── plot_composition.json
+│   │   ├── plot_corr.json
+│   │   ├── plot_cv.json
+│   │   ├── plot_demand.json
+│   │   ├── plot_holdout.json
+│   │   ├── plot_hourly_cv.json
+│   │   ├── plot_hourly_errors.json
+│   │   ├── plot_hourly_heatmap.json
+│   │   ├── plot_hourly_holdout.json
+│   │   ├── plot_hourly_profile.json
+│   │   ├── plot_hourly_workday.json
+│   │   ├── plot_importance.json
+│   │   ├── plot_residuals.json
+│   │   ├── plot_seasonality.json
+│   │   ├── plot_weather.json
+│   │   └── plot_weekday.json
 │   └── project_content.html
 ├── datasets/
 │   ├── day.csv
@@ -191,11 +189,11 @@ bike_sharing/
 │   └── metrics.json
 ├── tests/
 │   └── test_chart_specs.py
-├── README.md
-├── README.pt-BR.md
 ├── bike_sharing_analysis.ipynb
 ├── prepare_charts.py
 ├── project.json
+├── README.md
+├── README.pt-BR.md
 ├── requirements.txt
 ├── requirements_interactive.txt
 ├── requirements_validation.txt
@@ -212,7 +210,7 @@ bike_sharing/
 
 <a id="usage"></a>
 
-## Instalação e Configuração
+### Instalação e Configuração
 
 Execute os passos em ordem. Se já possui o repositório completo, acesse o diretório do projeto; se usa Sparse Checkout, adicione `learning_labs/bike_sharing` a partir da raiz com `git sparse-checkout add learning_labs/bike_sharing`.
 
@@ -227,7 +225,7 @@ cd learning_labs/bike_sharing
 
 **2. Preparar um ambiente de referência isolado**
 
-O interpretador de referência auditado é o CPython 3.14.4. Os três arquivos de requisitos fixam as dependências diretas e transitivas de seus respectivos perfis. Instale o pip de referência separadamente, antes das dependências do projeto.
+O interpretador de referência é o CPython 3.14.4. Os três arquivos de requisitos fixam as dependências diretas e transitivas de seus respectivos perfis. Instale o pip de referência separadamente, antes das dependências do projeto.
 
 Os comandos seguintes utilizam Linux/Bash e mantêm os ambientes virtuais fora do repositório de origem.
 
@@ -261,11 +259,11 @@ Inspecione os resultados armazenados sem executar as células. Qualquer futura r
 
 **Dependência cromática das figuras estáticas (execuções futuras autorizadas).** O notebook utiliza o `config/colormaps.json` canônico do EP no commit `6b90b2e665c25e4400a0b65025f01ec51d9a86f5` (SHA-256 `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`, Scientific Colour Maps 9.0.0). Informe o caminho local absoluto pela variável `EP_COLORMAPS_PATH` antes de iniciar o Jupyter; utilize um checkout nessa revisão exata e confira o HEAD. O notebook rejeita catálogo ausente ou divergente e não o baixa. O perfil estático Light usa o ciclo categórico EP, papéis de séries e estilos de linha consistentes, Nuuk para escalas sequenciais, Vik para divergência e VikO para codificações cíclicas. O consumidor interativo Plotly permanece independente. Os PNGs e outputs armazenados foram gerados com esse código na execução isolada registrada abaixo. Novas execuções devem permanecer fora do Git.
 
-**Protocolo temporal comum.** A revisão executada utiliza a mesma divisão 80/20 por datas únicas e quatro folds expansivos com um dia de intervalo, dispersão amostral do RMSE dos folds (`ddof=1`), pré-processamento exclusivamente no treino e referências de média, mediana e médias por grupos de calendário (dia da semana no diário; hora e tipo de dia útil no horário; grupos ausentes usam a média do treino). As referências são reportadas separadamente dos candidatos predefinidos (preservado o candidato mediana diário). A seleção nunca utiliza o holdout; registrar RMSE, MAE, R² e viés com sinal. Combinações data-hora ausentes permanecem ausentes. Os detalhes da CV horária seguem o contrato JSON diário `candidate_cv` / `fold_rmse`; o CSV é um resumo. O holdout já consultado é retrospectivo, não validação independente nem evidência de previsão operacional.
+**Protocolo temporal comum.** O protocolo utiliza uma divisão 80/20 por datas únicas e quatro folds expansivos com um dia de intervalo, dispersão amostral do RMSE dos folds (`ddof=1`), pré-processamento exclusivamente no treino e referências de média, mediana e médias por grupos de calendário (dia da semana no diário; hora e tipo de dia útil no horário; grupos ausentes usam a média do treino). As referências são reportadas separadamente dos candidatos predefinidos (preservado o candidato mediana diário). A seleção nunca utiliza o holdout; registrar RMSE, MAE, R² e viés com sinal. Combinações data-hora ausentes permanecem ausentes. Os detalhes da CV horária seguem o contrato JSON diário `candidate_cv` / `fold_rmse`; o CSV é um resumo. O holdout já consultado é retrospectivo, não validação independente nem evidência de previsão operacional.
 
-O ambiente de referência foi resolvido e verificado no Linux. Seus requisitos foram conferidos contra os pacotes instalados e auditados por meio de dry-runs offline. As 25 células de código foram executadas com sucesso no ambiente Linux auditado em 2026-12-05; a instalação limpa em um novo ambiente ainda não foi comprovada. Em 06/12/2026 os três perfis de dependências foram alinhados ao ambiente instalado auditado; `pip check` e três dry-runs offline passaram. Esses testes não comprovam instalação limpa nem ausência de vulnerabilidades.
+O ambiente de referência é Linux. As 25 células de código foram executadas com sucesso em 2026-12-05. Os três perfis de dependências passaram por `pip check` do ambiente instalado e três dry-runs offline em 06/12/2026. Esses testes não comprovam instalação limpa nem ausência de vulnerabilidades.
 
-O ambiente exato de geração dos resultados históricos anteriores não foi integralmente estabelecido. A execução atual está documentada separadamente abaixo. Para gerar o site completo, siga o [contrato do builder](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.pt-BR.md) com o checkout integral do Portfolio.
+Para gerar o site completo, siga o [contrato do builder](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.pt-BR.md) com o checkout integral do Portfolio.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -273,7 +271,7 @@ O ambiente exato de geração dos resultados históricos anteriores não foi int
 
 <a id="validation"></a>
 
-## Testes e Validação
+### Testes e Validação
 
 | Verificação | Evidência registrada |
 |---|---|
@@ -282,33 +280,34 @@ O ambiente exato de geração dos resultados históricos anteriores não foi int
 | `hour.csv` original | SHA-256 `e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f` |
 | ZIP da UCI recuperado em 2026-12-01 (UTC) | SHA-256 `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401` |
 | Verificação da origem | Os dois CSVs versionados são idênticos, byte a byte, aos arquivos da distribuição recuperada da UCI. |
-| Integridade dos resultados analíticos | Os 22 outputs atuais (14 PNG, 6 CSV e 2 JSON) foram verificados por SHA-256 contra o manifesto da execução isolada. Os resultados anteriores permanecem na revisão Git histórica `8f4cb75`. |
+| Integridade dos resultados analíticos | Os 22 outputs atuais (14 PNG, 6 CSV e 2 JSON) foram verificados por SHA-256 contra o manifesto da execução isolada. |
 | Cadeia de evidências | O notebook documenta o fluxo analítico e as exportações; `prepare_charts.py` lê os datasets e outputs CSV/JSON selecionados para preparar as 16 especificações de gráficos. `project.json` declara os recursos do relatório e as referências da vitrine. |
-| Limitação da proveniência | A execução atual demonstra reprodutibilidade local desse protocolo, não o ambiente exato dos outputs históricos anteriores nem desempenho em holdout independente. |
-| Notebook | 57 células, incluindo 25 de código, todas executadas sem erros. Outputs armazenados preservados da execução autenticada; apenas markdown reconciliado posteriormente. |
+| Limitação da proveniência | A execução registrada demonstra reprodutibilidade local desse protocolo, não desempenho em holdout independente. |
+| Notebook | 57 células, incluindo 25 de código, todas executadas sem erros. Outputs armazenados provenientes da execução analítica autenticada. |
 | Relatório | Build integrado e testes de navegador aprovados localmente; não equivalem à reexecução do notebook |
 
-### Execução analítica registrada
+#### Execução analítica registrada
 
-Concluída em cópia isolada em 2026-12-05 (UTC), 25 células de código, 22 exports; RMSE, MAE e R² históricos do holdout reproduzidos exatamente nos dois modelos. Posteriormente o markdown do notebook foi reconciliado, sem alterar código nem outputs armazenados.
+Registrada em cópia isolada em 2026-12-05 (UTC): 25 células de código, 22 exports e RMSE, MAE e R² verificados para os dois modelos selecionados. Os hashes de entrada e execução identificam a execução analítica; o hash do notebook no repositório identifica o artefato distribuído.
 
 Python 3.14.4; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2, cycler 0.12.1, nbformat 5.11.1, nbclient 0.11.0, jupyter-client 8.10.0, ipykernel 7.4.0, joblib 1.6.0.
 
 - EP SHA: `6b90b2e665c25e4400a0b65025f01ec51d9a86f5`
 - Catálogo EP SHA-256: `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`
 - Notebook-fonte SHA-256: `02907dcc0a26a48ad34ede3d078c92f5e43d5803d5672bab7c29891cc766cfaa`
-- Notebook executado antes da reconciliação de markdown SHA-256: `73d0ed6ae7223027a48dd38e0641f788cdfc555e166436259ce77b7d5c950b38`
+- Notebook analítico executado SHA-256: `73d0ed6ae7223027a48dd38e0641f788cdfc555e166436259ce77b7d5c950b38`
 - Manifesto original da execução SHA-256: `5e22499609bcb60bcc8f46833b647dfbdf8a996cbe4adcc168d4cc04698d5805`
+- Notebook distribuído SHA-256: `6e9a06d7ec7c639ff0b8c9261c2d0e6767070327b0d8243e41fb2be747a98920`
 
-### Preparação e validação dos gráficos
+#### Preparação e validação dos gráficos
 
 A partir do diretório do projeto e com o ambiente ativo, prepare uma cópia externa das especificações. O script lê dados, previsões exportadas, métricas e tabelas existentes; não treina modelos nem publica dados. `project.json` (schema v3) declara os recursos autorizados; `translations.json` é a fonte canônica de todos os textos bilíngues, inclusive dos gráficos. O gerador resolve as chaves existentes, rejeita mensagens ausentes ou inválidas e exporta uma cópia completa do dicionário somente no diretório candidato.
 
 **Preparar e validar em ambiente separado**
 
-O perfil de validação inclui as bibliotecas necessárias ao gerador de gráficos, Plotly, validação JSON Schema e as dependências Python testadas da EP. Não exige o ambiente analitico completo.
+O perfil de validação inclui as bibliotecas necessárias ao gerador de gráficos, Plotly, validação JSON Schema e as dependências Python testadas da EP. Não exige o ambiente analítico completo.
 
-Execute os comandos a partir do diretório do projeto. Defina `EP_VALIDATION_COMMIT` com o SHA completo da revisão EP aprovada e compatível com a revisão atual do Portfolio, conforme o registro da integração. O SHA histórico da execução científica acima autentica o catálogo cromático e não substitui o pin de integração. O aceite integrado permanece uma verificação separada. Os comandos de instalação abaixo são um procedimento de reprodução; a instalação limpa ainda não foi comprovada neste ciclo.
+Execute os comandos a partir do diretório do projeto. Defina `EP_VALIDATION_COMMIT` com o SHA completo da revisão EP aprovada e compatível com a revisão atual do Portfolio, conforme o registro da integração. O SHA da execução científica acima autentica o catálogo cromático, não o pin de integração. A validação de integração é distinta da validação analítica. Os comandos de instalação abaixo são um procedimento de reprodução; a instalação limpa ainda não foi comprovada.
 
 ```bash
 set -euo pipefail
@@ -364,7 +363,7 @@ O texto da validação cruzada permanece no hover, não sobre as barras; o model
 
 <a id="references"></a>
 
-## Referências
+### Referências
 
 | Recurso | Link |
 |---|---|
@@ -381,7 +380,7 @@ O texto da validação cruzada permanece no hover, não sobre as barras; o model
 <details>
 <summary><strong>Proveniência das evidências</strong></summary>
 
-Os três gráficos de Projetos Selecionados referenciam as especificações originais do relatório. Os 12 SVGs de estudos substituídos não são distribuídos pela implementação atual; a revisão de direitos desses arquivos permanece pendente. Os hashes e a proveniência histórica permanecem no [registro imutável do Git](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). Não há concessão de direitos decorrente dessa referência. Os dados e outputs analíticos originais permanecem preservados.
+As três referências de gráficos da vitrine apontam para as especificações do relatório. Os 12 SVGs de estudos com direitos de redistribuição pendentes não são distribuídos. Seus hashes e sua proveniência estão documentados no [registro imutável do Git](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). Não há concessão de direitos decorrente dessa referência. Os dados e outputs analíticos originais permanecem preservados.
 
 </details>
 
@@ -391,7 +390,7 @@ Os três gráficos de Projetos Selecionados referenciam as especificações orig
 
 <a id="license"></a>
 
-## Licença
+### Licença
 
 Estas licenças se aplicam somente aos materiais sobre os quais o autor detém os direitos necessários; código e conteúdo editorial podem estar sujeitos a licenças distintas.
 
@@ -428,7 +427,7 @@ Os arquivos CSV distribuídos da UCI não foram modificados, conforme verificaç
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

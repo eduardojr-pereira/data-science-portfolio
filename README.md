@@ -1,6 +1,6 @@
 <a id="readme-top"></a>
 
-<p align="right"><a href="./README.pt-BR.md">Ler em português</a></p>
+<p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
 
 <div align="center">
 
@@ -23,11 +23,11 @@
 
 <a id="overview"></a>
 
-## Overview
+### Overview
 
 This portfolio brings together Data Science and Analytics projects that connect my background in Economics (UFV) and postgraduate studies in Data Science (PUC) with practical problem solving. It is the applied companion to the Data Science Knowledge Base.
 
-Projects are organized by purpose and maturity. Documentation is available in English and Brazilian Portuguese. The linked interactive experiences belong to the previous published version; their canonical local integration is implemented and validated through builds and browser tests; coordinated GitHub Pages publication remains pending. The builder infrastructure uses an isolated, immutable EP Brand checkout; no library copy or generated site is maintained in this repository. Each project documents its dependencies, methodology, validation and limitations; there is no shared Python environment for the entire repository. New work is reviewed for authorship, data provenance and rights, sensitive information, reproducibility and documentation before inclusion.
+Projects are organized by purpose and maturity, with documentation in English and Brazilian Portuguese. Presentation and build infrastructure belongs to EP Brand Assets, consumed through an immutable checkout; no library copy or generated site is maintained in this repository. Each project documents dependencies, methodology, validation and limitations; there is no shared Python environment for the entire repository. Inclusion requires review of authorship, data provenance and rights, sensitive information, reproducibility and documentation.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -35,9 +35,9 @@ Projects are organized by purpose and maturity. Documentation is available in En
 
 <a id="projects"></a>
 
-## Projects
+### Projects
 
-Explore the portfolio through three project collections, organized by purpose, technical depth, and maturity.
+The portfolio organizes projects into three collections, independently of feature order on the Landing. The registry declares each project's primary and secondary domains: Data Analytics, Econometrics, Market Intelligence and Predictive Modeling.
 
 - [**Selected Projects**](#selected-projects) — Applied case studies addressing real-world business and analytical problems.
 - [**Learning Labs**](#learning-labs) — Hands-on projects focused on technical skills and practical implementation.
@@ -45,28 +45,29 @@ Explore the portfolio through three project collections, organized by purpose, t
 
 <a id="selected-projects"></a>
 
-### Selected Projects
+#### Selected Projects
 
 No selected project is currently registered for this collection.
 
 <a id="learning-labs"></a>
 
-### Learning Labs
+#### Learning Labs
 
 | Project | Area and technologies | Resources |
 |---|---|---|
 | **Bike Sharing — Demand & Operational Insights** | Demand analytics · Regression and model evaluation · Python, pandas, scikit-learn, Plotly | [Documentation](./learning_labs/bike_sharing/README.md) · [Source Code](./learning_labs/bike_sharing/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
+| **Credit Risk Modeling** | Predictive Modeling · Econometrics · Python, pandas, NumPy, scikit-learn, statsmodels, Matplotlib, Plotly | [Documentation](./learning_labs/credit_risk_modeling/README.md) · [Source Code](./learning_labs/credit_risk_modeling/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/credit_risk_modeling/reports/) |
 
-The study examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation.
+Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs.
 
 > [!CAUTION]
-> Results are retrospective, not validated production forecasts. Notebook rerun limitations are documented in the project README.
+> Results are retrospective. They are not validated production forecasts or real credit decisions. Consult the project READMEs for methodology, evidence and reproducibility limitations.
 
 <a id="independent-experiments"></a>
 
-### Independent Experiments
+#### Independent Experiments
 
-No individual experiment has been published in this collection yet.
+No experiment is registered in this collection.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -74,13 +75,17 @@ No individual experiment has been published in this collection yet.
 
 <a id="directory-structure"></a>
 
-## Directory Structure
+### Directory Structure
 
 <details>
 <summary><strong>Repository tree</strong></summary>
 
 ```text
 data-science-portfolio/
+├── .gitignore
+├── LICENSE-CODE.txt
+├── README.md
+├── README.pt-BR.md
 ├── .github/
 │   └── workflows/
 │       └── pages.yml
@@ -88,83 +93,146 @@ data-science-portfolio/
 │   └── registry.json
 ├── independent_experiments/
 │   └── .gitkeep
-├── selected_projects/
-│   └── .gitkeep
 ├── learning_labs/
-│   └── bike_sharing/
-│       ├── content/
-│       │   ├── charts/
-│       │   │   ├── plot-composition.json
-│       │   │   ├── plot-corr.json
-│       │   │   ├── plot-cv.json
-│       │   │   ├── plot-demand.json
-│       │   │   ├── plot-holdout.json
-│       │   │   ├── plot-hourly-cv.json
-│       │   │   ├── plot-hourly-errors.json
-│       │   │   ├── plot-hourly-heatmap.json
-│       │   │   ├── plot-hourly-holdout.json
-│       │   │   ├── plot-hourly-profile.json
-│       │   │   ├── plot-hourly-workday.json
-│       │   │   ├── plot-importance.json
-│       │   │   ├── plot-residuals.json
-│       │   │   ├── plot-seasonality.json
-│       │   │   ├── plot-weather.json
-│       │   │   └── plot-weekday.json
-│       │   └── project_content.html
-│       ├── datasets/
-│       │   ├── day.csv
-│       │   └── hour.csv
-│       ├── outputs/
-│       │   ├── figures/
-│       │   │   ├── correlation_matrix.png
-│       │   │   ├── cross_validation_comparison.png
-│       │   │   ├── demand_patterns.png
-│       │   │   ├── distributions.png
-│       │   │   ├── holdout_predictions.png
-│       │   │   ├── random_forest_importances.png
-│       │   │   ├── random_forest_tree_excerpt.png
-│       │   │   ├── rentals_by_weather.png
-│       │   │   ├── rider_type_mix.png
-│       │   │   └── weekday_and_season.png
-│       │   ├── hourly/
-│       │   │   ├── figures/
-│       │   │   │   ├── hourly_holdout.png
-│       │   │   │   ├── hourly_rider_segments.png
-│       │   │   │   ├── weekday_hour_heatmap.png
-│       │   │   │   └── workingday_hourly_profiles.png
-│       │   │   ├── tables/
-│       │   │   │   ├── hourly_holdout_predictions.csv
-│       │   │   │   ├── hourly_model_comparison.csv
-│       │   │   │   └── mean_rentals_by_hour.csv
-│       │   │   └── metrics.json
-│       │   ├── tables/
-│       │   │   ├── holdout_predictions.csv
-│       │   │   ├── model_comparison.csv
-│       │   │   └── random_forest_feature_importance.csv
-│       │   └── metrics.json
-│       ├── tests/
-│       │   └── test_chart_specs.py
-│       ├── README.md
-│       ├── README.pt-BR.md
-│       ├── bike_sharing_analysis.ipynb
+│   ├── bike_sharing/
+│   │   ├── bike_sharing_analysis.ipynb
+│   │   ├── prepare_charts.py
+│   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── requirements.txt
+│   │   ├── requirements_interactive.txt
+│   │   ├── requirements_validation.txt
+│   │   ├── translations.json
+│   │   ├── content/
+│   │   │   ├── project_content.html
+│   │   │   └── charts/
+│   │   │       ├── plot_composition.json
+│   │   │       ├── plot_corr.json
+│   │   │       ├── plot_cv.json
+│   │   │       ├── plot_demand.json
+│   │   │       ├── plot_holdout.json
+│   │   │       ├── plot_hourly_cv.json
+│   │   │       ├── plot_hourly_errors.json
+│   │   │       ├── plot_hourly_heatmap.json
+│   │   │       ├── plot_hourly_holdout.json
+│   │   │       ├── plot_hourly_profile.json
+│   │   │       ├── plot_hourly_workday.json
+│   │   │       ├── plot_importance.json
+│   │   │       ├── plot_residuals.json
+│   │   │       ├── plot_seasonality.json
+│   │   │       ├── plot_weather.json
+│   │   │       └── plot_weekday.json
+│   │   ├── datasets/
+│   │   │   ├── day.csv
+│   │   │   └── hour.csv
+│   │   ├── outputs/
+│   │   │   ├── metrics.json
+│   │   │   ├── figures/
+│   │   │   │   ├── correlation_matrix.png
+│   │   │   │   ├── cross_validation_comparison.png
+│   │   │   │   ├── demand_patterns.png
+│   │   │   │   ├── distributions.png
+│   │   │   │   ├── holdout_predictions.png
+│   │   │   │   ├── random_forest_importances.png
+│   │   │   │   ├── random_forest_tree_excerpt.png
+│   │   │   │   ├── rentals_by_weather.png
+│   │   │   │   ├── rider_type_mix.png
+│   │   │   │   └── weekday_and_season.png
+│   │   │   ├── hourly/
+│   │   │   │   ├── metrics.json
+│   │   │   │   ├── figures/
+│   │   │   │   │   ├── hourly_holdout.png
+│   │   │   │   │   ├── hourly_rider_segments.png
+│   │   │   │   │   ├── weekday_hour_heatmap.png
+│   │   │   │   │   └── workingday_hourly_profiles.png
+│   │   │   │   └── tables/
+│   │   │   │       ├── hourly_holdout_predictions.csv
+│   │   │   │       ├── hourly_model_comparison.csv
+│   │   │   │       └── mean_rentals_by_hour.csv
+│   │   │   └── tables/
+│   │   │       ├── holdout_predictions.csv
+│   │   │       ├── model_comparison.csv
+│   │   │       └── random_forest_feature_importance.csv
+│   │   └── tests/
+│   │       └── test_chart_specs.py
+│   └── credit_risk_modeling/
+│       ├── credit_risk_modeling.ipynb
 │       ├── prepare_charts.py
 │       ├── project.json
+│       ├── README.md
+│       ├── README.pt-BR.md
 │       ├── requirements.txt
-│       ├── requirements_interactive.txt
-│       ├── requirements_validation.txt
-│       └── translations.json
-├── .gitignore
-├── LICENSE-CODE.txt
-├── README.md
-└── README.pt-BR.md
+│       ├── translations.json
+│       ├── content/
+│       │   ├── project_content.html
+│       │   └── charts/
+│       │       ├── ablation.json
+│       │       ├── capacity_tradeoff.json
+│       │       ├── class_weights.json
+│       │       ├── ensemble_differences.json
+│       │       ├── initial_benchmark.json
+│       │       ├── monthly_finances.json
+│       │       ├── odds_ratios.json
+│       │       ├── permutation_importance.json
+│       │       ├── policy_costs.json
+│       │       ├── rating_diagnostics.json
+│       │       ├── reliability.json
+│       │       ├── sensitivity.json
+│       │       ├── status_rates.json
+│       │       └── subgroup_gaps.json
+│       ├── datasets/
+│       │   └── credit_card_default.xls
+│       ├── outputs/
+│       │   ├── figures/
+│       │   │   ├── ablation.png
+│       │   │   ├── capacity_tradeoff.png
+│       │   │   ├── class_weights.png
+│       │   │   ├── ensemble_differences.png
+│       │   │   ├── initial_benchmark.png
+│       │   │   ├── monthly_finances.png
+│       │   │   ├── odds_ratios.png
+│       │   │   ├── permutation_importance.png
+│       │   │   ├── policy_costs.png
+│       │   │   ├── rating_diagnostics.png
+│       │   │   ├── reliability.png
+│       │   │   ├── sensitivity.png
+│       │   │   ├── status_rates.png
+│       │   │   └── subgroup_gaps.png
+│       │   └── tables/
+│       │       ├── ablation.csv
+│       │       ├── class_weights.csv
+│       │       ├── development_class_distribution.csv
+│       │       ├── ensemble_comparison.csv
+│       │       ├── ensemble_differences.csv
+│       │       ├── extraction_manifest.json
+│       │       ├── holdout_capacity.csv
+│       │       ├── holdout_metrics.csv
+│       │       ├── holdout_policy_costs.csv
+│       │       ├── holdout_ratings.csv
+│       │       ├── holdout_reliability.csv
+│       │       ├── holdout_scenarios.csv
+│       │       ├── holdout_sensitivity.csv
+│       │       ├── holdout_subgroup_gaps.csv
+│       │       ├── initial_feature_comparison.csv
+│       │       ├── monthly_finances.csv
+│       │       ├── odds_ratios.csv
+│       │       ├── partitions.csv
+│       │       ├── permutation_importance.csv
+│       │       ├── status_rates.csv
+│       │       └── threshold_subgroup_gaps.csv
+│       └── tests/
+│           └── test_saved_evidence.py
+└── selected_projects/
+    └── .gitkeep
 ```
 
 </details>
 
-Each project has its own documentation and structure. **Responsibility — `config/registry.json`:** declares stable IDs, source paths, collections, publication selection, feature order and public routes. **Boundaries:** no institutional editorial copy, media, evidence or runtime logic. EP Brand owns institutional content. The builder derives the site plan in memory; no independent authorial plan is maintained. Featured projects consume the original declared charts and saved artifacts.
+Each project has its own documentation and structure. **Responsibility — `config/registry.json`:** declares stable IDs, source paths, collections, publication selection, feature order and optional public route overrides; conventional routes resolve from source paths. **Boundaries:** no institutional editorial copy, media, evidence or runtime logic. EP Brand owns institutional content. The builder derives the site plan in memory; no independent authorial plan is maintained. Featured projects consume the original declared charts and saved artifacts.
 
 - `config/` — Holds the single ordered project registry (`registry.json`); individual `project.json` files own bilingual metadata and references to existing documentation and notebooks.
-- Shared presentation infrastructure and site composition belong to EP Brand Assets. The local integration is implemented and validated; coordinated publication remains pending.
+- Shared presentation infrastructure and site composition belong to EP Brand Assets. The GitHub Pages workflow uses an explicit immutable EP commit and requires publication authorization.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -172,7 +240,7 @@ Each project has its own documentation and structure. **Responsibility — `conf
 
 <a id="related-repositories"></a>
 
-## Related Repositories
+### Related Repositories
 
 | Repository | Purpose |
 |---|---|
@@ -185,7 +253,7 @@ Each project has its own documentation and structure. **Responsibility — `conf
 
 <a id="license"></a>
 
-## License
+### License
 
 These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
 
@@ -216,7 +284,7 @@ Mixed files follow the applicable license for each part: original executable cod
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

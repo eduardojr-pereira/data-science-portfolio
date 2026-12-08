@@ -280,7 +280,7 @@
       "yaxis.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_y",
       "xaxis.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_x",
       "yaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_2_y",
-      "xaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_2_x"
+      "xaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_x"
     },
     "traces": [
       {
@@ -294,35 +294,35 @@
         "index": 1,
         "fields": {
           "name": "content.credit_risk.chart.capacity_tradeoff.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_1_hover"
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
         }
       },
       {
         "index": 2,
         "fields": {
           "name": "content.credit_risk.chart.capacity_tradeoff.trace_2_name",
-          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_2_hover"
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
         }
       },
       {
         "index": 3,
         "fields": {
-          "name": "content.credit_risk.chart.capacity_tradeoff.trace_3_name",
-          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_3_hover"
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
         }
       },
       {
         "index": 4,
         "fields": {
-          "name": "content.credit_risk.chart.capacity_tradeoff.trace_4_name",
-          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_4_hover"
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_1_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
         }
       },
       {
         "index": 5,
         "fields": {
-          "name": "content.credit_risk.chart.capacity_tradeoff.trace_5_name",
-          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_5_hover"
+          "name": "content.credit_risk.chart.capacity_tradeoff.trace_2_name",
+          "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
         }
       }
     ]
@@ -401,9 +401,5 @@
       "index": 2
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

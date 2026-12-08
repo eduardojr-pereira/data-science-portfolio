@@ -136,9 +136,9 @@
       "title.text": "content.credit_risk.chart.initial_benchmark.title",
       "yaxis.ticktext": [
         "content.credit_risk.chart.initial_benchmark.tick_1_y_0",
-        "content.credit_risk.chart.initial_benchmark.tick_1_y_1",
+        "content.credit_risk.model.hist_gradient_boosting",
         "content.credit_risk.chart.initial_benchmark.tick_1_y_2",
-        "content.credit_risk.chart.initial_benchmark.tick_1_y_3"
+        "content.credit_risk.model.random_forest"
       ],
       "xaxis.title.text": "content.credit_risk.chart.initial_benchmark.axis_1_x"
     },
@@ -149,10 +149,10 @@
           "name": "content.credit_risk.chart.initial_benchmark.trace_0_name",
           "hovertemplate": "content.credit_risk.chart.initial_benchmark.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.initial_benchmark.trace_0_point_0",
-            "content.credit_risk.chart.initial_benchmark.trace_0_point_1",
-            "content.credit_risk.chart.initial_benchmark.trace_0_point_2",
-            "content.credit_risk.chart.initial_benchmark.trace_0_point_3"
+            "content.credit_risk.chart.initial_benchmark.tick_1_y_0",
+            "content.credit_risk.model.hist_gradient_boosting",
+            "content.credit_risk.chart.initial_benchmark.tick_1_y_2",
+            "content.credit_risk.model.random_forest"
           ]
         }
       },
@@ -160,12 +160,12 @@
         "index": 1,
         "fields": {
           "name": "content.credit_risk.chart.initial_benchmark.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.initial_benchmark.trace_1_hover",
+          "hovertemplate": "content.credit_risk.chart.initial_benchmark.trace_0_hover",
           "text": [
-            "content.credit_risk.chart.initial_benchmark.trace_1_point_0",
-            "content.credit_risk.chart.initial_benchmark.trace_1_point_1",
-            "content.credit_risk.chart.initial_benchmark.trace_1_point_2",
-            "content.credit_risk.chart.initial_benchmark.trace_1_point_3"
+            "content.credit_risk.chart.initial_benchmark.tick_1_y_0",
+            "content.credit_risk.model.hist_gradient_boosting",
+            "content.credit_risk.chart.initial_benchmark.tick_1_y_2",
+            "content.credit_risk.model.random_forest"
           ]
         }
       }
@@ -185,9 +185,5 @@
       "index": 1
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

@@ -8,65 +8,49 @@
     "scikit_learn",
     "plotly"
   ],
-  "documentation": {
-    "en": "README.md",
-    "pt-BR": "README.pt-BR.md"
-  },
   "notebook": "bike_sharing_analysis.ipynb",
   "sections": [
     {
       "id": "project_intro",
       "label": "content.bike.metadata.section.project_intro.label",
-      "title": null,
-      "description": null
+      "title": null
     },
     {
       "id": "explore",
       "label": "content.bike.metadata.section.explore.label",
-      "title": "content.bike.metadata.section.explore.title",
-      "description": null
+      "title": "content.bike.metadata.section.explore.title"
     },
     {
       "id": "daily_demand",
       "label": "content.bike.metadata.section.daily_demand.label",
-      "title": "content.bike.metadata.section.daily_demand.title",
-      "description": null
+      "title": "content.bike.metadata.section.daily_demand.title"
     },
     {
       "id": "hourly_demand",
       "label": "content.bike.metadata.section.hourly_demand.label",
-      "title": "content.bike.metadata.section.hourly_demand.title",
-      "description": null
+      "title": "content.bike.metadata.section.hourly_demand.title"
     },
     {
       "id": "daily_models",
       "label": "content.bike.metadata.section.daily_models.label",
-      "title": "content.bike.metadata.section.daily_models.title",
-      "description": null
+      "title": "content.bike.metadata.section.daily_models.title"
     },
     {
       "id": "hourly_models",
       "label": "content.bike.metadata.section.hourly_models.label",
-      "title": "content.bike.metadata.section.hourly_models.title",
-      "description": null
+      "title": "content.bike.metadata.section.hourly_models.title"
     },
     {
       "id": "conclusion",
-      "label": "content.bike.metadata.section.conclusion.label",
-      "title": "content.bike.metadata.section.conclusion.label",
-      "description": null
+      "label": "content.bike.metadata.section.conclusion.label"
     },
     {
       "id": "outputs",
-      "label": "content.bike.metadata.section.outputs.label",
-      "title": "content.bike.metadata.section.outputs.label",
-      "description": null
+      "label": "content.bike.metadata.section.outputs.label"
     },
     {
       "id": "references",
-      "label": "content.bike.metadata.section.references.label",
-      "title": "content.bike.metadata.section.references.label",
-      "description": null
+      "label": "content.bike.metadata.section.references.label"
     }
   ],
   "report": {
@@ -233,117 +217,94 @@
       },
       {
         "path": "outputs/hourly/metrics.json",
-        "role": "artifact",
-        "label": "content.bike.artifact.hourly_metrics_json.description",
-        "title": "content.bike.artifact.hourly_metrics_json.title",
-        "type": "shared.artifacts.metrics",
-        "category": "content.bike.artifact.category.hourly"
+        "role": "evidence"
       },
       {
         "path": "outputs/metrics.json",
-        "role": "artifact",
-        "label": "content.bike.artifact.metrics_json.description",
-        "title": "content.bike.artifact.metrics_json.title",
-        "type": "shared.artifacts.metrics",
-        "category": "content.bike.artifact.category.daily"
+        "role": "evidence"
       }
     ],
+    "chart_fallback": "content.bike.report.chart_unavailable",
     "charts": [
       {
         "id": "plot-composition",
-        "path": "content/charts/plot-composition.json",
-        "label": "content.bike.chart.composition.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_composition.json",
+        "label": "content.bike.chart.composition.title"
       },
       {
         "id": "plot-corr",
-        "path": "content/charts/plot-corr.json",
-        "label": "content.bike.chart.corr.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_corr.json",
+        "label": "content.bike.chart.corr.title"
       },
       {
         "id": "plot-cv",
-        "path": "content/charts/plot-cv.json",
-        "label": "content.bike.chart.cv.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_cv.json",
+        "label": "content.bike.chart.cv.title"
       },
       {
         "id": "plot-demand",
-        "path": "content/charts/plot-demand.json",
-        "label": "content.bike.chart.demand.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_demand.json",
+        "label": "content.bike.chart.demand.title"
       },
       {
         "id": "plot-holdout",
-        "path": "content/charts/plot-holdout.json",
-        "label": "content.bike.chart.holdout.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_holdout.json",
+        "label": "content.bike.chart.holdout.title"
       },
       {
         "id": "plot-hourly-cv",
-        "path": "content/charts/plot-hourly-cv.json",
-        "label": "content.bike.chart.hourly-cv.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_hourly_cv.json",
+        "label": "content.bike.chart.hourly-cv.title"
       },
       {
         "id": "plot-hourly-errors",
-        "path": "content/charts/plot-hourly-errors.json",
-        "label": "content.bike.chart.hourly-errors.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_hourly_errors.json",
+        "label": "content.bike.chart.hourly-errors.title"
       },
       {
         "id": "plot-hourly-heatmap",
-        "path": "content/charts/plot-hourly-heatmap.json",
-        "label": "content.bike.chart.hourly-heatmap.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_hourly_heatmap.json",
+        "label": "content.bike.chart.hourly-heatmap.title"
       },
       {
         "id": "plot-hourly-holdout",
-        "path": "content/charts/plot-hourly-holdout.json",
-        "label": "content.bike.chart.hourly-holdout.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_hourly_holdout.json",
+        "label": "content.bike.chart.hourly-holdout.title"
       },
       {
         "id": "plot-hourly-profile",
-        "path": "content/charts/plot-hourly-profile.json",
-        "label": "content.bike.chart.hourly-profile.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_hourly_profile.json",
+        "label": "content.bike.chart.hourly-profile.title"
       },
       {
         "id": "plot-hourly-workday",
-        "path": "content/charts/plot-hourly-workday.json",
-        "label": "content.bike.chart.hourly-workday.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_hourly_workday.json",
+        "label": "content.bike.chart.hourly-workday.title"
       },
       {
         "id": "plot-importance",
-        "path": "content/charts/plot-importance.json",
-        "label": "content.bike.chart.importance.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_importance.json",
+        "label": "content.bike.chart.importance.title"
       },
       {
         "id": "plot-residuals",
-        "path": "content/charts/plot-residuals.json",
-        "label": "content.bike.chart.residuals.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_residuals.json",
+        "label": "content.bike.chart.residuals.title"
       },
       {
         "id": "plot-seasonality",
-        "path": "content/charts/plot-seasonality.json",
-        "label": "content.bike.chart.seasonality.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_seasonality.json",
+        "label": "content.bike.chart.seasonality.title"
       },
       {
         "id": "plot-weather",
-        "path": "content/charts/plot-weather.json",
-        "label": "content.bike.chart.weather.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_weather.json",
+        "label": "content.bike.chart.weather.title"
       },
       {
         "id": "plot-weekday",
-        "path": "content/charts/plot-weekday.json",
-        "label": "content.bike.chart.weekday.title",
-        "fallback": "content.bike.report.chart_unavailable"
+        "path": "content/charts/plot_weekday.json",
+        "label": "content.bike.chart.weekday.title"
       }
     ],
     "badges": [

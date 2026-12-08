@@ -370,14 +370,14 @@
       "xaxis.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
       "yaxis.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
       "annotations[1].text": "content.credit_risk.chart.sensitivity.panel_2",
-      "xaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_2_x",
-      "yaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_2_y",
+      "xaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+      "yaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
       "annotations[2].text": "content.credit_risk.chart.sensitivity.panel_3",
-      "xaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_3_x",
-      "yaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_3_y",
+      "xaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+      "yaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
       "annotations[3].text": "content.credit_risk.chart.sensitivity.panel_4",
-      "xaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_4_x",
-      "yaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_4_y"
+      "xaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+      "yaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_1_y"
     },
     "traces": [
       {
@@ -390,22 +390,22 @@
       {
         "index": 1,
         "fields": {
-          "name": "content.credit_risk.chart.sensitivity.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_1_hover"
+          "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover"
         }
       },
       {
         "index": 2,
         "fields": {
-          "name": "content.credit_risk.chart.sensitivity.trace_2_name",
-          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_2_hover"
+          "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover"
         }
       },
       {
         "index": 3,
         "fields": {
-          "name": "content.credit_risk.chart.sensitivity.trace_3_name",
-          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_3_hover",
+          "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+          "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover",
           "colorbar.title.text": "content.credit_risk.chart.sensitivity.colorbar_3"
         }
       }
@@ -433,9 +433,5 @@
       "palette": "nuuk"
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

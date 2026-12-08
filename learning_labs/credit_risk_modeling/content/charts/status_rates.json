@@ -301,17 +301,17 @@
       ],
       "yaxis2.title.text": "content.credit_risk.chart.status_rates.axis_2_y",
       "xaxis2.ticktext": [
-        "content.credit_risk.chart.status_rates.tick_2_x_0",
-        "content.credit_risk.chart.status_rates.tick_2_x_1",
-        "content.credit_risk.chart.status_rates.tick_2_x_2",
-        "content.credit_risk.chart.status_rates.tick_2_x_3",
-        "content.credit_risk.chart.status_rates.tick_2_x_4",
-        "content.credit_risk.chart.status_rates.tick_2_x_5",
-        "content.credit_risk.chart.status_rates.tick_2_x_6",
-        "content.credit_risk.chart.status_rates.tick_2_x_7",
-        "content.credit_risk.chart.status_rates.tick_2_x_8",
-        "content.credit_risk.chart.status_rates.tick_2_x_9",
-        "content.credit_risk.chart.status_rates.tick_2_x_10"
+        "content.credit_risk.chart.status_rates.tick_1_x_0",
+        "content.credit_risk.chart.status_rates.tick_1_x_1",
+        "content.credit_risk.chart.status_rates.tick_1_x_2",
+        "content.credit_risk.chart.status_rates.tick_1_x_3",
+        "content.credit_risk.chart.status_rates.tick_1_x_4",
+        "content.credit_risk.chart.status_rates.tick_1_x_5",
+        "content.credit_risk.chart.status_rates.tick_1_x_6",
+        "content.credit_risk.chart.status_rates.tick_1_x_7",
+        "content.credit_risk.chart.status_rates.tick_1_x_8",
+        "content.credit_risk.chart.status_rates.tick_1_x_9",
+        "content.credit_risk.chart.status_rates.tick_1_x_10"
       ],
       "xaxis2.title.text": "content.credit_risk.chart.status_rates.axis_2_x"
     },
@@ -319,15 +319,15 @@
       {
         "index": 0,
         "fields": {
-          "name": "content.credit_risk.chart.status_rates.trace_0_name",
+          "name": "content.credit_risk.chart.status_rates.axis_1_y",
           "hovertemplate": "content.credit_risk.chart.status_rates.trace_0_hover"
         }
       },
       {
         "index": 1,
         "fields": {
-          "name": "content.credit_risk.chart.status_rates.trace_1_name",
-          "hovertemplate": "content.credit_risk.chart.status_rates.trace_1_hover"
+          "name": "content.credit_risk.chart.status_rates.axis_2_y",
+          "hovertemplate": "content.credit_risk.chart.status_rates.trace_0_hover"
         }
       }
     ]
@@ -370,9 +370,5 @@
       ]
     }
   ],
-  "palette": "ep-muted-pastel",
-  "config": {
-    "responsive": true,
-    "displaylogo": false
-  }
+  "palette": "ep-muted-pastel"
 }

@@ -22,7 +22,18 @@ def main():
     sys.path.insert(0, str(args.brand.resolve() / 'tools'))
     from plotly_presentation import chart_payload
     root, prepared = args.project, args.prepared
-    specs = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in (prepared/'content/charts').glob('*.json')}
+    charts = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
+
+    def load_specs(directory):
+        expected = {record['path'] for record in charts}
+        actual = {path.relative_to(directory).as_posix()
+                  for path in (directory / 'content/charts').glob('*.json')}
+        if actual != expected:
+            raise ValueError(f'Chart file inventory differs: {actual ^ expected}')
+        return {record['id']: json.loads((directory / record['path']).read_text(encoding='utf-8'))
+                for record in charts}
+
+    specs = load_specs(prepared)
     messages = json.loads((prepared/'translations.json').read_text(encoding='utf-8'))
     d = pd.read_csv(root/'datasets/day.csv').sort_values('dteday')
     h = pd.read_csv(root/'datasets/hour.csv')
@@ -106,8 +117,7 @@ def main():
                 rows=hp[hp.hour==hour];expected.append((rows.observed_rentals-rows.estimated_rentals).abs().mean())
             close(data('hourly-errors')[0]['y'],expected)
         def test_prepared_specs_match_committed(self):
-            committed = {path.stem: json.loads(path.read_text(encoding='utf-8'))
-                         for path in (root / 'content/charts').glob('*.json')}
+            committed = load_specs(root)
 
             def compare(actual, expected, path):
                 if isinstance(expected, dict):
