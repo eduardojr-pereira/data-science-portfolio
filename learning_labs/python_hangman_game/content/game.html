@@ -1,0 +1,5 @@
+{# Responsibility: Mount the game with explicitly declared report asset URLs.
+   Boundaries: No document shell, inline scripts, or locale preferences. #}
+{% macro game(report) %}
+<div data-hangman data-en-url="{{ report.files['content/vocabulary/en.json'] }}" data-pt-url="{{ report.files['content/vocabulary/pt_br.json'] }}"></div>
+{% endmacro %}

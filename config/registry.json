@@ -60,6 +60,13 @@
       "secondary_domain_ids": [
         "econometrics"
       ]
+    },
+    {
+      "id": "python_hangman_game",
+      "source_path": "learning_labs/python_hangman_game",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "data_analytics"
     }
   ],
   "topics": [
@@ -75,6 +82,20 @@
       "label": {
         "en": "Machine Learning",
         "pt-BR": "Aprendizado de Máquina"
+      }
+    },
+    {
+      "id": "natural_language_processing",
+      "label": {
+        "en": "Natural Language Processing",
+        "pt-BR": "Processamento de Linguagem Natural"
+      }
+    },
+    {
+      "id": "probability",
+      "label": {
+        "en": "Probability",
+        "pt-BR": "Probabilidade"
       }
     }
   ],

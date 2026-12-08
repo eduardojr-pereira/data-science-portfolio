@@ -1,0 +1,223 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          "en-easy",
+          "en-medium",
+          "en-hard",
+          "pt-BR-easy",
+          "pt-BR-medium",
+          "pt-BR-hard"
+        ],
+        "y": [
+          4490,
+          1638,
+          231,
+          5092,
+          1450,
+          146
+        ],
+        "name": "Easy",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Easy",
+          "English / Medium",
+          "English / Hard",
+          "Portuguese (Brazil) / Easy",
+          "Portuguese (Brazil) / Medium",
+          "Portuguese (Brazil) / Hard"
+        ],
+        "textposition": "none"
+      },
+      {
+        "type": "bar",
+        "x": [
+          "en-easy",
+          "en-medium",
+          "en-hard",
+          "pt-BR-easy",
+          "pt-BR-medium",
+          "pt-BR-hard"
+        ],
+        "y": [
+          12747,
+          10634,
+          6081,
+          17999,
+          12342,
+          5880
+        ],
+        "name": "Medium",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Easy",
+          "English / Medium",
+          "English / Hard",
+          "Portuguese (Brazil) / Easy",
+          "Portuguese (Brazil) / Medium",
+          "Portuguese (Brazil) / Hard"
+        ],
+        "textposition": "none"
+      },
+      {
+        "type": "bar",
+        "x": [
+          "en-easy",
+          "en-medium",
+          "en-hard",
+          "pt-BR-easy",
+          "pt-BR-medium",
+          "pt-BR-hard"
+        ],
+        "y": [
+          9438,
+          14717,
+          20360,
+          21269,
+          29885,
+          37469
+        ],
+        "name": "Hard",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Easy",
+          "English / Medium",
+          "English / Hard",
+          "Portuguese (Brazil) / Easy",
+          "Portuguese (Brazil) / Medium",
+          "Portuguese (Brazil) / Hard"
+        ],
+        "textposition": "none"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Difficulty model transitions"
+      },
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 25,
+        "t": 70,
+        "b": 95
+      },
+      "barmode": "stack",
+      "legend": {
+        "orientation": "h"
+      },
+      "xaxis": {
+        "automargin": true,
+        "type": "category",
+        "tickmode": "array",
+        "tickvals": [
+          "en-easy",
+          "en-medium",
+          "en-hard",
+          "pt-BR-easy",
+          "pt-BR-medium",
+          "pt-BR-hard"
+        ],
+        "ticktext": [
+          "EN Easy",
+          "EN Med.",
+          "EN Hard",
+          "PT-BR Easy",
+          "PT-BR Med.",
+          "PT-BR Hard"
+        ],
+        "tickangle": -45
+      },
+      "yaxis": {
+        "title": {
+          "text": "Entries"
+        },
+        "automargin": true
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.hangman.chart.difficulty.title",
+      "yaxis.title.text": "content.hangman.chart.difficulty.axis",
+      "xaxis.ticktext": [
+        "content.hangman.chart.difficulty.short_0",
+        "content.hangman.chart.difficulty.short_1",
+        "content.hangman.chart.difficulty.short_2",
+        "content.hangman.chart.difficulty.short_3",
+        "content.hangman.chart.difficulty.short_4",
+        "content.hangman.chart.difficulty.short_5"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.hangman.play.easy",
+          "text": [
+            "content.hangman.chart.transition.en.easy",
+            "content.hangman.chart.transition.en.medium",
+            "content.hangman.chart.transition.en.hard",
+            "content.hangman.chart.transition.pt_BR.easy",
+            "content.hangman.chart.transition.pt_BR.medium",
+            "content.hangman.chart.transition.pt_BR.hard"
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.hangman.play.medium",
+          "text": [
+            "content.hangman.chart.transition.en.easy",
+            "content.hangman.chart.transition.en.medium",
+            "content.hangman.chart.transition.en.hard",
+            "content.hangman.chart.transition.pt_BR.easy",
+            "content.hangman.chart.transition.pt_BR.medium",
+            "content.hangman.chart.transition.pt_BR.hard"
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.hangman.play.hard",
+          "text": [
+            "content.hangman.chart.transition.en.easy",
+            "content.hangman.chart.transition.en.medium",
+            "content.hangman.chart.transition.en.hard",
+            "content.hangman.chart.transition.pt_BR.easy",
+            "content.hangman.chart.transition.pt_BR.medium",
+            "content.hangman.chart.transition.pt_BR.hard"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

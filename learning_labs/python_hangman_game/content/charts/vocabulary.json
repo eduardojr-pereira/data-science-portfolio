@@ -1,0 +1,131 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          "en",
+          "pt-BR"
+        ],
+        "y": [
+          80056,
+          131400
+        ],
+        "name": "Eligible for draw",
+        "marker": {},
+        "hovertemplate": "%{text}<extra>%{fullData.name}</extra>",
+        "text": [
+          "80,056 (99.65%)",
+          "131,400 (99.90%)"
+        ]
+      },
+      {
+        "type": "bar",
+        "x": [
+          "en",
+          "pt-BR"
+        ],
+        "y": [
+          280,
+          132
+        ],
+        "name": "Retained, not eligible",
+        "marker": {},
+        "hovertemplate": "%{text}<extra>%{fullData.name}</extra>",
+        "text": [
+          "280 (0.35%)",
+          "132 (0.10%)"
+        ]
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Lexical composition"
+      },
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 25,
+        "t": 70,
+        "b": 95
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h"
+      },
+      "xaxis": {
+        "automargin": true,
+        "type": "category",
+        "tickmode": "array",
+        "tickvals": [
+          "en",
+          "pt-BR"
+        ],
+        "ticktext": [
+          "EN",
+          "PT-BR"
+        ],
+        "tickangle": 0
+      },
+      "yaxis": {
+        "title": {
+          "text": "Entries (log scale)"
+        },
+        "automargin": true,
+        "type": "log",
+        "range": [
+          1,
+          6
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.hangman.chart.vocabulary.title",
+      "yaxis.title.text": "content.hangman.chart.vocabulary.axis",
+      "xaxis.ticktext": [
+        "content.hangman.chart.short.en",
+        "content.hangman.chart.short.pt"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.hangman.chart.eligible",
+          "text": [
+            "content.hangman.chart.vocabulary.detail_0_0",
+            "content.hangman.chart.vocabulary.detail_0_1"
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.hangman.chart.flagged",
+          "text": [
+            "content.hangman.chart.vocabulary.detail_1_0",
+            "content.hangman.chart.vocabulary.detail_1_1"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

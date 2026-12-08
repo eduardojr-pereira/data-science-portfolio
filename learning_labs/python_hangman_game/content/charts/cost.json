@@ -1,0 +1,237 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          "en-closed",
+          "en-unseen",
+          "pt-BR-closed",
+          "pt-BR-unseen"
+        ],
+        "y": [
+          0.048660251999999994,
+          0.04814606266666666,
+          0.049284850666666664,
+          0.049259686
+        ],
+        "name": "Random",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Closed",
+          "English / Unseen",
+          "Portuguese (Brazil) / Closed",
+          "Portuguese (Brazil) / Unseen"
+        ],
+        "textposition": "none"
+      },
+      {
+        "type": "bar",
+        "x": [
+          "en-closed",
+          "en-unseen",
+          "pt-BR-closed",
+          "pt-BR-unseen"
+        ],
+        "y": [
+          0.10415419466666666,
+          0.10280122600000001,
+          0.10914733733333333,
+          0.110614368
+        ],
+        "name": "Frequency",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Closed",
+          "English / Unseen",
+          "Portuguese (Brazil) / Closed",
+          "Portuguese (Brazil) / Unseen"
+        ],
+        "textposition": "none"
+      },
+      {
+        "type": "bar",
+        "x": [
+          "en-closed",
+          "en-unseen",
+          "pt-BR-closed",
+          "pt-BR-unseen"
+        ],
+        "y": [
+          99.04276535199999,
+          111.234508196,
+          145.657297276,
+          168.617072472
+        ],
+        "name": "Adaptive",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Closed",
+          "English / Unseen",
+          "Portuguese (Brazil) / Closed",
+          "Portuguese (Brazil) / Unseen"
+        ],
+        "textposition": "none"
+      },
+      {
+        "type": "bar",
+        "x": [
+          "en-closed",
+          "en-unseen",
+          "pt-BR-closed",
+          "pt-BR-unseen"
+        ],
+        "y": [
+          115.28055847466668,
+          126.39083393466667,
+          173.11410760133333,
+          194.50156759866664
+        ],
+        "name": "Entropy",
+        "marker": {},
+        "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+        "text": [
+          "English / Closed",
+          "English / Unseen",
+          "Portuguese (Brazil) / Closed",
+          "Portuguese (Brazil) / Unseen"
+        ],
+        "textposition": "none"
+      }
+    ],
+    "layout": {
+      "title": {
+        "text": "Decision time by scenario"
+      },
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 25,
+        "t": 70,
+        "b": 95
+      },
+      "barmode": "group",
+      "legend": {
+        "orientation": "h"
+      },
+      "xaxis": {
+        "automargin": true,
+        "type": "category",
+        "tickmode": "array",
+        "tickvals": [
+          "en-closed",
+          "en-unseen",
+          "pt-BR-closed",
+          "pt-BR-unseen"
+        ],
+        "ticktext": [
+          "EN Known",
+          "EN Unseen",
+          "PT-BR Known",
+          "PT-BR Unseen"
+        ],
+        "tickangle": -45
+      },
+      "yaxis": {
+        "title": {
+          "text": "Mean ms per game (log scale)"
+        },
+        "automargin": true,
+        "type": "log"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.hangman.chart.cost.title",
+      "yaxis.title.text": "content.hangman.chart.cost.axis",
+      "xaxis.ticktext": [
+        "content.hangman.chart.cost.short_0",
+        "content.hangman.chart.cost.short_1",
+        "content.hangman.chart.cost.short_2",
+        "content.hangman.chart.cost.short_3"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.hangman.play.random",
+          "text": [
+            "content.hangman.chart.group.en.closed",
+            "content.hangman.chart.group.en.unseen",
+            "content.hangman.chart.group.pt_BR.closed",
+            "content.hangman.chart.group.pt_BR.unseen"
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.hangman.play.frequency",
+          "text": [
+            "content.hangman.chart.group.en.closed",
+            "content.hangman.chart.group.en.unseen",
+            "content.hangman.chart.group.pt_BR.closed",
+            "content.hangman.chart.group.pt_BR.unseen"
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.hangman.play.adaptive",
+          "text": [
+            "content.hangman.chart.group.en.closed",
+            "content.hangman.chart.group.en.unseen",
+            "content.hangman.chart.group.pt_BR.closed",
+            "content.hangman.chart.group.pt_BR.unseen"
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "name": "content.hangman.play.entropy",
+          "text": [
+            "content.hangman.chart.group.en.closed",
+            "content.hangman.chart.group.en.unseen",
+            "content.hangman.chart.group.pt_BR.closed",
+            "content.hangman.chart.group.pt_BR.unseen"
+          ]
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 3,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 5
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
