@@ -1,0 +1,103 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "heatmap",
+        "x": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "y": [
+          "setosa",
+          "versicolor",
+          "virginica"
+        ],
+        "z": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ],
+          [
+            0,
+            1,
+            9
+          ]
+        ],
+        "zmin": 0,
+        "texttemplate": "%{z}",
+        "hovertemplate": "Actual: %{y}<br>Predicted: %{x}<br>Count: %{z}<extra></extra>"
+      }
+    ],
+    "layout": {
+      "height": 480,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "Confusion matrix"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Predicted species"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "title": {
+          "text": "Actual species"
+        },
+        "autorange": "reversed"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.confusion_matrix.title_text",
+      "xaxis.title.text": "content.iris.chart.confusion_matrix.xaxis_title_text",
+      "yaxis.title.text": "content.iris.chart.confusion_matrix.yaxis_title_text"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "hovertemplate": "content.iris.chart.confusion_matrix.trace_0_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "colorscale",
+      "palette": "nuuk"
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

@@ -1,0 +1,833 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          4.449999999999999,
+          4.75,
+          5.050000000000001,
+          5.35,
+          5.65,
+          5.949999999999999,
+          6.25,
+          6.550000000000001,
+          6.85,
+          7.15,
+          7.450000000000001,
+          7.75
+        ],
+        "y": [
+          4,
+          7,
+          16,
+          8,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": "setosa",
+        "legendgroup": "setosa",
+        "showlegend": true,
+        "line": {
+          "shape": "hvh",
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle",
+          "size": 5
+        },
+        "xaxis": "x",
+        "yaxis": "y",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          4.449999999999999,
+          4.75,
+          5.050000000000001,
+          5.35,
+          5.65,
+          5.949999999999999,
+          6.25,
+          6.550000000000001,
+          6.85,
+          7.15,
+          7.450000000000001,
+          7.75
+        ],
+        "y": [
+          0,
+          0,
+          4,
+          1,
+          14,
+          8,
+          7,
+          3,
+          2,
+          1,
+          0,
+          0
+        ],
+        "name": "versicolor",
+        "legendgroup": "versicolor",
+        "showlegend": true,
+        "line": {
+          "shape": "hvh",
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square",
+          "size": 5
+        },
+        "xaxis": "x",
+        "yaxis": "y",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          4.449999999999999,
+          4.75,
+          5.050000000000001,
+          5.35,
+          5.65,
+          5.949999999999999,
+          6.25,
+          6.550000000000001,
+          6.85,
+          7.15,
+          7.450000000000001,
+          7.75
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          3,
+          10,
+          7,
+          7,
+          4,
+          2,
+          5
+        ],
+        "name": "virginica",
+        "legendgroup": "virginica",
+        "showlegend": true,
+        "line": {
+          "shape": "hvh",
+          "dash": "dot"
+        },
+        "marker": {
+          "symbol": "triangle-up",
+          "size": 5
+        },
+        "xaxis": "x",
+        "yaxis": "y",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2.1,
+          2.3,
+          2.5,
+          2.7,
+          2.9000000000000004,
+          3.1,
+          3.3000000000000003,
+          3.5000000000000004,
+          3.7,
+          3.9000000000000004,
+          4.1000000000000005,
+          4.300000000000001
+        ],
+        "y": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          9,
+          12,
+          7,
+          6,
+          2,
+          2,
+          1
+        ],
+        "name": "setosa",
+        "legendgroup": "setosa",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle",
+          "size": 5
+        },
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2.1,
+          2.3,
+          2.5,
+          2.7,
+          2.9000000000000004,
+          3.1,
+          3.3000000000000003,
+          3.5000000000000004,
+          3.7,
+          3.9000000000000004,
+          4.1000000000000005,
+          4.300000000000001
+        ],
+        "y": [
+          1,
+          4,
+          6,
+          12,
+          5,
+          7,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": "versicolor",
+        "legendgroup": "versicolor",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square",
+          "size": 5
+        },
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2.1,
+          2.3,
+          2.5,
+          2.7,
+          2.9000000000000004,
+          3.1,
+          3.3000000000000003,
+          3.5000000000000004,
+          3.7,
+          3.9000000000000004,
+          4.1000000000000005,
+          4.300000000000001
+        ],
+        "y": [
+          0,
+          0,
+          3,
+          12,
+          2,
+          14,
+          6,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "name": "virginica",
+        "legendgroup": "virginica",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "dot"
+        },
+        "marker": {
+          "symbol": "triangle-up",
+          "size": 5
+        },
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          1.3416666666666668,
+          1.8250000000000002,
+          2.3083333333333336,
+          2.791666666666667,
+          3.2750000000000004,
+          3.7583333333333337,
+          4.241666666666667,
+          4.7250000000000005,
+          5.208333333333334,
+          5.691666666666667,
+          6.175000000000001,
+          6.658333333333334
+        ],
+        "y": [
+          30,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": "setosa",
+        "legendgroup": "setosa",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle",
+          "size": 5
+        },
+        "xaxis": "x3",
+        "yaxis": "y3",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          1.3416666666666668,
+          1.8250000000000002,
+          2.3083333333333336,
+          2.791666666666667,
+          3.2750000000000004,
+          3.7583333333333337,
+          4.241666666666667,
+          4.7250000000000005,
+          5.208333333333334,
+          5.691666666666667,
+          6.175000000000001,
+          6.658333333333334
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          1,
+          4,
+          5,
+          13,
+          16,
+          1,
+          0,
+          0,
+          0
+        ],
+        "name": "versicolor",
+        "legendgroup": "versicolor",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square",
+          "size": 5
+        },
+        "xaxis": "x3",
+        "yaxis": "y3",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          1.3416666666666668,
+          1.8250000000000002,
+          2.3083333333333336,
+          2.791666666666667,
+          3.2750000000000004,
+          3.7583333333333337,
+          4.241666666666667,
+          4.7250000000000005,
+          5.208333333333334,
+          5.691666666666667,
+          6.175000000000001,
+          6.658333333333334
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          11,
+          14,
+          6,
+          4
+        ],
+        "name": "virginica",
+        "legendgroup": "virginica",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "dot"
+        },
+        "marker": {
+          "symbol": "triangle-up",
+          "size": 5
+        },
+        "xaxis": "x3",
+        "yaxis": "y3",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0.2,
+          0.4,
+          0.6,
+          0.7999999999999999,
+          0.9999999999999999,
+          1.2,
+          1.4,
+          1.6,
+          1.7999999999999998,
+          1.9999999999999998,
+          2.1999999999999997,
+          2.4
+        ],
+        "y": [
+          27,
+          12,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": "setosa",
+        "legendgroup": "setosa",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle",
+          "size": 5
+        },
+        "xaxis": "x4",
+        "yaxis": "y4",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0.2,
+          0.4,
+          0.6,
+          0.7999999999999999,
+          0.9999999999999999,
+          1.2,
+          1.4,
+          1.6,
+          1.7999999999999998,
+          1.9999999999999998,
+          2.1999999999999997,
+          2.4
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          8,
+          15,
+          10,
+          1,
+          0,
+          0,
+          0
+        ],
+        "name": "versicolor",
+        "legendgroup": "versicolor",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square",
+          "size": 5
+        },
+        "xaxis": "x4",
+        "yaxis": "y4",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0.2,
+          0.4,
+          0.6,
+          0.7999999999999999,
+          0.9999999999999999,
+          1.2,
+          1.4,
+          1.6,
+          1.7999999999999998,
+          1.9999999999999998,
+          2.1999999999999997,
+          2.4
+        ],
+        "y": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          9,
+          9,
+          9,
+          10
+        ],
+        "name": "virginica",
+        "legendgroup": "virginica",
+        "showlegend": false,
+        "line": {
+          "shape": "hvh",
+          "dash": "dot"
+        },
+        "marker": {
+          "symbol": "triangle-up",
+          "size": 5
+        },
+        "xaxis": "x4",
+        "yaxis": "y4",
+        "hovertemplate": "%{fullData.name}<br>Bin center: %{x:.2f}<br>Count: %{y}<extra></extra>"
+      }
+    ],
+    "layout": {
+      "height": 620,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "Feature distributions"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          0.46
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Sepal length (cm)"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.5700000000000001,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "title": {
+          "text": "Count"
+        }
+      },
+      "xaxis2": {
+        "domain": [
+          0.54,
+          1
+        ],
+        "anchor": "y2",
+        "automargin": true,
+        "title": {
+          "text": "Sepal width (cm)"
+        }
+      },
+      "yaxis2": {
+        "domain": [
+          0.5700000000000001,
+          1
+        ],
+        "anchor": "x2",
+        "automargin": true,
+        "title": {
+          "text": "Count"
+        }
+      },
+      "xaxis3": {
+        "domain": [
+          0.0,
+          0.46
+        ],
+        "anchor": "y3",
+        "automargin": true,
+        "title": {
+          "text": "Petal length (cm)"
+        }
+      },
+      "yaxis3": {
+        "domain": [
+          0.0,
+          0.43
+        ],
+        "anchor": "x3",
+        "automargin": true,
+        "title": {
+          "text": "Count"
+        }
+      },
+      "xaxis4": {
+        "domain": [
+          0.54,
+          1
+        ],
+        "anchor": "y4",
+        "automargin": true,
+        "title": {
+          "text": "Petal width (cm)"
+        }
+      },
+      "yaxis4": {
+        "domain": [
+          0.0,
+          0.43
+        ],
+        "anchor": "x4",
+        "automargin": true,
+        "title": {
+          "text": "Count"
+        }
+      },
+      "meta": {
+        "uiPanels": {
+          "mode": "stack",
+          "count": 4,
+          "panelHeight": 260
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.feature_distributions.title_text",
+      "xaxis.title.text": "content.iris.chart.feature_distributions.xaxis_title_text",
+      "yaxis.title.text": "content.iris.chart.feature_distributions.yaxis_title_text",
+      "xaxis2.title.text": "content.iris.chart.feature_distributions.xaxis2_title_text",
+      "yaxis2.title.text": "content.iris.chart.feature_distributions.yaxis2_title_text",
+      "xaxis3.title.text": "content.iris.chart.feature_distributions.xaxis3_title_text",
+      "yaxis3.title.text": "content.iris.chart.feature_distributions.yaxis3_title_text",
+      "xaxis4.title.text": "content.iris.chart.feature_distributions.xaxis4_title_text",
+      "yaxis4.title.text": "content.iris.chart.feature_distributions.yaxis4_title_text"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_0_hover"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_1_hover"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_2_hover"
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_3_hover"
+        }
+      },
+      {
+        "index": 4,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_4_hover"
+        }
+      },
+      {
+        "index": 5,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_5_hover"
+        }
+      },
+      {
+        "index": 6,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_6_hover"
+        }
+      },
+      {
+        "index": 7,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_7_hover"
+        }
+      },
+      {
+        "index": 8,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_8_hover"
+        }
+      },
+      {
+        "index": 9,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_9_hover"
+        }
+      },
+      {
+        "index": 10,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_10_hover"
+        }
+      },
+      {
+        "index": 11,
+        "fields": {
+          "hovertemplate": "content.iris.chart.feature_distributions.trace_11_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 3,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 4,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 5,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 6,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 7,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 8,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 9,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 10,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 11,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

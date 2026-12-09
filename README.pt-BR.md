@@ -58,8 +58,9 @@ Nenhum projeto selecionado está atualmente registrado nesta coleção.
 | **Bike Sharing — Demanda e Análise Operacional** | Análise de demanda · Regressão e avaliação de modelos · Python, pandas, scikit-learn, Plotly | [Documentação](./learning_labs/bike_sharing/README.pt-BR.md) · [Código-fonte](./learning_labs/bike_sharing/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
 | **Credit Risk Modeling** | Modelagem Preditiva · Econometria · Python, pandas, NumPy, scikit-learn, statsmodels, Matplotlib, Plotly | [Documentação](./learning_labs/credit_risk_modeling/README.pt-BR.md) · [Código-fonte](./learning_labs/credit_risk_modeling/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/credit_risk_modeling/reports/) |
 | **Jogo da Forca — Processamento de Linguagem Natural e Probabilidade** | Processamento de Linguagem Natural · Probabilidade · Python, JavaScript, Matplotlib, Plotly | [Documentação](./learning_labs/python_hangman_game/README.pt-BR.md) · [Código-fonte](./learning_labs/python_hangman_game/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/python_hangman_game/reports/) |
+| **Classificação de Espécies de Iris** | Modelagem Preditiva · Análise de Dados · Python, pandas, NumPy, scikit-learn, Matplotlib, Plotly, JavaScript | [Documentação](./learning_labs/iris_species_classification/README.pt-BR.md) · [Código-fonte](./learning_labs/iris_species_classification/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/iris_species_classification/reports/) |
 
-Bike Sharing analisa padrões históricos de demanda diária e horária, segmentos de usuários e avaliação temporal de modelos. Credit Risk Modeling investiga inadimplência, perfis financeiros, análise econométrica, calibração de probabilidades e decisões sob custos hipotéticos. O Jogo da Forca compara quatro estratégias probabilísticas de adivinhação em 24.000 partidas controladas.
+Bike Sharing analisa padrões históricos de demanda diária e horária, segmentos de usuários e avaliação temporal de modelos. Credit Risk Modeling investiga inadimplência, perfis financeiros, análise econométrica, calibração de probabilidades e decisões sob custos hipotéticos. O Jogo da Forca compara quatro estratégias probabilísticas de adivinhação em 24.000 partidas controladas. Iris apresenta classificação multiclasse, PCA, agrupamento e inferência interativa no navegador.
 
 > [!CAUTION]
 > Os resultados são retrospectivos. Não constituem previsões validadas para produção ou decisões de crédito reais. Consulte a metodologia, as evidências e as limitações de reprodução nos READMEs dos projetos.
@@ -224,42 +225,106 @@ data-science-portfolio/
 │   │   │       └── threshold_subgroup_gaps.csv
 │   │   └── tests/
 │   │       └── test_saved_evidence.py
-│   └── python_hangman_game/
-│       ├── content/
-│       │   ├── charts/
-│       │   │   ├── cost.json
-│       │   │   ├── difficulty.json
-│       │   │   ├── lengths.json
-│       │   │   ├── presence.json
-│       │   │   ├── vocabulary.json
-│       │   │   ├── wins.json
-│       │   │   └── zipf.json
-│       │   ├── licenses/
-│       │   │   └── THIRD-PARTY-NOTICES.txt
-│       │   ├── vocabulary/
-│       │   │   ├── en.json
-│       │   │   └── pt_br.json
-│       │   ├── game.css
-│       │   ├── game.html
-│       │   ├── game.js
-│       │   └── project_content.html
-│       ├── outputs/
-│       │   └── tables/
-│       │       ├── algorithm_evaluation.csv
-│       │       └── paired_comparisons.csv
-│       ├── tests/
-│       │   ├── test_hangman.py
-│       │   └── test_web.py
+│   ├── python_hangman_game/
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── cost.json
+│   │   │   │   ├── difficulty.json
+│   │   │   │   ├── lengths.json
+│   │   │   │   ├── presence.json
+│   │   │   │   ├── vocabulary.json
+│   │   │   │   ├── wins.json
+│   │   │   │   └── zipf.json
+│   │   │   ├── licenses/
+│   │   │   │   └── THIRD-PARTY-NOTICES.txt
+│   │   │   ├── vocabulary/
+│   │   │   │   ├── en.json
+│   │   │   │   └── pt_br.json
+│   │   │   ├── game.css
+│   │   │   ├── game.html
+│   │   │   ├── game.js
+│   │   │   └── project_content.html
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── algorithm_evaluation.csv
+│   │   │       └── paired_comparisons.csv
+│   │   ├── tests/
+│   │   │   ├── test_hangman.py
+│   │   │   └── test_web.py
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── benchmark.py
+│   │   ├── engine.py
+│   │   ├── hangman.ipynb
+│   │   ├── hangman.py
+│   │   ├── project.json
+│   │   ├── strategies.py
+│   │   ├── translations.json
+│   │   └── vocabulary.py
+│   └── iris_species_classification/
 │       ├── README.md
 │       ├── README.pt-BR.md
-│       ├── benchmark.py
-│       ├── engine.py
-│       ├── hangman.ipynb
-│       ├── hangman.py
+│       ├── content/
+│       │   ├── charts/
+│       │   │   ├── cluster_evaluation.json
+│       │   │   ├── cluster_projection.json
+│       │   │   ├── confusion_matrix.json
+│       │   │   ├── correlation_matrix.json
+│       │   │   ├── decision_boundaries.json
+│       │   │   ├── decision_tree.json
+│       │   │   ├── feature_boxplots.json
+│       │   │   ├── feature_distributions.json
+│       │   │   ├── knn_validation.json
+│       │   │   ├── model_comparison.json
+│       │   │   ├── pairplot.json
+│       │   │   ├── pca_explained_variance.json
+│       │   │   ├── pca_projection_2d.json
+│       │   │   ├── pca_projection_3d.json
+│       │   │   └── petal_scatter.json
+│       │   ├── inference_model.json
+│       │   ├── interactive_lab.css
+│       │   ├── interactive_lab.js
+│       │   └── project_content.html
+│       ├── iris_species_classification.ipynb
+│       ├── outputs/
+│       │   ├── figures/
+│       │   │   ├── cluster_evaluation.png
+│       │   │   ├── cluster_projection.png
+│       │   │   ├── confusion_matrix.png
+│       │   │   ├── correlation_matrix.png
+│       │   │   ├── decision_boundaries.png
+│       │   │   ├── decision_tree.png
+│       │   │   ├── feature_boxplots.png
+│       │   │   ├── feature_distributions.png
+│       │   │   ├── knn_validation.png
+│       │   │   ├── model_comparison.png
+│       │   │   ├── pairplot.png
+│       │   │   ├── pca_explained_variance.png
+│       │   │   ├── pca_projection_2d.png
+│       │   │   ├── pca_projection_3d.png
+│       │   │   └── petal_scatter.png
+│       │   └── tables/
+│       │       ├── class_distribution.csv
+│       │       ├── classification_report.csv
+│       │       ├── cluster_evaluation.csv
+│       │       ├── cluster_species_comparison.csv
+│       │       ├── confusion_matrix.csv
+│       │       ├── correlation_matrix.csv
+│       │       ├── cross_validation_results.csv
+│       │       ├── data_quality.csv
+│       │       ├── descriptive_statistics.csv
+│       │       ├── holdout_metrics.csv
+│       │       ├── knn_validation.csv
+│       │       ├── pca_explained_variance.csv
+│       │       └── statistics_by_species.csv
+│       ├── prepare_charts.py
 │       ├── project.json
-│       ├── strategies.py
-│       ├── translations.json
-│       └── vocabulary.py
+│       ├── requirements.txt
+│       ├── tests/
+│       │   ├── test_chart_specs.py
+│       │   ├── test_saved_evidence.py
+│       │   └── test_web.py
+│       └── translations.json
 └── selected_projects/
     └── .gitkeep
 ```

@@ -1,0 +1,291 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines",
+        "x": [
+          1.5,
+          1,
+          null,
+          1.5,
+          2,
+          null,
+          0.75,
+          0,
+          null,
+          0.75,
+          1.5,
+          null
+        ],
+        "y": [
+          -1,
+          -2,
+          null,
+          -1,
+          -2,
+          null,
+          0,
+          -1,
+          null,
+          0,
+          -1,
+          null
+        ],
+        "hoverinfo": "skip",
+        "showlegend": false
+      },
+      {
+        "type": "scatter",
+        "mode": "markers+text",
+        "x": [
+          0.75
+        ],
+        "y": [
+          0
+        ],
+        "text": "Petal length<br>(cm) ≤ 2.45",
+        "textposition": "top center",
+        "marker": {
+          "size": 16,
+          "symbol": "square"
+        },
+        "showlegend": false,
+        "name": "setosa",
+        "customdata": [
+          [
+            120
+          ]
+        ],
+        "hovertemplate": "Samples: %{customdata[0]}<br>Majority: %{fullData.name}<extra></extra>",
+        "textfont": {
+          "size": 10
+        }
+      },
+      {
+        "type": "scatter",
+        "mode": "markers+text",
+        "x": [
+          0
+        ],
+        "y": [
+          -1
+        ],
+        "text": "setosa",
+        "textposition": "top center",
+        "marker": {
+          "size": 16,
+          "symbol": "circle"
+        },
+        "showlegend": false,
+        "name": "setosa",
+        "customdata": [
+          [
+            40
+          ]
+        ],
+        "hovertemplate": "Samples: %{customdata[0]}<br>Majority: %{fullData.name}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "markers+text",
+        "x": [
+          1.5
+        ],
+        "y": [
+          -1
+        ],
+        "text": "Petal length<br>(cm) ≤ 4.75",
+        "textposition": "top center",
+        "marker": {
+          "size": 16,
+          "symbol": "square"
+        },
+        "showlegend": false,
+        "name": "versicolor",
+        "customdata": [
+          [
+            80
+          ]
+        ],
+        "hovertemplate": "Samples: %{customdata[0]}<br>Majority: %{fullData.name}<extra></extra>",
+        "textfont": {
+          "size": 10
+        }
+      },
+      {
+        "type": "scatter",
+        "mode": "markers+text",
+        "x": [
+          1
+        ],
+        "y": [
+          -2
+        ],
+        "text": "versicolor",
+        "textposition": "top center",
+        "marker": {
+          "size": 16,
+          "symbol": "square"
+        },
+        "showlegend": false,
+        "name": "versicolor",
+        "customdata": [
+          [
+            37
+          ]
+        ],
+        "hovertemplate": "Samples: %{customdata[0]}<br>Majority: %{fullData.name}<extra></extra>"
+      },
+      {
+        "type": "scatter",
+        "mode": "markers+text",
+        "x": [
+          2
+        ],
+        "y": [
+          -2
+        ],
+        "text": "virginica",
+        "textposition": "top center",
+        "marker": {
+          "size": 16,
+          "symbol": "triangle-up"
+        },
+        "showlegend": false,
+        "name": "virginica",
+        "customdata": [
+          [
+            43
+          ]
+        ],
+        "hovertemplate": "Samples: %{customdata[0]}<br>Majority: %{fullData.name}<extra></extra>"
+      }
+    ],
+    "layout": {
+      "height": 490,
+      "autosize": true,
+      "margin": {
+        "l": 25,
+        "r": 25,
+        "t": 80,
+        "b": 35
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "Decision tree"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "visible": false,
+        "range": [
+          -0.7,
+          2.7
+        ]
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "visible": false,
+        "range": [
+          -2.3,
+          0.5
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.decision_tree.title_text"
+    },
+    "traces": [
+      {
+        "index": 1,
+        "fields": {
+          "hovertemplate": "content.iris.chart.decision_tree.trace_1_hover",
+          "text": "content.iris.chart.decision_tree.node_0"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "hovertemplate": "content.iris.chart.decision_tree.trace_2_hover",
+          "text": "content.iris.chart.decision_tree.node_1"
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "hovertemplate": "content.iris.chart.decision_tree.trace_3_hover",
+          "text": "content.iris.chart.decision_tree.node_2"
+        }
+      },
+      {
+        "index": 4,
+        "fields": {
+          "hovertemplate": "content.iris.chart.decision_tree.trace_4_hover",
+          "text": "content.iris.chart.decision_tree.node_3"
+        }
+      },
+      {
+        "index": 5,
+        "fields": {
+          "hovertemplate": "content.iris.chart.decision_tree.trace_5_hover",
+          "text": "content.iris.chart.decision_tree.node_4"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-lipari-adapted",
+      "index": 4
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 3,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 4,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 5,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-lipari-adapted"
+}

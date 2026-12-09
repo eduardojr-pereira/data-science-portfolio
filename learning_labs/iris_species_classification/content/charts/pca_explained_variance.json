@@ -1,0 +1,75 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          "PC1",
+          "PC2",
+          "PC3"
+        ],
+        "y": [
+          72.5083839241251,
+          23.48106753965439,
+          3.51353144652587
+        ],
+        "texttemplate": "%{y:.2f}%",
+        "textposition": "auto",
+        "showlegend": false
+      }
+    ],
+    "layout": {
+      "height": 430,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "PCA explained variance"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "y",
+        "automargin": true
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "title": {
+          "text": "Explained variance (%)"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.pca_explained_variance.title_text",
+      "yaxis.title.text": "content.iris.chart.pca_explained_variance.yaxis_title_text"
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-lipari-adapted",
+      "index": 0
+    }
+  ],
+  "palette": "ep-lipari-adapted"
+}

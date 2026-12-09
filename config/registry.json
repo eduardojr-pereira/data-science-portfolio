@@ -67,6 +67,16 @@
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "data_analytics"
+    },
+    {
+      "id": "iris_species_classification",
+      "source_path": "learning_labs/iris_species_classification",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "predictive_modeling",
+      "secondary_domain_ids": [
+        "data_analytics"
+      ]
     }
   ],
   "topics": [

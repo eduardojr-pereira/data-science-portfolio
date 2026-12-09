@@ -1,0 +1,165 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y": [
+          185.4498248913701,
+          117.41538986272656,
+          92.1617635274612,
+          72.43895073125564,
+          63.21029501286168,
+          54.81464277883242,
+          47.69965469153126
+        ],
+        "showlegend": false,
+        "xaxis": "x",
+        "yaxis": "y",
+        "name": "Inertia"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y": [
+          0.5709618912161804,
+          0.45275042896412593,
+          0.4287492145632914,
+          0.3680774568161161,
+          0.3435455723085041,
+          0.36488408730845945,
+          0.36013929354131496
+        ],
+        "showlegend": false,
+        "xaxis": "x2",
+        "yaxis": "y2",
+        "name": "Silhouette score"
+      }
+    ],
+    "layout": {
+      "height": 500,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "Cluster evaluation"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          0.46
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Clusters"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "title": {
+          "text": "Inertia"
+        }
+      },
+      "xaxis2": {
+        "domain": [
+          0.54,
+          1
+        ],
+        "anchor": "y2",
+        "automargin": true,
+        "title": {
+          "text": "Clusters"
+        }
+      },
+      "yaxis2": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x2",
+        "automargin": true,
+        "title": {
+          "text": "Silhouette score"
+        }
+      },
+      "meta": {
+        "uiPanels": {
+          "mode": "stack",
+          "count": 2,
+          "panelHeight": 260
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.cluster_evaluation.title_text",
+      "xaxis.title.text": "content.iris.chart.cluster_evaluation.xaxis_title_text",
+      "yaxis.title.text": "content.iris.chart.cluster_evaluation.yaxis_title_text",
+      "xaxis2.title.text": "content.iris.chart.cluster_evaluation.xaxis2_title_text",
+      "yaxis2.title.text": "content.iris.chart.cluster_evaluation.yaxis2_title_text"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.iris.chart.cluster_evaluation.trace_0_name"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.iris.chart.cluster_evaluation.trace_1_name"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-lipari-adapted",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-lipari-adapted",
+      "index": 1
+    }
+  ],
+  "palette": "ep-lipari-adapted"
+}

@@ -1,0 +1,148 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "y": [
+          0.9498692810457516,
+          0.9582352941176471,
+          0.9666013071895424,
+          0.9666666666666666,
+          0.9666666666666666,
+          0.9666666666666666
+        ],
+        "line": {
+          "dash": "solid"
+        },
+        "marker": {
+          "symbol": "circle"
+        },
+        "error_y": {
+          "type": "data",
+          "array": [
+            0.016601307189542513,
+            0.026352435413758632,
+            0.03119804408344911,
+            0.04082482904638632,
+            0.04082482904638632,
+            0.04082482904638632
+          ],
+          "visible": true
+        },
+        "name": "Validation"
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "y": [
+          1.0,
+          0.972943167943168,
+          0.9812764520425811,
+          0.9854151404151403,
+          0.9728957929764382,
+          0.9708272283272283
+        ],
+        "line": {
+          "dash": "dash"
+        },
+        "marker": {
+          "symbol": "square"
+        },
+        "name": "Training"
+      }
+    ],
+    "layout": {
+      "height": 470,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "KNN validation"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Number of neighbors"
+        }
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "title": {
+          "text": "Macro F1"
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.knn_validation.title_text",
+      "xaxis.title.text": "content.iris.chart.knn_validation.xaxis_title_text",
+      "yaxis.title.text": "content.iris.chart.knn_validation.yaxis_title_text"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.iris.chart.knn_validation.trace_0_name"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.iris.chart.knn_validation.trace_1_name"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-lipari-adapted",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-lipari-adapted",
+      "index": 1
+    }
+  ],
+  "palette": "ep-lipari-adapted"
+}

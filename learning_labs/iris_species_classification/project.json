@@ -1,0 +1,336 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "iris",
+  "title": "content.iris.metadata.title",
+  "subtitle": "content.iris.metadata.subtitle",
+  "description": "content.iris.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "machine_learning"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "scikit_learn",
+    "matplotlib",
+    "plotly"
+  ],
+  "notebook": "iris_species_classification.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.iris.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "explore",
+      "label": "content.iris.metadata.section.explore.label"
+    },
+    {
+      "id": "descriptive_analysis",
+      "label": "content.iris.metadata.section.descriptive_analysis.label"
+    },
+    {
+      "id": "exploratory_analysis",
+      "label": "content.iris.metadata.section.exploratory_analysis.label"
+    },
+    {
+      "id": "classification",
+      "label": "content.iris.metadata.section.classification.label"
+    },
+    {
+      "id": "model_evaluation",
+      "label": "content.iris.metadata.section.model_evaluation.label"
+    },
+    {
+      "id": "dimensionality_reduction",
+      "label": "content.iris.metadata.section.dimensionality_reduction.label"
+    },
+    {
+      "id": "clustering",
+      "label": "content.iris.metadata.section.clustering.label"
+    },
+    {
+      "id": "interactive_lab",
+      "label": "content.iris.metadata.section.interactive_lab.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.iris.metadata.section.conclusion.label"
+    },
+    {
+      "id": "outputs",
+      "label": "content.iris.metadata.section.outputs.label"
+    },
+    {
+      "id": "references",
+      "label": "content.iris.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/figures/feature_distributions.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.feature_distributions.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/feature_boxplots.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.feature_boxplots.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/petal_scatter.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.petal_scatter.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/pairplot.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.pairplot.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/correlation_matrix.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.correlation_matrix.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/knn_validation.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.knn_validation.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/model_comparison.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.model_comparison.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/decision_tree.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.decision_tree.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/confusion_matrix.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.confusion_matrix.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/pca_explained_variance.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.pca_explained_variance.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/pca_projection_2d.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.pca_projection_2d.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/pca_projection_3d.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.pca_projection_3d.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/decision_boundaries.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.decision_boundaries.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/cluster_evaluation.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.cluster_evaluation.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/figures/cluster_projection.png",
+        "role": "artifact",
+        "title": "content.iris.artifact.cluster_projection.title",
+        "type": "shared.artifacts.figures"
+      },
+      {
+        "path": "outputs/tables/class_distribution.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.class_distribution.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/classification_report.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.classification_report.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cluster_evaluation.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.cluster_evaluation.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cluster_species_comparison.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.cluster_species_comparison.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/confusion_matrix.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.confusion_matrix.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/correlation_matrix.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.correlation_matrix.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cross_validation_results.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.cross_validation_results.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/data_quality.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.data_quality.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/descriptive_statistics.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.descriptive_statistics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_metrics.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.holdout_metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/knn_validation.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.knn_validation.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/pca_explained_variance.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.pca_explained_variance.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/statistics_by_species.csv",
+        "role": "artifact",
+        "title": "content.iris.artifact.statistics_by_species.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "content/inference_model.json",
+        "role": "asset"
+      },
+      {
+        "path": "content/interactive_lab.js",
+        "role": "script"
+      },
+      {
+        "path": "content/interactive_lab.css",
+        "role": "style"
+      }
+    ],
+    "chart_fallback": "content.iris.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-feature-distributions",
+        "path": "content/charts/feature_distributions.json",
+        "label": "content.iris.chart.feature_distributions.title_text"
+      },
+      {
+        "id": "plot-feature-boxplots",
+        "path": "content/charts/feature_boxplots.json",
+        "label": "content.iris.chart.feature_boxplots.title_text"
+      },
+      {
+        "id": "plot-petal-scatter",
+        "path": "content/charts/petal_scatter.json",
+        "label": "content.iris.chart.petal_scatter.title_text"
+      },
+      {
+        "id": "plot-pairplot",
+        "path": "content/charts/pairplot.json",
+        "label": "content.iris.chart.pairplot.title_text"
+      },
+      {
+        "id": "plot-correlation-matrix",
+        "path": "content/charts/correlation_matrix.json",
+        "label": "content.iris.chart.correlation_matrix.title_text"
+      },
+      {
+        "id": "plot-knn-validation",
+        "path": "content/charts/knn_validation.json",
+        "label": "content.iris.chart.knn_validation.title_text"
+      },
+      {
+        "id": "plot-model-comparison",
+        "path": "content/charts/model_comparison.json",
+        "label": "content.iris.chart.model_comparison.title_text"
+      },
+      {
+        "id": "plot-decision-tree",
+        "path": "content/charts/decision_tree.json",
+        "label": "content.iris.chart.decision_tree.title_text"
+      },
+      {
+        "id": "plot-confusion-matrix",
+        "path": "content/charts/confusion_matrix.json",
+        "label": "content.iris.chart.confusion_matrix.title_text"
+      },
+      {
+        "id": "plot-pca-explained-variance",
+        "path": "content/charts/pca_explained_variance.json",
+        "label": "content.iris.chart.pca_explained_variance.title_text"
+      },
+      {
+        "id": "plot-pca-projection-2d",
+        "path": "content/charts/pca_projection_2d.json",
+        "label": "content.iris.chart.pca_projection_2d.title_text"
+      },
+      {
+        "id": "plot-pca-projection-3d",
+        "path": "content/charts/pca_projection_3d.json",
+        "label": "content.iris.chart.pca_projection_3d.title_text"
+      },
+      {
+        "id": "plot-decision-boundaries",
+        "path": "content/charts/decision_boundaries.json",
+        "label": "content.iris.chart.decision_boundaries.title_text"
+      },
+      {
+        "id": "plot-cluster-evaluation",
+        "path": "content/charts/cluster_evaluation.json",
+        "label": "content.iris.chart.cluster_evaluation.title_text"
+      },
+      {
+        "id": "plot-cluster-projection",
+        "path": "content/charts/cluster_projection.json",
+        "label": "content.iris.chart.cluster_projection.title_text"
+      }
+    ],
+    "badges": [
+      "cc_by_4_0_data"
+    ]
+  }
+}

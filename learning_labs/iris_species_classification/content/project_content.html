@@ -1,0 +1,64 @@
+{# Responsibility: compose the Iris report with canonical EP components.
+   Boundaries: no page shell, shared styles, preference controllers or analytical execution. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{% macro content(sections, report) %}
+{% set prefix='content.iris.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'),message(prefix+'objective2'),message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://doi.org/10.24432/C56C76','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'sklearn'),'href':'https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html'},{'label':message(prefix+'validation_ref'),'href':'https://scikit-learn.org/stable/common_pitfalls.html'},{'label':message(prefix+'colour_ref'),'href':'https://www.fabiocrameri.ch/colourmaps/'},{'label':message(prefix+'kb'),'href':'https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% if section.id == 'explore' %}
+{{ a.metrics([{'label':message(prefix+'observations'),'value':message(prefix+'observations_value')},{'label':message(prefix+'training'),'value':message(prefix+'training_value')},{'label':message(prefix+'test'),'value':message(prefix+'test_value')}],protagonist=true,section_motion=true) }}
+{% elif section.id == 'model_evaluation' %}
+{{ a.metrics([{'label':message(prefix+'accuracy'),'value':message(prefix+'accuracy_value')},{'label':message(prefix+'macro_f1'),'value':message(prefix+'macro_f1_value')}],band=true,integrated=true) }}
+{% endif %}
+{% call a.prose(section_motion=true) %}
+{{ e.paragraph(message(prefix+section.id)) }}
+{% endcall %}
+{% if section.id == 'interactive_lab' %}
+<div data-iris-lab data-motion="reveal-up" data-scroll-trigger="repeat" data-motion-order="0" data-model-url="{{ report.files['content/inference_model.json'] }}">
+<noscript>{{ e.paragraph(message('content.iris.lab.unavailable')) }}</noscript>
+</div>
+{% endif %}
+{% if section.id == 'descriptive_analysis' %}
+{{ p.prepared_chart(report.charts['plot-feature-distributions']) }}
+{{ p.prepared_chart(report.charts['plot-feature-boxplots']) }}
+{% endif %}
+{% if section.id == 'exploratory_analysis' %}
+{{ p.prepared_chart(report.charts['plot-petal-scatter']) }}
+{{ p.prepared_chart(report.charts['plot-pairplot']) }}
+{{ p.prepared_chart(report.charts['plot-correlation-matrix']) }}
+{% endif %}
+{% if section.id == 'classification' %}
+{{ p.prepared_chart(report.charts['plot-knn-validation']) }}
+{{ p.prepared_chart(report.charts['plot-model-comparison']) }}
+{{ p.prepared_chart(report.charts['plot-decision-tree']) }}
+{% endif %}
+{% if section.id == 'model_evaluation' %}
+{{ p.prepared_chart(report.charts['plot-confusion-matrix']) }}
+{% endif %}
+{% if section.id == 'dimensionality_reduction' %}
+{{ p.prepared_chart(report.charts['plot-pca-explained-variance']) }}
+{{ p.prepared_chart(report.charts['plot-pca-projection-2d']) }}
+{{ p.prepared_chart(report.charts['plot-pca-projection-3d']) }}
+{{ p.prepared_chart(report.charts['plot-decision-boundaries']) }}
+{% endif %}
+{% if section.id == 'clustering' %}
+{{ p.prepared_chart(report.charts['plot-cluster-evaluation']) }}
+{{ p.prepared_chart(report.charts['plot-cluster-projection']) }}
+{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}

@@ -1,0 +1,273 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "heatmap",
+        "x": [
+          "sepal_length",
+          "sepal_width",
+          "petal_length",
+          "petal_width"
+        ],
+        "y": [
+          "sepal_length",
+          "sepal_width",
+          "petal_length",
+          "petal_width"
+        ],
+        "z": [
+          [
+            1.0,
+            -0.08612457647342177,
+            0.8729554302818422,
+            0.8218247003773151
+          ],
+          [
+            -0.08612457647342177,
+            1.0,
+            -0.4038600490292172,
+            -0.3446072366036756
+          ],
+          [
+            0.8729554302818422,
+            -0.4038600490292172,
+            1.0,
+            0.9645791881642486
+          ],
+          [
+            0.8218247003773151,
+            -0.3446072366036756,
+            0.9645791881642486,
+            1.0
+          ]
+        ],
+        "zmin": -1,
+        "zmax": 1,
+        "zmid": 0,
+        "texttemplate": "%{z:.2f}",
+        "colorbar": {
+          "title": {
+            "text": "r"
+          }
+        },
+        "hovertemplate": "%{customdata[0]} × %{customdata[1]}<br>Pearson r: %{z:.3f}<extra></extra>",
+        "customdata": [
+          [
+            [
+              "Sepal length (cm)",
+              "Sepal length (cm)",
+              "Comprimento da sépala (cm)",
+              "Comprimento da sépala (cm)"
+            ],
+            [
+              "Sepal width (cm)",
+              "Sepal length (cm)",
+              "Largura da sépala (cm)",
+              "Comprimento da sépala (cm)"
+            ],
+            [
+              "Petal length (cm)",
+              "Sepal length (cm)",
+              "Comprimento da pétala (cm)",
+              "Comprimento da sépala (cm)"
+            ],
+            [
+              "Petal width (cm)",
+              "Sepal length (cm)",
+              "Largura da pétala (cm)",
+              "Comprimento da sépala (cm)"
+            ]
+          ],
+          [
+            [
+              "Sepal length (cm)",
+              "Sepal width (cm)",
+              "Comprimento da sépala (cm)",
+              "Largura da sépala (cm)"
+            ],
+            [
+              "Sepal width (cm)",
+              "Sepal width (cm)",
+              "Largura da sépala (cm)",
+              "Largura da sépala (cm)"
+            ],
+            [
+              "Petal length (cm)",
+              "Sepal width (cm)",
+              "Comprimento da pétala (cm)",
+              "Largura da sépala (cm)"
+            ],
+            [
+              "Petal width (cm)",
+              "Sepal width (cm)",
+              "Largura da pétala (cm)",
+              "Largura da sépala (cm)"
+            ]
+          ],
+          [
+            [
+              "Sepal length (cm)",
+              "Petal length (cm)",
+              "Comprimento da sépala (cm)",
+              "Comprimento da pétala (cm)"
+            ],
+            [
+              "Sepal width (cm)",
+              "Petal length (cm)",
+              "Largura da sépala (cm)",
+              "Comprimento da pétala (cm)"
+            ],
+            [
+              "Petal length (cm)",
+              "Petal length (cm)",
+              "Comprimento da pétala (cm)",
+              "Comprimento da pétala (cm)"
+            ],
+            [
+              "Petal width (cm)",
+              "Petal length (cm)",
+              "Largura da pétala (cm)",
+              "Comprimento da pétala (cm)"
+            ]
+          ],
+          [
+            [
+              "Sepal length (cm)",
+              "Petal width (cm)",
+              "Comprimento da sépala (cm)",
+              "Largura da pétala (cm)"
+            ],
+            [
+              "Sepal width (cm)",
+              "Petal width (cm)",
+              "Largura da sépala (cm)",
+              "Largura da pétala (cm)"
+            ],
+            [
+              "Petal length (cm)",
+              "Petal width (cm)",
+              "Comprimento da pétala (cm)",
+              "Largura da pétala (cm)"
+            ],
+            [
+              "Petal width (cm)",
+              "Petal width (cm)",
+              "Largura da pétala (cm)",
+              "Largura da pétala (cm)"
+            ]
+          ]
+        ]
+      }
+    ],
+    "layout": {
+      "height": 510,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "Correlation matrix"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "tickmode": "array",
+        "tickvals": [
+          "sepal_length",
+          "sepal_width",
+          "petal_length",
+          "petal_width"
+        ],
+        "ticktext": [
+          "Sepal length (cm)",
+          "Sepal width (cm)",
+          "Petal length (cm)",
+          "Petal width (cm)"
+        ]
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickmode": "array",
+        "tickvals": [
+          "sepal_length",
+          "sepal_width",
+          "petal_length",
+          "petal_width"
+        ],
+        "ticktext": [
+          "Sepal length (cm)",
+          "Sepal width (cm)",
+          "Petal length (cm)",
+          "Petal width (cm)"
+        ],
+        "autorange": "reversed"
+      },
+      "meta": {
+        "uiShortTicks": {
+          "xaxis": [
+            "content.iris.chart.correlation_matrix.responsive.short_0",
+            "content.iris.chart.correlation_matrix.responsive.short_1",
+            "content.iris.chart.correlation_matrix.responsive.short_2",
+            "content.iris.chart.correlation_matrix.responsive.short_3"
+          ],
+          "yaxis": [
+            "content.iris.chart.correlation_matrix.responsive.short_0",
+            "content.iris.chart.correlation_matrix.responsive.short_1",
+            "content.iris.chart.correlation_matrix.responsive.short_2",
+            "content.iris.chart.correlation_matrix.responsive.short_3"
+          ]
+        }
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.correlation_matrix.title_text",
+      "xaxis.ticktext": [
+        "content.iris.chart.correlation_matrix.xaxis_tick_0",
+        "content.iris.chart.correlation_matrix.xaxis_tick_1",
+        "content.iris.chart.correlation_matrix.xaxis_tick_2",
+        "content.iris.chart.correlation_matrix.xaxis_tick_3"
+      ],
+      "yaxis.ticktext": [
+        "content.iris.chart.correlation_matrix.yaxis_tick_0",
+        "content.iris.chart.correlation_matrix.yaxis_tick_1",
+        "content.iris.chart.correlation_matrix.yaxis_tick_2",
+        "content.iris.chart.correlation_matrix.yaxis_tick_3"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "hovertemplate": "content.iris.chart.correlation_matrix.trace_0_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "colorscale",
+      "palette": "vik"
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

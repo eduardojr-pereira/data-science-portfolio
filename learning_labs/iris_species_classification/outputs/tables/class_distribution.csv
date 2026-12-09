@@ -1,0 +1,4 @@
+species,all_count,training_count,test_count
+setosa,50,40,10
+versicolor,50,40,10
+virginica,50,40,10

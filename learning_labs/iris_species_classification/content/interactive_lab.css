@@ -1,0 +1,20 @@
+/* Responsibility: Layout for local Iris controls only.
+ * Boundaries: Consume canonical theme tokens; no global style overrides. */
+[data-iris-lab] { display:grid; gap:var(--ui-space-3); padding:clamp(.75rem,2vw,1.25rem); max-width:52rem; margin-inline:auto; min-width:0; background:var(--ui-color-surface); color:var(--ui-color-text); border:1px solid var(--ui-color-border); border-radius:.75rem; }
+[data-iris-lab] .iris-lab-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:var(--ui-space-3); }
+[data-iris-lab] .iris-lab-field { display:grid; gap:var(--ui-space-1); min-width:0; }
+[data-iris-lab] input[type=range] { width:100%; min-height:44px; accent-color:var(--ui-color-accent); }
+[data-iris-lab] button { min-height:44px; padding:.5rem 1rem; border:1px solid var(--ui-color-border); border-radius:.4rem; background:var(--ui-color-bg); color:var(--ui-color-text); justify-self:start; }
+[data-iris-lab] .iris-lab-result { display:grid; gap:var(--ui-space-2); }
+[data-iris-lab] .iris-lab-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:var(--ui-space-2); }
+[data-iris-lab] meter { width:100%; min-width:0; accent-color:var(--ui-color-accent); }
+[data-iris-lab] .iris-lab-note { font-size:var(--ui-text-sm); color:var(--ui-color-muted); }
+[data-iris-lab] meter::-webkit-meter-bar { background:var(--ui-color-bg); border:1px solid var(--ui-color-border); }
+[data-iris-lab] meter::-webkit-meter-optimum-value { background:var(--ui-color-accent); }
+[data-iris-lab] meter::-moz-meter-bar { background:var(--ui-color-accent); }
+
+/* Responsive chart picker: native form semantics and shared design tokens. */
+.ui-plotly-panel-picker { display:grid; gap:var(--ui-space-2); margin-block:var(--ui-space-2); color:var(--ui-color-text); }
+.ui-plotly-panel-picker[hidden] { display:none; }
+.ui-plotly-panel-picker select { box-sizing:border-box; min-width:0; width:100%; min-height:44px; padding:.5rem; font:inherit; color:var(--ui-color-text); background:var(--ui-color-bg); border:1px solid var(--ui-color-border); border-radius:.4rem; color-scheme:light; }
+[data-theme=dark] .ui-plotly-panel-picker select { color-scheme:dark; }

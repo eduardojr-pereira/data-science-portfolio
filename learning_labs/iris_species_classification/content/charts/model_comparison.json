@@ -1,0 +1,169 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "orientation": "h",
+        "x": [
+          0.9749673202614378,
+          0.9749673202614378,
+          0.9749019607843138,
+          0.9666666666666666,
+          0.9665359477124185,
+          0.9582352941176471,
+          0.16666666666666666
+        ],
+        "y": [
+          "Logistic Regression",
+          "SVM",
+          "Gaussian Naive Bayes",
+          "KNN",
+          "MLP",
+          "Decision Tree",
+          "Dummy"
+        ],
+        "error_x": {
+          "type": "data",
+          "array": [
+            0.03334973324617602,
+            0.03334973324617602,
+            0.02049246320759781,
+            0.04082482904638632,
+            0.016732026143790834,
+            0.026352435413758632,
+            0.0
+          ],
+          "visible": true
+        },
+        "texttemplate": "%{x:.5f}",
+        "textposition": [
+          "inside",
+          "inside",
+          "inside",
+          "inside",
+          "inside",
+          "inside",
+          "outside"
+        ],
+        "showlegend": false,
+        "hovertemplate": "Mean macro F1: %{x:.5f}<extra></extra>",
+        "insidetextanchor": "start",
+        "textangle": 0,
+        "textfont": {
+          "size": 12
+        }
+      }
+    ],
+    "layout": {
+      "height": 530,
+      "autosize": true,
+      "margin": {
+        "l": 65,
+        "r": 30,
+        "t": 80,
+        "b": 85
+      },
+      "legend": {
+        "orientation": "h",
+        "x": 0,
+        "y": -0.2
+      },
+      "title": {
+        "text": "Model comparison"
+      },
+      "xaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "y",
+        "automargin": true,
+        "title": {
+          "text": "Mean CV macro F1"
+        },
+        "range": [
+          0,
+          1.08
+        ]
+      },
+      "yaxis": {
+        "domain": [
+          0.0,
+          1
+        ],
+        "anchor": "x",
+        "automargin": true,
+        "tickmode": "array",
+        "tickvals": [
+          "Logistic Regression",
+          "SVM",
+          "Gaussian Naive Bayes",
+          "KNN",
+          "MLP",
+          "Decision Tree",
+          "Dummy"
+        ],
+        "ticktext": [
+          "Logistic regression",
+          "SVM",
+          "Gaussian Naive Bayes",
+          "KNN",
+          "MLP",
+          "Decision tree",
+          "Dummy classifier"
+        ],
+        "autorange": "reversed",
+        "categoryorder": "array",
+        "categoryarray": [
+          "Logistic Regression",
+          "SVM",
+          "Gaussian Naive Bayes",
+          "KNN",
+          "MLP",
+          "Decision Tree",
+          "Dummy"
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.iris.chart.model_comparison.title_text",
+      "xaxis.title.text": "content.iris.chart.model_comparison.xaxis_title_text",
+      "yaxis.ticktext": [
+        "content.iris.chart.model_comparison.yaxis_tick_0",
+        "content.iris.chart.model_comparison.yaxis_tick_1",
+        "content.iris.chart.model_comparison.yaxis_tick_2",
+        "content.iris.chart.model_comparison.yaxis_tick_3",
+        "content.iris.chart.model_comparison.yaxis_tick_4",
+        "content.iris.chart.model_comparison.yaxis_tick_5",
+        "content.iris.chart.model_comparison.yaxis_tick_6"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "hovertemplate": "content.iris.chart.model_comparison.trace_0_hover"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-lipari-adapted",
+      "index": [
+        3,
+        5,
+        4,
+        1,
+        6,
+        2,
+        0
+      ]
+    }
+  ],
+  "palette": "ep-lipari-adapted"
+}
