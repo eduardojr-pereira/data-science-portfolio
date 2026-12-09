@@ -1,0 +1,132 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y": [
+          0.3725818972209284,
+          0.995290038983516,
+          0.9944654271417696,
+          0.9875522310050492,
+          0.9944654271417696
+        ],
+        "error_y": {
+          "type": "data",
+          "array": [
+            0.00441475752570182,
+            0.005418858297507248,
+            0.0071276257389994175,
+            0.0076027247237694506,
+            0.0071276257389994175
+          ],
+          "visible": true
+        }
+      },
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y": [
+          0.5,
+          0.9961669023616289,
+          0.9957102000460992,
+          0.9899694788021843,
+          0.9957102000460992
+        ],
+        "error_y": {
+          "type": "data",
+          "array": [
+            0.0,
+            0.005300092255001965,
+            0.0061222360376028346,
+            0.007067406335424912,
+            0.0061222360376028346
+          ],
+          "visible": true
+        }
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 80
+      },
+      "barmode": "group",
+      "yaxis": {
+        "range": [
+          0,
+          1.1
+        ]
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.breast_cancer.chart.fold_comparison.title",
+      "xaxis.title.text": "content.breast_cancer.chart.fold_comparison.x",
+      "yaxis.title.text": "content.breast_cancer.chart.fold_comparison.y",
+      "xaxis.ticktext": [
+        "content.breast_cancer.chart.fold_comparison.xaxis_tick_0",
+        "content.breast_cancer.chart.fold_comparison.xaxis_tick_1",
+        "content.breast_cancer.chart.fold_comparison.xaxis_tick_2",
+        "content.breast_cancer.chart.fold_comparison.xaxis_tick_3",
+        "content.breast_cancer.chart.fold_comparison.xaxis_tick_4"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.breast_cancer.chart.fold_comparison.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.breast_cancer.chart.fold_comparison.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

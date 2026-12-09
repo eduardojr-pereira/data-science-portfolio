@@ -1,0 +1,77 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "orientation": "h",
+        "x": [
+          0.00206528803987978,
+          0.0023022104995940396,
+          0.002822793792950824,
+          0.002875826245505135,
+          0.003103131766083074,
+          0.0033704521389238138,
+          0.0035705569737833364,
+          0.004089796961660367,
+          0.0042920131594391935,
+          0.0070229617875498555
+        ],
+        "y": [
+          "concavity_mean",
+          "concave_points_mean",
+          "concave_points_worst",
+          "radius_se",
+          "perimeter_worst",
+          "smoothness_worst",
+          "concavity_worst",
+          "area_worst",
+          "radius_worst",
+          "texture_worst"
+        ],
+        "error_x": {
+          "type": "data",
+          "array": [
+            0.0018191117204160946,
+            0.0019845148957087343,
+            0.00310680076924255,
+            0.0017475842380505946,
+            0.0024430724894288786,
+            0.002961999695034566,
+            0.005256321411938442,
+            0.0038020716314406005,
+            0.004168794930695816,
+            0.006050711832630859
+          ],
+          "visible": true
+        }
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 160,
+        "r": 30,
+        "t": 75,
+        "b": 70
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.breast_cancer.chart.permutation_importance.title",
+      "xaxis.title.text": "content.breast_cancer.chart.permutation_importance.x",
+      "yaxis.title.text": "content.breast_cancer.chart.permutation_importance.y"
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

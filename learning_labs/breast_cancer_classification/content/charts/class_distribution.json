@@ -1,0 +1,63 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          357,
+          212
+        ],
+        "text": [
+          "357",
+          "212"
+        ],
+        "textposition": "outside"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 80
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.breast_cancer.chart.class_distribution.title",
+      "xaxis.title.text": "content.breast_cancer.chart.class_distribution.x",
+      "yaxis.title.text": "content.breast_cancer.chart.class_distribution.y",
+      "xaxis.ticktext": [
+        "content.breast_cancer.chart.class_distribution.xaxis_tick_0",
+        "content.breast_cancer.chart.class_distribution.xaxis_tick_1"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": [
+        0,
+        2
+      ]
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

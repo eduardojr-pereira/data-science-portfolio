@@ -1,0 +1,275 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "breast_cancer",
+  "title": "content.breast_cancer.metadata.title",
+  "subtitle": "content.breast_cancer.metadata.subtitle",
+  "description": "content.breast_cancer.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "machine_learning"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "scikit_learn",
+    "plotly"
+  ],
+  "notebook": "breast_cancer_classification.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.breast_cancer.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "data",
+      "label": "content.breast_cancer.metadata.section.data.label"
+    },
+    {
+      "id": "methodology",
+      "label": "content.breast_cancer.metadata.section.methodology.label"
+    },
+    {
+      "id": "discrimination",
+      "label": "content.breast_cancer.metadata.section.discrimination.label"
+    },
+    {
+      "id": "calibration",
+      "label": "content.breast_cancer.metadata.section.calibration.label"
+    },
+    {
+      "id": "errors",
+      "label": "content.breast_cancer.metadata.section.errors.label"
+    },
+    {
+      "id": "interpretation",
+      "label": "content.breast_cancer.metadata.section.interpretation.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.breast_cancer.metadata.section.conclusion.label"
+    },
+    {
+      "id": "outputs",
+      "label": "content.breast_cancer.metadata.section.outputs.label"
+    },
+    {
+      "id": "references",
+      "label": "content.breast_cancer.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/tables/calibration_bins.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.calibration_bins.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/class_distribution.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.class_distribution.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/confusion_matrix.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.confusion_matrix.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/feature_summary.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.feature_summary.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/fold_metrics.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.fold_metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/inner_selection.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.inner_selection.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/metrics.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/permutation_importance.csv",
+        "role": "artifact",
+        "title": "content.breast_cancer.artifact.permutation_importance.title",
+        "type": "shared.artifacts.tables"
+      }
+    ],
+    "chart_fallback": "content.breast_cancer.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-class-distribution",
+        "path": "content/charts/class_distribution.json",
+        "label": "content.breast_cancer.chart.class_distribution.title"
+      },
+      {
+        "id": "plot-roc-curves",
+        "path": "content/charts/roc_curves.json",
+        "label": "content.breast_cancer.chart.roc_curves.title"
+      },
+      {
+        "id": "plot-precision-recall-curves",
+        "path": "content/charts/precision_recall_curves.json",
+        "label": "content.breast_cancer.chart.precision_recall_curves.title"
+      },
+      {
+        "id": "plot-fold-comparison",
+        "path": "content/charts/fold_comparison.json",
+        "label": "content.breast_cancer.chart.fold_comparison.title"
+      },
+      {
+        "id": "plot-calibration-curves",
+        "path": "content/charts/calibration_curves.json",
+        "label": "content.breast_cancer.chart.calibration_curves.title"
+      },
+      {
+        "id": "plot-selected-confusion",
+        "path": "content/charts/selected_confusion.json",
+        "label": "content.breast_cancer.chart.selected_confusion.title"
+      },
+      {
+        "id": "plot-permutation-importance",
+        "path": "content/charts/permutation_importance.json",
+        "label": "content.breast_cancer.chart.permutation_importance.title"
+      }
+    ],
+    "badges": [
+      "cc_by_4_0_data"
+    ],
+    "metrics": {
+      "content.breast_cancer.metric.accuracy": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "model": "selected",
+              "metric": "accuracy"
+            },
+            "column": "pooled_oof"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.ap": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "model": "selected",
+              "metric": "average_precision"
+            },
+            "column": "pooled_oof"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.roc": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "model": "selected",
+              "metric": "roc_auc"
+            },
+            "column": "pooled_oof"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.brier": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "model": "selected",
+              "metric": "brier"
+            },
+            "column": "pooled_oof"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.sensitivity": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "model": "selected",
+              "metric": "sensitivity"
+            },
+            "column": "pooled_oof"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.specificity": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "model": "selected",
+              "metric": "specificity"
+            },
+            "column": "pooled_oof"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.false_negative": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/confusion_matrix.csv",
+            "match": {
+              "actual": "1"
+            },
+            "column": "0"
+          }
+        ]
+      },
+      "content.breast_cancer.metric.false_positive": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/confusion_matrix.csv",
+            "match": {
+              "actual": "0"
+            },
+            "column": "1"
+          }
+        ]
+      }
+    }
+  }
+}

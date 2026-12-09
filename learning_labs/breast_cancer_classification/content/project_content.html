@@ -1,0 +1,54 @@
+{# Responsibility: Compose the WDBC report from declared, frozen analytical evidence.
+   Boundaries: No model fitting, data acquisition, page shell or independent visualization runtime. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{% macro content(sections, report) %}
+{% set prefix='content.breast_cancer.report.' %}
+{% set metric='content.breast_cancer.metric.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://doi.org/10.24432/C5DW2B','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'validation_ref'),'href':'https://scikit-learn.org/stable/common_pitfalls.html'},{'label':message(prefix+'calibration_ref'),'href':'https://scikit-learn.org/stable/modules/calibration.html'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% call a.prose(section_motion=true) %}
+{{ e.paragraph(message(prefix+section.id)) }}
+{% endcall %}
+{% if section.id == 'discrimination' %}
+{{ a.metrics([{'label':message(prefix+'accuracy_label'),'value':message(metric+'accuracy')}, {'label':message(prefix+'ap_label'),'value':message(metric+'ap')}, {'label':message(prefix+'roc_label'),'value':message(metric+'roc')}],band=true,integrated=true) }}
+{% endif %}
+{% if section.id == 'calibration' %}
+{{ a.metrics([{'label':message(prefix+'brier_label'),'value':message(metric+'brier')}],band=true,integrated=true) }}
+{% endif %}
+{% if section.id == 'errors' %}
+{{ a.metrics([{'label':message(prefix+'sensitivity_label'),'value':message(metric+'sensitivity')}, {'label':message(prefix+'specificity_label'),'value':message(metric+'specificity')}, {'label':message(prefix+'false_negative_label'),'value':message(metric+'false_negative')}, {'label':message(prefix+'false_positive_label'),'value':message(metric+'false_positive')}],band=true,integrated=true) }}
+{% endif %}
+{% if section.id == 'data' %}
+{{ p.prepared_chart(report.charts['plot-class-distribution']) }}
+{% endif %}
+{% if section.id == 'discrimination' %}
+{{ p.prepared_chart(report.charts['plot-roc-curves']) }}
+{{ p.prepared_chart(report.charts['plot-precision-recall-curves']) }}
+{{ p.prepared_chart(report.charts['plot-fold-comparison']) }}
+{% endif %}
+{% if section.id == 'calibration' %}
+{{ p.prepared_chart(report.charts['plot-calibration-curves']) }}
+{% endif %}
+{% if section.id == 'errors' %}
+{{ p.prepared_chart(report.charts['plot-selected-confusion']) }}
+{% endif %}
+{% if section.id == 'interpretation' %}
+{{ p.prepared_chart(report.charts['plot-permutation-importance']) }}
+{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}
