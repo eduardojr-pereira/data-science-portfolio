@@ -91,9 +91,9 @@ Dataset único e histórico; sem holdout externo, validação clínica prospecti
 
 ### Recursos do Projeto
 
-[Notebook](./breast_cancer_classification.ipynb) · [Tabelas](./outputs/tables/) · [Gráficos Plotly](./content/charts/)
+[Relatório interativo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/breast_cancer_classification/reports/index.html) · [Notebook](./breast_cancer_classification.ipynb) · [Tabelas](./outputs/tables/) · [Gráficos Plotly](./content/charts/)
 
-O produtor [prepare_charts.py](./prepare_charts.py) é compartilhado entre notebook e especificações do relatório; [prepare_data.py](./prepare_data.py) valida a origem e prepara os dados. O relatório integrado reutiliza essas especificações pelo Builder canônico; sua publicação requer aprovação separada.
+O produtor [prepare_charts.py](./prepare_charts.py) é compartilhado entre notebook e especificações do relatório; [prepare_data.py](./prepare_data.py) valida a origem e prepara os dados. O relatório interativo publicado reutiliza essas especificações pelo Builder canônico, com inglês e português brasileiro, temas claro e escuro e gráficos responsivos.
 
 <a id="contents"></a>
 
@@ -161,7 +161,29 @@ Revisões de execução:
 - `analytical.csv` SHA-256: `7c351d3266a59443aacecf4a9b372ed31ed29a24a8b68de2cd0e20f15feb07f6`
 - `provenance.json` SHA-256: `65f4179668918c9fc1b53ac579ec720660d08923717d924511bdcf922ecc033a`
 
-O notebook verifica esses hashes. A aquisição e a preparação original foram feitas separadamente via fundação de snapshots e adaptador, com `wdbc.data` e `wdbc.names` oficiais; não execute aquisição automaticamente. O conjunto bruto, a entrada analítica, predições individuais e membros dos folds não fazem parte deste candidato.
+O notebook verifica os dois arquivos em `$WDBC_DATA_ROOT/derived/breast_cancer_classification/1381857e116b14543240cf631e1d85480bebfb8fe884cc3a657c459c052c1e18/`. As revisões acima identificam a execução científica histórica, não o commit posterior de publicação. O conjunto bruto, a entrada analítica, as predições individuais, os membros dos folds e a proveniência original são preservados privadamente e não integram o repositório público.
+
+#### Preparação e verificação da entrada analítica
+
+Adquira separadamente os arquivos oficiais [wdbc.data](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data) e [wdbc.names](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.names), conforme o [contrato compartilhado de aquisição](../../data_acquisition/contract.md). Use um diretório privado confiável fora do Git e do build público e confira os digests observados abaixo; são hashes dos snapshots registrados, não checksums fornecidos pela UCI. No diretório isolado do projeto que contém `prepare_data.py`, substitua os caminhos pelos arquivos locais existentes e execute a verificação offline a seguir. Ela reconstrói e confere o CSV analítico em memória, sem ajuste de modelos ou escrita de arquivos.
+
+```bash
+python -B - /path/to/wdbc.data /path/to/wdbc.names <<'PY'
+import sys
+from hashlib import sha256
+from pathlib import Path
+from prepare_data import validate
+
+raw, names = (Path(p).read_bytes() for p in sys.argv[1:])
+assert sha256(raw).hexdigest() == 'd606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a'
+assert sha256(names).hexdigest() == '840e04e3f20f8a5b326892f3b9cbc01c4cd6f7e6c597630b701ef6c0ac79f5ef'
+analytical, quality = validate(raw, names)
+assert sha256(analytical).hexdigest() == '7c351d3266a59443aacecf4a9b372ed31ed29a24a8b68de2cd0e20f15feb07f6'
+print(quality)
+PY
+```
+
+Para uma reexecução exata do notebook preservado, os arquivos originais e verificados `analytical.csv` e `provenance.json` precisam estar disponíveis no caminho derivado acima. Um novo recibo de proveniência pode diferir em datas e caminhos locais; não deve ser apresentado como original nem usado para contornar a verificação de hash do notebook. Leitores independentes podem verificar a transformação analítica e inspecionar os outputs salvos com o código público e os arquivos oficiais; esta publicação não fornece uma reexecução integral exata com proveniência recém-adquirida. Não execute a aquisição automaticamente no notebook ou durante o build do site.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -171,7 +193,9 @@ O notebook verifica esses hashes. A aquisição e a preparação original foram 
 
 ### Testes e Validação
 
-Execução original em 09/12/2026: 10 células de código, 2.845 predições OOF, 25 registros de avaliação por fold, sete figuras e 28 combinações de idioma/tema. A reconciliação independente dos artefatos salvos verificou 25 particionamentos, 550 valores de métricas/contagens e 41 bins de calibração, sem reajustar modelos. G02 aceito com limitações. O notebook desta cópia preserva todas as fontes, resultados numéricos, figuras e contagens de execução. As 375 ocorrências idênticas de FutureWarning do SVC em scikit-learn 1.9.1 foram condensadas em um aviso editorial com contagem e caminho local removido. O original privado foi preservado. A remoção anunciada do parâmetro probability em 1.11 exige validação futura de compatibilidade; o código de treino não foi alterado. Não houve teste visual do relatório integrado ou reprodução integral adicional.
+Execução original em 09/12/2026: 10 células de código, 2.845 predições OOF, 25 registros de avaliação por fold, sete figuras e 28 combinações de idioma/tema. A reconciliação independente dos artefatos salvos verificou 25 particionamentos, 550 valores de métricas/contagens e 41 bins de calibração, sem reajustar modelos. O aceite analítico limitou-se a essas verificações. O notebook publicado preserva todas as fontes, resultados numéricos, figuras e contagens de execução. As 375 ocorrências idênticas de FutureWarning do SVC em scikit-learn 1.9.1 foram condensadas em um aviso editorial que mantém a contagem e omite o caminho local privado. O original foi preservado privadamente. A remoção anunciada do parâmetro probability em 1.11 exige avaliação específica de compatibilidade e revalidação científica; o código de treino não foi alterado.
+
+A validação de integração abrangeu sete figuras em dois idiomas, dois temas e viewports desktop/mobile do Chromium (56/56 apresentações), sem reajuste dos modelos. O site publicado passou na auditoria registrada de HTTP 200, tamanho e SHA-256 para 213/213 arquivos públicos. Essas verificações não certificam aceite visual humano, compatibilidade entre navegadores, validade clínica, instalação limpa ou reprodução científica integral independente.
 
 Teste de evidência salva, sem treino ou rede:
 
