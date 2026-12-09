@@ -61,7 +61,7 @@ Estudo aplicado à inadimplência no mês seguinte de titulares de cartões de c
 | ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) | Dados e tabelas |
 | ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Processamento numérico |
 | ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Validação, pré-processamento e calibração |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Figuras analíticas |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Figuras analíticas |
 | statsmodels | Inferência econométrica |
 | CatBoost · XGBoost · LightGBM | Comparação de classificadores boosting |
 | IPython · ipykernel | Execução do notebook |
@@ -134,14 +134,14 @@ No cenário de referência, a EAD aproximada totalizou NT$ 485,67 milhões; a pr
 | [Notebook](./credit_risk_modeling.ipynb) | Investigação completa e outputs executados |
 | [Dataset](./datasets/credit_card_default.xls) | XLS original da UCI, com nome normalizado |
 | [Dependências](./requirements.txt) | Perfil analítico de referência |
-| [Figuras salvas](./outputs/figures/) | 14 PNGs extraídos sem alterações do notebook congelado |
+| [Figuras salvas](./outputs/figures/) | 14 PNGs históricos preservados; as figuras atuais do notebook são outputs Plotly interativos |
 | [Tabelas salvas](./outputs/tables/) | 20 tabelas CSV e proveniência da extração |
 | [Especificações interativas](./content/charts/) | 14 especificações de gráficos derivadas das tabelas salvas |
 | [Preparação dos gráficos](./prepare_charts.py) | Reconstruir dados dos gráficos sem treinar modelos |
 | [Testes](./tests/test_saved_evidence.py) | Verificar notebook, dataset, figuras, tabelas e dados dos gráficos |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
-Execute `python -B tests/test_saved_evidence.py` no diretório do projeto com o ambiente de referência ativo. Esse teste valida as evidências armazenadas sem executar células do notebook. Para conferir somente os dados dos gráficos, execute `python -B prepare_charts.py --check`. O gerador preserva as especificações editoriais existentes e reconstrói os valores a partir dos CSVs salvos.
+Execute `python -B tests/test_saved_evidence.py` no diretório do projeto com o ambiente de referência ativo. Esse teste valida as evidências armazenadas sem executar células do notebook. Para conferir somente os dados dos gráficos, execute `python -B prepare_charts.py --check`. O produtor Plotly compartilhado combina os templates de gráficos com as tabelas do notebook ou os CSVs autenticados. O notebook exibe as figuras; o relatório consome as mesmas especificações. A apresentação requer o checkout correspondente de EP Brand Assets (defina `EP_BRAND_ROOT` se necessário). Defina `PLOTLY_CHART_OUTPUT` como novo diretório externo para exportar explicitamente os gráficos de uma execução completa do notebook.
 
 <details>
 <summary><strong>Árvore do projeto</strong></summary>
@@ -149,6 +149,7 @@ Execute `python -B tests/test_saved_evidence.py` no diretório do projeto com o 
 ```text
 credit_risk_modeling/
 ├── content/
+│   ├── chart_templates.json
 │   ├── charts/
 │   │   ├── ablation.json
 │   │   ├── capacity_tradeoff.json
@@ -270,7 +271,7 @@ A execução completa inclui 405 ajustes de CV, ajustes finais e avaliação já
 | Controle | Evidência |
 |---|---|
 | Dados | 30.000 registros; nenhum nulo na origem; seis verificações de isolamento entre partições |
-| Reprodução | 48 células de código executadas, 14 PNGs, 40 controles de reconciliação aprovados |
+| Reprodução | Execução científica histórica: 48 células de código, 14 PNGs e 40 controles aprovados; outputs Plotly regenerados sem novo treinamento |
 | Abrangência | Métricas selecionadas de benchmark inicial, ablação e econometria; tabelas e probabilidades dos experimentos posteriores; holdout reproduzido |
 | Notebook | 134 células, 14 capítulos; sem outputs de erro |
 | Limitação | Reprodução no ambiente local com os mesmos dados e partições; não validação externa |

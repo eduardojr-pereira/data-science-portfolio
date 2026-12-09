@@ -14,7 +14,6 @@
     "javascript",
     "html5",
     "css",
-    "matplotlib",
     "plotly"
   ],
   "notebook": "hangman.ipynb",

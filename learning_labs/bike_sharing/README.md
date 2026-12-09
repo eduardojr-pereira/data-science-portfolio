@@ -59,7 +59,6 @@ This case study examines Capital Bikeshare (Washington, D.C., 2011–2012) to un
 | ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Analysis and scripts |
 | ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Validation and numerical processing |
 | ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Pipelines, regression and time-aware validation |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | PNG figures |
 | ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Interactive visualizations |
 | ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Notebook execution and inspection |
 
@@ -212,6 +211,8 @@ bike_sharing/
 
 ### Setup and Installation
 
+**Scientific visualization.** The notebook and web report share a Plotly producer. Saved interactive outputs are generated from authenticated analytical evidence, without new training or benchmark trials. Historical PNGs, where present, remain unchanged. Set `EP_BRAND_ROOT` to the corresponding local checkout; retain the shared `learning_labs/plotly_notebook.py` helper and project translation dictionary. `PLOTLY_CHART_OUTPUT` optionally exports a new external chart candidate. Full scientific reproduction remains a separate intentional operation.
+
 Run the steps in order. If the repository is already fully cloned, open the project directory; if using Sparse Checkout, add `learning_labs/bike_sharing` from the repository root with `git sparse-checkout add learning_labs/bike_sharing`.
 
 **1. Clone only this project**
@@ -257,7 +258,7 @@ This profile includes the analytical requirements and adds JupyterLab and ipyker
 
 Inspect the saved results without running the cells. Any future analytical rerun must use a separate project copy outside Git repositories; the notebook protects versioned outputs by blocking normal initialization inside a repository. Analysis requires no internet after dependencies are installed.
 
-**Static figure colour dependency (future authorized runs).** The notebook uses the canonical EP `config/colormaps.json` from commit `6b90b2e665c25e4400a0b65025f01ec51d9a86f5` (SHA-256 `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`, Scientific Colour Maps 9.0.0). Supply its absolute local path through `EP_COLORMAPS_PATH` before starting Jupyter; use a checkout at that exact revision, and verify its HEAD. The notebook rejects missing or mismatched catalog content and never fetches it. The static Light profile uses the EP categorical cycle, consistent series roles and line styles, Nuuk for sequential scales, Vik for divergence and VikO for cyclic encodings. The interactive Plotly consumer remains independent. The current PNG exports and saved outputs were generated with this code in the isolated run recorded below. Future reruns must remain outside Git.
+**Plotly-first presentation.** Use the matching local EP Brand Assets checkout (`EP_BRAND_ROOT`) and retain the shared `learning_labs/plotly_notebook.py` helper. The notebook and report share the chart producer; the PNGs remain historical evidence. The saved tree excerpt remains a historical image until a deliberate fitted-estimator reproduction.
 
 **Common temporal protocol.** The protocol uses an 80/20 unique-date split and four expanding CV folds with one intervening calendar day, sample fold-RMSE dispersion (`ddof=1`), training-only preprocessing, and mean, median and calendar-group reference baselines (weekday for daily; hour and working-day type for hourly; unseen groups fall back to the training mean). Reference baselines are reported separately from the predefined candidate comparison (the daily median candidate is retained). Selection never uses holdout results; record RMSE, MAE, R² and signed bias. Missing date-hour combinations remain missing. Hourly CV details follow the daily JSON `candidate_cv` / `fold_rmse` contract; the CSV is a summary. The repeatedly inspected holdout is retrospective, not independent validation or operational forecasting evidence.
 

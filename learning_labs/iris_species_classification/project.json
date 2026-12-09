@@ -13,7 +13,6 @@
     "pandas",
     "numpy",
     "scikit_learn",
-    "matplotlib",
     "plotly"
   ],
   "notebook": "iris_species_classification.ipynb",

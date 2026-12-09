@@ -59,7 +59,6 @@ Este estudo analisa o sistema Capital Bikeshare (Washington, D.C., 2011–2012) 
 | ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Análise e scripts |
 | ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Validação e processamento numérico |
 | ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Pipelines, regressão e validação temporal |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Figuras PNG |
 | ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Visualizações interativas |
 | ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Execução e inspeção do notebook |
 
@@ -212,6 +211,8 @@ bike_sharing/
 
 ### Instalação e Configuração
 
+**Visualização científica.** Notebook e relatório web compartilham um produtor Plotly. Os outputs interativos salvos utilizam evidências analíticas autenticadas, sem novos treinamentos ou partidas de benchmark. PNGs históricos, quando existentes, permanecem inalterados. Defina `EP_BRAND_ROOT` para o checkout local correspondente e preserve o helper compartilhado `learning_labs/plotly_notebook.py` e o dicionário do projeto. `PLOTLY_CHART_OUTPUT` permite exportar um novo candidato externo. A reprodução científica completa é uma operação deliberada e separada.
+
 Execute os passos em ordem. Se já possui o repositório completo, acesse o diretório do projeto; se usa Sparse Checkout, adicione `learning_labs/bike_sharing` a partir da raiz com `git sparse-checkout add learning_labs/bike_sharing`.
 
 **1. Clonar apenas o projeto**
@@ -257,7 +258,7 @@ Esse perfil inclui os requisitos analíticos e acrescenta JupyterLab e ipykernel
 
 Inspecione os resultados armazenados sem executar as células. Qualquer futura reexecução analítica deverá utilizar uma cópia separada do projeto fora de repositórios Git; o notebook protege os outputs versionados ao bloquear a inicialização normal dentro de um repositório. A análise não exige internet após a instalação das dependências.
 
-**Dependência cromática das figuras estáticas (execuções futuras autorizadas).** O notebook utiliza o `config/colormaps.json` canônico do EP no commit `6b90b2e665c25e4400a0b65025f01ec51d9a86f5` (SHA-256 `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`, Scientific Colour Maps 9.0.0). Informe o caminho local absoluto pela variável `EP_COLORMAPS_PATH` antes de iniciar o Jupyter; utilize um checkout nessa revisão exata e confira o HEAD. O notebook rejeita catálogo ausente ou divergente e não o baixa. O perfil estático Light usa o ciclo categórico EP, papéis de séries e estilos de linha consistentes, Nuuk para escalas sequenciais, Vik para divergência e VikO para codificações cíclicas. O consumidor interativo Plotly permanece independente. Os PNGs e outputs armazenados foram gerados com esse código na execução isolada registrada abaixo. Novas execuções devem permanecer fora do Git.
+**Apresentação Plotly-first.** Utilize o checkout local correspondente de EP Brand Assets (`EP_BRAND_ROOT`) e preserve o helper compartilhado `learning_labs/plotly_notebook.py`. Notebook e relatório compartilham o produtor; os PNGs permanecem evidências históricas. O excerto de árvore salvo continua histórico até uma reprodução deliberada do estimador.
 
 **Protocolo temporal comum.** O protocolo utiliza uma divisão 80/20 por datas únicas e quatro folds expansivos com um dia de intervalo, dispersão amostral do RMSE dos folds (`ddof=1`), pré-processamento exclusivamente no treino e referências de média, mediana e médias por grupos de calendário (dia da semana no diário; hora e tipo de dia útil no horário; grupos ausentes usam a média do treino). As referências são reportadas separadamente dos candidatos predefinidos (preservado o candidato mediana diário). A seleção nunca utiliza o holdout; registrar RMSE, MAE, R² e viés com sinal. Combinações data-hora ausentes permanecem ausentes. Os detalhes da CV horária seguem o contrato JSON diário `candidate_cv` / `fold_rmse`; o CSV é um resumo. O holdout já consultado é retrospectivo, não validação independente nem evidência de previsão operacional.
 
@@ -337,7 +338,7 @@ Os 25 testes comparam as 16 especificações interativas regeneradas com as vers
 
 São preservados os identificadores e definições dos 16 gráficos: seletor de usuários e intervalo de datas, médias mensais/anuais diárias, totais anuais por segmento, médias e contagens por clima/dia da semana, correlações de Pearson, médias e desvios-padrão da validação cruzada, testes cronológicos, resíduos observado menos estimado, 12 importâncias ilustrativas por impureza de Random Forest, perfis horários, médias por dia/hora, perfis por dia útil e MAE horário. Horas ausentes não são imputadas; previsões exportadas não são recalculadas. O modelo diário selecionado é Polynomial ridge, não o Random Forest ilustrativo. O heatmap horário usa código numérico localizado do dia da semana no hover (0=domingo); o contrato não traduz texto bidimensional por célula. Identificadores técnicos das variáveis em correlações e importâncias são preservados.
 
-As figuras estáticas e os gráficos interativos são evidências complementares, não reproduções individuais. O notebook utiliza uma matriz de correlação com oito variáveis, boxplots dos folds de validação cruzada, até 15 importâncias de variáveis, médias mensais combinadas, proporções totais por segmento e até 168 registros iniciais do holdout horário. O relatório utiliza sete variáveis de correlação, médias e desvios-padrão da CV, 12 importâncias, médias mensais por ano, totais anuais por segmento e os 3.488 registros do holdout horário. Os identificadores técnicos das variáveis nos gráficos de correlação e importância permanecem inalterados.
+Os PNGs históricos e as visualizações Plotly preservam perspectivas analíticas complementares, não reproduções individuais. O notebook utiliza uma matriz de correlação com oito variáveis, boxplots dos folds de validação cruzada, até 15 importâncias de variáveis, médias mensais combinadas, proporções totais por segmento e até 168 registros iniciais do holdout horário. O relatório utiliza sete variáveis de correlação, médias e desvios-padrão da CV, 12 importâncias, médias mensais por ano, totais anuais por segmento e os 3.488 registros do holdout horário. Os identificadores técnicos das variáveis nos gráficos de correlação e importância permanecem inalterados.
 
 | Paleta | Aplicações |
 |---|---|
