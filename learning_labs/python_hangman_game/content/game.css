@@ -4,8 +4,8 @@
 [data-hangman] [hidden] { display:none !important; }
 [data-hangman] .hm-settings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:var(--ui-space-3); align-items:end; }
 [data-hangman] label { display:grid; gap:var(--ui-space-1); min-width:0; }
-[data-hangman] button, [data-hangman] select, [data-hangman] input { min-height:44px; min-width:0; border:1px solid var(--ui-color-border); border-radius:.4rem; background:var(--ui-color-bg); color:var(--ui-color-text); padding:.5rem; }
-[data-hangman] button { cursor:pointer; }
+[data-hangman] :is(button[data-hm],.hm-keyboard > button,input) { min-height:44px; min-width:0; border:1px solid var(--ui-color-border); border-radius:.4rem; background:var(--ui-color-bg); color:var(--ui-color-text); padding:.5rem; }
+[data-hangman] :is(button[data-hm],.hm-keyboard > button) { cursor:pointer; }
 [data-hangman] button:disabled { cursor:default; opacity:.65; }
 [data-hangman] button[data-hm="start"], [data-hangman] button[data-hm="next"] { background:var(--ui-color-accent); color:var(--ui-color-on-accent); font-weight:600; }
 [data-hangman] .hm-board { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); align-items:center; gap:var(--ui-space-4); }
@@ -21,7 +21,7 @@
 /* Balanced keyboard. Grid pairs preserve DOM and tab order. */
 [data-hangman] .hm-keyboard > button { grid-column:span 2; min-width:0; padding:.2rem; }
 [data-hangman] .hm-word-panel { min-width:0; }
-[data-hangman] :is(button,select,input,.hm-keyboard) { scroll-margin-block-start:6rem; scroll-margin-block-end:1rem; }
+[data-hangman] :is(button,summary,input,.hm-keyboard) { scroll-margin-block-start:6rem; scroll-margin-block-end:1rem; }
 @media(max-width:760px) {
   [data-hangman] .hm-keyboard { grid-template-columns:repeat(12,minmax(0,1fr)); max-width:24rem; }
   [data-hangman] .hm-keyboard > button:nth-child(25) { grid-column:5 / span 2; }
@@ -32,3 +32,10 @@
   [data-hangman] .hm-board { gap:var(--ui-space-2); }
   [data-hangman] .hm-settings { gap:var(--ui-space-2); }
 }
+
+/* Game grid only: canonical dropdown visuals and interaction remain shared. */
+[data-hangman] .hm-choice { display:grid; gap:var(--ui-space-1); min-width:0; }
+[data-hangman] .hm-choice summary { width:100%; justify-content:space-between; white-space:normal; overflow-wrap:anywhere; min-height:44px; }
+[data-hangman] .hm-choice .ui-dropdown__panel { width:100%; min-width:0; max-width:none; }
+[data-hangman] .hm-choice details[inert] { opacity:.65; }
+@media(max-width:480px) { [data-hangman] .hm-choice .ui-dropdown__panel { position:static; } }
