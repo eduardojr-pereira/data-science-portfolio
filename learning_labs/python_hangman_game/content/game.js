@@ -87,12 +87,16 @@
         const el=(tag,attrs={},parent=root)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;};
         const bind=(node,key,args={})=>i18n.bind(node,'text',ns+key,args);
         const label=(parent,key)=>{const n=el('span',{},parent);bind(n,key);return n;};
-        const select=(parent,id,keys,initial)=>{const wrapper=el('label',{},parent);label(wrapper,id);const n=el('select',{'data-hm':id},wrapper);for(const key of keys){const o=el('option',{value:key},n);bind(o,key);}n.value=initial;return n;};
         const button=(parent,key,fn)=>{const n=el('button',{type:'button','data-hm':key},parent);bind(n,key);n.addEventListener('click',fn);return n;};
-        const settings=el('div',{class:'hm-settings'});
-        const mode=select(settings,'mode',['single','two','computer'],'single');
-        const level=select(settings,'level',levels,'medium');
-        const strategy=select(settings,'strategy',strategies,'adaptive');
+        const settings=root.querySelector('.hm-settings');
+        const choice=id=>root.querySelector(`[data-hm="${id}"]`);
+        const mode=choice('mode'),level=choice('level'),strategy=choice('strategy');
+        const value=group=>group.querySelector('[data-ui-filter]').dataset.uiValue || group.querySelector('[aria-pressed="true"]').dataset.uiFilterValue;
+        const lock=(group,disabled)=>{
+            const menu=group.querySelector('details'),summary=menu.querySelector('summary');
+            if(disabled)menu.open=false;
+            menu.inert=disabled;summary.setAttribute('aria-disabled',String(disabled));
+        };
         const secretLabel=el('label',{class:'hm-secret'},settings);label(secretLabel,'secret');
         const secret=el('input',{type:'password',autocomplete:'off',spellcheck:'false','data-hm':'secret'},secretLabel);
         let game=null,round=null,busy=false,statusKey='ready',statusArgs={};const cache=new Map(),draw=new DrawSession();
@@ -108,8 +112,9 @@
         const keys=new Map();for(const c of alphabet){const n=el('button',{type:'button','data-letter':c},keyboard);n.textContent=c.toUpperCase();n.addEventListener('click',()=>{guess(c);keyboard.focus();});keys.set(c,n);}
         const next=button(root,'next',()=>{if(game&&!game.finished&&round.mode==='computer')guess(round.guesser.choose(round.strategy,game.public));});
         const note=el('p',{class:'hm-note'});bind(note,'note');
+        const accentNote=el('p',{class:'hm-note','data-hm':'accent-note',hidden:''});bind(accentNote,'accent_note');
         function setStatus(key,args={}){statusKey=key;statusArgs=args;bind(status,key,args);}
-        function settingsVisibility(){level.closest('label').hidden=mode.value!=='single';strategy.closest('label').hidden=mode.value!=='computer';secretLabel.hidden=mode.value==='single';}
+        function settingsVisibility(){level.hidden=value(mode)!=='single';strategy.hidden=value(mode)!=='computer';secretLabel.hidden=value(mode)==='single';}
         function render(){
             const state=game?.public, active=!!game&&!game.finished;
             bind(languageLabel,round?'round_language':'no_round',round?{language:i18n.format(ns+(round.lang==='en'?'english':'portuguese'))}:{});
@@ -118,7 +123,8 @@
             parts.forEach((p,i)=>p.toggleAttribute('hidden',i>=(state?.misses.size||0)));
             for(const [c,b] of keys){b.disabled=busy||!active||round.mode==='computer'||state.tried.has(c);b.dataset.outcome=state?.tried.has(c)?(state.misses.has(c)?'miss':'hit'):'';}
             next.hidden=!active||round.mode!=='computer';next.disabled=busy||!active;
-            start.disabled=busy||active;mode.disabled=busy||active;level.disabled=busy||active;strategy.disabled=busy||active;secret.disabled=busy||active;
+            start.disabled=busy||active;for(const group of [mode,level,strategy])lock(group,busy||active);secret.disabled=busy||active;
+            accentNote.hidden=round?.lang!=='pt-BR';
             // Separate explicit abandonment from new-round controls.
             reset.hidden=!active;reset.disabled=busy; settingsVisibility();bind(status,statusKey,statusArgs);
         }
@@ -132,7 +138,7 @@
         }
         async function startRound(){
             if(busy||(game&&!game.finished))return;
-            const config={lang:i18n.current(),mode:mode.value,level:level.value,strategy:strategy.value};
+            const config={lang:i18n.current(),mode:value(mode),level:value(level),strategy:value(strategy)};
             let manual=secret.value;secret.value='';game=null;round=null;busy=true;setStatus('loading');render();
             try{
                 let w;if(config.mode==='single')w=draw.choose(await load(config.lang),config.lang,config.level);
@@ -144,11 +150,11 @@
         }
         function guess(c){if(!game||game.finished||busy)return;const outcome=game.guess(c);setStatus(game.won?'won':game.lost?'lost':outcome,{letter:fold(c).toUpperCase()});render();}
         keyboard.tabIndex=0;
-        root.addEventListener('keydown',e=>{if(!game||game.finished||round.mode==='computer'||busy||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;try{letter(e.key);}catch{return;}e.preventDefault();guess(e.key);});
-        mode.addEventListener('change',()=>{secret.value='';settingsVisibility();});
+        root.addEventListener('keydown',e=>{if(!game||game.finished||round.mode==='computer'||busy||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||e.target.closest('input,textarea,[data-ui-dropdown]'))return;try{letter(e.key);}catch{return;}e.preventDefault();guess(e.key);});
+        mode.addEventListener('ui:filterchange',()=>{secret.value='';settingsVisibility();});
         document.addEventListener('ui:languagechange',()=>render());
         // Theme is inherited through semantic tokens; no state mutation on theme events.
-        render();root.dataset.ready='true';
+        render();settings.hidden=false;root.dataset.ready='true';
     }
     const init=()=>{for(const root of document.querySelectorAll('[data-hangman]'))if(!root.dataset.ready)mount(root);};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

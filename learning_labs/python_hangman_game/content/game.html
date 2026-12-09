@@ -1,5 +1,4 @@
-{# Responsibility: Mount the game with explicitly declared report asset URLs.
-   Boundaries: No document shell, inline scripts, or locale preferences. #}
-{% macro game(report) %}
-<div data-hangman data-en-url="{{ report.files['content/vocabulary/en.json'] }}" data-pt-url="{{ report.files['content/vocabulary/pt_br.json'] }}"></div>
-{% endmacro %}
+{# Responsibility: Reuse the report's game mount for the browser fixture.
+   Boundaries: No duplicate game structure or standalone shell. #}
+{% from 'project_content.html' import game as report_game %}
+{% macro game(report) %}{{ report_game(report) }}{% endmacro %}

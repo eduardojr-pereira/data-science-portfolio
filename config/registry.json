@@ -48,7 +48,8 @@
       "route": "selected_projects/bike_sharing/reports/index.html",
       "primary_domain_id": "data_analytics",
       "secondary_domain_ids": [
-        "predictive_modeling"
+        "predictive_modeling",
+        "machine_learning"
       ]
     },
     {
@@ -58,7 +59,8 @@
       "published": true,
       "primary_domain_id": "predictive_modeling",
       "secondary_domain_ids": [
-        "econometrics"
+        "econometrics",
+        "machine_learning"
       ]
     },
     {
@@ -66,7 +68,11 @@
       "source_path": "learning_labs/python_hangman_game",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "data_analytics"
+      "primary_domain_id": "data_analytics",
+      "secondary_domain_ids": [
+        "natural_language_processing",
+        "statistics_probability"
+      ]
     },
     {
       "id": "iris_species_classification",
@@ -125,10 +131,17 @@
       }
     },
     {
-      "id": "market_intelligence",
+      "id": "machine_learning",
       "label": {
-        "en": "Market Intelligence",
-        "pt-BR": "Inteligência de Mercado"
+        "en": "Machine Learning",
+        "pt-BR": "Aprendizado de Máquina"
+      }
+    },
+    {
+      "id": "natural_language_processing",
+      "label": {
+        "en": "Natural Language Processing",
+        "pt-BR": "Processamento de Linguagem Natural"
       }
     },
     {
@@ -136,6 +149,13 @@
       "label": {
         "en": "Predictive Modeling",
         "pt-BR": "Modelagem Preditiva"
+      }
+    },
+    {
+      "id": "statistics_probability",
+      "label": {
+        "en": "Statistics & Probability",
+        "pt-BR": "Estatística e Probabilidade"
       }
     }
   ]

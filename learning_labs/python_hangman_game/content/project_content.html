@@ -5,10 +5,27 @@ Boundaries: No shared shell, preference handling or analytical execution. #}
 {% import 'components/web/analytical.html' as a %}
 {% import 'components/web/editorial.html' as e %}
 {% import 'components/web/plotly.html' as p %}
+{% import 'components/web/motion.html' as motion %}
+{% import 'components/web/navigation.html' as n %}
+{% import 'components/web/localization.html' as t %}
 {# Responsibility: Mount the game with explicitly declared report asset URLs.
    Boundaries: No document shell, inline scripts, or locale preferences. #}
 {% macro game(report) %}
-<div data-hangman data-en-url="{{ report.files['content/vocabulary/en.json'] }}" data-pt-url="{{ report.files['content/vocabulary/pt_br.json'] }}"></div>
+<div{{ motion.section(origin='reveal-up', order=2, trigger='repeat') }}>
+<div data-hangman data-en-url="{{ report.files['content/vocabulary/en.json'] }}" data-pt-url="{{ report.files['content/vocabulary/pt_br.json'] }}">
+<div class="hm-settings" hidden>
+{% set ns='content.hangman.play.' %}
+{% for field,values,initial in [('mode',['single','two','computer'],'single'),('level',['easy','medium','hard'],'medium'),('strategy',['random','frequency','adaptive','entropy'],'adaptive')] %}
+<div class="hm-choice" role="group" aria-label="{{ t.value(message(ns+field)) }}"{{ t.binding(message(ns+field),'aria-label') }} data-hm="{{ field }}"{% if field=='strategy' %} hidden{% endif %}>
+<span{{ t.binding(message(ns+field)) }}>{{ t.value(message(ns+field)) }}</span>
+{% call n.disclosure(message(ns+initial),filter_name='hangman_'+field,default_value=initial) %}
+{% for value in values %}{{ n.area_option(message(ns+value),value,value==initial) }}{% endfor %}
+{% endcall %}
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
 {% endmacro %}
 
 {% macro content(sections, report) %}
@@ -24,12 +41,18 @@ Boundaries: No shared shell, preference handling or analytical execution. #}
 {{ r.conclusion(section, [{'label':message('content.hangman.metadata.section.conclusion'),'comment':none,'body':[message(prefix+'conclusion')]}], limitations=[message(prefix+'limitations')], columns=1) }}
 {% else %}
 {% call r.section(section) %}
+{% set pairs={'vocabulary':'plot-vocabulary','linguistic_analysis':'plot-lengths','guessing_algorithms':'plot-difficulty','algorithm_evaluation':'plot-wins'} %}
+{% if section.id in pairs %}
+{% call a.grid(evidence=true,reverse=true) %}
+{{ p.prepared_chart(report.charts[pairs[section.id]]) }}
+{% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+section.id)) }}{% endcall %}
+{% endcall %}
+{% if section.id == 'linguistic_analysis' %}{% for id in ['plot-presence','plot-zipf'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}{% endif %}
+{% if section.id == 'algorithm_evaluation' %}{{ p.prepared_chart(report.charts['plot-cost']) }}{% endif %}
+{% else %}
 {% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+section.id)) }}{% endcall %}
 {% if section.id == 'play' %}{{ game(report) }}{% endif %}
-{% if section.id == 'vocabulary' %}{{ p.prepared_chart(report.charts['plot-vocabulary']) }}{% endif %}
-{% if section.id == 'linguistic_analysis' %}{% for id in ['plot-lengths','plot-presence','plot-zipf'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}{% endif %}
-{% if section.id == 'guessing_algorithms' %}{{ p.prepared_chart(report.charts['plot-difficulty']) }}{% endif %}
-{% if section.id == 'algorithm_evaluation' %}{% for id in ['plot-wins','plot-cost'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}{% endif %}
+{% endif %}
 {% endcall %}
 {% endif %}
 {% endfor %}
