@@ -83,6 +83,17 @@
       "secondary_domain_ids": [
         "data_analytics"
       ]
+    },
+    {
+      "id": "breast_cancer_classification",
+      "source_path": "learning_labs/breast_cancer_classification",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "predictive_modeling",
+      "secondary_domain_ids": [
+        "machine_learning",
+        "data_analytics"
+      ]
     }
   ],
   "topics": [

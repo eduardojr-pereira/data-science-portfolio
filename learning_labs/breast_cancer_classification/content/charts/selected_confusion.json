@@ -1,0 +1,87 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "heatmap",
+        "z": [
+          [
+            353,
+            4
+          ],
+          [
+            10,
+            202
+          ]
+        ],
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ],
+        "text": [
+          [
+            "353",
+            "4"
+          ],
+          [
+            "10",
+            "202"
+          ]
+        ],
+        "texttemplate": "%{text}",
+        "showscale": false
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 80
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1
+        ]
+      },
+      "yaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.breast_cancer.chart.selected_confusion.title",
+      "xaxis.title.text": "content.breast_cancer.chart.selected_confusion.x",
+      "yaxis.title.text": "content.breast_cancer.chart.selected_confusion.y",
+      "xaxis.ticktext": [
+        "content.breast_cancer.chart.selected_confusion.xaxis_tick_0",
+        "content.breast_cancer.chart.selected_confusion.xaxis_tick_1"
+      ],
+      "yaxis.ticktext": [
+        "content.breast_cancer.chart.selected_confusion.yaxis_tick_0",
+        "content.breast_cancer.chart.selected_confusion.yaxis_tick_1"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "colorscale",
+      "palette": "nuuk"
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
