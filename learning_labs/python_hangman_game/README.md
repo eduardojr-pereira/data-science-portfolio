@@ -62,7 +62,6 @@ A six-error game provides a controlled setting for lexical exploration, conditio
 | ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Browser game and guessing strategies |
 | ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/html5.svg) | Report composition |
 | ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/css.svg) | Responsive component styling |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Notebook figures |
 | ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Interactive report charts |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
@@ -120,6 +119,7 @@ The source, vocabulary, scientific notebook and aggregate outputs are included. 
 ```text
 python_hangman_game/
 ├── content/
+│   ├── chart_templates.json
 │   ├── charts/
 │   │   ├── cost.json
 │   │   ├── difficulty.json
@@ -147,6 +147,7 @@ python_hangman_game/
 ├── README.md
 ├── README.pt-BR.md
 ├── benchmark.py
+├── prepare_charts.py
 ├── engine.py
 ├── hangman.ipynb
 ├── hangman.py
@@ -168,7 +169,9 @@ The two vocabulary JSONs are distributed with their data license and original no
 
 ### Setup and Installation
 
-The terminal engine uses Python standard-library modules. The notebook requires the existing Jupyter and Matplotlib environment. The included lexicons are in `content/vocabulary/`; retain the data license and original notices.
+**Scientific visualization.** The notebook and web report share a Plotly producer. Saved interactive outputs are generated from authenticated analytical evidence, without new training or benchmark trials. Historical PNGs, where present, remain unchanged. Set `EP_BRAND_ROOT` to the corresponding local checkout; retain the shared `learning_labs/plotly_notebook.py` helper and project translation dictionary. `PLOTLY_CHART_OUTPUT` optionally exports a new external chart candidate. Full scientific reproduction remains a separate intentional operation.
+
+The terminal engine uses Python standard-library modules. The notebook requires the existing Jupyter and Plotly environment. The included lexicons are in `content/vocabulary/`; retain the data license and original notices.
 
 ```bash
 python -B hangman.py --language en

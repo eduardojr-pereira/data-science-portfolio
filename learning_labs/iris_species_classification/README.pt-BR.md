@@ -60,7 +60,6 @@ Este laboratório introdutório explora a classificação multiclasse de espéci
 | ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) | Dados e tabelas |
 | ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Processamento numérico |
 | ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Pré-processamento, modelos e validação |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Figuras estáticas |
 | ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Gráficos interativos |
 | ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Execução e inspeção do notebook |
 | ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Inferência no navegador |
@@ -200,11 +199,13 @@ O relatório utiliza o builder canônico EP e o adaptador Plotly compartilhado. 
 
 ### Instalação e Configuração
 
-Utilize um ambiente Python compatível existente ou configure intencionalmente um ambiente conforme `requirements.txt`. Copie o projeto para um diretório isolado fora de repositórios Git. Defina `EP_COLORMAPS_PATH` apontando para o catálogo EP local fixado (`config/colormaps.json`, SHA-256 `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`). Abra o notebook no diretório isolado e selecione **Restart Kernel → Run All Cells**. Não é necessário baixar o dataset.
+**Visualização científica.** Notebook e relatório web compartilham um produtor Plotly. Os outputs interativos salvos utilizam evidências analíticas autenticadas, sem novos treinamentos ou partidas de benchmark. PNGs históricos, quando existentes, permanecem inalterados. Defina `EP_BRAND_ROOT` para o checkout local correspondente e preserve o helper compartilhado `learning_labs/plotly_notebook.py` e o dicionário do projeto. `PLOTLY_CHART_OUTPUT` permite exportar um novo candidato externo. A reprodução científica completa é uma operação deliberada e separada.
+
+Utilize um ambiente Python compatível existente ou configure intencionalmente um ambiente conforme `requirements.txt`. Copie o projeto para um diretório isolado fora de repositórios Git. Defina `EP_BRAND_ROOT` para o checkout EP local correspondente e preserve o helper do notebook. Abra o notebook no diretório isolado e selecione **Restart Kernel → Run All Cells**. Não é necessário baixar o dataset.
 
 A execução registrada utiliza Python 3.14.4. As versões das bibliotecas constam de `requirements.txt`. A reexecução grava em `outputs/` na cópia isolada. O builder constitui etapa de validação separada; a publicação requer aceite.
 
-A partir da raiz do projeto, com ambiente compatível ativo e `EP_COLORMAPS_PATH` configurado, uma reprodução deliberada (inclui treinamento) pode ser feita em um diretório novo fora do Git:
+A partir da raiz do projeto, com ambiente compatível ativo e `EP_BRAND_ROOT` configurado, uma reprodução deliberada (inclui treinamento) pode ser feita em um diretório novo fora do Git:
 
 ```bash
 python -B prepare_charts.py --reproduce --output "$HOME/iris-reproduction"
@@ -220,7 +221,7 @@ Compare os resultados antes de substituir qualquer arquivo versionado. O script 
 
 ### Testes e Validação
 
-A reprodução local compara os índices das partições, os cinco folds, a seleção do modelo, métricas, matriz de confusão, variância da PCA e índices de agrupamento com as evidências científicas validadas. As figuras estáticas usam o perfil Light fixado. O relatório utiliza os serviços globais de tema e idioma. Aceite em navegador e publicação são etapas separadas.
+A reprodução local compara os índices das partições, os cinco folds, a seleção do modelo, métricas, matriz de confusão, variância da PCA e índices de agrupamento com as evidências científicas validadas. As figuras Plotly usam as paletas canônicas; os PNGs históricos permanecem preservados. O relatório utiliza os serviços globais de tema e idioma. Aceite em navegador e publicação são etapas separadas.
 
 Os testes a seguir não executam o notebook nem ajustam modelos:
 

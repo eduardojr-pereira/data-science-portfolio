@@ -62,7 +62,6 @@ Um jogo com limite de seis erros oferece um ambiente controlado para exploraçã
 | ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Jogo e estratégias no navegador |
 | ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/html5.svg) | Composição do relatório |
 | ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/css.svg) | Estilos responsivos do componente |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Figuras do notebook |
 | ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Gráficos interativos do relatório |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
@@ -120,6 +119,7 @@ As fontes, os vocabulários, o notebook científico e os resultados agregados es
 ```text
 python_hangman_game/
 ├── content/
+│   ├── chart_templates.json
 │   ├── charts/
 │   │   ├── cost.json
 │   │   ├── difficulty.json
@@ -147,6 +147,7 @@ python_hangman_game/
 ├── README.md
 ├── README.pt-BR.md
 ├── benchmark.py
+├── prepare_charts.py
 ├── engine.py
 ├── hangman.ipynb
 ├── hangman.py
@@ -168,7 +169,9 @@ Os dois JSONs lexicais acompanham a licença dos dados e os avisos originais. O 
 
 ### Instalação e Configuração
 
-O motor de terminal utiliza módulos da biblioteca padrão Python. O notebook requer o ambiente Jupyter e Matplotlib existente. Os léxicos incluídos estão em `content/vocabulary/`; preserve a licença dos dados e os avisos originais.
+**Visualização científica.** Notebook e relatório web compartilham um produtor Plotly. Os outputs interativos salvos utilizam evidências analíticas autenticadas, sem novos treinamentos ou partidas de benchmark. PNGs históricos, quando existentes, permanecem inalterados. Defina `EP_BRAND_ROOT` para o checkout local correspondente e preserve o helper compartilhado `learning_labs/plotly_notebook.py` e o dicionário do projeto. `PLOTLY_CHART_OUTPUT` permite exportar um novo candidato externo. A reprodução científica completa é uma operação deliberada e separada.
+
+O motor de terminal utiliza módulos da biblioteca padrão Python. O notebook requer o ambiente Jupyter e Plotly existente. Os léxicos incluídos estão em `content/vocabulary/`; preserve a licença dos dados e os avisos originais.
 
 ```bash
 python -B hangman.py --language pt-BR

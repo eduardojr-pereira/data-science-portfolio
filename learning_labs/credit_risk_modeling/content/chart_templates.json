@@ -1,0 +1,3186 @@
+{
+  "monthly_finances": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Mean",
+          "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+          "mode": "lines+markers",
+          "line": {
+            "dash": "solid"
+          },
+          "marker": {
+            "symbol": "circle"
+          },
+          "legendgroup": "mean",
+          "showlegend": true,
+          "text": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Median",
+          "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+          "mode": "lines+markers",
+          "line": {
+            "dash": "dash"
+          },
+          "marker": {
+            "symbol": "square"
+          },
+          "legendgroup": "median",
+          "showlegend": true,
+          "text": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Mean",
+          "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+          "mode": "lines+markers",
+          "line": {
+            "dash": "solid"
+          },
+          "marker": {
+            "symbol": "circle"
+          },
+          "legendgroup": "mean",
+          "showlegend": false,
+          "text": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Median",
+          "hovertemplate": "%{text}: %{y:,.2f} NTD<extra></extra>",
+          "mode": "lines+markers",
+          "line": {
+            "dash": "dash"
+          },
+          "marker": {
+            "symbol": "square"
+          },
+          "legendgroup": "median",
+          "showlegend": false,
+          "text": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Monthly financial summaries"
+        },
+        "height": 680,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "ticktext": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ]
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickformat": ",.0f",
+          "title": {
+            "text": "NTD per account"
+          }
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ],
+          "ticktext": [
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September"
+          ]
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "tickformat": ",.0f",
+          "title": {
+            "text": "NTD per account"
+          }
+        },
+        "annotations": [
+          {
+            "xref": "paper",
+            "yref": "paper",
+            "x": 0.5,
+            "y": 1.035,
+            "text": "Bill balances",
+            "showarrow": false,
+            "yanchor": "bottom"
+          },
+          {
+            "xref": "paper",
+            "yref": "paper",
+            "x": 0.5,
+            "y": 0.44499999999999995,
+            "text": "Payments",
+            "showarrow": false,
+            "yanchor": "bottom"
+          }
+        ]
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.monthly_finances.title",
+        "xaxis.ticktext": [
+          "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+        ],
+        "yaxis.title.text": "content.credit_risk.chart.monthly_finances.axis_1_y",
+        "annotations[0].text": "content.credit_risk.chart.monthly_finances.panel_1",
+        "xaxis2.ticktext": [
+          "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+          "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+        ],
+        "yaxis2.title.text": "content.credit_risk.chart.monthly_finances.axis_1_y",
+        "annotations[1].text": "content.credit_risk.chart.monthly_finances.panel_2"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.monthly_finances.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.monthly_finances.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.monthly_finances.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.credit_risk.chart.monthly_finances.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.monthly_finances.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.monthly_finances.tick_1_x_0",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_1",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_2",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_3",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_4",
+              "content.credit_risk.chart.monthly_finances.tick_1_x_5"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 0,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 1,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 2,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 3,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 3,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "status_rates": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Observed default rate",
+          "hovertemplate": "Status %{x}<br>Value: %{y}<br>Records: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {}
+          },
+          "showlegend": false,
+          "type": "bar"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Records",
+          "hovertemplate": "Status %{x}<br>Value: %{y}<br>Records: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {}
+          },
+          "showlegend": false,
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Repayment status and default"
+        },
+        "height": 680,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "ticktext": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickformat": ".0%",
+          "title": {
+            "text": "Observed default rate"
+          },
+          "range": [
+            0,
+            1
+          ]
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "ticktext": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "title": {
+            "text": "September repayment-status code"
+          }
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "tickformat": ",.0f",
+          "title": {
+            "text": "Records"
+          },
+          "type": "log"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.status_rates.title",
+        "yaxis.title.text": "content.credit_risk.chart.status_rates.axis_1_y",
+        "xaxis.ticktext": [
+          "content.credit_risk.chart.status_rates.tick_1_x_0",
+          "content.credit_risk.chart.status_rates.tick_1_x_1",
+          "content.credit_risk.chart.status_rates.tick_1_x_2",
+          "content.credit_risk.chart.status_rates.tick_1_x_3",
+          "content.credit_risk.chart.status_rates.tick_1_x_4",
+          "content.credit_risk.chart.status_rates.tick_1_x_5",
+          "content.credit_risk.chart.status_rates.tick_1_x_6",
+          "content.credit_risk.chart.status_rates.tick_1_x_7",
+          "content.credit_risk.chart.status_rates.tick_1_x_8",
+          "content.credit_risk.chart.status_rates.tick_1_x_9",
+          "content.credit_risk.chart.status_rates.tick_1_x_10"
+        ],
+        "yaxis2.title.text": "content.credit_risk.chart.status_rates.axis_2_y",
+        "xaxis2.ticktext": [
+          "content.credit_risk.chart.status_rates.tick_1_x_0",
+          "content.credit_risk.chart.status_rates.tick_1_x_1",
+          "content.credit_risk.chart.status_rates.tick_1_x_2",
+          "content.credit_risk.chart.status_rates.tick_1_x_3",
+          "content.credit_risk.chart.status_rates.tick_1_x_4",
+          "content.credit_risk.chart.status_rates.tick_1_x_5",
+          "content.credit_risk.chart.status_rates.tick_1_x_6",
+          "content.credit_risk.chart.status_rates.tick_1_x_7",
+          "content.credit_risk.chart.status_rates.tick_1_x_8",
+          "content.credit_risk.chart.status_rates.tick_1_x_9",
+          "content.credit_risk.chart.status_rates.tick_1_x_10"
+        ],
+        "xaxis2.title.text": "content.credit_risk.chart.status_rates.axis_2_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.status_rates.axis_1_y",
+            "hovertemplate": "content.credit_risk.chart.status_rates.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.status_rates.axis_2_y",
+            "hovertemplate": "content.credit_risk.chart.status_rates.trace_0_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel"
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel"
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "odds_ratios": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Odds ratio",
+          "hovertemplate": "%{text}<br>OR: %{x:.5f}<br>95% CI: [%{customdata[0]:.5f}, %{customdata[1]:.5f}]<extra></extra>",
+          "mode": "markers",
+          "marker": {
+            "size": 9
+          },
+          "error_x": {
+            "type": "data",
+            "visible": true,
+            "symmetric": false
+          },
+          "showlegend": false,
+          "text": [
+            "Credit limit (+100k NTD)",
+            "Bill / limit (+0.10)",
+            "Payment / limit (+0.10)",
+            "Prior delay months (+1)",
+            "Recent status -2 vs 0",
+            "Recent status -1 vs 0",
+            "Recent status 1 vs 0",
+            "Recent status 2 vs 0",
+            "Recent status 3+ vs 0"
+          ],
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Conditional odds ratios"
+        },
+        "height": 540,
+        "autosize": true,
+        "margin": {
+          "l": 110,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "type": "log",
+          "title": {
+            "text": "Odds ratio (nominal 95% CI)"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "credit_limit_per_100k_ntd",
+            "latest_bill_to_limit_per_0_1",
+            "mean_payment_to_limit_per_0_1",
+            "prior_positive_delay_months",
+            "recent_status_minus_2",
+            "recent_status_minus_1",
+            "recent_status_1",
+            "recent_status_2",
+            "recent_status_3_or_more"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "credit_limit_per_100k_ntd",
+            "latest_bill_to_limit_per_0_1",
+            "mean_payment_to_limit_per_0_1",
+            "prior_positive_delay_months",
+            "recent_status_minus_2",
+            "recent_status_minus_1",
+            "recent_status_1",
+            "recent_status_2",
+            "recent_status_3_or_more"
+          ],
+          "ticktext": [
+            "Limit +100k",
+            "Bill/limit +.1",
+            "Pay/limit +.1",
+            "Delay months +1",
+            "Status -2 vs 0",
+            "Status -1 vs 0",
+            "Status 1 vs 0",
+            "Status 2 vs 0",
+            "Status 3+ vs 0"
+          ],
+          "autorange": "reversed"
+        },
+        "shapes": [
+          {
+            "type": "line",
+            "xref": "x",
+            "yref": "paper",
+            "x0": 1,
+            "x1": 1,
+            "y0": 0,
+            "y1": 1,
+            "line": {
+              "dash": "dash"
+            }
+          }
+        ]
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.odds_ratios.title",
+        "yaxis.ticktext": [
+          "content.credit_risk.chart.odds_ratios.tick_1_y_0",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_1",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_2",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_3",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_4",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_5",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_6",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_7",
+          "content.credit_risk.chart.odds_ratios.tick_1_y_8"
+        ],
+        "xaxis.title.text": "content.credit_risk.chart.odds_ratios.axis_1_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.odds_ratios.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.odds_ratios.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.odds_ratios.trace_0_point_0",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_1",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_2",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_3",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_4",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_5",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_6",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_7",
+              "content.credit_risk.chart.odds_ratios.trace_0_point_8"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "initial_benchmark": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "19 raw features",
+          "hovertemplate": "%{text}<br>Mean AP: %{x:.5f}<extra></extra>",
+          "orientation": "h",
+          "marker": {
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "text": [
+            "Decision tree",
+            "Hist. gradient boosting",
+            "Logistic regression",
+            "Random forest"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "33 augmented features",
+          "hovertemplate": "%{text}<br>Mean AP: %{x:.5f}<extra></extra>",
+          "orientation": "h",
+          "marker": {
+            "pattern": {
+              "shape": "/"
+            }
+          },
+          "text": [
+            "Decision tree",
+            "Hist. gradient boosting",
+            "Logistic regression",
+            "Random forest"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Initial benchmark: cross-validation AP"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 160,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "range": [
+            0,
+            1
+          ],
+          "title": {
+            "text": "Mean AP (five folds)"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "decision_tree",
+            "hist_gradient_boosting",
+            "logistic_regression",
+            "random_forest"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "decision_tree",
+            "hist_gradient_boosting",
+            "logistic_regression",
+            "random_forest"
+          ],
+          "ticktext": [
+            "Decision tree",
+            "Hist. gradient boosting",
+            "Logistic regression",
+            "Random forest"
+          ],
+          "autorange": "reversed"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.initial_benchmark.title",
+        "yaxis.ticktext": [
+          "content.credit_risk.chart.initial_benchmark.tick_1_y_0",
+          "content.credit_risk.model.hist_gradient_boosting",
+          "content.credit_risk.chart.initial_benchmark.tick_1_y_2",
+          "content.credit_risk.model.random_forest"
+        ],
+        "xaxis.title.text": "content.credit_risk.chart.initial_benchmark.axis_1_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.initial_benchmark.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.initial_benchmark.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.initial_benchmark.tick_1_y_0",
+              "content.credit_risk.model.hist_gradient_boosting",
+              "content.credit_risk.chart.initial_benchmark.tick_1_y_2",
+              "content.credit_risk.model.random_forest"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.initial_benchmark.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.initial_benchmark.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.initial_benchmark.tick_1_y_0",
+              "content.credit_risk.model.hist_gradient_boosting",
+              "content.credit_risk.chart.initial_benchmark.tick_1_y_2",
+              "content.credit_risk.model.random_forest"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "ablation": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Hist. gradient boosting",
+          "hovertemplate": "%{text}<br>Mean AP: %{x:.6f}<br>SD: %{customdata:.6f}<extra></extra>",
+          "mode": "markers",
+          "marker": {
+            "symbol": "circle",
+            "size": 9
+          },
+          "error_x": {
+            "type": "data",
+            "visible": true
+          },
+          "text": [
+            "Baseline",
+            "Advanced",
+            "Without bill",
+            "Without payment",
+            "Without delay"
+          ],
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Random forest",
+          "hovertemplate": "%{text}<br>Mean AP: %{x:.6f}<br>SD: %{customdata:.6f}<extra></extra>",
+          "mode": "markers",
+          "marker": {
+            "symbol": "square",
+            "size": 9
+          },
+          "error_x": {
+            "type": "data",
+            "visible": true
+          },
+          "text": [
+            "Baseline",
+            "Advanced",
+            "Without bill",
+            "Without payment",
+            "Without delay"
+          ],
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Financial feature ablation"
+        },
+        "height": 480,
+        "autosize": true,
+        "margin": {
+          "l": 150,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "title": {
+            "text": "Mean AP ± fold SD"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickmode": "array",
+          "tickvals": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ticktext": [
+            "Baseline",
+            "Advanced",
+            "Without bill",
+            "Without payment",
+            "Without delay"
+          ],
+          "autorange": "reversed"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.ablation.title",
+        "xaxis.title.text": "content.credit_risk.chart.ablation.axis_1_x",
+        "yaxis.ticktext": [
+          "content.credit_risk.chart.ablation.ablation_label_0",
+          "content.credit_risk.chart.ablation.ablation_label_1",
+          "content.credit_risk.chart.ablation.ablation_label_2",
+          "content.credit_risk.chart.ablation.ablation_label_3",
+          "content.credit_risk.chart.ablation.ablation_label_4"
+        ]
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.model.hist_gradient_boosting",
+            "hovertemplate": "content.credit_risk.chart.ablation.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.ablation.ablation_label_0",
+              "content.credit_risk.chart.ablation.ablation_label_1",
+              "content.credit_risk.chart.ablation.ablation_label_2",
+              "content.credit_risk.chart.ablation.ablation_label_3",
+              "content.credit_risk.chart.ablation.ablation_label_4"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.model.random_forest",
+            "hovertemplate": "content.credit_risk.chart.ablation.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.ablation.ablation_label_0",
+              "content.credit_risk.chart.ablation.ablation_label_1",
+              "content.credit_risk.chart.ablation.ablation_label_2",
+              "content.credit_risk.chart.ablation.ablation_label_3",
+              "content.credit_risk.chart.ablation.ablation_label_4"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "class_weights": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "CatBoost",
+          "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "circle"
+          },
+          "line": {
+            "dash": "solid"
+          },
+          "legendgroup": "catboost",
+          "showlegend": true,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "LightGBM",
+          "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "square"
+          },
+          "line": {
+            "dash": "dash"
+          },
+          "legendgroup": "lightgbm",
+          "showlegend": true,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "XGBoost",
+          "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "triangle-up"
+          },
+          "line": {
+            "dash": "dot"
+          },
+          "legendgroup": "xgboost",
+          "showlegend": true,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "CatBoost",
+          "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "circle"
+          },
+          "line": {
+            "dash": "solid"
+          },
+          "legendgroup": "catboost",
+          "showlegend": false,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "LightGBM",
+          "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "square"
+          },
+          "line": {
+            "dash": "dash"
+          },
+          "legendgroup": "lightgbm",
+          "showlegend": false,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "XGBoost",
+          "hovertemplate": "%{x}: %{y:.6f}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "triangle-up"
+          },
+          "line": {
+            "dash": "dot"
+          },
+          "legendgroup": "xgboost",
+          "showlegend": false,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Observed prevalence",
+          "hovertemplate": "%{y:.2%}<extra></extra>",
+          "mode": "lines",
+          "line": {
+            "dash": "dash"
+          },
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Class weighting in cross-validation"
+        },
+        "height": 680,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "tickmode": "array",
+          "tickvals": [
+            1,
+            2,
+            5
+          ],
+          "title": {
+            "text": "Positive-class weight"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickformat": ".0%",
+          "title": {
+            "text": "Mean raw score"
+          }
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "tickmode": "array",
+          "tickvals": [
+            1,
+            2,
+            5
+          ],
+          "title": {
+            "text": "Positive-class weight"
+          }
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "tickformat": ".3f",
+          "title": {
+            "text": "Mean Brier score"
+          }
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.class_weights.title",
+        "yaxis.title.text": "content.credit_risk.chart.class_weights.axis_1_y",
+        "xaxis.title.text": "content.credit_risk.chart.class_weights.axis_1_x",
+        "yaxis2.title.text": "content.credit_risk.chart.class_weights.axis_2_y",
+        "xaxis2.title.text": "content.credit_risk.chart.class_weights.axis_1_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+          }
+        },
+        {
+          "index": 4,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+          }
+        },
+        {
+          "index": 5,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_0_hover"
+          }
+        },
+        {
+          "index": 6,
+          "fields": {
+            "name": "content.credit_risk.chart.class_weights.trace_6_name",
+            "hovertemplate": "content.credit_risk.chart.class_weights.trace_6_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 0,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 1,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 2,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 3,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 3,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 4,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 4,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 5,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 5,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 6,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 4
+      },
+      {
+        "trace": 6,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 4
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "ensemble_differences": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "AP difference",
+          "hovertemplate": "Fold %{x}<br>Δ AP: %{y:.6f}<extra></extra>",
+          "showlegend": false,
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Selected ensemble vs. individual reference"
+        },
+        "height": 460,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "title": {
+            "text": "Development validation fold"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "zeroline": true,
+          "title": {
+            "text": "Paired AP difference"
+          }
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.ensemble_differences.title",
+        "xaxis.title.text": "content.credit_risk.chart.ensemble_differences.axis_1_x",
+        "yaxis.title.text": "content.credit_risk.chart.ensemble_differences.axis_1_y"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.ensemble_differences.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.ensemble_differences.trace_0_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "permutation_importance": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "AP decrease",
+          "hovertemplate": "%{text}<br>Mean: %{x:.6f}<br>SD: %{customdata:.6f}<extra></extra>",
+          "orientation": "h",
+          "error_x": {
+            "type": "data",
+            "visible": true
+          },
+          "showlegend": false,
+          "text": [
+            "Repayment status",
+            "Bill history",
+            "Payment history",
+            "Credit limit"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Brier increase",
+          "hovertemplate": "%{text}<br>Mean: %{x:.6f}<br>SD: %{customdata:.6f}<extra></extra>",
+          "orientation": "h",
+          "error_x": {
+            "type": "data",
+            "visible": true
+          },
+          "showlegend": false,
+          "text": [
+            "Repayment status",
+            "Bill history",
+            "Payment history",
+            "Credit limit"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Grouped permutation importance: threshold sample"
+        },
+        "height": 690,
+        "autosize": true,
+        "margin": {
+          "l": 160,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "title": {
+            "text": "AP decrease ± SD"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "repayment_status",
+            "bill_history",
+            "payment_history",
+            "credit_limit"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "repayment_status",
+            "bill_history",
+            "payment_history",
+            "credit_limit"
+          ],
+          "ticktext": [
+            "Repayment status",
+            "Bill history",
+            "Payment history",
+            "Credit limit"
+          ],
+          "autorange": "reversed"
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "title": {
+            "text": "Brier increase ± SD"
+          }
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "repayment_status",
+            "bill_history",
+            "payment_history",
+            "credit_limit"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "repayment_status",
+            "bill_history",
+            "payment_history",
+            "credit_limit"
+          ],
+          "ticktext": [
+            "Repayment status",
+            "Bill history",
+            "Payment history",
+            "Credit limit"
+          ],
+          "autorange": "reversed"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.permutation_importance.title",
+        "yaxis.ticktext": [
+          "content.credit_risk.chart.permutation_importance.tick_1_y_0",
+          "content.credit_risk.chart.permutation_importance.tick_1_y_1",
+          "content.credit_risk.chart.permutation_importance.tick_1_y_2",
+          "content.credit_risk.chart.permutation_importance.tick_1_y_3"
+        ],
+        "xaxis.title.text": "content.credit_risk.chart.permutation_importance.axis_1_x",
+        "yaxis2.ticktext": [
+          "content.credit_risk.chart.permutation_importance.tick_1_y_0",
+          "content.credit_risk.chart.permutation_importance.tick_1_y_1",
+          "content.credit_risk.chart.permutation_importance.tick_1_y_2",
+          "content.credit_risk.chart.permutation_importance.tick_1_y_3"
+        ],
+        "xaxis2.title.text": "content.credit_risk.chart.permutation_importance.axis_2_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.permutation_importance.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.permutation_importance.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.permutation_importance.tick_1_y_0",
+              "content.credit_risk.chart.permutation_importance.tick_1_y_1",
+              "content.credit_risk.chart.permutation_importance.tick_1_y_2",
+              "content.credit_risk.chart.permutation_importance.tick_1_y_3"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.permutation_importance.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.permutation_importance.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.permutation_importance.tick_1_y_0",
+              "content.credit_risk.chart.permutation_importance.tick_1_y_1",
+              "content.credit_risk.chart.permutation_importance.tick_1_y_2",
+              "content.credit_risk.chart.permutation_importance.tick_1_y_3"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "reliability": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Ideal",
+          "hovertemplate": "%{x:.1%}<extra></extra>",
+          "mode": "lines",
+          "line": {
+            "dash": "dot"
+          },
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Raw",
+          "hovertemplate": "Mean PD: %{x:.2%}<br>Observed: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "square"
+          },
+          "line": {
+            "dash": "dash"
+          },
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Sigmoid",
+          "hovertemplate": "Mean PD: %{x:.2%}<br>Observed: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "circle"
+          },
+          "line": {
+            "dash": "solid"
+          },
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Holdout: probability reliability"
+        },
+        "height": 520,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "range": [
+            0,
+            1.02
+          ],
+          "tickformat": ".0%",
+          "title": {
+            "text": "Mean estimated probability"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "range": [
+            0,
+            1.02
+          ],
+          "tickformat": ".0%",
+          "scaleanchor": "x",
+          "scaleratio": 1,
+          "title": {
+            "text": "Observed default rate"
+          }
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.reliability.title",
+        "xaxis.title.text": "content.credit_risk.chart.reliability.axis_1_x",
+        "yaxis.title.text": "content.credit_risk.chart.reliability.axis_1_y"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.reliability.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.reliability.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.reliability.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.reliability.trace_1_hover"
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.reliability.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.reliability.trace_1_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 4
+      },
+      {
+        "trace": 0,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 4
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "policy_costs": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Theoretical cutoff",
+          "hovertemplate": "%{x}<br>Relative cost: %{y:.2%}<br>Cost units: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "type": "bar"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Frozen empirical cutoff",
+          "hovertemplate": "%{x}<br>Relative cost: %{y:.2%}<br>Cost units: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {
+              "shape": "/"
+            }
+          },
+          "type": "bar"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Conventional cutoff (0.50)",
+          "hovertemplate": "%{y:.0%}<extra></extra>",
+          "mode": "lines",
+          "line": {
+            "dash": "dash"
+          },
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Holdout: relative classification cost"
+        },
+        "height": 460,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "title": {
+            "text": "Assumed FN:FP cost ratio"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickformat": ".0%",
+          "rangemode": "tozero",
+          "title": {
+            "text": "Relative cost"
+          }
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.policy_costs.title",
+        "xaxis.title.text": "content.credit_risk.chart.policy_costs.axis_1_x",
+        "yaxis.title.text": "content.credit_risk.chart.policy_costs.axis_1_y"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.policy_costs.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.policy_costs.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.policy_costs.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.policy_costs.trace_0_hover"
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.policy_costs.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.policy_costs.trace_2_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 4
+      },
+      {
+        "trace": 2,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 4
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "sensitivity": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Expected loss",
+          "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+          "showscale": false,
+          "showlegend": false,
+          "texttemplate": "%{z:.1f}",
+          "type": "heatmap"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Expected loss",
+          "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+          "showscale": false,
+          "showlegend": false,
+          "texttemplate": "%{z:.1f}",
+          "type": "heatmap"
+        },
+        {
+          "xaxis": "x3",
+          "yaxis": "y3",
+          "name": "Expected loss",
+          "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+          "showscale": false,
+          "showlegend": false,
+          "texttemplate": "%{z:.1f}",
+          "type": "heatmap"
+        },
+        {
+          "xaxis": "x4",
+          "yaxis": "y4",
+          "name": "Expected loss",
+          "hovertemplate": "CCF: %{x:.0%}<br>LGD: %{y:.0%}<br>EL: %{z:.2f} million NTD<extra></extra>",
+          "showscale": true,
+          "showlegend": false,
+          "texttemplate": "%{z:.1f}",
+          "colorbar": {
+            "len": 0.9,
+            "x": 1.04,
+            "title": {
+              "text": "Simulated EL (NTD million)"
+            }
+          },
+          "type": "heatmap"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Holdout: expected loss sensitivity"
+        },
+        "height": 760,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 105,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            0.415
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "title": {
+            "text": "CCF"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.3,
+            0.6,
+            0.9
+          ],
+          "autorange": "reversed",
+          "title": {
+            "text": "LGD"
+          }
+        },
+        "xaxis2": {
+          "domain": [
+            0.585,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "title": {
+            "text": "CCF"
+          }
+        },
+        "yaxis2": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.3,
+            0.6,
+            0.9
+          ],
+          "autorange": "reversed",
+          "title": {
+            "text": "LGD"
+          }
+        },
+        "xaxis3": {
+          "domain": [
+            0.0,
+            0.415
+          ],
+          "anchor": "y3",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "title": {
+            "text": "CCF"
+          }
+        },
+        "yaxis3": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x3",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.3,
+            0.6,
+            0.9
+          ],
+          "autorange": "reversed",
+          "title": {
+            "text": "LGD"
+          }
+        },
+        "xaxis4": {
+          "domain": [
+            0.585,
+            1.0
+          ],
+          "anchor": "y4",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "title": {
+            "text": "CCF"
+          }
+        },
+        "yaxis4": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x4",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.3,
+            0.6,
+            0.9
+          ],
+          "autorange": "reversed",
+          "title": {
+            "text": "LGD"
+          }
+        },
+        "annotations": [
+          {
+            "xref": "paper",
+            "yref": "paper",
+            "x": 0.2075,
+            "y": 1.035,
+            "text": "PD odds × 1",
+            "showarrow": false,
+            "yanchor": "bottom"
+          },
+          {
+            "xref": "paper",
+            "yref": "paper",
+            "x": 0.7925,
+            "y": 1.035,
+            "text": "PD odds × 1.25",
+            "showarrow": false,
+            "yanchor": "bottom"
+          },
+          {
+            "xref": "paper",
+            "yref": "paper",
+            "x": 0.2075,
+            "y": 0.44499999999999995,
+            "text": "PD odds × 1.5",
+            "showarrow": false,
+            "yanchor": "bottom"
+          },
+          {
+            "xref": "paper",
+            "yref": "paper",
+            "x": 0.7925,
+            "y": 0.44499999999999995,
+            "text": "PD odds × 2",
+            "showarrow": false,
+            "yanchor": "bottom"
+          }
+        ]
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.sensitivity.title",
+        "annotations[0].text": "content.credit_risk.chart.sensitivity.panel_1",
+        "xaxis.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+        "yaxis.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
+        "annotations[1].text": "content.credit_risk.chart.sensitivity.panel_2",
+        "xaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+        "yaxis2.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
+        "annotations[2].text": "content.credit_risk.chart.sensitivity.panel_3",
+        "xaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+        "yaxis3.title.text": "content.credit_risk.chart.sensitivity.axis_1_y",
+        "annotations[3].text": "content.credit_risk.chart.sensitivity.panel_4",
+        "xaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_1_x",
+        "yaxis4.title.text": "content.credit_risk.chart.sensitivity.axis_1_y"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover"
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover"
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.credit_risk.chart.sensitivity.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.sensitivity.trace_0_hover",
+            "colorbar.title.text": "content.credit_risk.chart.sensitivity.colorbar_3"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "colorscale",
+        "palette": "nuuk"
+      },
+      {
+        "trace": 1,
+        "path": "colorscale",
+        "palette": "nuuk"
+      },
+      {
+        "trace": 2,
+        "path": "colorscale",
+        "palette": "nuuk"
+      },
+      {
+        "trace": 3,
+        "path": "colorscale",
+        "palette": "nuuk"
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "rating_diagnostics": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Mean PD",
+          "hovertemplate": "Rating %{x}<br>Value: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "type": "bar"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Observed default rate",
+          "hovertemplate": "Rating %{x}<br>Value: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {
+              "shape": "/"
+            }
+          },
+          "type": "bar"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Share of portfolio EL",
+          "hovertemplate": "Rating %{x}<br>Value: %{y:.2%}<br>Records: %{customdata}<extra></extra>",
+          "marker": {
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Risk segmentation and concentration"
+        },
+        "height": 660,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "tickformat": ".0%",
+          "rangemode": "tozero"
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "tickformat": ".0%",
+          "rangemode": "tozero"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.rating_diagnostics.title",
+        "xaxis.ticktext": [
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_0",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_1",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_2",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_3",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_4",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_5"
+        ],
+        "xaxis2.ticktext": [
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_0",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_1",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_2",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_3",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_4",
+          "content.credit_risk.chart.rating_diagnostics.tick_1_x_5"
+        ]
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.rating_diagnostics.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.rating_diagnostics.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.rating_diagnostics.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.rating_diagnostics.trace_0_hover"
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.rating_diagnostics.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.rating_diagnostics.trace_0_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "capacity_tradeoff": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Probability of default",
+          "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "circle"
+          },
+          "line": {
+            "dash": "solid"
+          },
+          "legendgroup": "pd",
+          "showlegend": true,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Expected loss",
+          "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "square"
+          },
+          "line": {
+            "dash": "dash"
+          },
+          "legendgroup": "expected_loss",
+          "showlegend": true,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Exposure",
+          "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "triangle-up"
+          },
+          "line": {
+            "dash": "dot"
+          },
+          "legendgroup": "exposure",
+          "showlegend": true,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Probability of default",
+          "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "circle"
+          },
+          "line": {
+            "dash": "solid"
+          },
+          "legendgroup": "pd",
+          "showlegend": false,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Expected loss",
+          "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "square"
+          },
+          "line": {
+            "dash": "dash"
+          },
+          "legendgroup": "expected_loss",
+          "showlegend": false,
+          "type": "scatter"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Exposure",
+          "hovertemplate": "Capacity: %{x:.0%}<br>Coverage: %{y:.2%}<br>Accounts: %{customdata}<extra></extra>",
+          "mode": "lines+markers",
+          "marker": {
+            "symbol": "triangle-up"
+          },
+          "line": {
+            "dash": "dot"
+          },
+          "legendgroup": "exposure",
+          "showlegend": false,
+          "type": "scatter"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Operational capacity and risk coverage"
+        },
+        "height": 680,
+        "autosize": true,
+        "margin": {
+          "l": 75,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.05,
+            0.1,
+            0.2
+          ],
+          "title": {
+            "text": "Account capacity"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "range": [
+            0,
+            1
+          ],
+          "tickformat": ".0%",
+          "title": {
+            "text": "Default count capture"
+          }
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "tickformat": ".0%",
+          "tickvals": [
+            0.05,
+            0.1,
+            0.2
+          ],
+          "title": {
+            "text": "Account capacity"
+          }
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "range": [
+            0,
+            1
+          ],
+          "tickformat": ".0%",
+          "title": {
+            "text": "Loss-proxy capture"
+          }
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.capacity_tradeoff.title",
+        "yaxis.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_y",
+        "xaxis.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_x",
+        "yaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_2_y",
+        "xaxis2.title.text": "content.credit_risk.chart.capacity_tradeoff.axis_1_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.capacity_tradeoff.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.capacity_tradeoff.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.capacity_tradeoff.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.credit_risk.chart.capacity_tradeoff.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+          }
+        },
+        {
+          "index": 4,
+          "fields": {
+            "name": "content.credit_risk.chart.capacity_tradeoff.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+          }
+        },
+        {
+          "index": 5,
+          "fields": {
+            "name": "content.credit_risk.chart.capacity_tradeoff.trace_2_name",
+            "hovertemplate": "content.credit_risk.chart.capacity_tradeoff.trace_0_hover"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 0,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 1,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 2,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 3,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 3,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 4,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 4,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 5,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 5,
+        "path": "line.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "subgroup_gaps": {
+    "figure": {
+      "data": [
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Threshold selection",
+          "hovertemplate": "%{text}<br>Max − min: %{x:.2%}<br>Eligible groups: %{customdata}<extra></extra>",
+          "orientation": "h",
+          "marker": {
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "legendgroup": "threshold_subgroup_gaps",
+          "showlegend": true,
+          "text": [
+            "Sex",
+            "Education",
+            "Marriage",
+            "Age"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        },
+        {
+          "xaxis": "x",
+          "yaxis": "y",
+          "name": "Holdout",
+          "hovertemplate": "%{text}<br>Max − min: %{x:.2%}<br>Eligible groups: %{customdata}<extra></extra>",
+          "orientation": "h",
+          "marker": {
+            "pattern": {
+              "shape": "/"
+            }
+          },
+          "legendgroup": "holdout_subgroup_gaps",
+          "showlegend": true,
+          "text": [
+            "Sex",
+            "Education",
+            "Marriage",
+            "Age"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Threshold selection",
+          "hovertemplate": "%{text}<br>Max − min: %{x:.2%}<br>Eligible groups: %{customdata}<extra></extra>",
+          "orientation": "h",
+          "marker": {
+            "pattern": {
+              "shape": ""
+            }
+          },
+          "legendgroup": "threshold_subgroup_gaps",
+          "showlegend": false,
+          "text": [
+            "Sex",
+            "Education",
+            "Marriage",
+            "Age"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        },
+        {
+          "xaxis": "x2",
+          "yaxis": "y2",
+          "name": "Holdout",
+          "hovertemplate": "%{text}<br>Max − min: %{x:.2%}<br>Eligible groups: %{customdata}<extra></extra>",
+          "orientation": "h",
+          "marker": {
+            "pattern": {
+              "shape": "/"
+            }
+          },
+          "legendgroup": "holdout_subgroup_gaps",
+          "showlegend": false,
+          "text": [
+            "Sex",
+            "Education",
+            "Marriage",
+            "Age"
+          ],
+          "textposition": "none",
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Descriptive subgroup gaps"
+        },
+        "height": 680,
+        "autosize": true,
+        "margin": {
+          "l": 130,
+          "r": 35,
+          "t": 95,
+          "b": 100
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h",
+          "x": 0,
+          "y": -0.16
+        },
+        "xaxis": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y",
+          "automargin": true,
+          "tickformat": ".1%",
+          "rangemode": "tozero",
+          "title": {
+            "text": "True-positive rate gap"
+          }
+        },
+        "yaxis": {
+          "domain": [
+            0.59,
+            1.0
+          ],
+          "anchor": "x",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "sex",
+            "education",
+            "marriage",
+            "age"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "sex",
+            "education",
+            "marriage",
+            "age"
+          ],
+          "ticktext": [
+            "Sex",
+            "Education",
+            "Marriage",
+            "Age"
+          ],
+          "autorange": "reversed"
+        },
+        "xaxis2": {
+          "domain": [
+            0.0,
+            1.0
+          ],
+          "anchor": "y2",
+          "automargin": true,
+          "tickformat": ".1%",
+          "rangemode": "tozero",
+          "title": {
+            "text": "False-positive rate gap"
+          }
+        },
+        "yaxis2": {
+          "domain": [
+            -0.0,
+            0.41
+          ],
+          "anchor": "x2",
+          "automargin": true,
+          "type": "category",
+          "categoryorder": "array",
+          "categoryarray": [
+            "sex",
+            "education",
+            "marriage",
+            "age"
+          ],
+          "tickmode": "array",
+          "tickvals": [
+            "sex",
+            "education",
+            "marriage",
+            "age"
+          ],
+          "ticktext": [
+            "Sex",
+            "Education",
+            "Marriage",
+            "Age"
+          ],
+          "autorange": "reversed"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.credit_risk.chart.subgroup_gaps.title",
+        "yaxis.ticktext": [
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
+        ],
+        "xaxis.title.text": "content.credit_risk.chart.subgroup_gaps.axis_1_x",
+        "yaxis2.ticktext": [
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+          "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
+        ],
+        "xaxis2.title.text": "content.credit_risk.chart.subgroup_gaps.axis_2_x"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.credit_risk.chart.subgroup_gaps.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.credit_risk.chart.subgroup_gaps.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.credit_risk.chart.subgroup_gaps.trace_0_name",
+            "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.credit_risk.chart.subgroup_gaps.trace_1_name",
+            "hovertemplate": "content.credit_risk.chart.subgroup_gaps.trace_0_hover",
+            "text": [
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_0",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_1",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_2",
+              "content.credit_risk.chart.subgroup_gaps.tick_1_y_3"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 3,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  }
+}

@@ -61,7 +61,7 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 | ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) | Data and tables |
 | ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Numerical processing |
 | ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Validation, preprocessing and calibration |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Analytical figures |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Analytical figures |
 | statsmodels | Econometric inference |
 | CatBoost · XGBoost · LightGBM | Boosting classifier comparison |
 | IPython · ipykernel | Notebook execution |
@@ -134,14 +134,14 @@ Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss
 | [Notebook](./credit_risk_modeling.ipynb) | Full investigation and executed outputs |
 | [Dataset](./datasets/credit_card_default.xls) | Original UCI XLS with normalized filename |
 | [Dependencies](./requirements.txt) | Reference analytical profile |
-| [Saved figures](./outputs/figures/) | 14 PNGs extracted unchanged from the frozen notebook |
+| [Saved figures](./outputs/figures/) | 14 preserved historical PNGs; current notebook figures are interactive Plotly outputs |
 | [Saved tables](./outputs/tables/) | 20 CSV tables and extraction provenance |
 | [Interactive specifications](./content/charts/) | 14 chart specifications derived from saved tables |
 | [Chart preparation](./prepare_charts.py) | Reconstruct chart data without fitting models |
 | [Tests](./tests/test_saved_evidence.py) | Verify notebook, dataset, figures, tables and chart data |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
-Run `python -B tests/test_saved_evidence.py` from the project directory with the reference environment active. This validates stored evidence without executing notebook cells. For chart data alone, run `python -B prepare_charts.py --check`. The generator retains the existing editorial specifications and reconstructs values from the saved CSVs.
+Run `python -B tests/test_saved_evidence.py` from the project directory with the reference environment active. This validates stored evidence without executing notebook cells. For chart data alone, run `python -B prepare_charts.py --check`. The shared Plotly producer combines authored chart templates with live notebook tables or authenticated saved CSVs. The notebook displays the resulting figures; the report consumes the same specifications. A matching EP Brand Assets checkout is required for notebook presentation (set `EP_BRAND_ROOT` if needed). Set `PLOTLY_CHART_OUTPUT` to a new external directory for an explicit export from a completed notebook run.
 
 <details>
 <summary><strong>Project tree</strong></summary>
@@ -149,6 +149,7 @@ Run `python -B tests/test_saved_evidence.py` from the project directory with the
 ```text
 credit_risk_modeling/
 ├── content/
+│   ├── chart_templates.json
 │   ├── charts/
 │   │   ├── ablation.json
 │   │   ├── capacity_tradeoff.json
@@ -270,7 +271,7 @@ Full execution includes 405 CV fits, final fits and the already frozen evaluatio
 | Check | Evidence |
 |---|---|
 | Data | 30,000 records; no source nulls; six partition-isolation checks |
-| Reproduction | 48 executed code cells, 14 PNGs, 40 reconciliation checks passed |
+| Reproduction | Historical scientific run: 48 code cells, 14 PNGs, 40 reconciliation checks passed; Plotly outputs regenerated without retraining |
 | Coverage | Selected initial benchmark, ablation and econometric metrics; later experiment tables and probabilities; holdout reproduced |
 | Notebook | 134 cells, 14 chapters; no error outputs |
 | Limitation | Local reproduction with the same data and partitions; not external validation |

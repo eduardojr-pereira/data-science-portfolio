@@ -1,0 +1,1192 @@
+{
+  "vocabulary": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "x": [
+            "en",
+            "pt-BR"
+          ],
+          "name": "Eligible for draw",
+          "marker": {},
+          "hovertemplate": "%{text}<extra>%{fullData.name}</extra>"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en",
+            "pt-BR"
+          ],
+          "name": "Retained, not eligible",
+          "marker": {},
+          "hovertemplate": "%{text}<extra>%{fullData.name}</extra>"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Lexical composition"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 65,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "automargin": true,
+          "type": "category",
+          "tickmode": "array",
+          "tickvals": [
+            "en",
+            "pt-BR"
+          ],
+          "ticktext": [
+            "EN",
+            "PT-BR"
+          ],
+          "tickangle": 0
+        },
+        "yaxis": {
+          "title": {
+            "text": "Entries (log scale)"
+          },
+          "automargin": true,
+          "type": "log",
+          "range": [
+            1,
+            6
+          ]
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.vocabulary.title",
+        "yaxis.title.text": "content.hangman.chart.vocabulary.axis",
+        "xaxis.ticktext": [
+          "content.hangman.chart.short.en",
+          "content.hangman.chart.short.pt"
+        ]
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.chart.eligible",
+            "text": [
+              "content.hangman.chart.vocabulary.detail_0_0",
+              "content.hangman.chart.vocabulary.detail_0_1"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.chart.flagged",
+            "text": [
+              "content.hangman.chart.vocabulary.detail_1_0",
+              "content.hangman.chart.vocabulary.detail_1_1"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "cost": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Random",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Frequency",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Adaptive",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Entropy",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Decision time by scenario"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 65,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "automargin": true,
+          "type": "category",
+          "tickmode": "array",
+          "tickvals": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "ticktext": [
+            "EN Known",
+            "EN Unseen",
+            "PT-BR Known",
+            "PT-BR Unseen"
+          ],
+          "tickangle": -45
+        },
+        "yaxis": {
+          "title": {
+            "text": "Mean ms per game (log scale)"
+          },
+          "automargin": true,
+          "type": "log"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.cost.title",
+        "yaxis.title.text": "content.hangman.chart.cost.axis",
+        "xaxis.ticktext": [
+          "content.hangman.chart.cost.short_0",
+          "content.hangman.chart.cost.short_1",
+          "content.hangman.chart.cost.short_2",
+          "content.hangman.chart.cost.short_3"
+        ]
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.play.random",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.play.frequency",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.hangman.play.adaptive",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.hangman.play.entropy",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 3,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 5
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "lengths": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "x": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "name": "English",
+          "marker": {},
+          "hovertemplate": "%{y:.3~g}<extra></extra>"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "name": "Portuguese (Brazil)",
+          "marker": {},
+          "hovertemplate": "%{y:.3~g}<extra></extra>"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Word length"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 65,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "automargin": true
+        },
+        "yaxis": {
+          "title": {
+            "text": "Share of entries (%)"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.lengths.title",
+        "yaxis.title.text": "content.hangman.chart.lengths.axis"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.chart.language.en"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.chart.language.pt"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "wins": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Random",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Frequency",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Adaptive",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "name": "Entropy",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Closed",
+            "English / Unseen",
+            "Portuguese (Brazil) / Closed",
+            "Portuguese (Brazil) / Unseen"
+          ],
+          "textposition": "none"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Win rate by scenario"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 65,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "automargin": true,
+          "type": "category",
+          "tickmode": "array",
+          "tickvals": [
+            "en-closed",
+            "en-unseen",
+            "pt-BR-closed",
+            "pt-BR-unseen"
+          ],
+          "ticktext": [
+            "EN Known",
+            "EN Unseen",
+            "PT-BR Known",
+            "PT-BR Unseen"
+          ],
+          "tickangle": -45
+        },
+        "yaxis": {
+          "title": {
+            "text": "Win rate (%)"
+          },
+          "automargin": true,
+          "ticksuffix": "%",
+          "range": [
+            0,
+            100
+          ]
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.wins.title",
+        "yaxis.title.text": "content.hangman.chart.wins.axis",
+        "xaxis.ticktext": [
+          "content.hangman.chart.wins.short_0",
+          "content.hangman.chart.wins.short_1",
+          "content.hangman.chart.wins.short_2",
+          "content.hangman.chart.wins.short_3"
+        ]
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.play.random",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.play.frequency",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.hangman.play.adaptive",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "fields": {
+            "name": "content.hangman.play.entropy",
+            "text": [
+              "content.hangman.chart.group.en.closed",
+              "content.hangman.chart.group.en.unseen",
+              "content.hangman.chart.group.pt_BR.closed",
+              "content.hangman.chart.group.pt_BR.unseen"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      },
+      {
+        "trace": 3,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 5
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "difficulty": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "x": [
+            "en-easy",
+            "en-medium",
+            "en-hard",
+            "pt-BR-easy",
+            "pt-BR-medium",
+            "pt-BR-hard"
+          ],
+          "name": "Easy",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Easy",
+            "English / Medium",
+            "English / Hard",
+            "Portuguese (Brazil) / Easy",
+            "Portuguese (Brazil) / Medium",
+            "Portuguese (Brazil) / Hard"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-easy",
+            "en-medium",
+            "en-hard",
+            "pt-BR-easy",
+            "pt-BR-medium",
+            "pt-BR-hard"
+          ],
+          "name": "Medium",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Easy",
+            "English / Medium",
+            "English / Hard",
+            "Portuguese (Brazil) / Easy",
+            "Portuguese (Brazil) / Medium",
+            "Portuguese (Brazil) / Hard"
+          ],
+          "textposition": "none"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "en-easy",
+            "en-medium",
+            "en-hard",
+            "pt-BR-easy",
+            "pt-BR-medium",
+            "pt-BR-hard"
+          ],
+          "name": "Hard",
+          "marker": {},
+          "hovertemplate": "%{text}: %{y:.3~g}<extra>%{fullData.name}</extra>",
+          "text": [
+            "English / Easy",
+            "English / Medium",
+            "English / Hard",
+            "Portuguese (Brazil) / Easy",
+            "Portuguese (Brazil) / Medium",
+            "Portuguese (Brazil) / Hard"
+          ],
+          "textposition": "none"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Difficulty model transitions"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 65,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "stack",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "automargin": true,
+          "type": "category",
+          "tickmode": "array",
+          "tickvals": [
+            "en-easy",
+            "en-medium",
+            "en-hard",
+            "pt-BR-easy",
+            "pt-BR-medium",
+            "pt-BR-hard"
+          ],
+          "ticktext": [
+            "EN Easy",
+            "EN Med.",
+            "EN Hard",
+            "PT-BR Easy",
+            "PT-BR Med.",
+            "PT-BR Hard"
+          ],
+          "tickangle": -45
+        },
+        "yaxis": {
+          "title": {
+            "text": "Entries"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.difficulty.title",
+        "yaxis.title.text": "content.hangman.chart.difficulty.axis",
+        "xaxis.ticktext": [
+          "content.hangman.chart.difficulty.short_0",
+          "content.hangman.chart.difficulty.short_1",
+          "content.hangman.chart.difficulty.short_2",
+          "content.hangman.chart.difficulty.short_3",
+          "content.hangman.chart.difficulty.short_4",
+          "content.hangman.chart.difficulty.short_5"
+        ]
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.play.easy",
+            "text": [
+              "content.hangman.chart.transition.en.easy",
+              "content.hangman.chart.transition.en.medium",
+              "content.hangman.chart.transition.en.hard",
+              "content.hangman.chart.transition.pt_BR.easy",
+              "content.hangman.chart.transition.pt_BR.medium",
+              "content.hangman.chart.transition.pt_BR.hard"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.play.medium",
+            "text": [
+              "content.hangman.chart.transition.en.easy",
+              "content.hangman.chart.transition.en.medium",
+              "content.hangman.chart.transition.en.hard",
+              "content.hangman.chart.transition.pt_BR.easy",
+              "content.hangman.chart.transition.pt_BR.medium",
+              "content.hangman.chart.transition.pt_BR.hard"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "fields": {
+            "name": "content.hangman.play.hard",
+            "text": [
+              "content.hangman.chart.transition.en.easy",
+              "content.hangman.chart.transition.en.medium",
+              "content.hangman.chart.transition.en.hard",
+              "content.hangman.chart.transition.pt_BR.easy",
+              "content.hangman.chart.transition.pt_BR.medium",
+              "content.hangman.chart.transition.pt_BR.hard"
+            ]
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      },
+      {
+        "trace": 2,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 2
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "zipf": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "name": "English",
+          "marker": {},
+          "hovertemplate": "%{y:.3~g}<extra></extra>"
+        },
+        {
+          "type": "bar",
+          "x": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "name": "Portuguese (Brazil)",
+          "marker": {},
+          "hovertemplate": "%{y:.3~g}<extra></extra>"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Zipf frequency bands"
+        },
+        "height": 440,
+        "autosize": true,
+        "margin": {
+          "l": 65,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "automargin": true
+        },
+        "yaxis": {
+          "title": {
+            "text": "Share of entries (%)"
+          },
+          "automargin": true
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.zipf.title",
+        "yaxis.title.text": "content.hangman.chart.zipf.axis"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.chart.language.en"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.chart.language.pt"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  },
+  "presence": {
+    "figure": {
+      "data": [
+        {
+          "type": "bar",
+          "y": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "name": "English",
+          "marker": {},
+          "hovertemplate": "%{y}: %{x:.3~g}%<extra>%{fullData.name}</extra>",
+          "orientation": "h"
+        },
+        {
+          "type": "bar",
+          "y": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "name": "Portuguese (Brazil)",
+          "marker": {},
+          "hovertemplate": "%{y}: %{x:.3~g}%<extra>%{fullData.name}</extra>",
+          "orientation": "h"
+        }
+      ],
+      "layout": {
+        "title": {
+          "text": "Letter presence"
+        },
+        "height": 1040,
+        "autosize": true,
+        "margin": {
+          "l": 48,
+          "r": 25,
+          "t": 70,
+          "b": 95
+        },
+        "barmode": "group",
+        "legend": {
+          "orientation": "h"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Entries containing letter (%)"
+          },
+          "automargin": true,
+          "range": [
+            0,
+            100
+          ],
+          "ticksuffix": "%"
+        },
+        "yaxis": {
+          "automargin": true,
+          "type": "category",
+          "tickmode": "array",
+          "tickvals": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "ticktext": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "categoryorder": "array",
+          "categoryarray": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "autorange": "reversed"
+        }
+      }
+    },
+    "translations": {
+      "layout": {
+        "title.text": "content.hangman.chart.presence.title",
+        "xaxis.title.text": "content.hangman.chart.presence.axis"
+      },
+      "traces": [
+        {
+          "index": 0,
+          "fields": {
+            "name": "content.hangman.chart.language.en"
+          }
+        },
+        {
+          "index": 1,
+          "fields": {
+            "name": "content.hangman.chart.language.pt"
+          }
+        }
+      ]
+    },
+    "colors": [
+      {
+        "trace": 0,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 0
+      },
+      {
+        "trace": 1,
+        "path": "marker.color",
+        "palette": "ep-muted-pastel",
+        "index": 1
+      }
+    ],
+    "palette": "ep-muted-pastel"
+  }
+}

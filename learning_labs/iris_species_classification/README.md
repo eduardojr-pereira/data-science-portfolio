@@ -60,7 +60,6 @@ This introductory Learning Lab explores multiclass classification of Iris specie
 | ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) | Data and tables |
 | ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Numerical processing |
 | ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Preprocessing, models and validation |
-| ![Matplotlib](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/matplotlib.svg) | Static figures |
 | ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Interactive charts |
 | ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Notebook execution and inspection |
 | ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Browser inference |
@@ -200,11 +199,13 @@ The report uses the canonical EP builder and the shared Plotly adapter. The note
 
 ### Setup and Installation
 
-Use an existing compatible Python environment or provision one intentionally from `requirements.txt`. Copy the project to an isolated directory outside Git repositories. Set `EP_COLORMAPS_PATH` to the pinned local EP catalog (`config/colormaps.json`, SHA-256 `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`). Open the notebook from the isolated project directory and choose **Restart Kernel → Run All Cells**. No dataset download is required.
+**Scientific visualization.** The notebook and web report share a Plotly producer. Saved interactive outputs are generated from authenticated analytical evidence, without new training or benchmark trials. Historical PNGs, where present, remain unchanged. Set `EP_BRAND_ROOT` to the corresponding local checkout; retain the shared `learning_labs/plotly_notebook.py` helper and project translation dictionary. `PLOTLY_CHART_OUTPUT` optionally exports a new external chart candidate. Full scientific reproduction remains a separate intentional operation.
+
+Use an existing compatible Python environment or provision one intentionally from `requirements.txt`. Copy the project to an isolated directory outside Git repositories. Set `EP_BRAND_ROOT` to the matching local EP checkout and retain the shared notebook helper. Open the notebook from the isolated project directory and choose **Restart Kernel → Run All Cells**. No dataset download is required.
 
 The recorded execution uses Python 3.14.4. Library versions are listed in `requirements.txt`. Recomputing exports deliberately writes to `outputs/` in the isolated copy. The builder is a separate validation step; do not publish without release approval.
 
-From the project root with a compatible environment active and `EP_COLORMAPS_PATH` configured, deliberately reproduce the analysis (including training) in a new directory outside Git:
+From the project root with a compatible environment active and `EP_BRAND_ROOT` configured, deliberately reproduce the analysis (including training) in a new directory outside Git:
 
 ```bash
 python -B prepare_charts.py --reproduce --output "$HOME/iris-reproduction"
