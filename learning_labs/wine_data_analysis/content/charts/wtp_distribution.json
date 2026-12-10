@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          135.0,
+          869.0
+        ]
+      }
+    ],
+    "layout": {
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 100
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.wtp_distribution.title",
+      "xaxis.title.text": "content.wine.chart.wtp_distribution.x",
+      "yaxis.title.text": "content.wine.chart.wtp_distribution.y",
+      "xaxis.ticktext": [
+        "content.wine.chart.wtp_distribution.tick_0",
+        "content.wine.chart.wtp_distribution.tick_1"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

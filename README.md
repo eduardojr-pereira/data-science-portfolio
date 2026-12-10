@@ -63,6 +63,7 @@ No selected project is currently registered for this collection.
 | **Cardiovascular Patient Segmentation** | Machine Learning · Data Analytics · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/cardiovascular_patient_segmentation/README.md) · [Source Code](./learning_labs/cardiovascular_patient_segmentation/) |
 | **Diabetes Screening and Risk Factor Analysis** | Data Analytics · Econometrics · Predictive Modeling · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) · [Source Code](./learning_labs/diabetes_screening_and_risk_factor_analysis/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
 | **Labor Market and Wage Modeling** | Econometrics · Data Analytics · Predictive Modeling · Python, pandas, NumPy, Plotly | [Documentation](./learning_labs/labor_market_and_wage_modeling/README.md) · [Source Code](./learning_labs/labor_market_and_wage_modeling/) |
+| **Wine Data Analysis** | Data Analytics · Econometrics · Predictive Modeling · Python, pandas, scikit-learn, Plotly | [Documentation](./learning_labs/wine_data_analysis/README.md) · [Source Code](./learning_labs/wine_data_analysis/) |
 
 Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs. Hangman compares four probabilistic guessing strategies in 24,000 controlled games. Iris introduces multiclass classification, PCA, clustering and interactive browser-based inference. Breast Cancer Classification compares retrospective diagnostic classifiers using nested validation; it is not a clinical tool.
 
@@ -200,6 +201,10 @@ data-science-portfolio/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
 │   ├── cardiovascular_patient_segmentation/
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── cardio_analysis.py
+│   │   ├── cardiovascular_patient_segmentation.ipynb
 │   │   ├── content/
 │   │   │   ├── charts/
 │   │   │   │   ├── center_coverage.json
@@ -220,17 +225,13 @@ data-science-portfolio/
 │   │   │       ├── model_metrics.csv
 │   │   │       ├── sensitivity.csv
 │   │   │       └── stability_summary.csv
-│   │   ├── tests/
-│   │   │   └── test_saved_evidence.py
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
-│   │   ├── cardio_analysis.py
-│   │   ├── cardiovascular_patient_segmentation.ipynb
 │   │   ├── prepare_charts.py
 │   │   ├── prepare_data.py
 │   │   ├── project.json
 │   │   ├── public_outputs.py
 │   │   ├── requirements.txt
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
 │   ├── credit_risk_modeling/
 │   │   ├── README.md
@@ -445,44 +446,94 @@ data-science-portfolio/
 │   │   ├── translations.json
 │   │   └── wage_analysis.py
 │   ├── plotly_notebook.py
-│   └── python_hangman_game/
+│   ├── python_hangman_game/
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── benchmark.py
+│   │   ├── content/
+│   │   │   ├── chart_templates.json
+│   │   │   ├── charts/
+│   │   │   │   ├── cost.json
+│   │   │   │   ├── difficulty.json
+│   │   │   │   ├── lengths.json
+│   │   │   │   ├── presence.json
+│   │   │   │   ├── vocabulary.json
+│   │   │   │   ├── wins.json
+│   │   │   │   └── zipf.json
+│   │   │   ├── game.css
+│   │   │   ├── game.html
+│   │   │   ├── game.js
+│   │   │   ├── licenses/
+│   │   │   │   └── THIRD-PARTY-NOTICES.txt
+│   │   │   ├── project_content.html
+│   │   │   └── vocabulary/
+│   │   │       ├── en.json
+│   │   │       └── pt_br.json
+│   │   ├── engine.py
+│   │   ├── hangman.ipynb
+│   │   ├── hangman.py
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── algorithm_evaluation.csv
+│   │   │       └── paired_comparisons.csv
+│   │   ├── prepare_charts.py
+│   │   ├── project.json
+│   │   ├── strategies.py
+│   │   ├── tests/
+│   │   │   ├── test_hangman.py
+│   │   │   └── test_web.py
+│   │   ├── translations.json
+│   │   └── vocabulary.py
+│   └── wine_data_analysis/
+│       ├── 01_composition_quality.ipynb
+│       ├── 02_sensory_consumer.ipynb
+│       ├── 03_wine_economics.ipynb
+│       ├── 04_market_insights.ipynb
 │       ├── README.md
 │       ├── README.pt-BR.md
-│       ├── benchmark.py
 │       ├── content/
-│       │   ├── chart_templates.json
 │       │   ├── charts/
-│       │   │   ├── cost.json
-│       │   │   ├── difficulty.json
-│       │   │   ├── lengths.json
-│       │   │   ├── presence.json
-│       │   │   ├── vocabulary.json
-│       │   │   ├── wins.json
-│       │   │   └── zipf.json
-│       │   ├── game.css
-│       │   ├── game.html
-│       │   ├── game.js
-│       │   ├── licenses/
-│       │   │   └── THIRD-PARTY-NOTICES.txt
-│       │   ├── project_content.html
-│       │   └── vocabulary/
-│       │       ├── en.json
-│       │       └── pt_br.json
-│       ├── engine.py
-│       ├── hangman.ipynb
-│       ├── hangman.py
+│       │   │   ├── cultivar_centroids.json
+│       │   │   ├── leakage_diagnostic.json
+│       │   │   ├── pca_variance.json
+│       │   │   ├── quality_benchmark.json
+│       │   │   ├── quality_recall.json
+│       │   │   ├── retail_class_summary.json
+│       │   │   ├── retail_specifications.json
+│       │   │   ├── sensory_omnibus.json
+│       │   │   └── wtp_distribution.json
+│       │   └── project_content.html
+│       ├── docs/
+│       │   └── scientific_protocol.md
 │       ├── outputs/
+│       │   ├── metrics.json
 │       │   └── tables/
-│       │       ├── algorithm_evaluation.csv
-│       │       └── paired_comparisons.csv
+│       │       ├── chemical_correlations.csv
+│       │       ├── cultivar_centroids.csv
+│       │       ├── cultivar_confusion.csv
+│       │       ├── information_common_support.csv
+│       │       ├── knowledge_correlations.csv
+│       │       ├── leakage_diagnostic.csv
+│       │       ├── pca_variance.csv
+│       │       ├── quality_benchmark.csv
+│       │       ├── quality_by_type.csv
+│       │       ├── quality_continuous.csv
+│       │       ├── quality_recall.csv
+│       │       ├── retail_class_coefficients.csv
+│       │       ├── retail_class_summary.csv
+│       │       ├── retail_specifications.csv
+│       │       ├── sensory_omnibus.csv
+│       │       ├── sensory_pairs.csv
+│       │       ├── temporal_response_coverage.csv
+│       │       ├── wtp_distribution.csv
+│       │       ├── wtp_gamma.csv
+│       │       └── wtp_logit.csv
 │       ├── prepare_charts.py
 │       ├── project.json
-│       ├── strategies.py
+│       ├── requirements.txt
 │       ├── tests/
-│       │   ├── test_hangman.py
-│       │   └── test_web.py
-│       ├── translations.json
-│       └── vocabulary.py
+│       │   └── test_editorial.py
+│       └── translations.json
 └── selected_projects/
     └── .gitkeep
 ```
@@ -514,6 +565,8 @@ Each project has its own documentation and structure. **Responsibility — `conf
 <a id="license"></a>
 
 ### License
+
+**Wine Data Analysis:** derived aggregates from UCI Wine and Wine Quality and Mendeley Data (CC BY 4.0); British Columbia Liquor Distribution Branch (Open Government Licence – British Columbia). Contains information licensed under the Open Government Licence – British Columbia. No raw data, individual records or European results are redistributed. See [full attribution](./learning_labs/wine_data_analysis/README.md#references).
 
 **PNAD Contínua — Q3 2026:** source IBGE, Continuous National Household Sample Survey. Original aggregate analytical results are attributed to IBGE; microdata, individual weights and original source documentation are not redistributed. The privacy policy is not a redistribution license. See the [project documentation](./learning_labs/labor_market_and_wage_modeling/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
 

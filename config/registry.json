@@ -127,6 +127,17 @@
         "data_analytics",
         "predictive_modeling"
       ]
+    },
+    {
+      "id": "wine_data_analysis",
+      "source_path": "learning_labs/wine_data_analysis",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "data_analytics",
+      "secondary_domain_ids": [
+        "econometrics",
+        "predictive_modeling"
+      ]
     }
   ],
   "topics": [

@@ -1,0 +1,94 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          0.44769487448005785,
+          0.410006060385544,
+          0.45329944200541616
+        ]
+      },
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.44636683515746545,
+          0.4089879568162734
+        ]
+      }
+    ],
+    "layout": {
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 100
+      },
+      "barmode": "group",
+      "showlegend": true,
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2
+        ]
+      },
+      "yaxis": {
+        "tickformat": ".0%"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.retail_specifications.title",
+      "xaxis.title.text": "content.wine.chart.retail_specifications.x",
+      "yaxis.title.text": "content.wine.chart.retail_specifications.y",
+      "xaxis.ticktext": [
+        "content.wine.chart.retail_specifications.tick_0",
+        "content.wine.chart.retail_specifications.tick_1",
+        "content.wine.chart.retail_specifications.tick_2"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.wine.chart.retail_specifications.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.wine.chart.retail_specifications.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

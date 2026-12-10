@@ -1,0 +1,50 @@
+{# Responsibility: Compose the accepted aggregate Wine evidence using canonical report components.
+Boundaries: No acquisition, training, custom runtime or publication. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{% macro content(sections, report) %}
+{% set prefix='content.wine.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section,[{'label':message(prefix+'uci_wine'),'href':'https://doi.org/10.24432/C5PC7J','description':none,'note':message(prefix+'uci_wine_terms')},{'label':message(prefix+'uci_quality'),'href':'https://doi.org/10.24432/C56S3T','description':none,'note':message(prefix+'uci_quality_terms')},{'label':message(prefix+'sensory_data'),'href':'https://doi.org/10.17632/f9wtj7s9b8.1','description':none,'note':message(prefix+'sensory_data_terms')},{'label':message(prefix+'bc_data'),'href':'https://open.canada.ca/data/en/dataset/e43be180-7511-4e6f-84d3-ad6c9f5c3e2b','description':none,'note':message(prefix+'bc_data_terms')}],[{'label':message(prefix+'paper'),'href':'https://doi.org/10.1016/j.dss.2009.05.016'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% call a.prose(section_motion=true) %}
+{{ e.paragraph(message(prefix+section.id)) }}
+{% endcall %}
+{% if section.id == 'composition' %}
+{{ a.metrics([{'label':message(prefix+'cultivar_label'),'value':message('content.wine.metric.cultivar')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-pca-variance']) }}
+{{ p.prepared_chart(report.charts['plot-cultivar-centroids']) }}
+{% endif %}
+{% if section.id == 'quality' %}
+{{ a.metrics([{'label':message(prefix+'quality_label'),'value':message('content.wine.metric.quality')},{'label':message(prefix+'within_one_label'),'value':message('content.wine.metric.within_one')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-quality-benchmark']) }}
+{{ p.prepared_chart(report.charts['plot-quality-recall']) }}
+{% endif %}
+{% if section.id == 'leakage' %}
+{{ a.metrics([{'label':message(prefix+'seen_label'),'value':message('content.wine.metric.seen')},{'label':message(prefix+'unseen_label'),'value':message('content.wine.metric.unseen')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-leakage-diagnostic']) }}
+{% endif %}
+{% if section.id == 'sensory' %}
+{{ p.prepared_chart(report.charts['plot-sensory-omnibus']) }}
+{% endif %}
+{% if section.id == 'economics' %}
+{{ a.metrics([{'label':message(prefix+'wtp_label'),'value':message('content.wine.metric.wtp')},{'label':message(prefix+'retail_label'),'value':message('content.wine.metric.retail')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-wtp-distribution']) }}
+{{ p.prepared_chart(report.charts['plot-retail-class-summary']) }}
+{{ p.prepared_chart(report.charts['plot-retail-specifications']) }}
+{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}

@@ -1,0 +1,148 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "y": [
+          150.0,
+          98.49,
+          89.49,
+          23.99,
+          32.99,
+          23.99,
+          45.49,
+          24.99,
+          20.49,
+          25.99,
+          19.99,
+          22.99,
+          114.99,
+          22.99,
+          38.49,
+          19.99,
+          16.99,
+          24.49,
+          15.99,
+          92.99,
+          26.99,
+          38.99,
+          20.99,
+          17.99,
+          24.99
+        ]
+      }
+    ],
+    "layout": {
+      "height": 570,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 210
+      },
+      "xaxis": {
+        "tickangle": -60,
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.retail_class_summary.title",
+      "xaxis.title.text": "content.wine.chart.retail_class_summary.x",
+      "yaxis.title.text": "content.wine.chart.retail_class_summary.y",
+      "xaxis.ticktext": [
+        "content.wine.chart.retail_class_summary.tick_0",
+        "content.wine.chart.retail_class_summary.tick_1",
+        "content.wine.chart.retail_class_summary.tick_2",
+        "content.wine.chart.retail_class_summary.tick_3",
+        "content.wine.chart.retail_class_summary.tick_4",
+        "content.wine.chart.retail_class_summary.tick_5",
+        "content.wine.chart.retail_class_summary.tick_6",
+        "content.wine.chart.retail_class_summary.tick_7",
+        "content.wine.chart.retail_class_summary.tick_8",
+        "content.wine.chart.retail_class_summary.tick_9",
+        "content.wine.chart.retail_class_summary.tick_10",
+        "content.wine.chart.retail_class_summary.tick_11",
+        "content.wine.chart.retail_class_summary.tick_12",
+        "content.wine.chart.retail_class_summary.tick_13",
+        "content.wine.chart.retail_class_summary.tick_14",
+        "content.wine.chart.retail_class_summary.tick_15",
+        "content.wine.chart.retail_class_summary.tick_16",
+        "content.wine.chart.retail_class_summary.tick_17",
+        "content.wine.chart.retail_class_summary.tick_18",
+        "content.wine.chart.retail_class_summary.tick_19",
+        "content.wine.chart.retail_class_summary.tick_20",
+        "content.wine.chart.retail_class_summary.tick_21",
+        "content.wine.chart.retail_class_summary.tick_22",
+        "content.wine.chart.retail_class_summary.tick_23",
+        "content.wine.chart.retail_class_summary.tick_24"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

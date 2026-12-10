@@ -1,0 +1,104 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "markers",
+        "x": [
+          2.282738794038438
+        ],
+        "y": [
+          0.9678735624462163
+        ],
+        "marker": {
+          "size": 13
+        }
+      },
+      {
+        "type": "scatter",
+        "mode": "markers",
+        "x": [
+          -0.03898598455558025
+        ],
+        "y": [
+          -1.6434834224084176
+        ],
+        "marker": {
+          "size": 13
+        }
+      },
+      {
+        "type": "scatter",
+        "mode": "markers",
+        "x": [
+          -2.748199665517116
+        ],
+        "y": [
+          1.2413079751389768
+        ],
+        "marker": {
+          "size": 13
+        }
+      }
+    ],
+    "layout": {
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 100
+      },
+      "showlegend": true
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.cultivar_centroids.title",
+      "xaxis.title.text": "content.wine.chart.cultivar_centroids.x",
+      "yaxis.title.text": "content.wine.chart.cultivar_centroids.y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.wine.chart.cultivar_centroids.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.wine.chart.cultivar_centroids.trace_1"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.wine.chart.cultivar_centroids.trace_2"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
