@@ -1,0 +1,87 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y": [
+          0.43650915807295676,
+          0.5377866707711252,
+          0.5693396952439588,
+          0.5741111282130213,
+          0.5790364783746345,
+          0.5310143142989072,
+          0.36047406495305523,
+          0.5785747267969832,
+          0.579652147144836
+        ]
+      }
+    ],
+    "layout": {
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 155
+      },
+      "xaxis": {
+        "tickangle": -30,
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "yaxis": {
+        "tickformat": ".0%"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.quality_benchmark.title",
+      "xaxis.title.text": "content.wine.chart.quality_benchmark.x",
+      "yaxis.title.text": "content.wine.chart.quality_benchmark.y",
+      "xaxis.ticktext": [
+        "content.wine.chart.quality_benchmark.tick_0",
+        "content.wine.chart.quality_benchmark.tick_1",
+        "content.wine.chart.quality_benchmark.tick_2",
+        "content.wine.chart.quality_benchmark.tick_3",
+        "content.wine.chart.quality_benchmark.tick_4",
+        "content.wine.chart.quality_benchmark.tick_5",
+        "content.wine.chart.quality_benchmark.tick_6",
+        "content.wine.chart.quality_benchmark.tick_7",
+        "content.wine.chart.quality_benchmark.tick_8"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

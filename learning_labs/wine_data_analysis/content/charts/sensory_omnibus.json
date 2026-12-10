@@ -1,0 +1,63 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0.001413790910414832,
+          0.04691886859682394,
+          0.00017375487567512917,
+          0.024690121008361772
+        ]
+      }
+    ],
+    "layout": {
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 100
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.sensory_omnibus.title",
+      "xaxis.title.text": "content.wine.chart.sensory_omnibus.x",
+      "yaxis.title.text": "content.wine.chart.sensory_omnibus.y",
+      "xaxis.ticktext": [
+        "content.wine.chart.sensory_omnibus.tick_0",
+        "content.wine.chart.sensory_omnibus.tick_1",
+        "content.wine.chart.sensory_omnibus.tick_2",
+        "content.wine.chart.sensory_omnibus.tick_3"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

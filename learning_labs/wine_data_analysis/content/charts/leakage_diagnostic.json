@@ -1,0 +1,63 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          0.6937047868246883,
+          0.9817275747508306,
+          0.5828181624387124
+        ]
+      }
+    ],
+    "layout": {
+      "height": 440,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 100
+      },
+      "xaxis": {
+        "tickangle": 0,
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2
+        ]
+      },
+      "yaxis": {
+        "tickformat": ".0%"
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wine.chart.leakage_diagnostic.title",
+      "xaxis.title.text": "content.wine.chart.leakage_diagnostic.x",
+      "yaxis.title.text": "content.wine.chart.leakage_diagnostic.y",
+      "xaxis.ticktext": [
+        "content.wine.chart.leakage_diagnostic.tick_0",
+        "content.wine.chart.leakage_diagnostic.tick_1",
+        "content.wine.chart.leakage_diagnostic.tick_2"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "wine",
+  "title": "content.wine.metadata.title",
+  "subtitle": "content.wine.metadata.subtitle",
+  "description": "content.wine.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "machine_learning"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "scikit_learn",
+    "plotly"
+  ],
+  "notebook": "01_composition_quality.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.wine.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "data",
+      "label": "content.wine.metadata.section.data.label"
+    },
+    {
+      "id": "composition",
+      "label": "content.wine.metadata.section.composition.label"
+    },
+    {
+      "id": "quality",
+      "label": "content.wine.metadata.section.quality.label"
+    },
+    {
+      "id": "leakage",
+      "label": "content.wine.metadata.section.leakage.label"
+    },
+    {
+      "id": "sensory",
+      "label": "content.wine.metadata.section.sensory.label"
+    },
+    {
+      "id": "economics",
+      "label": "content.wine.metadata.section.economics.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.wine.metadata.section.conclusion.label"
+    },
+    {
+      "id": "outputs",
+      "label": "content.wine.metadata.section.outputs.label"
+    },
+    {
+      "id": "references",
+      "label": "content.wine.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/tables/chemical_correlations.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.chemical_correlations.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cultivar_centroids.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.cultivar_centroids.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cultivar_confusion.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.cultivar_confusion.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/information_common_support.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.information_common_support.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/knowledge_correlations.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.knowledge_correlations.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/leakage_diagnostic.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.leakage_diagnostic.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/pca_variance.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.pca_variance.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/quality_benchmark.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.quality_benchmark.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/quality_by_type.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.quality_by_type.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/quality_continuous.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.quality_continuous.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/quality_recall.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.quality_recall.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/retail_class_coefficients.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.retail_class_coefficients.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/retail_class_summary.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.retail_class_summary.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/retail_specifications.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.retail_specifications.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/sensory_omnibus.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.sensory_omnibus.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/sensory_pairs.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.sensory_pairs.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/temporal_response_coverage.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.temporal_response_coverage.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/wtp_distribution.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.wtp_distribution.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/wtp_gamma.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.wtp_gamma.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/wtp_logit.csv",
+        "role": "artifact",
+        "title": "content.wine.artifact.wtp_logit.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/metrics.json",
+        "role": "evidence"
+      }
+    ],
+    "chart_fallback": "content.wine.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-pca-variance",
+        "path": "content/charts/pca_variance.json",
+        "label": "content.wine.chart.pca_variance.title"
+      },
+      {
+        "id": "plot-cultivar-centroids",
+        "path": "content/charts/cultivar_centroids.json",
+        "label": "content.wine.chart.cultivar_centroids.title"
+      },
+      {
+        "id": "plot-quality-benchmark",
+        "path": "content/charts/quality_benchmark.json",
+        "label": "content.wine.chart.quality_benchmark.title"
+      },
+      {
+        "id": "plot-quality-recall",
+        "path": "content/charts/quality_recall.json",
+        "label": "content.wine.chart.quality_recall.title"
+      },
+      {
+        "id": "plot-leakage-diagnostic",
+        "path": "content/charts/leakage_diagnostic.json",
+        "label": "content.wine.chart.leakage_diagnostic.title"
+      },
+      {
+        "id": "plot-sensory-omnibus",
+        "path": "content/charts/sensory_omnibus.json",
+        "label": "content.wine.chart.sensory_omnibus.title"
+      },
+      {
+        "id": "plot-wtp-distribution",
+        "path": "content/charts/wtp_distribution.json",
+        "label": "content.wine.chart.wtp_distribution.title"
+      },
+      {
+        "id": "plot-retail-class-summary",
+        "path": "content/charts/retail_class_summary.json",
+        "label": "content.wine.chart.retail_class_summary.title"
+      },
+      {
+        "id": "plot-retail-specifications",
+        "path": "content/charts/retail_specifications.json",
+        "label": "content.wine.chart.retail_specifications.title"
+      }
+    ],
+    "badges": [],
+    "metrics": {
+      "content.wine.metric.cultivar": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "cultivar_accuracy"
+            ],
+            "divisor": 0.01
+          }
+        ]
+      },
+      "content.wine.metric.quality": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "quality_selected",
+              "accuracy"
+            ],
+            "divisor": 0.01
+          }
+        ]
+      },
+      "content.wine.metric.within_one": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "quality_selected",
+              "within_one"
+            ],
+            "divisor": 0.01
+          }
+        ]
+      },
+      "content.wine.metric.seen": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "diagnostic_only",
+              "seen_accuracy"
+            ],
+            "divisor": 0.01
+          }
+        ]
+      },
+      "content.wine.metric.unseen": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "diagnostic_only",
+              "unseen_accuracy"
+            ],
+            "divisor": 0.01
+          }
+        ]
+      },
+      "content.wine.metric.wtp": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "wtp_mean_eur_750ml"
+            ],
+            "divisor": 1
+          }
+        ]
+      },
+      "content.wine.metric.retail": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/metrics.json",
+            "keys": [
+              "retail_posted_price_median_cad"
+            ],
+            "divisor": 1
+          }
+        ]
+      }
+    }
+  }
+}

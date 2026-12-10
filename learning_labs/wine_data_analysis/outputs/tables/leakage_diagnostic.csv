@@ -1,0 +1,4 @@
+subset,rows,accuracy
+All conventional folds,6497,0.6937047868246883
+Profile present in training,1806,0.9817275747508306
+Profile absent from training,4691,0.5828181624387124
