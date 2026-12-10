@@ -1,0 +1,92 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          11.299656829208393,
+          4.487254119964224,
+          15.786910949172617
+        ],
+        "type": "bar"
+      },
+      {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          11.3,
+          4.5,
+          15.8
+        ],
+        "type": "bar"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "barmode": "group",
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.benchmark.title",
+      "xaxis.title.text": "content.diabetes.chart.benchmark.x",
+      "yaxis.title.text": "content.diabetes.chart.benchmark.y",
+      "xaxis.ticktext": [
+        "content.diabetes.chart.benchmark.tick_0",
+        "content.diabetes.chart.benchmark.tick_1",
+        "content.diabetes.chart.benchmark.tick_2"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.diabetes.chart.benchmark.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.diabetes.chart.benchmark.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

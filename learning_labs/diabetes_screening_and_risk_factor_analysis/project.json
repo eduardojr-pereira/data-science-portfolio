@@ -1,0 +1,261 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "diabetes",
+  "title": "content.diabetes.metadata.title",
+  "subtitle": "content.diabetes.metadata.subtitle",
+  "description": "content.diabetes.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "machine_learning"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "scikit_learn",
+    "plotly"
+  ],
+  "notebook": "diabetes_screening_and_risk_factor_analysis.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.diabetes.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "data",
+      "label": "content.diabetes.metadata.section.data.label"
+    },
+    {
+      "id": "epidemiology",
+      "label": "content.diabetes.metadata.section.epidemiology.label"
+    },
+    {
+      "id": "associations",
+      "label": "content.diabetes.metadata.section.associations.label"
+    },
+    {
+      "id": "methodology",
+      "label": "content.diabetes.metadata.section.methodology.label"
+    },
+    {
+      "id": "screening",
+      "label": "content.diabetes.metadata.section.screening.label"
+    },
+    {
+      "id": "evaluation",
+      "label": "content.diabetes.metadata.section.evaluation.label"
+    },
+    {
+      "id": "interpretation",
+      "label": "content.diabetes.metadata.section.interpretation.label"
+    },
+    {
+      "id": "laboratory",
+      "label": "content.diabetes.metadata.section.laboratory.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.diabetes.metadata.section.conclusion.label"
+    },
+    {
+      "id": "outputs",
+      "label": "content.diabetes.metadata.section.outputs.label"
+    },
+    {
+      "id": "references",
+      "label": "content.diabetes.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/tables/benchmark.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.benchmark.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/calibration_bins.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.calibration_bins.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cohort_flow.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.cohort_flow.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/curve_grid.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.curve_grid.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/fold_metrics.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.fold_metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/metrics.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/missing_features.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.missing_features.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/odds_ratios.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.odds_ratios.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/paired_deltas.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.paired_deltas.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/permutation_importance.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.permutation_importance.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/prevalence.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.prevalence.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/subgroup_metrics.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.subgroup_metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/survey_domains.csv",
+        "role": "artifact",
+        "title": "content.diabetes.artifact.survey_domains.title",
+        "type": "shared.artifacts.tables"
+      }
+    ],
+    "chart_fallback": "content.diabetes.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-benchmark",
+        "path": "content/charts/benchmark.json",
+        "label": "content.diabetes.chart.benchmark.title"
+      },
+      {
+        "id": "plot-prevalence-age",
+        "path": "content/charts/prevalence_age.json",
+        "label": "content.diabetes.chart.prevalence_age.title"
+      },
+      {
+        "id": "plot-prevalence-bmi",
+        "path": "content/charts/prevalence_bmi.json",
+        "label": "content.diabetes.chart.prevalence_bmi.title"
+      },
+      {
+        "id": "plot-odds-ratios",
+        "path": "content/charts/odds_ratios.json",
+        "label": "content.diabetes.chart.odds_ratios.title"
+      },
+      {
+        "id": "plot-mec-ap",
+        "path": "content/charts/mec_ap.json",
+        "label": "content.diabetes.chart.mec_ap.title"
+      },
+      {
+        "id": "plot-fasting-ap",
+        "path": "content/charts/fasting_ap.json",
+        "label": "content.diabetes.chart.fasting_ap.title"
+      },
+      {
+        "id": "plot-fasting-roc",
+        "path": "content/charts/fasting_roc.json",
+        "label": "content.diabetes.chart.fasting_roc.title"
+      },
+      {
+        "id": "plot-fasting-pr",
+        "path": "content/charts/fasting_pr.json",
+        "label": "content.diabetes.chart.fasting_pr.title"
+      },
+      {
+        "id": "plot-fasting-calibration",
+        "path": "content/charts/fasting_calibration.json",
+        "label": "content.diabetes.chart.fasting_calibration.title"
+      },
+      {
+        "id": "plot-fasting-importance",
+        "path": "content/charts/fasting_importance.json",
+        "label": "content.diabetes.chart.fasting_importance.title"
+      },
+      {
+        "id": "plot-fasting-age-performance",
+        "path": "content/charts/fasting_age_performance.json",
+        "label": "content.diabetes.chart.fasting_age_performance.title"
+      }
+    ],
+    "badges": [],
+    "metrics": {
+      "content.diabetes.metric.fasting_n": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/benchmark.csv",
+            "match": {
+              "endpoint": "total"
+            },
+            "column": "n"
+          }
+        ]
+      },
+      "content.diabetes.metric.fasting_ap": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "cohort": "glycemic_flag_no_report_fasting",
+              "variant": "B2",
+              "model": "logistic",
+              "scope": "pooled_weighted"
+            },
+            "column": "average_precision"
+          }
+        ]
+      },
+      "content.diabetes.metric.fasting_auc": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/metrics.csv",
+            "match": {
+              "cohort": "glycemic_flag_no_report_fasting",
+              "variant": "B2",
+              "model": "logistic",
+              "scope": "pooled_weighted"
+            },
+            "column": "roc_auc"
+          }
+        ]
+      }
+    }
+  }
+}

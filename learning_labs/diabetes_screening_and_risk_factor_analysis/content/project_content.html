@@ -1,0 +1,50 @@
+{# Responsibility: Compose the Diabetes report from accepted aggregate evidence.
+Boundaries: No fitting, data acquisition, custom runtime or global presentation. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{% macro content(sections, report) %}
+{% set prefix='content.diabetes.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023','description':message(prefix+'data_description'),'note':message(prefix+'data_terms')}],[{'label':message(prefix+'benchmark_ref'),'href':'https://www.cdc.gov/nchs/products/databriefs/db516.htm'},{'label':message(prefix+'guidelines_ref'),'href':'https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx'},{'label':message(prefix+'terms_ref'),'href':'https://www.cdc.gov/nchs/policy/data-user-agreement.html'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% call a.prose(section_motion=true) %}
+{{ e.paragraph(message(prefix+section.id)) }}
+{% endcall %}
+{% if section.id == 'epidemiology' %}
+{{ a.metrics([{'label':message(prefix+'fasting_n_label'),'value':message('content.diabetes.metric.fasting_n')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-benchmark']) }}
+{{ p.prepared_chart(report.charts['plot-prevalence-age']) }}
+{{ p.prepared_chart(report.charts['plot-prevalence-bmi']) }}
+{% endif %}
+{% if section.id == 'associations' %}
+{{ p.prepared_chart(report.charts['plot-odds-ratios']) }}
+{% endif %}
+{% if section.id == 'screening' %}
+{{ p.prepared_chart(report.charts['plot-mec-ap']) }}
+{{ p.prepared_chart(report.charts['plot-fasting-ap']) }}
+{% endif %}
+{% if section.id == 'evaluation' %}
+{{ a.metrics([{'label':message(prefix+'fasting_ap_label'),'value':message('content.diabetes.metric.fasting_ap')},{'label':message(prefix+'fasting_auc_label'),'value':message('content.diabetes.metric.fasting_auc')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-fasting-roc']) }}
+{{ p.prepared_chart(report.charts['plot-fasting-pr']) }}
+{{ p.prepared_chart(report.charts['plot-fasting-calibration']) }}
+{% endif %}
+{% if section.id == 'interpretation' %}
+{{ p.prepared_chart(report.charts['plot-fasting-importance']) }}
+{{ p.prepared_chart(report.charts['plot-fasting-age-performance']) }}
+{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}

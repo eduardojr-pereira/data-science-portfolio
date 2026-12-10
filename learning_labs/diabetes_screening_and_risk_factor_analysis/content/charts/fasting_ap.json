@@ -1,0 +1,98 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0.04297830422216002,
+          0.08833143901728757,
+          0.09093528519897146,
+          0.09637897833097635
+        ],
+        "type": "bar"
+      },
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0.04297830422216002,
+          0.17403039061686074,
+          0.16236329185614543,
+          0.1353438234639363
+        ],
+        "type": "bar"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "barmode": "group",
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.fasting_ap.title",
+      "xaxis.title.text": "content.diabetes.chart.fasting_ap.x",
+      "yaxis.title.text": "content.diabetes.chart.fasting_ap.y",
+      "xaxis.ticktext": [
+        "content.diabetes.chart.fasting_ap.tick_0",
+        "content.diabetes.chart.fasting_ap.tick_1",
+        "content.diabetes.chart.fasting_ap.tick_2",
+        "content.diabetes.chart.fasting_ap.tick_3"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_ap.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_ap.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

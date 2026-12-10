@@ -1,0 +1,122 @@
+{
+  "figure": {
+    "data": [
+      {
+        "mode": "markers",
+        "x": [
+          1.7265264721575013,
+          0.7373700491278589,
+          0.5953986712168048,
+          0.8522007801933543,
+          1.0038807463412005,
+          1.0481139525372238,
+          1.5356311925138117,
+          0.9968106224847018
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "error_x": {
+          "type": "data",
+          "symmetric": false,
+          "array": [
+            0.17964739177626798,
+            0.18440800393093237,
+            0.1989205910882087,
+            0.08861198925636049,
+            0.42724664731405393,
+            0.3950422970611096,
+            0.08629445296004601,
+            0.079533813394572
+          ],
+          "arrayminus": [
+            0.16271651994833625,
+            0.14751592150290582,
+            0.1491051032400897,
+            0.08026592413592004,
+            0.2996970675559073,
+            0.28690541547898485,
+            0.08170316196439864,
+            0.07365685871145966
+          ]
+        },
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 160,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "xaxis": {
+        "type": "log"
+      },
+      "shapes": [
+        {
+          "type": "line",
+          "xref": "x",
+          "x0": 1,
+          "x1": 1,
+          "yref": "paper",
+          "y0": 0,
+          "y1": 1,
+          "line": {
+            "dash": "dot",
+            "width": 1
+          }
+        }
+      ],
+      "yaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.odds_ratios.title",
+      "xaxis.title.text": "content.diabetes.chart.odds_ratios.x",
+      "yaxis.title.text": "content.diabetes.chart.odds_ratios.y",
+      "yaxis.ticktext": [
+        "content.diabetes.chart.odds_ratios.tick_0",
+        "content.diabetes.chart.odds_ratios.tick_1",
+        "content.diabetes.chart.odds_ratios.tick_2",
+        "content.diabetes.chart.odds_ratios.tick_3",
+        "content.diabetes.chart.odds_ratios.tick_4",
+        "content.diabetes.chart.odds_ratios.tick_5",
+        "content.diabetes.chart.odds_ratios.tick_6",
+        "content.diabetes.chart.odds_ratios.tick_7"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

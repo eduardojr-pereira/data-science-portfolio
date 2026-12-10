@@ -1,0 +1,84 @@
+{
+  "figure": {
+    "data": [
+      {
+        "orientation": "h",
+        "x": [
+          -0.000977404565447174,
+          0.0003497982489286007,
+          0.0024889490534844663,
+          0.005898579469748945,
+          0.006733277783047338,
+          0.009127382542171361,
+          0.02544670929883477,
+          0.0424345256567964,
+          0.07206203644942669
+        ],
+        "y": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "type": "bar"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 135,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "yaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.fasting_importance.title",
+      "xaxis.title.text": "content.diabetes.chart.fasting_importance.x",
+      "yaxis.title.text": "content.diabetes.chart.fasting_importance.y",
+      "yaxis.ticktext": [
+        "content.diabetes.chart.fasting_importance.tick_0",
+        "content.diabetes.chart.fasting_importance.tick_1",
+        "content.diabetes.chart.fasting_importance.tick_2",
+        "content.diabetes.chart.fasting_importance.tick_3",
+        "content.diabetes.chart.fasting_importance.tick_4",
+        "content.diabetes.chart.fasting_importance.tick_5",
+        "content.diabetes.chart.fasting_importance.tick_6",
+        "content.diabetes.chart.fasting_importance.tick_7",
+        "content.diabetes.chart.fasting_importance.tick_8"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

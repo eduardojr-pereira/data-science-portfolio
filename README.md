@@ -61,6 +61,7 @@ No selected project is currently registered for this collection.
 | **Iris Species Classification** | Predictive Modeling · Data Analytics · Python, pandas, NumPy, scikit-learn, Matplotlib, Plotly, JavaScript | [Documentation](./learning_labs/iris_species_classification/README.md) · [Source Code](./learning_labs/iris_species_classification/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/iris_species_classification/reports/) |
 | **Breast Cancer Classification** | Predictive Modeling · Machine Learning · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/breast_cancer_classification/README.md) · [Source Code](./learning_labs/breast_cancer_classification/) |
 | **Cardiovascular Patient Segmentation** | Machine Learning · Data Analytics · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/cardiovascular_patient_segmentation/README.md) · [Source Code](./learning_labs/cardiovascular_patient_segmentation/) |
+| **Diabetes Screening and Risk Factor Analysis** | Data Analytics · Econometrics · Predictive Modeling · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) · [Source Code](./learning_labs/diabetes_screening_and_risk_factor_analysis/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
 
 Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs. Hangman compares four probabilistic guessing strategies in 24,000 controlled games. Iris introduces multiclass classification, PCA, clustering and interactive browser-based inference. Breast Cancer Classification compares retrospective diagnostic classifiers using nested validation; it is not a clinical tool.
 
@@ -298,6 +299,48 @@ data-science-portfolio/
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
+│   ├── diabetes_screening_and_risk_factor_analysis/
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── benchmark.json
+│   │   │   │   ├── fasting_age_performance.json
+│   │   │   │   ├── fasting_ap.json
+│   │   │   │   ├── fasting_calibration.json
+│   │   │   │   ├── fasting_importance.json
+│   │   │   │   ├── fasting_pr.json
+│   │   │   │   ├── fasting_roc.json
+│   │   │   │   ├── mec_ap.json
+│   │   │   │   ├── odds_ratios.json
+│   │   │   │   ├── prevalence_age.json
+│   │   │   │   └── prevalence_bmi.json
+│   │   │   └── project_content.html
+│   │   ├── diabetes_analysis.py
+│   │   ├── diabetes_screening_and_risk_factor_analysis.ipynb
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── benchmark.csv
+│   │   │       ├── calibration_bins.csv
+│   │   │       ├── cohort_flow.csv
+│   │   │       ├── curve_grid.csv
+│   │   │       ├── fold_metrics.csv
+│   │   │       ├── metrics.csv
+│   │   │       ├── missing_features.csv
+│   │   │       ├── odds_ratios.csv
+│   │   │       ├── paired_deltas.csv
+│   │   │       ├── permutation_importance.csv
+│   │   │       ├── prevalence.csv
+│   │   │       ├── subgroup_metrics.csv
+│   │   │       └── survey_domains.csv
+│   │   ├── prepare_charts.py
+│   │   ├── prepare_data.py
+│   │   ├── project.json
+│   │   ├── requirements.txt
+│   │   ├── survey_design.py
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
+│   │   └── translations.json
 │   ├── iris_species_classification/
 │   │   ├── README.md
 │   │   ├── README.pt-BR.md
@@ -432,6 +475,8 @@ Each project has its own documentation and structure. **Responsibility — `conf
 <a id="license"></a>
 
 ### License
+
+**NHANES 2021–2023:** source CDC/NCHS, National Health and Nutrition Examination Survey, August 2021–August 2023. The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies; Portfolio licenses do not override third-party terms. The project distributes aggregate results only, without microdata or individual predictions. See the [project documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
 
 **Hangman lexical data:** adaptations of wordfreq data are governed by CC BY-SA 4.0 to the extent of licensable rights, with original third-party notices. The noncommercial restriction for original editorial content does not apply to these data. See the [project data license and notices](./learning_labs/python_hangman_game/content/licenses/THIRD-PARTY-NOTICES.txt).
 

@@ -1,0 +1,164 @@
+{
+  "figure": {
+    "data": [
+      {
+        "mode": "markers",
+        "x": [
+          0.050872584185773964
+        ],
+        "y": [
+          0.050588914986766875
+        ],
+        "type": "scatter"
+      },
+      {
+        "mode": "markers",
+        "x": [
+          0.03325229596344644,
+          0.13370568817536282,
+          0.23688806660739245
+        ],
+        "y": [
+          0.035687872090419515,
+          0.11415181066534356,
+          0.20422086705602563
+        ],
+        "type": "scatter"
+      },
+      {
+        "mode": "markers",
+        "x": [
+          0.03611698414439029,
+          0.13156498794691382,
+          0.22813609058448048
+        ],
+        "y": [
+          0.034650455299082034,
+          0.15553757675402785,
+          0.13066393120710101
+        ],
+        "type": "scatter"
+      },
+      {
+        "mode": "markers",
+        "x": [
+          0.03808067435450246,
+          0.1311479547874302,
+          0.23576850922042583
+        ],
+        "y": [
+          0.037773559240782,
+          0.13697527276763316,
+          0.1497639634643441
+        ],
+        "type": "scatter"
+      },
+      {
+        "mode": "lines",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ],
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "xaxis": {
+        "range": [
+          0,
+          1
+        ]
+      },
+      "yaxis": {
+        "range": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.fasting_calibration.title",
+      "xaxis.title.text": "content.diabetes.chart.fasting_calibration.x",
+      "yaxis.title.text": "content.diabetes.chart.fasting_calibration.y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_calibration.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_calibration.trace_1"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_calibration.trace_2"
+        }
+      },
+      {
+        "index": 3,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_calibration.trace_3"
+        }
+      },
+      {
+        "index": 4,
+        "fields": {
+          "name": "content.diabetes.chart.fasting_calibration.trace_4"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    },
+    {
+      "trace": 3,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 3
+    },
+    {
+      "trace": 4,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 4
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
