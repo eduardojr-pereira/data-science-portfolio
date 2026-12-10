@@ -1,0 +1,35 @@
+from pathlib import Path
+import sys, json, unittest, math
+import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+import nbformat
+P=Path(__file__).resolve().parents[1];sys.path.insert(0,str(P))
+from prepare_charts import chart_set
+from wage_analysis import fit,inference,decomposition,quantiles_sorted,split_group
+
+def read(n):return pd.read_csv(P/'outputs/tables'/f'{n}.csv')
+class Evidence(unittest.TestCase):
+    def test_flow(self):self.assertEqual(read('sample_flow').n.tolist(),[533366,439277,243332,238460,238460]);self.assertEqual(read('partitions').n.sum(),238460)
+    def test_benchmark(self):
+        t=read('official_benchmark');self.assertEqual(len(t),8);self.assertTrue((t.difference.abs()<=t.rounding_tolerance+1e-9).all())
+    def test_inference(self):
+        for n in ['coefficients','hourly_means','oaxaca_blinder','schooling_heterogeneity','contrasts','rare_position_sensitivity']:
+            t=read(n);np.testing.assert_allclose(t.estimate-1.95996398454*t.se,t.ci_low,atol=1e-10);np.testing.assert_allclose(t.estimate+1.95996398454*t.se,t.ci_high,atol=1e-10)
+    def test_decomposition(self):
+        t=read('oaxaca_blinder').estimate;self.assertAlmostEqual(t[0],t[1]+t[2],places=10);self.assertAlmostEqual(t[0],t[3]+t[4],places=10)
+    def test_quantile_policy(self):
+        t=read('quantiles');self.assertEqual(len(t),15);self.assertEqual(int(t.replicate_se_zero.sum()),7);self.assertNotIn('ci_low',t.columns)
+    def test_sensitivity(self):self.assertLess(read('rare_position_sensitivity').delta.abs().max(),0.0001);self.assertEqual(len(read('covariance_reproduction')),3)
+    def test_charts(self):
+        s,m=chart_set(P);tr=json.loads((P/'translations.json').read_text());pr=json.loads((P/'project.json').read_text())
+        self.assertEqual(set(s),{p.name for p in (P/'content/charts').glob('*.json')});self.assertEqual(len(s),len(pr['report']['charts']))
+        for n,v in s.items():self.assertEqual(v,json.loads((P/'content/charts'/n).read_text()));go.Figure(v['figure']);self.assertEqual(v['palette'],'ep-muted-pastel')
+        for l,keys in m.items():self.assertTrue(all(tr[l][k]==v for k,v in keys.items()))
+        self.assertEqual(set(tr['en']),set(tr['pt-BR']))
+    def test_notebook(self):nbformat.validate(nbformat.read(P/'labor_market_and_wage_modeling.ipynb',as_version=4))
+    def test_synthetic(self):
+        x=np.column_stack([np.ones(6),np.arange(6.)]);y=np.arange(6.)*2+3;w=np.arange(1.,7.)
+        np.testing.assert_allclose(fit(x,y,w)[0],[3,2]);np.testing.assert_allclose(fit(x,y,w*10)[0],[3,2]);np.testing.assert_allclose(quantiles_sorted(np.arange(1.,5.),np.ones(4),(.5,)),[2]);np.testing.assert_allclose(decomposition(x,y,w,x,y+1,w)[0],[-1,0,-1,0,-1],atol=1e-10)
+        p=np.array([1.]);rep=np.repeat(p[None,:],200,axis=0);self.assertEqual(inference(p,rep)['se'],[0.]);self.assertEqual(split_group(np.array([b'a',b'a'])).tolist()[0],split_group(np.array([b'a',b'a'])).tolist()[1])
+if __name__=='__main__':unittest.main(verbosity=2)

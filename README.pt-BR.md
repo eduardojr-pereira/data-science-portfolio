@@ -62,6 +62,7 @@ Nenhum projeto selecionado está atualmente registrado nesta coleção.
 | **Classificação de Câncer de Mama** | Modelagem Preditiva · Aprendizado de Máquina · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/breast_cancer_classification/README.pt-BR.md) · [Código-fonte](./learning_labs/breast_cancer_classification/) |
 | **Segmentação de Pacientes Cardiovasculares** | Aprendizado de Máquina · Análise de Dados · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/cardiovascular_patient_segmentation/README.pt-BR.md) · [Código-fonte](./learning_labs/cardiovascular_patient_segmentation/) |
 | **Triagem de Diabetes e Análise de Fatores de Risco** | Análise de Dados · Econometria · Modelagem Preditiva · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md) · [Código-fonte](./learning_labs/diabetes_screening_and_risk_factor_analysis/) · [Relatório interativo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
+| **Mercado de Trabalho e Modelagem de Rendimentos** | Econometria · Análise de Dados · Modelagem Preditiva · Python, pandas, NumPy, Plotly | [Documentação](./learning_labs/labor_market_and_wage_modeling/README.pt-BR.md) · [Código-fonte](./learning_labs/labor_market_and_wage_modeling/) |
 
 Bike Sharing analisa padrões históricos de demanda diária e horária, segmentos de usuários e avaliação temporal de modelos. Credit Risk Modeling investiga inadimplência, perfis financeiros, análise econométrica, calibração de probabilidades e decisões sob custos hipotéticos. O Jogo da Forca compara quatro estratégias probabilísticas de adivinhação em 24.000 partidas controladas. Iris apresenta classificação multiclasse, PCA, agrupamento e inferência interativa no navegador. A classificação de câncer de mama compara classificadores diagnósticos retrospectivos por validação aninhada; não é uma ferramenta clínica.
 
@@ -405,6 +406,44 @@ data-science-portfolio/
 │   │   │   ├── test_saved_evidence.py
 │   │   │   └── test_web.py
 │   │   └── translations.json
+│   ├── labor_market_and_wage_modeling/
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── decomposition.json
+│   │   │   │   ├── employee_proxy.json
+│   │   │   │   ├── hourly_means.json
+│   │   │   │   ├── model_rmse.json
+│   │   │   │   ├── quantiles.json
+│   │   │   │   ├── sample_flow.json
+│   │   │   │   └── schooling.json
+│   │   │   └── project_content.html
+│   │   ├── labor_market_and_wage_modeling.ipynb
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── coefficients.csv
+│   │   │       ├── contrasts.csv
+│   │   │       ├── covariance_reproduction.csv
+│   │   │       ├── domain_diagnostics.csv
+│   │   │       ├── hourly_means.csv
+│   │   │       ├── model_metrics.csv
+│   │   │       ├── oaxaca_blinder.csv
+│   │   │       ├── official_benchmark.csv
+│   │   │       ├── partitions.csv
+│   │   │       ├── position_support.csv
+│   │   │       ├── quantiles.csv
+│   │   │       ├── rare_position_sensitivity.csv
+│   │   │       ├── sample_flow.csv
+│   │   │       └── schooling_heterogeneity.csv
+│   │   ├── prepare_charts.py
+│   │   ├── prepare_data.py
+│   │   ├── project.json
+│   │   ├── requirements.txt
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
+│   │   ├── translations.json
+│   │   └── wage_analysis.py
 │   ├── plotly_notebook.py
 │   └── python_hangman_game/
 │       ├── README.md
@@ -475,6 +514,8 @@ Cada projeto possui documentação e estrutura próprias. **Responsabilidade —
 <a id="license"></a>
 
 ### Licença
+
+**PNAD Contínua — 3º trimestre de 2026:** fonte IBGE, Pesquisa Nacional por Amostra de Domicílios Contínua. Resultados agregados de análise própria, com atribuição; microdados, pesos individuais e documentação original não são redistribuídos. A política de privacidade não constitui licença de redistribuição. Consulte a [documentação do projeto](./learning_labs/labor_market_and_wage_modeling/README.pt-BR.md) e o [contrato compartilhado de aquisição](./data_acquisition/contract.md).
 
 **NHANES 2021–2023:** fonte CDC/NCHS, National Health and Nutrition Examination Survey, agosto de 2021 a agosto de 2023. Aplica-se o [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html); as licenças autorais do portfólio não substituem os termos de terceiros. O projeto distribui apenas resultados agregados, sem microdados ou predições individuais. Consulte a [documentação do projeto](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md) e o [contrato compartilhado de aquisição](./data_acquisition/contract.md).
 

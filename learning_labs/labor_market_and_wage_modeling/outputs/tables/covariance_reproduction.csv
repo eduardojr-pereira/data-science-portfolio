@@ -1,0 +1,4 @@
+quantity,status,max_covariance_abs_difference
+mincer,PASS,2.156803381725414e-15
+extended,PASS,1.0834947305679576e-14
+hourly_mean,PASS,2.7755575615628914e-17

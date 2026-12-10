@@ -1,0 +1,97 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          12.880188278385718,
+          13.628101760163064,
+          11.02549296714504,
+          12.514358968529752,
+          12.163822312535341,
+          10.666637877924039,
+          11.725563916309154
+        ],
+        "error_y": {
+          "type": "data",
+          "symmetric": false,
+          "array": [
+            0.24673655748173573,
+            0.24878642370831017,
+            0.5764170213587807,
+            0.379181384532437,
+            0.36252132356560374,
+            0.36746881846416457,
+            0.4874889577648034
+          ],
+          "arrayminus": [
+            0.24619841036170875,
+            0.2482429009126932,
+            0.5734398627909147,
+            0.37790780836566995,
+            0.3613534040741051,
+            0.3662526756359732,
+            0.4853711516998569
+          ]
+        }
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 90
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wage.chart.schooling.title",
+      "xaxis.title.text": "content.wage.chart.schooling.x",
+      "yaxis.title.text": "content.wage.chart.schooling.y",
+      "xaxis.ticktext": [
+        "content.wage.chart.schooling.tick_0",
+        "content.wage.chart.schooling.tick_1",
+        "content.wage.chart.schooling.tick_2",
+        "content.wage.chart.schooling.tick_3",
+        "content.wage.chart.schooling.tick_4",
+        "content.wage.chart.schooling.tick_5",
+        "content.wage.chart.schooling.tick_6"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

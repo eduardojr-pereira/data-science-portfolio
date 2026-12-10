@@ -1,0 +1,47 @@
+{# Responsibility: Render accepted aggregate Wage evidence using the canonical report components.
+Boundaries: No analytical calculation, acquisition, custom runtime or publication. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{% macro content(sections, report) %}
+{% set prefix='content.wage.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html','description':message(prefix+'data_description'),'note':message(prefix+'data_terms')}],[{'label':message(prefix+'benchmark_ref'),'href':'https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Comentarios_Sinteticos/2026_3_trimestre/pnadc_202603_trimestre_comentarios_sinteticos_Brasil.pdf'},{'label':message(prefix+'survey_ref'),'href':'https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R'},{'label':message(prefix+'bootstrap_ref'),'href':'https://rdrr.io/cran/survey/src/R/surveyrep.R'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% call a.prose(section_motion=true) %}
+{{ e.paragraph(message(prefix+section.id)) }}
+{% endcall %}
+{% if section.id == 'data' %}
+{{ a.metrics([{'label':message(prefix+'eligible_label'),'value':message('content.wage.metric.eligible')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-sample-flow']) }}
+{% endif %}
+{% if section.id == 'distribution' %}
+{{ a.metrics([{'label':message(prefix+'hourly_mean_label'),'value':message('content.wage.metric.hourly_mean')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-hourly-means']) }}
+{{ p.prepared_chart(report.charts['plot-employee-proxy']) }}
+{{ p.prepared_chart(report.charts['plot-quantiles']) }}
+{% endif %}
+{% if section.id == 'econometrics' %}
+{{ p.prepared_chart(report.charts['plot-schooling']) }}
+{% endif %}
+{% if section.id == 'decomposition' %}
+{{ p.prepared_chart(report.charts['plot-decomposition']) }}
+{% endif %}
+{% if section.id == 'evaluation' %}
+{{ a.metrics([{'label':message(prefix+'rmse_label'),'value':message('content.wage.metric.rmse')}],band=true,integrated=true) }}
+{{ p.prepared_chart(report.charts['plot-model-rmse']) }}
+{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}

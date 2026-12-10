@@ -1,0 +1,67 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          23.095755826049153,
+          16.94523573670504
+        ],
+        "error_y": {
+          "type": "data",
+          "symmetric": false,
+          "array": [
+            0.34940051504428027,
+            0.37154471600430483
+          ],
+          "arrayminus": [
+            0.34940051504428027,
+            0.37154471600430483
+          ]
+        }
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 90
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wage.chart.employee_proxy.title",
+      "xaxis.title.text": "content.wage.chart.employee_proxy.x",
+      "yaxis.title.text": "content.wage.chart.employee_proxy.y",
+      "xaxis.ticktext": [
+        "content.wage.chart.employee_proxy.tick_0",
+        "content.wage.chart.employee_proxy.tick_1"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

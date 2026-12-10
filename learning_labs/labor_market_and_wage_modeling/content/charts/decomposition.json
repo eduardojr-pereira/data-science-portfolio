@@ -1,0 +1,86 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          -0.14086835678199316,
+          -0.15971857845653573
+        ]
+      },
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0.21124347692684103,
+          0.23009369860138365
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 90
+      },
+      "barmode": "group",
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wage.chart.decomposition.title",
+      "xaxis.title.text": "content.wage.chart.decomposition.x",
+      "yaxis.title.text": "content.wage.chart.decomposition.y",
+      "xaxis.ticktext": [
+        "content.wage.chart.decomposition.tick_0",
+        "content.wage.chart.decomposition.tick_1"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.wage.chart.decomposition.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.wage.chart.decomposition.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

@@ -116,6 +116,17 @@
         "econometrics",
         "machine_learning"
       ]
+    },
+    {
+      "id": "labor_market_and_wage_modeling",
+      "source_path": "learning_labs/labor_market_and_wage_modeling",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "econometrics",
+      "secondary_domain_ids": [
+        "data_analytics",
+        "predictive_modeling"
+      ]
     }
   ],
   "topics": [

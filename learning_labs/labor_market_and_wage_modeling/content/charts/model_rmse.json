@@ -1,0 +1,59 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          0.7980779580863195,
+          0.6912205284500926,
+          0.6447254544724561
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 90
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wage.chart.model_rmse.title",
+      "xaxis.title.text": "content.wage.chart.model_rmse.x",
+      "yaxis.title.text": "content.wage.chart.model_rmse.y",
+      "xaxis.ticktext": [
+        "content.wage.chart.model_rmse.tick_0",
+        "content.wage.chart.model_rmse.tick_1",
+        "content.wage.chart.model_rmse.tick_2"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
