@@ -62,6 +62,7 @@ No selected project is currently registered for this collection.
 | **Breast Cancer Classification** | Predictive Modeling · Machine Learning · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/breast_cancer_classification/README.md) · [Source Code](./learning_labs/breast_cancer_classification/) |
 | **Cardiovascular Patient Segmentation** | Machine Learning · Data Analytics · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/cardiovascular_patient_segmentation/README.md) · [Source Code](./learning_labs/cardiovascular_patient_segmentation/) |
 | **Diabetes Screening and Risk Factor Analysis** | Data Analytics · Econometrics · Predictive Modeling · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) · [Source Code](./learning_labs/diabetes_screening_and_risk_factor_analysis/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
+| **Labor Market and Wage Modeling** | Econometrics · Data Analytics · Predictive Modeling · Python, pandas, NumPy, Plotly | [Documentation](./learning_labs/labor_market_and_wage_modeling/README.md) · [Source Code](./learning_labs/labor_market_and_wage_modeling/) |
 
 Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs. Hangman compares four probabilistic guessing strategies in 24,000 controlled games. Iris introduces multiclass classification, PCA, clustering and interactive browser-based inference. Breast Cancer Classification compares retrospective diagnostic classifiers using nested validation; it is not a clinical tool.
 
@@ -405,6 +406,44 @@ data-science-portfolio/
 │   │   │   ├── test_saved_evidence.py
 │   │   │   └── test_web.py
 │   │   └── translations.json
+│   ├── labor_market_and_wage_modeling/
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── decomposition.json
+│   │   │   │   ├── employee_proxy.json
+│   │   │   │   ├── hourly_means.json
+│   │   │   │   ├── model_rmse.json
+│   │   │   │   ├── quantiles.json
+│   │   │   │   ├── sample_flow.json
+│   │   │   │   └── schooling.json
+│   │   │   └── project_content.html
+│   │   ├── labor_market_and_wage_modeling.ipynb
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── coefficients.csv
+│   │   │       ├── contrasts.csv
+│   │   │       ├── covariance_reproduction.csv
+│   │   │       ├── domain_diagnostics.csv
+│   │   │       ├── hourly_means.csv
+│   │   │       ├── model_metrics.csv
+│   │   │       ├── oaxaca_blinder.csv
+│   │   │       ├── official_benchmark.csv
+│   │   │       ├── partitions.csv
+│   │   │       ├── position_support.csv
+│   │   │       ├── quantiles.csv
+│   │   │       ├── rare_position_sensitivity.csv
+│   │   │       ├── sample_flow.csv
+│   │   │       └── schooling_heterogeneity.csv
+│   │   ├── prepare_charts.py
+│   │   ├── prepare_data.py
+│   │   ├── project.json
+│   │   ├── requirements.txt
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
+│   │   ├── translations.json
+│   │   └── wage_analysis.py
 │   ├── plotly_notebook.py
 │   └── python_hangman_game/
 │       ├── README.md
@@ -475,6 +514,8 @@ Each project has its own documentation and structure. **Responsibility — `conf
 <a id="license"></a>
 
 ### License
+
+**PNAD Contínua — Q3 2026:** source IBGE, Continuous National Household Sample Survey. Original aggregate analytical results are attributed to IBGE; microdata, individual weights and original source documentation are not redistributed. The privacy policy is not a redistribution license. See the [project documentation](./learning_labs/labor_market_and_wage_modeling/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
 
 **NHANES 2021–2023:** source CDC/NCHS, National Health and Nutrition Examination Survey, August 2021–August 2023. The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies; Portfolio licenses do not override third-party terms. The project distributes aggregate results only, without microdata or individual predictions. See the [project documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
 

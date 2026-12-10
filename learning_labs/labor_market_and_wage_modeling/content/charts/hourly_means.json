@@ -1,0 +1,103 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "bar",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "y": [
+          22.59705071374569,
+          23.736668706310322,
+          21.092271935906556,
+          17.96529638064559,
+          16.9724238642346,
+          24.797644787646377,
+          25.04338937434855,
+          25.52668013053684
+        ],
+        "error_y": {
+          "type": "data",
+          "symmetric": false,
+          "array": [
+            0.2951818042970551,
+            0.37215856405687475,
+            0.2798066851582881,
+            0.5212857108960485,
+            0.4885231970159225,
+            0.5916895632852892,
+            0.5536215701380414,
+            0.7363778142094795
+          ],
+          "arrayminus": [
+            0.2951818042970551,
+            0.37215856405687475,
+            0.2798066851582881,
+            0.5212857108960485,
+            0.4885231970159225,
+            0.5916895632852892,
+            0.5536215701380414,
+            0.7363778142094795
+          ]
+        }
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 90
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wage.chart.hourly_means.title",
+      "xaxis.title.text": "content.wage.chart.hourly_means.x",
+      "yaxis.title.text": "content.wage.chart.hourly_means.y",
+      "xaxis.ticktext": [
+        "content.wage.chart.hourly_means.tick_0",
+        "content.wage.chart.hourly_means.tick_1",
+        "content.wage.chart.hourly_means.tick_2",
+        "content.wage.chart.hourly_means.tick_3",
+        "content.wage.chart.hourly_means.tick_4",
+        "content.wage.chart.hourly_means.tick_5",
+        "content.wage.chart.hourly_means.tick_6",
+        "content.wage.chart.hourly_means.tick_7"
+      ]
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "wage",
+  "title": "content.wage.metadata.title",
+  "subtitle": "content.wage.metadata.subtitle",
+  "description": "content.wage.metadata.description",
+  "topic_ids": [
+    "data_analytics"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "plotly"
+  ],
+  "notebook": "labor_market_and_wage_modeling.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.wage.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "data",
+      "label": "content.wage.metadata.section.data.label"
+    },
+    {
+      "id": "distribution",
+      "label": "content.wage.metadata.section.distribution.label"
+    },
+    {
+      "id": "econometrics",
+      "label": "content.wage.metadata.section.econometrics.label"
+    },
+    {
+      "id": "decomposition",
+      "label": "content.wage.metadata.section.decomposition.label"
+    },
+    {
+      "id": "evaluation",
+      "label": "content.wage.metadata.section.evaluation.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.wage.metadata.section.conclusion.label"
+    },
+    {
+      "id": "outputs",
+      "label": "content.wage.metadata.section.outputs.label"
+    },
+    {
+      "id": "references",
+      "label": "content.wage.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/tables/sample_flow.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.sample_flow.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/partitions.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.partitions.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/official_benchmark.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.official_benchmark.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/model_metrics.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.model_metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/coefficients.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.coefficients.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/hourly_means.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.hourly_means.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/oaxaca_blinder.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.oaxaca_blinder.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/schooling_heterogeneity.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.schooling_heterogeneity.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/quantiles.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.quantiles.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/contrasts.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.contrasts.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/position_support.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.position_support.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/rare_position_sensitivity.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.rare_position_sensitivity.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/covariance_reproduction.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.covariance_reproduction.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/domain_diagnostics.csv",
+        "role": "artifact",
+        "title": "content.wage.artifact.domain_diagnostics.title",
+        "type": "shared.artifacts.tables"
+      }
+    ],
+    "chart_fallback": "content.wage.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-sample-flow",
+        "path": "content/charts/sample_flow.json",
+        "label": "content.wage.chart.sample_flow.title"
+      },
+      {
+        "id": "plot-hourly-means",
+        "path": "content/charts/hourly_means.json",
+        "label": "content.wage.chart.hourly_means.title"
+      },
+      {
+        "id": "plot-employee-proxy",
+        "path": "content/charts/employee_proxy.json",
+        "label": "content.wage.chart.employee_proxy.title"
+      },
+      {
+        "id": "plot-model-rmse",
+        "path": "content/charts/model_rmse.json",
+        "label": "content.wage.chart.model_rmse.title"
+      },
+      {
+        "id": "plot-schooling",
+        "path": "content/charts/schooling.json",
+        "label": "content.wage.chart.schooling.title"
+      },
+      {
+        "id": "plot-decomposition",
+        "path": "content/charts/decomposition.json",
+        "label": "content.wage.chart.decomposition.title"
+      },
+      {
+        "id": "plot-quantiles",
+        "path": "content/charts/quantiles.json",
+        "label": "content.wage.chart.quantiles.title"
+      }
+    ],
+    "badges": [],
+    "metrics": {
+      "content.wage.metric.eligible": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/sample_flow.csv",
+            "match": {
+              "stage": "complete"
+            },
+            "column": "n"
+          }
+        ]
+      },
+      "content.wage.metric.hourly_mean": {
+        "format": "number",
+        "decimals": 2,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/hourly_means.csv",
+            "match": {
+              "term": "all"
+            },
+            "column": "estimate"
+          }
+        ]
+      },
+      "content.wage.metric.rmse": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/model_metrics.csv",
+            "match": {
+              "model": "extended"
+            },
+            "column": "weighted_rmse_log"
+          }
+        ]
+      }
+    }
+  }
+}

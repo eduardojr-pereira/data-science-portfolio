@@ -1,0 +1,135 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y": [
+          7.1328671328671325,
+          9.351923076923077,
+          13.846153846153845,
+          23.076923076923077,
+          44.27307692307692
+        ]
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y": [
+          7.211538461538462,
+          9.351923076923077,
+          14.423076923076922,
+          23.076923076923077,
+          46.15384615384615
+        ]
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y": [
+          6.9230769230769225,
+          9.351923076923077,
+          12.820512820512821,
+          23.076923076923077,
+          40.38461538461538
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 85,
+        "r": 25,
+        "t": 70,
+        "b": 90
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.wage.chart.quantiles.title",
+      "xaxis.title.text": "content.wage.chart.quantiles.x",
+      "yaxis.title.text": "content.wage.chart.quantiles.y",
+      "xaxis.ticktext": [
+        "content.wage.chart.quantiles.tick_0",
+        "content.wage.chart.quantiles.tick_1",
+        "content.wage.chart.quantiles.tick_2",
+        "content.wage.chart.quantiles.tick_3",
+        "content.wage.chart.quantiles.tick_4"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.wage.chart.quantiles.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.wage.chart.quantiles.trace_1"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.wage.chart.quantiles.trace_2"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
