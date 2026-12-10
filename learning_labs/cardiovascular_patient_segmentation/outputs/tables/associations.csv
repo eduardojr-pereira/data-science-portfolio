@@ -1,0 +1,11 @@
+variable,cramers_v
+center,0.3773654843512554
+disease_present,0.5671609938547084
+missing_age,
+missing_sex,
+missing_cp,
+missing_trestbps,0.2462776303183951
+missing_restecg,0.04399393909763848
+missing_thalach,0.24088926275241174
+missing_exang,0.24088926275241174
+missing_oldpeak,0.2658740945968021

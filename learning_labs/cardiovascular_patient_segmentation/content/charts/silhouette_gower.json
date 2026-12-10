@@ -1,0 +1,94 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          0.2940501551964952,
+          0.24545473489108371,
+          0.283949290973017,
+          0.2963621597765439,
+          0.300535580622715
+        ]
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          0.19970793535280473,
+          0.2684692581493499,
+          0.2625069364383877,
+          0.2603380322417186,
+          0.25097878820549635
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "yaxis": {
+        "range": [
+          -1,
+          1.05
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.cardiovascular.chart.silhouette_gower.title",
+      "xaxis.title.text": "content.cardiovascular.chart.silhouette_gower.x",
+      "yaxis.title.text": "content.cardiovascular.chart.silhouette_gower.y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.cardiovascular.chart.silhouette_gower.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.cardiovascular.chart.silhouette_gower.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

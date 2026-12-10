@@ -1,0 +1,15 @@
+test,status,rows,ari,converged,detail,mean_distance,min_common
+scenario_B,OK,920,0.7019855701878606,,,,
+scenario_C,OK,303,0.23558471019347269,,,,
+complete_cases,OK,851,0.2739992230021754,True,,,
+pooled_imputation,OK,920,0.2532484847323529,True,,,
+exclude_sex,BLOCKED_OVERLAP,920,,,Pairs with fewer than 3 jointly observed nonconstant features: 216; minimum=2,,
+collapse_full_profile_duplicates,OK,918,0.5591866893917216,True,,,
+leave_cleveland_train,OK,617,0.6881202254748912,True,,,
+leave_cleveland_heldout,OK,303,0.3024857292863909,True,,0.20975034107455198,4.0
+leave_hungary_train,OK,626,0.6754980658892946,True,,,
+leave_hungary_heldout,OK,294,0.37476784439368377,True,,0.18004897168000786,3.0
+leave_switzerland_train,OK,797,0.6844885964485453,True,,,
+leave_switzerland_heldout,OK,123,0.8821568252064347,True,,0.08315831983118147,3.0
+leave_va_long_beach_train,OK,720,0.31531299219213765,True,,,
+leave_va_long_beach_heldout,OK,200,0.10696062751802982,True,,0.16866789232612744,3.0

@@ -1,0 +1,271 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "cardiovascular",
+  "title": "content.cardiovascular.metadata.title",
+  "subtitle": "content.cardiovascular.metadata.subtitle",
+  "description": "content.cardiovascular.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "machine_learning"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "scikit_learn",
+    "plotly"
+  ],
+  "notebook": "cardiovascular_patient_segmentation.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.cardiovascular.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "data",
+      "label": "content.cardiovascular.metadata.section.data.label"
+    },
+    {
+      "id": "methodology",
+      "label": "content.cardiovascular.metadata.section.methodology.label"
+    },
+    {
+      "id": "geometry",
+      "label": "content.cardiovascular.metadata.section.geometry.label"
+    },
+    {
+      "id": "validation",
+      "label": "content.cardiovascular.metadata.section.validation.label"
+    },
+    {
+      "id": "density",
+      "label": "content.cardiovascular.metadata.section.density.label"
+    },
+    {
+      "id": "sensitivity",
+      "label": "content.cardiovascular.metadata.section.sensitivity.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.cardiovascular.metadata.section.conclusion.label"
+    },
+    {
+      "id": "outputs",
+      "label": "content.cardiovascular.metadata.section.outputs.label"
+    },
+    {
+      "id": "references",
+      "label": "content.cardiovascular.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/tables/coverage.csv",
+        "role": "artifact",
+        "title": "content.cardiovascular.artifact.coverage.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/model_metrics.csv",
+        "role": "artifact",
+        "title": "content.cardiovascular.artifact.model_metrics.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/stability_summary.csv",
+        "role": "artifact",
+        "title": "content.cardiovascular.artifact.stability_summary.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/sensitivity.csv",
+        "role": "artifact",
+        "title": "content.cardiovascular.artifact.sensitivity.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/associations.csv",
+        "role": "artifact",
+        "title": "content.cardiovascular.artifact.associations.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/cluster_summary.csv",
+        "role": "artifact",
+        "title": "content.cardiovascular.artifact.cluster_summary.title",
+        "type": "shared.artifacts.tables"
+      }
+    ],
+    "chart_fallback": "content.cardiovascular.report.chart_unavailable",
+    "charts": [
+      {
+        "id": "plot-center-coverage",
+        "path": "content/charts/center_coverage.json",
+        "label": "content.cardiovascular.chart.center_coverage.title"
+      },
+      {
+        "id": "plot-kmedoids-objective",
+        "path": "content/charts/kmedoids_objective.json",
+        "label": "content.cardiovascular.chart.kmedoids_objective.title"
+      },
+      {
+        "id": "plot-kmeans-objective",
+        "path": "content/charts/kmeans_objective.json",
+        "label": "content.cardiovascular.chart.kmeans_objective.title"
+      },
+      {
+        "id": "plot-hierarchical-dendrogram",
+        "path": "content/charts/hierarchical_dendrogram.json",
+        "label": "content.cardiovascular.chart.hierarchical_dendrogram.title"
+      },
+      {
+        "id": "plot-silhouette-gower",
+        "path": "content/charts/silhouette_gower.json",
+        "label": "content.cardiovascular.chart.silhouette_gower.title"
+      },
+      {
+        "id": "plot-silhouette-euclidean",
+        "path": "content/charts/silhouette_euclidean.json",
+        "label": "content.cardiovascular.chart.silhouette_euclidean.title"
+      },
+      {
+        "id": "plot-median-ari-gower",
+        "path": "content/charts/median_ari_gower.json",
+        "label": "content.cardiovascular.chart.median_ari_gower.title"
+      },
+      {
+        "id": "plot-median-ari-euclidean",
+        "path": "content/charts/median_ari_euclidean.json",
+        "label": "content.cardiovascular.chart.median_ari_euclidean.title"
+      },
+      {
+        "id": "plot-dbscan-noise",
+        "path": "content/charts/dbscan_noise.json",
+        "label": "content.cardiovascular.chart.dbscan_noise.title"
+      }
+    ],
+    "badges": [
+      "cc_by_4_0_data"
+    ],
+    "metrics": {
+      "content.cardiovascular.metric.clusters": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/model_metrics.csv",
+            "match": {
+              "scenario": "A",
+              "config": "kmedoids:5"
+            },
+            "column": "clusters"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.silhouette": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/model_metrics.csv",
+            "match": {
+              "scenario": "A",
+              "config": "kmedoids:5"
+            },
+            "column": "silhouette"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.median_ari": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/model_metrics.csv",
+            "match": {
+              "scenario": "A",
+              "config": "kmedoids:5"
+            },
+            "column": "median_ari"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.valid_repeats": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/model_metrics.csv",
+            "match": {
+              "scenario": "A",
+              "config": "kmedoids:5"
+            },
+            "column": "valid_repeats"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.center_v": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/associations.csv",
+            "match": {
+              "variable": "center"
+            },
+            "column": "cramers_v"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.outcome_v": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/associations.csv",
+            "match": {
+              "variable": "disease_present"
+            },
+            "column": "cramers_v"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.imputed_ari": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/sensitivity.csv",
+            "match": {
+              "test": "pooled_imputation"
+            },
+            "column": "ari"
+          }
+        ]
+      },
+      "content.cardiovascular.metric.complete_ari": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/sensitivity.csv",
+            "match": {
+              "test": "complete_cases"
+            },
+            "column": "ari"
+          }
+        ]
+      }
+    }
+  }
+}

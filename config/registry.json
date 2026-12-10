@@ -94,6 +94,16 @@
         "machine_learning",
         "data_analytics"
       ]
+    },
+    {
+      "id": "cardiovascular_patient_segmentation",
+      "source_path": "learning_labs/cardiovascular_patient_segmentation",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "machine_learning",
+      "secondary_domain_ids": [
+        "data_analytics"
+      ]
     }
   ],
   "topics": [

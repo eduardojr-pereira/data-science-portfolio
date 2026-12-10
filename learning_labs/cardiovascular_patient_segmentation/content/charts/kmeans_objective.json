@@ -1,0 +1,53 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          4589.897826086954,
+          3537.967286921257,
+          3102.8299821793735,
+          2787.9973196258898,
+          2544.4694169109885,
+          2400.0254512784345
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.cardiovascular.chart.kmeans_objective.title",
+      "xaxis.title.text": "content.cardiovascular.chart.kmeans_objective.x",
+      "yaxis.title.text": "content.cardiovascular.chart.kmeans_objective.y"
+    },
+    "traces": []
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

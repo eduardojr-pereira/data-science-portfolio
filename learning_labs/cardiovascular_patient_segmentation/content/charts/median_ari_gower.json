@@ -1,0 +1,94 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          0.6836530326216881,
+          0.5891222362640685,
+          0.2486355643915564,
+          0.6349214926200654,
+          0.5853974072689163
+        ]
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          -0.030497429072508037,
+          0.7391450431096754,
+          0.8284554598243083,
+          0.9013256669577062,
+          0.8917598828221348
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "yaxis": {
+        "range": [
+          -1,
+          1.05
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.cardiovascular.chart.median_ari_gower.title",
+      "xaxis.title.text": "content.cardiovascular.chart.median_ari_gower.x",
+      "yaxis.title.text": "content.cardiovascular.chart.median_ari_gower.y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.cardiovascular.chart.median_ari_gower.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.cardiovascular.chart.median_ari_gower.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

@@ -1,0 +1,106 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0.5,
+          0.75,
+          0.9
+        ],
+        "y": [
+          30.76086956521739,
+          15.108695652173912,
+          5.108695652173913
+        ]
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0.5,
+          0.75,
+          0.9
+        ],
+        "y": [
+          24.565217391304348,
+          14.347826086956522,
+          5.760869565217392
+        ]
+      },
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          0.5,
+          0.75,
+          0.9
+        ],
+        "y": [
+          22.608695652173914,
+          15.65217391304348,
+          3.260869565217391
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.cardiovascular.chart.dbscan_noise.title",
+      "xaxis.title.text": "content.cardiovascular.chart.dbscan_noise.x",
+      "yaxis.title.text": "content.cardiovascular.chart.dbscan_noise.y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.cardiovascular.chart.dbscan_noise.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.cardiovascular.chart.dbscan_noise.trace_1"
+        }
+      },
+      {
+        "index": 2,
+        "fields": {
+          "name": "content.cardiovascular.chart.dbscan_noise.trace_2"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    },
+    {
+      "trace": 2,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 2
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
