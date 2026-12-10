@@ -60,6 +60,7 @@ Nenhum projeto selecionado está atualmente registrado nesta coleção.
 | **Jogo da Forca — Processamento de Linguagem Natural e Probabilidade** | Processamento de Linguagem Natural · Probabilidade · Python, JavaScript, Matplotlib, Plotly | [Documentação](./learning_labs/python_hangman_game/README.pt-BR.md) · [Código-fonte](./learning_labs/python_hangman_game/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/python_hangman_game/reports/) |
 | **Classificação de Espécies de Iris** | Modelagem Preditiva · Análise de Dados · Python, pandas, NumPy, scikit-learn, Matplotlib, Plotly, JavaScript | [Documentação](./learning_labs/iris_species_classification/README.pt-BR.md) · [Código-fonte](./learning_labs/iris_species_classification/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/iris_species_classification/reports/) |
 | **Classificação de Câncer de Mama** | Modelagem Preditiva · Aprendizado de Máquina · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/breast_cancer_classification/README.pt-BR.md) · [Código-fonte](./learning_labs/breast_cancer_classification/) |
+| **Segmentação de Pacientes Cardiovasculares** | Aprendizado de Máquina · Análise de Dados · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/cardiovascular_patient_segmentation/README.pt-BR.md) · [Código-fonte](./learning_labs/cardiovascular_patient_segmentation/) |
 
 Bike Sharing analisa padrões históricos de demanda diária e horária, segmentos de usuários e avaliação temporal de modelos. Credit Risk Modeling investiga inadimplência, perfis financeiros, análise econométrica, calibração de probabilidades e decisões sob custos hipotéticos. O Jogo da Forca compara quatro estratégias probabilísticas de adivinhação em 24.000 partidas controladas. Iris apresenta classificação multiclasse, PCA, agrupamento e inferência interativa no navegador. A classificação de câncer de mama compara classificadores diagnósticos retrospectivos por validação aninhada; não é uma ferramenta clínica.
 
@@ -195,6 +196,39 @@ data-science-portfolio/
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
+│   │   └── translations.json
+│   ├── cardiovascular_patient_segmentation/
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── center_coverage.json
+│   │   │   │   ├── dbscan_noise.json
+│   │   │   │   ├── hierarchical_dendrogram.json
+│   │   │   │   ├── kmeans_objective.json
+│   │   │   │   ├── kmedoids_objective.json
+│   │   │   │   ├── median_ari_euclidean.json
+│   │   │   │   ├── median_ari_gower.json
+│   │   │   │   ├── silhouette_euclidean.json
+│   │   │   │   └── silhouette_gower.json
+│   │   │   └── project_content.html
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── associations.csv
+│   │   │       ├── cluster_summary.csv
+│   │   │       ├── coverage.csv
+│   │   │       ├── model_metrics.csv
+│   │   │       ├── sensitivity.csv
+│   │   │       └── stability_summary.csv
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── cardio_analysis.py
+│   │   ├── cardiovascular_patient_segmentation.ipynb
+│   │   ├── prepare_charts.py
+│   │   ├── prepare_data.py
+│   │   ├── project.json
+│   │   ├── public_outputs.py
+│   │   ├── requirements.txt
 │   │   └── translations.json
 │   ├── credit_risk_modeling/
 │   │   ├── README.md

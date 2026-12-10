@@ -1,0 +1,64 @@
+{
+  "figure": {
+    "data": [
+      {
+        "type": "scatter",
+        "mode": "lines+markers",
+        "x": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y": [
+          0.9675693161896766,
+          0.8696881958378648,
+          0.7865624287756807,
+          0.8981642072468099,
+          0.9170306527363061
+        ]
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "yaxis": {
+        "range": [
+          -1,
+          1.05
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.cardiovascular.chart.median_ari_euclidean.title",
+      "xaxis.title.text": "content.cardiovascular.chart.median_ari_euclidean.x",
+      "yaxis.title.text": "content.cardiovascular.chart.median_ari_euclidean.y"
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.cardiovascular.chart.median_ari_euclidean.trace_0"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "line.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

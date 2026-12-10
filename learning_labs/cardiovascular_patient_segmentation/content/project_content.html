@@ -1,0 +1,49 @@
+{# Responsibility: Compose the report from frozen aggregate evidence. No fitting, data acquisition or independent runtime. #}
+{% import 'components/web/hero_projects.html' as h %}
+{% import 'components/web/report_sections.html' as r %}
+{% import 'components/web/analytical.html' as a %}
+{% import 'components/web/editorial.html' as e %}
+{% import 'components/web/plotly.html' as p %}
+{% macro content(sections, report) %}
+{% set prefix='content.cardiovascular.report.' %}
+{% for section in sections.values() %}
+{% if section.id == 'project_intro' %}
+{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
+{% elif section.id == 'outputs' %}
+{{ r.outputs(section, report.artifacts) }}
+{% elif section.id == 'references' %}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://doi.org/10.24432/C52P4X','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'validation_ref'),'href':'https://scikit-learn.org/stable/modules/clustering.html'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{% elif section.id == 'conclusion' %}
+{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% else %}
+{% call r.section(section) %}
+{% call a.prose(section_motion=true) %}
+{{ e.paragraph(message(prefix+section.id)) }}
+{% endcall %}
+{% if section.id == 'validation' %}
+{{ a.metrics([{'label':message('content.cardiovascular.report.clusters_label'),'value':message('content.cardiovascular.metric.clusters')},{'label':message('content.cardiovascular.report.silhouette_label'),'value':message('content.cardiovascular.metric.silhouette')},{'label':message('content.cardiovascular.report.median_ari_label'),'value':message('content.cardiovascular.metric.median_ari')},{'label':message('content.cardiovascular.report.valid_repeats_label'),'value':message('content.cardiovascular.metric.valid_repeats')}],band=true,integrated=true) }}
+{% endif %}
+{% if section.id == 'sensitivity' %}
+{{ a.metrics([{'label':message('content.cardiovascular.report.center_v_label'),'value':message('content.cardiovascular.metric.center_v')},{'label':message('content.cardiovascular.report.outcome_v_label'),'value':message('content.cardiovascular.metric.outcome_v')},{'label':message('content.cardiovascular.report.imputed_ari_label'),'value':message('content.cardiovascular.metric.imputed_ari')},{'label':message('content.cardiovascular.report.complete_ari_label'),'value':message('content.cardiovascular.metric.complete_ari')}],band=true,integrated=true) }}
+{% endif %}
+{% if section.id == 'data' %}
+{{ p.prepared_chart(report.charts['plot-center-coverage']) }}
+{% endif %}
+{% if section.id == 'geometry' %}
+{{ p.prepared_chart(report.charts['plot-kmedoids-objective']) }}
+{{ p.prepared_chart(report.charts['plot-kmeans-objective']) }}
+{{ p.prepared_chart(report.charts['plot-hierarchical-dendrogram']) }}
+{% endif %}
+{% if section.id == 'validation' %}
+{{ p.prepared_chart(report.charts['plot-silhouette-gower']) }}
+{{ p.prepared_chart(report.charts['plot-silhouette-euclidean']) }}
+{{ p.prepared_chart(report.charts['plot-median-ari-gower']) }}
+{{ p.prepared_chart(report.charts['plot-median-ari-euclidean']) }}
+{% endif %}
+{% if section.id == 'density' %}
+{{ p.prepared_chart(report.charts['plot-dbscan-noise']) }}
+{% endif %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{% endmacro %}

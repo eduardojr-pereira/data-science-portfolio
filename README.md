@@ -60,6 +60,7 @@ No selected project is currently registered for this collection.
 | **Hangman — Natural Language Processing & Probability** | Natural Language Processing · Probability · Python, JavaScript, Matplotlib, Plotly | [Documentation](./learning_labs/python_hangman_game/README.md) · [Source Code](./learning_labs/python_hangman_game/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/python_hangman_game/reports/) |
 | **Iris Species Classification** | Predictive Modeling · Data Analytics · Python, pandas, NumPy, scikit-learn, Matplotlib, Plotly, JavaScript | [Documentation](./learning_labs/iris_species_classification/README.md) · [Source Code](./learning_labs/iris_species_classification/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/iris_species_classification/reports/) |
 | **Breast Cancer Classification** | Predictive Modeling · Machine Learning · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/breast_cancer_classification/README.md) · [Source Code](./learning_labs/breast_cancer_classification/) |
+| **Cardiovascular Patient Segmentation** | Machine Learning · Data Analytics · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/cardiovascular_patient_segmentation/README.md) · [Source Code](./learning_labs/cardiovascular_patient_segmentation/) |
 
 Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs. Hangman compares four probabilistic guessing strategies in 24,000 controlled games. Iris introduces multiclass classification, PCA, clustering and interactive browser-based inference. Breast Cancer Classification compares retrospective diagnostic classifiers using nested validation; it is not a clinical tool.
 
@@ -195,6 +196,39 @@ data-science-portfolio/
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
+│   │   └── translations.json
+│   ├── cardiovascular_patient_segmentation/
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── center_coverage.json
+│   │   │   │   ├── dbscan_noise.json
+│   │   │   │   ├── hierarchical_dendrogram.json
+│   │   │   │   ├── kmeans_objective.json
+│   │   │   │   ├── kmedoids_objective.json
+│   │   │   │   ├── median_ari_euclidean.json
+│   │   │   │   ├── median_ari_gower.json
+│   │   │   │   ├── silhouette_euclidean.json
+│   │   │   │   └── silhouette_gower.json
+│   │   │   └── project_content.html
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── associations.csv
+│   │   │       ├── cluster_summary.csv
+│   │   │       ├── coverage.csv
+│   │   │       ├── model_metrics.csv
+│   │   │       ├── sensitivity.csv
+│   │   │       └── stability_summary.csv
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── cardio_analysis.py
+│   │   ├── cardiovascular_patient_segmentation.ipynb
+│   │   ├── prepare_charts.py
+│   │   ├── prepare_data.py
+│   │   ├── project.json
+│   │   ├── public_outputs.py
+│   │   ├── requirements.txt
 │   │   └── translations.json
 │   ├── credit_risk_modeling/
 │   │   ├── README.md
