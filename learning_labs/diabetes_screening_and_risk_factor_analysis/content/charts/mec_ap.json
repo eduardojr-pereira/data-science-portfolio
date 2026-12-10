@@ -1,0 +1,98 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0.10985869893522987,
+          0.23956769092242705,
+          0.24257518165576436,
+          0.23678093129526417
+        ],
+        "type": "bar"
+      },
+      {
+        "x": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "y": [
+          0.10985869893522987,
+          0.3034764033720486,
+          0.32567092559706257,
+          0.3118465068817781
+        ],
+        "type": "bar"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "barmode": "group",
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.mec_ap.title",
+      "xaxis.title.text": "content.diabetes.chart.mec_ap.x",
+      "yaxis.title.text": "content.diabetes.chart.mec_ap.y",
+      "xaxis.ticktext": [
+        "content.diabetes.chart.mec_ap.tick_0",
+        "content.diabetes.chart.mec_ap.tick_1",
+        "content.diabetes.chart.mec_ap.tick_2",
+        "content.diabetes.chart.mec_ap.tick_3"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.diabetes.chart.mec_ap.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.diabetes.chart.mec_ap.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}

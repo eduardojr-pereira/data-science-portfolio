@@ -61,6 +61,7 @@ Nenhum projeto selecionado está atualmente registrado nesta coleção.
 | **Classificação de Espécies de Iris** | Modelagem Preditiva · Análise de Dados · Python, pandas, NumPy, scikit-learn, Matplotlib, Plotly, JavaScript | [Documentação](./learning_labs/iris_species_classification/README.pt-BR.md) · [Código-fonte](./learning_labs/iris_species_classification/) · [Demonstração online](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/iris_species_classification/reports/) |
 | **Classificação de Câncer de Mama** | Modelagem Preditiva · Aprendizado de Máquina · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/breast_cancer_classification/README.pt-BR.md) · [Código-fonte](./learning_labs/breast_cancer_classification/) |
 | **Segmentação de Pacientes Cardiovasculares** | Aprendizado de Máquina · Análise de Dados · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/cardiovascular_patient_segmentation/README.pt-BR.md) · [Código-fonte](./learning_labs/cardiovascular_patient_segmentation/) |
+| **Triagem de Diabetes e Análise de Fatores de Risco** | Análise de Dados · Econometria · Modelagem Preditiva · Python, pandas, NumPy, scikit-learn, Plotly | [Documentação](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md) · [Código-fonte](./learning_labs/diabetes_screening_and_risk_factor_analysis/) · [Relatório interativo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
 
 Bike Sharing analisa padrões históricos de demanda diária e horária, segmentos de usuários e avaliação temporal de modelos. Credit Risk Modeling investiga inadimplência, perfis financeiros, análise econométrica, calibração de probabilidades e decisões sob custos hipotéticos. O Jogo da Forca compara quatro estratégias probabilísticas de adivinhação em 24.000 partidas controladas. Iris apresenta classificação multiclasse, PCA, agrupamento e inferência interativa no navegador. A classificação de câncer de mama compara classificadores diagnósticos retrospectivos por validação aninhada; não é uma ferramenta clínica.
 
@@ -298,6 +299,48 @@ data-science-portfolio/
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
+│   ├── diabetes_screening_and_risk_factor_analysis/
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── content/
+│   │   │   ├── charts/
+│   │   │   │   ├── benchmark.json
+│   │   │   │   ├── fasting_age_performance.json
+│   │   │   │   ├── fasting_ap.json
+│   │   │   │   ├── fasting_calibration.json
+│   │   │   │   ├── fasting_importance.json
+│   │   │   │   ├── fasting_pr.json
+│   │   │   │   ├── fasting_roc.json
+│   │   │   │   ├── mec_ap.json
+│   │   │   │   ├── odds_ratios.json
+│   │   │   │   ├── prevalence_age.json
+│   │   │   │   └── prevalence_bmi.json
+│   │   │   └── project_content.html
+│   │   ├── diabetes_analysis.py
+│   │   ├── diabetes_screening_and_risk_factor_analysis.ipynb
+│   │   ├── outputs/
+│   │   │   └── tables/
+│   │   │       ├── benchmark.csv
+│   │   │       ├── calibration_bins.csv
+│   │   │       ├── cohort_flow.csv
+│   │   │       ├── curve_grid.csv
+│   │   │       ├── fold_metrics.csv
+│   │   │       ├── metrics.csv
+│   │   │       ├── missing_features.csv
+│   │   │       ├── odds_ratios.csv
+│   │   │       ├── paired_deltas.csv
+│   │   │       ├── permutation_importance.csv
+│   │   │       ├── prevalence.csv
+│   │   │       ├── subgroup_metrics.csv
+│   │   │       └── survey_domains.csv
+│   │   ├── prepare_charts.py
+│   │   ├── prepare_data.py
+│   │   ├── project.json
+│   │   ├── requirements.txt
+│   │   ├── survey_design.py
+│   │   ├── tests/
+│   │   │   └── test_saved_evidence.py
+│   │   └── translations.json
 │   ├── iris_species_classification/
 │   │   ├── README.md
 │   │   ├── README.pt-BR.md
@@ -432,6 +475,8 @@ Cada projeto possui documentação e estrutura próprias. **Responsabilidade —
 <a id="license"></a>
 
 ### Licença
+
+**NHANES 2021–2023:** fonte CDC/NCHS, National Health and Nutrition Examination Survey, agosto de 2021 a agosto de 2023. Aplica-se o [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html); as licenças autorais do portfólio não substituem os termos de terceiros. O projeto distribui apenas resultados agregados, sem microdados ou predições individuais. Consulte a [documentação do projeto](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md) e o [contrato compartilhado de aquisição](./data_acquisition/contract.md).
 
 **Dados lexicais do Jogo da Forca:** as adaptações dos dados wordfreq seguem CC BY-SA 4.0 na extensão dos direitos licenciáveis, com os avisos originais de terceiros. Não estão sujeitas à restrição não comercial do conteúdo editorial autoral. Consulte a [licença e os avisos do projeto](./learning_labs/python_hangman_game/content/licenses/THIRD-PARTY-NOTICES.txt).
 

@@ -104,6 +104,18 @@
       "secondary_domain_ids": [
         "data_analytics"
       ]
+    },
+    {
+      "id": "diabetes_screening_and_risk_factor_analysis",
+      "source_path": "learning_labs/diabetes_screening_and_risk_factor_analysis",
+      "collection_id": "learning",
+      "published": true,
+      "primary_domain_id": "data_analytics",
+      "secondary_domain_ids": [
+        "predictive_modeling",
+        "econometrics",
+        "machine_learning"
+      ]
     }
   ],
   "topics": [

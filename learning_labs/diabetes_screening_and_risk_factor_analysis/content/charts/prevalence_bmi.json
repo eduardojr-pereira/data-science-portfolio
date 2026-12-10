@@ -1,0 +1,95 @@
+{
+  "figure": {
+    "data": [
+      {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          5.463056635842512,
+          9.536627184851024,
+          16.30266754487855
+        ],
+        "type": "bar"
+      },
+      {
+        "x": [
+          0,
+          1,
+          2
+        ],
+        "y": [
+          1.6775827826575829,
+          2.794083168474831,
+          7.890376213897332
+        ],
+        "type": "bar"
+      }
+    ],
+    "layout": {
+      "height": 420,
+      "autosize": true,
+      "margin": {
+        "l": 75,
+        "r": 25,
+        "t": 70,
+        "b": 85
+      },
+      "barmode": "stack",
+      "yaxis": {
+        "rangemode": "tozero"
+      },
+      "xaxis": {
+        "tickmode": "array",
+        "tickvals": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "translations": {
+    "layout": {
+      "title.text": "content.diabetes.chart.prevalence_bmi.title",
+      "xaxis.title.text": "content.diabetes.chart.prevalence_bmi.x",
+      "yaxis.title.text": "content.diabetes.chart.prevalence_bmi.y",
+      "xaxis.ticktext": [
+        "content.diabetes.chart.prevalence_bmi.tick_0",
+        "content.diabetes.chart.prevalence_bmi.tick_1",
+        "content.diabetes.chart.prevalence_bmi.tick_2"
+      ]
+    },
+    "traces": [
+      {
+        "index": 0,
+        "fields": {
+          "name": "content.diabetes.chart.prevalence_bmi.trace_0"
+        }
+      },
+      {
+        "index": 1,
+        "fields": {
+          "name": "content.diabetes.chart.prevalence_bmi.trace_1"
+        }
+      }
+    ]
+  },
+  "colors": [
+    {
+      "trace": 0,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 0
+    },
+    {
+      "trace": 1,
+      "path": "marker.color",
+      "palette": "ep-muted-pastel",
+      "index": 1
+    }
+  ],
+  "palette": "ep-muted-pastel"
+}
