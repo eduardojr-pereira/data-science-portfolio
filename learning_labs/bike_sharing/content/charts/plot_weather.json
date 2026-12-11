@@ -3,6 +3,7 @@
     "data": [
       {
         "type": "bar",
+        "textposition": "none",
         "x": [
           1,
           2,

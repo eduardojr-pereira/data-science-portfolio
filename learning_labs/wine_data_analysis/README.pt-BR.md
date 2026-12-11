@@ -130,7 +130,7 @@ Abra os quatro notebooks a partir da raiz do projeto, em um ambiente com pandas 
 ---
 
 
-A apresentação usa `learning_labs/plotly_notebook.py` e a fundação EP Brand Assets fixada. Use o checkout completo do Portfolio e defina `EP_BRAND_ROOT` para o checkout correspondente. Veja a [documentação central](../../README.pt-BR.md#license). A publicação usa apenas tabelas agregadas explicitamente declaradas.
+A apresentação usa `learning_labs/plotly_notebook.py` e a fundação Design System fixada. Use o checkout completo do Portfolio e defina `EP_BRAND_ROOT` para o checkout correspondente. Veja a [documentação central](../../README.pt-BR.md#license). A publicação usa apenas tabelas agregadas explicitamente declaradas.
 
 <a id="validation"></a>
 

@@ -130,7 +130,7 @@ Open the four notebooks from the project root in an environment with pandas and 
 ---
 
 
-Presentation uses `learning_labs/plotly_notebook.py` and the pinned EP Brand Assets foundation. Use the complete Portfolio checkout and set `EP_BRAND_ROOT` to the matching checkout. See [central documentation](../../README.md#license). Only explicitly declared aggregate tables are distributed.
+Presentation uses `learning_labs/plotly_notebook.py` and the pinned Design System foundation. Use the complete Portfolio checkout and set `EP_BRAND_ROOT` to the matching checkout. See [central documentation](../../README.md#license). Only explicitly declared aggregate tables are distributed.
 
 <a id="validation"></a>
 

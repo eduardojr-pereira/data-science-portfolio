@@ -27,7 +27,7 @@
 
 This portfolio brings together Data Science and Analytics projects that connect my background in Economics (UFV) and postgraduate studies in Data Science (PUC) with practical problem solving. It is the applied companion to the Data Science Knowledge Base.
 
-Projects are organized by purpose and maturity, with documentation in English and Brazilian Portuguese. Presentation and build infrastructure belongs to EP Brand Assets, consumed through an immutable checkout; no library copy or generated site is maintained in this repository. Each project documents dependencies, methodology, validation and limitations; there is no shared Python environment for the entire repository. Inclusion requires review of authorship, data provenance and rights, sensitive information, reproducibility and documentation.
+Projects are organized by purpose and maturity, with documentation in English and Brazilian Portuguese. Presentation and build infrastructure belongs to Design System, consumed through an immutable checkout; no library copy or generated site is maintained in this repository. Each project documents dependencies, methodology, validation and limitations; there is no shared Python environment for the entire repository. Inclusion requires review of authorship, data provenance and rights, sensitive information, reproducibility and documentation.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -543,7 +543,7 @@ data-science-portfolio/
 Each project has its own documentation and structure. **Responsibility — `config/registry.json`:** declares stable IDs, source paths, collections, publication selection, feature order and optional public route overrides; conventional routes resolve from source paths. **Boundaries:** no institutional editorial copy, media, evidence or runtime logic. EP Brand owns institutional content. The builder derives the site plan in memory; no independent authorial plan is maintained. Featured projects consume the original declared charts and saved artifacts.
 
 - `config/` — Holds the single ordered project registry (`registry.json`); individual `project.json` files own bilingual metadata and references to existing documentation and notebooks.
-- Shared presentation infrastructure and site composition belong to EP Brand Assets. The GitHub Pages workflow uses an explicit immutable EP commit and requires publication authorization.
+- Shared presentation infrastructure and site composition belong to Design System. The GitHub Pages workflow uses an explicit immutable EP commit and requires publication authorization.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -556,7 +556,7 @@ Each project has its own documentation and structure. **Responsibility — `conf
 | Repository | Purpose |
 |---|---|
 | [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base) | Study notebooks, guides and technical reference materials |
-| [EP Brand Assets](https://github.com/eduardojr-pereira/ep-brand-assets) | Visual identity, shared components and presentation infrastructure |
+| [Design System](https://github.com/eduardojr-pereira/design-system) | Visual identity, shared components and presentation infrastructure |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -576,15 +576,15 @@ Each project has its own documentation and structure. **Responsibility — `conf
 
 These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
 
-Mixed files follow the applicable license for each part: original executable code under MIT and original editorial content under CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their respective terms. EP visual identity assets are subject to the [brand identity terms](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#brand-identity).
+Mixed files follow the applicable license for each part: original executable code under MIT and original editorial content under CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their respective terms. EP visual identity assets are subject to the [brand identity terms](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Source code</strong> | Original scripts, notebook code, tests and report implementation.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Editorial and analytical content</strong> | Original READMEs, explanations, case studies, report narratives and visual content.</td>
 </tr>
 <tr>
@@ -607,14 +607,14 @@ Mixed files follow the applicable license for each part: original executable cod
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

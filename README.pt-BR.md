@@ -27,7 +27,7 @@
 
 Este portfólio reúne projetos de Ciência de Dados e Analytics que conectam minha formação em Ciências Econômicas (UFV) e pós-graduação em Ciência de Dados (PUC) à resolução de problemas práticos. É o complemento aplicado da Base de Conhecimento em Ciência de Dados.
 
-Os projetos são organizados por finalidade e maturidade, com documentação em inglês e português brasileiro. A infraestrutura de apresentação e build pertence ao EP Brand Assets, consumido por checkout imutável; nenhuma cópia da biblioteca ou site gerado é mantida neste repositório. Cada projeto documenta dependências, metodologia, validação e limitações; não há um ambiente Python único para todo o repositório. A inclusão de trabalhos exige revisão de autoria, procedência e direitos dos dados, informações sensíveis, reprodutibilidade e documentação.
+Os projetos são organizados por finalidade e maturidade, com documentação em inglês e português brasileiro. A infraestrutura de apresentação e build pertence ao Design System, consumido por checkout imutável; nenhuma cópia da biblioteca ou site gerado é mantida neste repositório. Cada projeto documenta dependências, metodologia, validação e limitações; não há um ambiente Python único para todo o repositório. A inclusão de trabalhos exige revisão de autoria, procedência e direitos dos dados, informações sensíveis, reprodutibilidade e documentação.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -543,7 +543,7 @@ data-science-portfolio/
 Cada projeto possui documentação e estrutura próprias. **Responsabilidade — `config/registry.json`:** declara IDs estáveis, caminhos de origem, coleções, inclusão no build, ordem de destaque e rotas públicas opcionais; as rotas convencionais são derivadas dos caminhos de origem. **Limites:** sem texto institucional, mídias, evidências ou lógica de runtime. O EP Brand é a fonte institucional canônica. O builder deriva o plano em memória; não há plano autoral independente. Os destaques consomem os gráficos declarados e artefatos salvos originais.
 
 - `config/` — Contém o único registro ordenado de projetos (`registry.json`); `project.json` define metadados bilíngues e referências à documentação e aos notebooks existentes.
-- A infraestrutura compartilhada de apresentação e a composição do site pertencem ao EP Brand Assets. O workflow do GitHub Pages utiliza um commit imutável explícito do EP e exige autorização de publicação.
+- A infraestrutura compartilhada de apresentação e a composição do site pertencem ao Design System. O workflow do GitHub Pages utiliza um commit imutável explícito do EP e exige autorização de publicação.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -556,7 +556,7 @@ Cada projeto possui documentação e estrutura próprias. **Responsabilidade —
 | Repositório | Finalidade |
 |---|---|
 | [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base) | Notebooks de estudo, guias e materiais de referência técnica |
-| [EP Brand Assets](https://github.com/eduardojr-pereira/ep-brand-assets) | Identidade visual, componentes compartilhados e infraestrutura de apresentação |
+| [Design System](https://github.com/eduardojr-pereira/design-system) | Identidade visual, componentes compartilhados e infraestrutura de apresentação |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -576,15 +576,15 @@ Cada projeto possui documentação e estrutura próprias. **Responsabilidade —
 
 Estas licenças se aplicam somente aos materiais sobre os quais o autor detém os direitos necessários; código e conteúdo editorial podem estar sujeitos a licenças distintas.
 
-Arquivos de conteúdo misto seguem a licença aplicável a cada parte: código executável autoral sob MIT e conteúdo editorial autoral sob CC BY-NC 4.0, quando o autor detém os direitos necessários. Materiais de terceiros mantêm seus respectivos termos. Os ativos da identidade visual EP estão sujeitos aos [termos da identidade visual](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#brand-identity).
+Arquivos de conteúdo misto seguem a licença aplicável a cada parte: código executável autoral sob MIT e conteúdo editorial autoral sob CC BY-NC 4.0, quando o autor detém os direitos necessários. Materiais de terceiros mantêm seus respectivos termos. Os ativos da identidade visual EP estão sujeitos aos [termos da identidade visual](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#brand-identity).
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts autorais, código dos notebooks, testes e implementação dos relatórios.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo editorial e analítico</strong> | READMEs, explicações, estudos de caso, narrativas dos relatórios e conteúdo visual autoral.</td>
 </tr>
 <tr>
@@ -607,14 +607,14 @@ Arquivos de conteúdo misto seguem a licença aplicável a cada parte: código e
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 
