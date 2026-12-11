@@ -22,12 +22,12 @@ jobs:
       PYTHONPATH: ${{ github.workspace }}/portfolio
     steps:
       - name: Check out portfolio
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: portfolio
           persist-credentials: false
       - name: Check out canonical shared infrastructure
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: eduardojr-pereira/design-system
           ref: ${{ env.DESIGN_COMMIT }}
