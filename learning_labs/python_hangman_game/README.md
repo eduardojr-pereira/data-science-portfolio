@@ -58,11 +58,11 @@ A six-error game provides a controlled setting for lexical exploration, conditio
 
 | Technology | Purpose |
 |:---:|---|
-| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Game engine, lexical processing and experiments |
-| ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Browser game and guessing strategies |
-| ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/html5.svg) | Report composition |
-| ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/css.svg) | Responsive component styling |
-| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Interactive report charts |
+| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg) | Game engine, lexical processing and experiments |
+| ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/javascript.svg) | Browser game and guessing strategies |
+| ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/html5.svg) | Report composition |
+| ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/css.svg) | Responsive component styling |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/plotly.svg) | Interactive report charts |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -222,15 +222,15 @@ Licenses apply only to material for which the author holds the necessary rights.
 
 | License | Scope |
 |---|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit) | Original code |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0) | Independent original editorial content |
-| [![CC BY-SA 4.0](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_sa_4_0_data.svg)](https://creativecommons.org/licenses/by-sa/4.0/) | wordfreq data and lexical adaptations; [data license and scope](./content/licenses/THIRD-PARTY-NOTICES.txt) |
+| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit) | Original code |
+| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0) | Independent original editorial content |
+| [![CC BY-SA 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_sa_4_0_data.svg)](https://creativecommons.org/licenses/by-sa/4.0/) | wordfreq data and lexical adaptations; [data license and scope](./content/licenses/THIRD-PARTY-NOTICES.txt) |
 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | wordfreq code |
 | Third-party terms | [SCOWL / VERO](./content/licenses/THIRD-PARTY-NOTICES.txt) |
 
 The vocabularies adapt wordfreq 3.1.1 data (Robyn Speer, 2022; CC BY-SA 4.0). Changes: Unicode normalization, spelling checks against SCOWL (EN-US) and VERO (PT-BR), filtering, difficulty and draw-eligibility annotations. Wordfreq code is Apache 2.0. The spelling dictionaries retain their original rights and notices; no license over third-party rights is granted here. MIT covers original code only; CC BY-NC 4.0 covers independent original editorial material only, not the lexical data or their CC BY-SA adaptations. No endorsement or confirmation by the dictionary authors is claimed. See the data license and original third-party notices.
 
-[EP Brand identity](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#brand-identity).
+[EP Brand identity](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -243,14 +243,14 @@ The vocabularies adapt wordfreq 3.1.1 data (Robyn Speer, 2022; CC BY-SA 4.0). Ch
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

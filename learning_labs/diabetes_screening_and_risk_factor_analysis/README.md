@@ -53,11 +53,11 @@ Learning Lab using NHANES 2021–2023: epidemiology, classification of reported 
 
 | Technology | Purpose |
 |:---:|---|
-| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Execution |
-| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) | Tables |
-| ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Numerical processing |
-| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Modeling |
-| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Shared visualization |
+| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg) | Execution |
+| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg) | Tables |
+| ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg) | Numerical processing |
+| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg) | Modeling |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/plotly.svg) | Shared visualization |
 
 SciPy and statsmodels support survey inference.
 
@@ -161,7 +161,7 @@ Use a compatible environment with [requirements.txt](./requirements.txt). The ev
 
 ```bash
 export PORTFOLIO_ROOT=/path/to/data-science-portfolio
-export EP_BRAND_ROOT=/path/to/ep-brand-assets
+export EP_BRAND_ROOT=/path/to/design-system
 export PYTHONPATH="$PORTFOLIO_ROOT${PYTHONPATH:+:$PYTHONPATH}"
 export DIABETES_SNAPSHOT_ROOT=/path/to/private/snapshots
 ```
@@ -227,14 +227,14 @@ python -B tests/test_saved_evidence.py
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

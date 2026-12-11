@@ -48,52 +48,99 @@
       "route": "selected_projects/bike_sharing/reports/index.html",
       "primary_domain_id": "data_analytics",
       "secondary_domain_ids": [
-        "predictive_modeling",
         "machine_learning"
-      ]
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Bike Sharing Demand",
+          "pt-BR": "Demanda de Bicicletas Compartilhadas"
+        },
+        "subtitle": {
+          "en": "How urban mobility patterns shape bicycle demand across days, hours and weather conditions.",
+          "pt-BR": "Como os padrões de mobilidade urbana influenciam a demanda por bicicletas ao longo dos dias, horários e condições meteorológicas."
+        }
+      }
     },
     {
       "id": "credit_risk_modeling",
       "source_path": "learning_labs/credit_risk_modeling",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "predictive_modeling",
+      "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
         "econometrics",
-        "machine_learning"
-      ]
+        "statistics_probability"
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Credit Risk Modeling",
+          "pt-BR": "Modelagem de Risco de Crédito"
+        },
+        "subtitle": {
+          "en": "Estimate default risk and examine the trade-offs behind lending decisions.",
+          "pt-BR": "Estime o risco de inadimplência e explore os compromissos envolvidos nas decisões de crédito."
+        }
+      }
     },
     {
       "id": "python_hangman_game",
       "source_path": "learning_labs/python_hangman_game",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "data_analytics",
+      "primary_domain_id": "natural_language_processing",
       "secondary_domain_ids": [
-        "natural_language_processing",
         "statistics_probability"
-      ]
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Python Hangman Game",
+          "pt-BR": "Jogo da Forca em Python"
+        },
+        "subtitle": {
+          "en": "Play a bilingual word game built with probability, vocabulary structure and interactive logic.",
+          "pt-BR": "Experimente um jogo de palavras bilíngue que combina probabilidade, vocabulário e lógica interativa."
+        }
+      }
     },
     {
       "id": "iris_species_classification",
       "source_path": "learning_labs/iris_species_classification",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "predictive_modeling",
+      "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
         "data_analytics"
-      ]
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Iris Species Classification",
+          "pt-BR": "Classificação de Espécies de Íris"
+        },
+        "subtitle": {
+          "en": "Explore how a model distinguishes flower species through an interactive experiment.",
+          "pt-BR": "Explore como um modelo distingue espécies de flores em um experimento interativo."
+        }
+      }
     },
     {
       "id": "breast_cancer_classification",
       "source_path": "learning_labs/breast_cancer_classification",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "predictive_modeling",
+      "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
-        "machine_learning",
-        "data_analytics"
-      ]
+        "statistics_probability"
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Breast Cancer Classification",
+          "pt-BR": "Classificação de Câncer de Mama"
+        },
+        "subtitle": {
+          "en": "Investigate how diagnostic measurements support the distinction between benign and malignant tumors.",
+          "pt-BR": "Investigue como medidas diagnósticas ajudam a distinguir tumores benignos e malignos."
+        }
+      }
     },
     {
       "id": "cardiovascular_patient_segmentation",
@@ -102,20 +149,40 @@
       "published": true,
       "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
-        "data_analytics"
-      ]
+        "data_analytics",
+        "statistics_probability"
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Cardiovascular Patient Segmentation",
+          "pt-BR": "Segmentação de Pacientes Cardiovasculares"
+        },
+        "subtitle": {
+          "en": "Discover distinct patient profiles through patterns in cardiovascular health indicators.",
+          "pt-BR": "Descubra perfis de pacientes a partir de padrões nos indicadores de saúde cardiovascular."
+        }
+      }
     },
     {
       "id": "diabetes_screening_and_risk_factor_analysis",
       "source_path": "learning_labs/diabetes_screening_and_risk_factor_analysis",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "data_analytics",
+      "primary_domain_id": "statistics_probability",
       "secondary_domain_ids": [
-        "predictive_modeling",
-        "econometrics",
-        "machine_learning"
-      ]
+        "machine_learning",
+        "data_analytics"
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Diabetes Screening",
+          "pt-BR": "Rastreamento de Diabetes"
+        },
+        "subtitle": {
+          "en": "Examine risk factors and evaluate data-driven screening strategies.",
+          "pt-BR": "Examine fatores de risco e avalie estratégias de rastreamento orientadas por dados."
+        }
+      }
     },
     {
       "id": "labor_market_and_wage_modeling",
@@ -124,20 +191,40 @@
       "published": true,
       "primary_domain_id": "econometrics",
       "secondary_domain_ids": [
-        "data_analytics",
-        "predictive_modeling"
-      ]
+        "statistics_probability",
+        "data_analytics"
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Labor Market & Wage Modeling",
+          "pt-BR": "Mercado de Trabalho e Modelagem Salarial"
+        },
+        "subtitle": {
+          "en": "Explore the determinants of earnings and the inequalities shaping the labor market.",
+          "pt-BR": "Explore os determinantes dos rendimentos e as desigualdades do mercado de trabalho."
+        }
+      }
     },
     {
       "id": "wine_data_analysis",
       "source_path": "learning_labs/wine_data_analysis",
       "collection_id": "learning",
       "published": true,
-      "primary_domain_id": "data_analytics",
+      "primary_domain_id": "market_intelligence",
       "secondary_domain_ids": [
-        "econometrics",
-        "predictive_modeling"
-      ]
+        "statistics_probability",
+        "econometrics"
+      ],
+      "landing_card": {
+        "title": {
+          "en": "Wine Data Analysis",
+          "pt-BR": "Análise de Dados de Vinhos"
+        },
+        "subtitle": {
+          "en": "Explore wine characteristics and discover patterns in composition, quality and value through interactive analysis.",
+          "pt-BR": "Explore características dos vinhos e descubra padrões de composição, qualidade e valor em uma análise interativa."
+        }
+      }
     }
   ],
   "topics": [
@@ -167,6 +254,13 @@
       "label": {
         "en": "Probability",
         "pt-BR": "Probabilidade"
+      }
+    },
+    {
+      "id": "predictive_modeling",
+      "label": {
+        "en": "Predictive Modeling",
+        "pt-BR": "Modelagem Preditiva"
       }
     }
   ],
@@ -200,17 +294,17 @@
       }
     },
     {
-      "id": "predictive_modeling",
-      "label": {
-        "en": "Predictive Modeling",
-        "pt-BR": "Modelagem Preditiva"
-      }
-    },
-    {
       "id": "statistics_probability",
       "label": {
         "en": "Statistics & Probability",
         "pt-BR": "Estatística e Probabilidade"
+      }
+    },
+    {
+      "id": "market_intelligence",
+      "label": {
+        "en": "Market Intelligence",
+        "pt-BR": "Inteligência de Mercado"
       }
     }
   ]

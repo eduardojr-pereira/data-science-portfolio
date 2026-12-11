@@ -1,0 +1,90 @@
+# Responsibility: Validate Portfolio pull requests with the canonical pinned design infrastructure.
+# Boundaries: Schema, build, saved evidence and synthetic validation only; no deployment, secrets, training or source mutation.
+name: Portfolio pull request validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DESIGN_COMMIT: 'c53eddf3f98fb11c5bdbe3c1604198516b8a4f06'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      EP_BRAND_ROOT: ${{ github.workspace }}/design
+      PYTHONPATH: ${{ github.workspace }}/portfolio
+    steps:
+      - name: Check out portfolio
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: portfolio
+          persist-credentials: false
+      - name: Check out canonical shared infrastructure
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: eduardojr-pereira/design-system
+          ref: ${{ env.DESIGN_COMMIT }}
+          path: design
+          persist-credentials: false
+      - name: Verify source revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C portfolio rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C design rev-parse HEAD)" = "$DESIGN_COMMIT"
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.4'
+      - name: Install canonical pinned validation dependencies
+        working-directory: portfolio
+        shell: bash
+        run: |
+          set -euo pipefail
+          pin="$(grep -E '^nbformat==[0-9]+(\.[0-9]+)+$' learning_labs/credit_risk_modeling/requirements.txt)"
+          test "$(printf '%s\n' "$pin" | wc -l)" -eq 1
+          python -m pip install -r "$GITHUB_WORKSPACE/design/requirements.txt" \
+            -r learning_labs/bike_sharing/requirements_validation.txt "$pin"
+          python -m pip check
+      - name: Validate formal schemas
+        working-directory: design
+        run: python -B tools/check_schemas.py --source "$GITHUB_WORKSPACE/portfolio"
+      - name: Build complete isolated site
+        working-directory: design
+        run: |
+          python -B tools/builder.py --source "$GITHUB_WORKSPACE/portfolio" --output "$RUNNER_TEMP/portfolio-validation" --complete-site
+      - name: Verify project-owned saved evidence and synthetic controls
+        working-directory: portfolio
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TMPDIR="$RUNNER_TEMP"
+          python -B -m unittest discover -s data_acquisition/tests -p test_snapshots.py
+          python -B learning_labs/python_hangman_game/tests/test_hangman.py
+          python -B learning_labs/credit_risk_modeling/tests/test_saved_evidence.py
+          python -B learning_labs/breast_cancer_classification/tests/test_saved_evidence.py
+          python -B learning_labs/cardiovascular_patient_segmentation/tests/test_saved_evidence.py
+          python -B learning_labs/diabetes_screening_and_risk_factor_analysis/tests/test_saved_evidence.py
+          python -B learning_labs/iris_species_classification/tests/test_saved_evidence.py
+          python -B learning_labs/iris_species_classification/tests/test_chart_specs.py
+          python -B learning_labs/labor_market_and_wage_modeling/tests/test_saved_evidence.py
+          python -B learning_labs/wine_data_analysis/tests/test_editorial.py
+          bike="$GITHUB_WORKSPACE/portfolio/learning_labs/bike_sharing"
+          python -B "$bike/prepare_charts.py" --project "$bike" --output "$RUNNER_TEMP/portfolio-ci-charts"
+          python -B "$bike/tests/test_chart_specs.py" --project "$bike" --prepared "$RUNNER_TEMP/portfolio-ci-charts" --brand "$GITHUB_WORKSPACE/design"
+      - name: Verify source preservation
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          for repo in portfolio design; do
+            git -C "$repo" diff --exit-code HEAD
+            test -z "$(git -C "$repo" status --porcelain=v1 --untracked-files=all)"
+          done

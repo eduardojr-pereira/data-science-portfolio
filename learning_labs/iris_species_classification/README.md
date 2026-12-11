@@ -56,15 +56,15 @@ This introductory Learning Lab explores multiclass classification of Iris specie
 
 | Technology | Purpose |
 |:---:|---|
-| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Analytical execution |
-| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) | Data and tables |
-| ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Numerical processing |
-| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Preprocessing, models and validation |
-| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Interactive charts |
-| ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Notebook execution and inspection |
-| ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Browser inference |
-| ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/html5.svg) | Report composition |
-| ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/css.svg) | Responsive laboratory styling |
+| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg) | Analytical execution |
+| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg) | Data and tables |
+| ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg) | Numerical processing |
+| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg) | Preprocessing, models and validation |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/plotly.svg) | Interactive charts |
+| ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg) | Notebook execution and inspection |
+| ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/javascript.svg) | Browser inference |
+| ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/html5.svg) | Report composition |
+| ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/css.svg) | Responsive laboratory styling |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -211,7 +211,7 @@ From the project root with a compatible environment active and `EP_BRAND_ROOT` c
 python -B prepare_charts.py --reproduce --output "$HOME/iris-reproduction"
 ```
 
-Compare results before replacing any versioned file. The script does not modify saved specifications. For the website, follow the [builder contract](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.md).
+Compare results before replacing any versioned file. The script does not modify saved specifications. For the website, follow the [builder contract](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -254,13 +254,13 @@ The web test requires an existing Playwright and Chromium environment. To test t
 
 ### License
 
-Original executable code: MIT; original editorial material: CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their terms. The original UCI dataset is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); this analysis uses the bundled scikit-learn variant. EP identity assets follow the [brand identity terms](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#brand-identity).
+Original executable code: MIT; original editorial material: CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their terms. The original UCI dataset is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); this analysis uses the bundled scikit-learn variant. EP identity assets follow the [brand identity terms](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
 
 | License | Scope |
 |:---:|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#mit) | Original code |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.md#cc-by-nc-4-0) | Original editorial content |
-| [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | Original UCI dataset |
+| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit) | Original code |
+| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0) | Original editorial content |
+| [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | Original UCI dataset |
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -273,14 +273,14 @@ Original executable code: MIT; original editorial material: CC BY-NC 4.0, where 
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

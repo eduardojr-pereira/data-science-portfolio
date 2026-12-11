@@ -5,7 +5,8 @@
   "subtitle": "content.wage.metadata.subtitle",
   "description": "content.wage.metadata.description",
   "topic_ids": [
-    "data_analytics"
+    "data_analytics",
+    "predictive_modeling"
   ],
   "technologies": [
     "python",

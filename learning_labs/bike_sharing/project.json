@@ -514,7 +514,8 @@
   },
   "topic_ids": [
     "data_analytics",
-    "machine_learning"
+    "machine_learning",
+    "predictive_modeling"
   ],
   "title": "content.bike.metadata.title",
   "subtitle": "content.bike.metadata.subtitle"

@@ -58,11 +58,11 @@ Um jogo com limite de seis erros oferece um ambiente controlado para exploraçã
 
 | Tecnologia | Finalidade |
 |:---:|---|
-| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Motor, processamento lexical e experimentos |
-| ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/javascript.svg) | Jogo e estratégias no navegador |
-| ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/html5.svg) | Composição do relatório |
-| ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/css.svg) | Estilos responsivos do componente |
-| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Gráficos interativos do relatório |
+| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg) | Motor, processamento lexical e experimentos |
+| ![JavaScript](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/javascript.svg) | Jogo e estratégias no navegador |
+| ![HTML5](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/html5.svg) | Composição do relatório |
+| ![CSS](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/css.svg) | Estilos responsivos do componente |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/plotly.svg) | Gráficos interativos do relatório |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -222,15 +222,15 @@ As licenças se aplicam apenas ao material sobre o qual o autor detém os direit
 
 | Licença | Escopo |
 |---|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit) | Código autoral |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0) | Conteúdo editorial autoral independente |
-| [![CC BY-SA 4.0](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_sa_4_0_data.svg)](https://creativecommons.org/licenses/by-sa/4.0/) | Dados wordfreq e adaptações lexicais; [licença e escopo](./content/licenses/THIRD-PARTY-NOTICES.txt) |
+| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit) | Código autoral |
+| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0) | Conteúdo editorial autoral independente |
+| [![CC BY-SA 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_sa_4_0_data.svg)](https://creativecommons.org/licenses/by-sa/4.0/) | Dados wordfreq e adaptações lexicais; [licença e escopo](./content/licenses/THIRD-PARTY-NOTICES.txt) |
 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Código wordfreq |
 | Termos de terceiros | [SCOWL / VERO](./content/licenses/THIRD-PARTY-NOTICES.txt) |
 
 Os vocabulários adaptam dados do wordfreq 3.1.1 (Robyn Speer, 2022; CC BY-SA 4.0). Alterações: normalização Unicode, verificação ortográfica com SCOWL (EN-US) e VERO (PT-BR), filtragem e classificação de dificuldade e elegibilidade para sorteio. O código do wordfreq é Apache 2.0. Os dicionários mantêm seus direitos e avisos originais; não se concedem aqui direitos sobre materiais de terceiros. A MIT abrange somente código autoral; CC BY-NC 4.0 abrange somente conteúdo editorial autoral independente, não os dados lexicais nem suas adaptações CC BY-SA. Não se reivindica endosso ou confirmação dos autores dos dicionários. Consulte a licença dos dados e os avisos originais.
 
-[Identidade EP Brand](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#brand-identity).
+[Identidade EP Brand](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#brand-identity).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -243,14 +243,14 @@ Os vocabulários adaptam dados do wordfreq 3.1.1 (Robyn Speer, 2022; CC BY-SA 4.
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

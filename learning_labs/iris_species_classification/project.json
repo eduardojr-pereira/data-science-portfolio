@@ -6,7 +6,8 @@
   "description": "content.iris.metadata.description",
   "topic_ids": [
     "data_analytics",
-    "machine_learning"
+    "machine_learning",
+    "predictive_modeling"
   ],
   "technologies": [
     "python",
@@ -21,6 +22,10 @@
       "id": "project_intro",
       "label": "content.iris.metadata.section.project_intro.label",
       "title": null
+    },
+    {
+      "id": "interactive_lab",
+      "label": "content.iris.metadata.section.interactive_lab.label"
     },
     {
       "id": "explore",
@@ -49,10 +54,6 @@
     {
       "id": "clustering",
       "label": "content.iris.metadata.section.clustering.label"
-    },
-    {
-      "id": "interactive_lab",
-      "label": "content.iris.metadata.section.interactive_lab.label"
     },
     {
       "id": "conclusion",
