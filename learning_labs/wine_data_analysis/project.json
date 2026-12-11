@@ -6,7 +6,8 @@
   "description": "content.wine.metadata.description",
   "topic_ids": [
     "data_analytics",
-    "machine_learning"
+    "machine_learning",
+    "predictive_modeling"
   ],
   "technologies": [
     "python",

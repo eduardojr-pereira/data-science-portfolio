@@ -1,4 +1,4 @@
-# Responsibility: Build and optionally deploy the authorized portfolio with the canonical EP builder.
+# Responsibility: Build and optionally deploy the authorized portfolio with the canonical Design System builder.
 # Boundaries: No legacy renderers, mutable EP branch reference, or automatic deployment.
 # Release procedure: record both approved source SHAs; build with publish=false first.
 # Verify github-pages environment controls and obtain explicit publication authorization
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       ep_commit:
-        description: Full 40-character SHA of the approved EP Brand commit
+        description: Full 40-character SHA of the approved Design System commit
         required: true
         type: string
       publish:
@@ -50,12 +50,12 @@ jobs:
           path: portfolio
           persist-credentials: false
 
-      - name: Check out canonical EP Brand
+      - name: Check out canonical Design System
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          repository: eduardojr-pereira/ep-brand-assets
+          repository: eduardojr-pereira/design-system
           ref: ${{ inputs.ep_commit }}
-          path: ep-brand-assets
+          path: design-system
           persist-credentials: false
 
       - name: Verify source revisions
@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C portfolio rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git -C ep-brand-assets rev-parse HEAD)" = "$EP_COMMIT"
+          test "$(git -C design-system rev-parse HEAD)" = "$EP_COMMIT"
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -73,19 +73,19 @@ jobs:
 
       - name: Install canonical build dependencies
         run: |
-          python -m pip install -r ep-brand-assets/requirements.txt
+          python -m pip install -r design-system/requirements.txt
           python -m pip check
 
       - name: Build complete site
         run: |
-          python -B ep-brand-assets/tools/builder.py \
+          python -B design-system/tools/builder.py \
             --source "$GITHUB_WORKSPACE/portfolio" \
             --output "$RUNNER_TEMP/portfolio-pages" \
             --complete-site
 
       - name: Verify project source links before deployment
         if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
-        working-directory: ep-brand-assets
+        working-directory: design-system
         env:
           PORTFOLIO_ROOT: ${{ github.workspace }}/portfolio
           SITE_ROOT: ${{ runner.temp }}/portfolio-pages

@@ -51,8 +51,8 @@ def apply_chart_presentation(specs, selected_model):
         spec['colors'].append({'trace':0,'path':'marker.colorscale','palette':palette})
         if hide_labels:
             trace['textposition']='none'  # Preserve translated text used by hover.
-    paint('weather','nuuk','x',bounds=(1,4))
-    paint('weekday','vikO','x',bounds=(0,7))
+    paint('weather','nuuk','x',bounds=(1,4),hide_labels=True)
+    paint('weekday','vikO','x',bounds=(0,7),hide_labels=True)
     paint('cv','nuuk','x',hide_labels=True,selected=True)
     paint('hourly-cv','nuuk','x',hide_labels=True)
     paint('importance','nuuk','x')

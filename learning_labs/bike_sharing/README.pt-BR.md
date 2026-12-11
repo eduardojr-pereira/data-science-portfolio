@@ -56,11 +56,11 @@ Este estudo analisa o sistema Capital Bikeshare (Washington, D.C., 2011–2012) 
 
 | Tecnologia | Finalidade |
 |:---:|---|
-| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/python.svg) | Análise e scripts |
-| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/pandas.svg) ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/numpy.svg) | Validação e processamento numérico |
-| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/scikit_learn.svg) | Pipelines, regressão e validação temporal |
-| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/plotly.svg) | Visualizações interativas |
-| ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/technologies/jupyterlab.svg) | Execução e inspeção do notebook |
+| ![Python](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/python.svg) | Análise e scripts |
+| ![pandas](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/pandas.svg) ![NumPy](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/numpy.svg) | Validação e processamento numérico |
+| ![scikit-learn](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/scikit_learn.svg) | Pipelines, regressão e validação temporal |
+| ![Plotly](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/plotly.svg) | Visualizações interativas |
+| ![JupyterLab](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/technologies/jupyterlab.svg) | Execução e inspeção do notebook |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -258,13 +258,13 @@ Esse perfil inclui os requisitos analíticos e acrescenta JupyterLab e ipykernel
 
 Inspecione os resultados armazenados sem executar as células. Qualquer futura reexecução analítica deverá utilizar uma cópia separada do projeto fora de repositórios Git; o notebook protege os outputs versionados ao bloquear a inicialização normal dentro de um repositório. A análise não exige internet após a instalação das dependências.
 
-**Apresentação Plotly-first.** Utilize o checkout local correspondente de EP Brand Assets (`EP_BRAND_ROOT`) e preserve o helper compartilhado `learning_labs/plotly_notebook.py`. Notebook e relatório compartilham o produtor; os PNGs permanecem evidências históricas. O excerto de árvore salvo continua histórico até uma reprodução deliberada do estimador.
+**Apresentação Plotly-first.** Utilize o checkout local correspondente de Design System (`EP_BRAND_ROOT`) e preserve o helper compartilhado `learning_labs/plotly_notebook.py`. Notebook e relatório compartilham o produtor; os PNGs permanecem evidências históricas. O excerto de árvore salvo continua histórico até uma reprodução deliberada do estimador.
 
 **Protocolo temporal comum.** O protocolo utiliza uma divisão 80/20 por datas únicas e quatro folds expansivos com um dia de intervalo, dispersão amostral do RMSE dos folds (`ddof=1`), pré-processamento exclusivamente no treino e referências de média, mediana e médias por grupos de calendário (dia da semana no diário; hora e tipo de dia útil no horário; grupos ausentes usam a média do treino). As referências são reportadas separadamente dos candidatos predefinidos (preservado o candidato mediana diário). A seleção nunca utiliza o holdout; registrar RMSE, MAE, R² e viés com sinal. Combinações data-hora ausentes permanecem ausentes. Os detalhes da CV horária seguem o contrato JSON diário `candidate_cv` / `fold_rmse`; o CSV é um resumo. O holdout já consultado é retrospectivo, não validação independente nem evidência de previsão operacional.
 
 O ambiente de referência é Linux. As 25 células de código foram executadas com sucesso em 2026-12-05. Os três perfis de dependências passaram por `pip check` do ambiente instalado e três dry-runs offline em 06/12/2026. Esses testes não comprovam instalação limpa nem ausência de vulnerabilidades.
 
-Para gerar o site completo, siga o [contrato do builder](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/builder.pt-BR.md) com o checkout integral do Portfolio.
+Para gerar o site completo, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md) com o checkout integral do Portfolio.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -323,12 +323,12 @@ PY="$WORK/validation/bin/python"
 "$PY" -m pip install --only-binary=:all: -r requirements_validation.txt
 "$PY" -m pip check
 
-git clone --no-checkout https://github.com/eduardojr-pereira/ep-brand-assets.git "$WORK/ep-brand-assets"
-git -C "$WORK/ep-brand-assets" checkout --detach "$EP_VALIDATION_COMMIT"
-test "$(git -C "$WORK/ep-brand-assets" rev-parse HEAD)" = "$EP_VALIDATION_COMMIT"
+git clone --no-checkout https://github.com/eduardojr-pereira/design-system.git "$WORK/design-system"
+git -C "$WORK/design-system" checkout --detach "$EP_VALIDATION_COMMIT"
+test "$(git -C "$WORK/design-system" rev-parse HEAD)" = "$EP_VALIDATION_COMMIT"
 
 "$PY" -I -B prepare_charts.py --project "$PROJECT" --output "$WORK/charts-candidate"
-"$PY" -I -B tests/test_chart_specs.py --project "$PROJECT" --prepared "$WORK/charts-candidate" --brand "$WORK/ep-brand-assets"
+"$PY" -I -B tests/test_chart_specs.py --project "$PROJECT" --prepared "$WORK/charts-candidate" --brand "$WORK/design-system"
 ```
 
 Os 25 testes comparam as 16 especificações interativas regeneradas com as versionadas, validam o adaptador canônico e o Plotly e conferem o protocolo temporal comum, folds, médias, desvio-padrão amostral, seleção, cobertura do holdout, referências calculadas apenas no treino e métricas incluindo viés (tolerância de 0,001 nas métricas recalculadas a partir dos CSVs arredondados). Os candidatos permanecem fora do repositório de origem. A suíte verifica também a igualdade integral do dicionário candidato com o original; nenhuma tradução autoral é regenerada.
@@ -347,14 +347,14 @@ Os PNGs históricos e as visualizações Plotly preservam perspectivas analític
 | Vik | 2 gráficos: correlação e resíduos com limites simétricos centrados em zero |
 | VikO | 1 gráfico: dia da semana (0–6, domínio periódico 0–7) |
 
-O texto da validação cruzada permanece no hover, não sobre as barras; o modelo diário selecionado conserva a indicação por padrão. As especificações preservam coordenadas, barras de erro, traduções e outputs originais. Consulte o [Sistema Cromático](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/docs/colormaps.pt-BR.md).
+O texto da validação cruzada permanece no hover, não sobre as barras; o modelo diário selecionado conserva a indicação por padrão. As especificações preservam coordenadas, barras de erro, traduções e outputs originais. Consulte o [Sistema Cromático](https://github.com/eduardojr-pereira/design-system/blob/main/docs/colormaps.pt-BR.md).
 
 </details>
 
 <details>
 <summary><strong>Integração com a vitrine</strong></summary>
 
-`project.json` seleciona três gráficos originais e duas métricas derivadas; `translations.json` possui rótulos e legendas. A variação diária normaliza totais anuais por 365 e 366 dias; a média no pico usa `hr=17`, coluna `cnt`, no CSV horário. Não duplica resultados, imagens ou conteúdo institucional. A infraestrutura de apresentação pertence ao EP Brand Assets.
+`project.json` seleciona três gráficos originais e duas métricas derivadas; `translations.json` possui rótulos e legendas. A variação diária normaliza totais anuais por 365 e 366 dias; a média no pico usa `hr=17`, coluna `cnt`, no CSV horário. Não duplica resultados, imagens ou conteúdo institucional. A infraestrutura de apresentação pertence ao Design System.
 
 </details>
 
@@ -395,21 +395,21 @@ As três referências de gráficos da vitrine apontam para as especificações d
 
 Estas licenças se aplicam somente aos materiais sobre os quais o autor detém os direitos necessários; código e conteúdo editorial podem estar sujeitos a licenças distintas.
 
-Arquivos de conteúdo misto seguem a licença aplicável a cada parte: código executável autoral sob MIT e conteúdo editorial autoral sob CC BY-NC 4.0, quando o autor detém os direitos necessários. Materiais de terceiros mantêm seus respectivos termos. Os ativos da identidade visual EP estão sujeitos aos [termos da identidade visual](https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#brand-identity).
+Arquivos de conteúdo misto seguem a licença aplicável a cada parte: código executável autoral sob MIT e conteúdo editorial autoral sob CC BY-NC 4.0, quando o autor detém os direitos necessários. Materiais de terceiros mantêm seus respectivos termos. Os ativos da identidade visual EP estão sujeitos aos [termos da identidade visual](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#brand-identity).
 
 Os arquivos CSV distribuídos da UCI não foram modificados, conforme verificação de 01/12/2026. Sua licença CC BY 4.0 é independente da licença aplicável ao conteúdo autoral do projeto.
 
 <table>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg" alt="MIT"></a></td>
 <td valign="middle"><strong>Código-fonte</strong> | Scripts autorais, código dos notebooks, testes e implementação dos relatórios.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td>
 <td valign="middle"><strong>Conteúdo editorial e analítico</strong> | READMEs, explicações, estudos de caso, narrativas dos relatórios e conteúdo visual autoral.</td>
 </tr>
 <tr>
-<td align="center" valign="middle"><a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/badges/licenses/cc_by_4_0_data.svg" alt="CC BY 4.0"></a></td>
+<td align="center" valign="middle"><a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg" alt="CC BY 4.0"></a></td>
 <td valign="middle"><strong>Dados UCI</strong> | Hadi Fanaee-T (2013), dataset UCI; preservar atribuição e <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">fonte original</a> ao redistribuir day.csv e hour.csv.</td>
 </tr>
 <tr>
@@ -432,14 +432,14 @@ Os arquivos CSV distribuídos da UCI não foram modificados, conforme verificaç
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

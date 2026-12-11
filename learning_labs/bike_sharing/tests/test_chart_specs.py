@@ -68,7 +68,7 @@ def main():
                     self.assertIn({'trace':0,'path':'marker.colorscale','palette':palette},spec['colors'])
             marker=data('residuals')[0]['marker']
             self.assertEqual(marker['cmin'],-marker['cmax'])
-            for ident in ('cv','hourly-cv'):
+            for ident in ('weather','weekday','cv','hourly-cv'):
                 self.assertEqual(data(ident)[0]['textposition'],'none')
         def test_demand(self):
             for t,col in zip(data('demand'),['cnt','registered','casual'],strict=True):
