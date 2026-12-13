@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      DESIGN_COMMIT: '4ab4a86265380ddfedb9ea97bb92b48b2a1acb8f'
+      DESIGN_COMMIT: '9bd07a374c5d0c4d4f14727e8026899037dfd4e1'
       PYTHONDONTWRITEBYTECODE: '1'
       OPENBLAS_NUM_THREADS: '1'
       DESIGN_SYSTEM_ROOT: ${{ github.workspace }}/design

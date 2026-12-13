@@ -30,7 +30,7 @@ jobs:
       pages: read
     env:
       # Keep this reviewed pin synchronized with ci.yml at release.
-      DESIGN_COMMIT: '4ab4a86265380ddfedb9ea97bb92b48b2a1acb8f'
+      DESIGN_COMMIT: '9bd07a374c5d0c4d4f14727e8026899037dfd4e1'
     steps:
       - name: Validate release inputs
         env:
