@@ -1,4 +1,0 @@
-{# Responsibility: Reuse the report's game mount for the browser fixture.
-   Boundaries: No duplicate game structure or standalone shell. #}
-{% from 'project_content.html' import game as report_game %}
-{% macro game(report) %}{{ report_game(report) }}{% endmacro %}

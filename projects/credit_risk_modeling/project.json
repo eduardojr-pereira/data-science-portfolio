@@ -1,0 +1,376 @@
+{
+  "schema_version": 3,
+  "translation_namespace": "credit_risk",
+  "title": "content.credit_risk.metadata.title",
+  "subtitle": "content.credit_risk.metadata.subtitle",
+  "description": "content.credit_risk.metadata.description",
+  "topic_ids": [
+    "data_analytics",
+    "machine_learning",
+    "predictive_modeling"
+  ],
+  "technologies": [
+    "python",
+    "pandas",
+    "numpy",
+    "scikit_learn",
+    "statsmodels",
+    "plotly"
+  ],
+  "notebook": "credit_risk_modeling.ipynb",
+  "sections": [
+    {
+      "id": "project_intro",
+      "label": "content.credit_risk.metadata.section.project_intro.label",
+      "title": null
+    },
+    {
+      "id": "explore",
+      "label": "content.credit_risk.metadata.section.explore.label"
+    },
+    {
+      "id": "financial_profile",
+      "label": "content.credit_risk.metadata.section.financial_profile.label"
+    },
+    {
+      "id": "econometric_analysis",
+      "label": "content.credit_risk.metadata.section.econometric_analysis.label"
+    },
+    {
+      "id": "predictive_modeling",
+      "label": "content.credit_risk.metadata.section.predictive_modeling.label"
+    },
+    {
+      "id": "calibration_decisions",
+      "label": "content.credit_risk.metadata.section.calibration_decisions.label"
+    },
+    {
+      "id": "portfolio_risk",
+      "label": "content.credit_risk.metadata.section.portfolio_risk.label"
+    },
+    {
+      "id": "governance",
+      "label": "content.credit_risk.metadata.section.governance.label"
+    },
+    {
+      "id": "conclusion",
+      "label": "content.credit_risk.metadata.section.conclusion.label"
+    },
+    {
+      "id": "references",
+      "label": "content.credit_risk.metadata.section.references.label"
+    }
+  ],
+  "report": {
+    "files": [
+      {
+        "path": "outputs/tables/partitions.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_partitions_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/monthly_finances.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.monthly_finances.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/status_rates.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.status_rates.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/odds_ratios.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.odds_ratios.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/initial_feature_comparison.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_initial_feature_comparison_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/ablation.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.ablation.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/class_weights.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.class_weights.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/ensemble_comparison.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_ensemble_comparison_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/ensemble_differences.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.ensemble_differences.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/permutation_importance.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.permutation_importance.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_metrics.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_metrics_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_reliability.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_reliability_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_policy_costs.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_policy_costs_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_scenarios.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_scenarios_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_sensitivity.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_sensitivity_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_ratings.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_ratings_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_capacity.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_capacity_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/holdout_subgroup_gaps.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_holdout_subgroup_gaps_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/development_class_distribution.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_development_class_distribution_csv.title",
+        "type": "shared.artifacts.tables"
+      },
+      {
+        "path": "outputs/tables/threshold_subgroup_gaps.csv",
+        "role": "artifact",
+        "title": "content.credit_risk.artifact.outputs_tables_threshold_subgroup_gaps_csv.title",
+        "type": "shared.artifacts.tables"
+      }
+    ],
+    "chart_fallback": "shared.plotly.unavailable",
+    "charts": [
+      {
+        "id": "plot-monthly-finances",
+        "path": "outputs/figures/monthly_finances.json",
+        "label": "content.credit_risk.chart.monthly_finances.title"
+      },
+      {
+        "id": "plot-status-rates",
+        "path": "outputs/figures/status_rates.json",
+        "label": "content.credit_risk.chart.status_rates.title"
+      },
+      {
+        "id": "plot-odds-ratios",
+        "path": "outputs/figures/odds_ratios.json",
+        "label": "content.credit_risk.chart.odds_ratios.title"
+      },
+      {
+        "id": "plot-initial-benchmark",
+        "path": "outputs/figures/initial_benchmark.json",
+        "label": "content.credit_risk.chart.initial_benchmark.title"
+      },
+      {
+        "id": "plot-ablation",
+        "path": "outputs/figures/ablation.json",
+        "label": "content.credit_risk.chart.ablation.title"
+      },
+      {
+        "id": "plot-class-weights",
+        "path": "outputs/figures/class_weights.json",
+        "label": "content.credit_risk.chart.class_weights.title"
+      },
+      {
+        "id": "plot-permutation-importance",
+        "path": "outputs/figures/permutation_importance.json",
+        "label": "content.credit_risk.chart.permutation_importance.title"
+      },
+      {
+        "id": "plot-reliability",
+        "path": "outputs/figures/reliability.json",
+        "label": "content.credit_risk.chart.reliability.title"
+      },
+      {
+        "id": "plot-policy-costs",
+        "path": "outputs/figures/policy_costs.json",
+        "label": "content.credit_risk.chart.policy_costs.title"
+      },
+      {
+        "id": "plot-sensitivity",
+        "path": "outputs/figures/sensitivity.json",
+        "label": "content.credit_risk.chart.sensitivity.title"
+      },
+      {
+        "id": "plot-rating-diagnostics",
+        "path": "outputs/figures/rating_diagnostics.json",
+        "label": "content.credit_risk.chart.rating_diagnostics.title"
+      },
+      {
+        "id": "plot-capacity-tradeoff",
+        "path": "outputs/figures/capacity_tradeoff.json",
+        "label": "content.credit_risk.chart.capacity_tradeoff.title"
+      },
+      {
+        "id": "plot-subgroup-gaps",
+        "path": "outputs/figures/subgroup_gaps.json",
+        "label": "content.credit_risk.chart.subgroup_gaps.title"
+      }
+    ],
+    "badges": [
+      "cc_by_4_0_data"
+    ],
+    "metrics": {
+      "content.credit_risk.report.development_records_value": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/partitions.csv",
+            "match": {
+              "partition": "model_development"
+            },
+            "column": "records"
+          }
+        ]
+      },
+      "content.credit_risk.report.holdout_records_value": {
+        "format": "number",
+        "decimals": 0,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/partitions.csv",
+            "match": {
+              "partition": "final_holdout"
+            },
+            "column": "records"
+          }
+        ]
+      },
+      "content.credit_risk.report.ap_value": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/holdout_metrics.csv",
+            "match": {
+              "method": "sigmoid"
+            },
+            "column": "ap"
+          }
+        ]
+      },
+      "content.credit_risk.report.roc_auc_value": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/holdout_metrics.csv",
+            "match": {
+              "method": "sigmoid"
+            },
+            "column": "roc_auc"
+          }
+        ]
+      },
+      "content.credit_risk.report.brier_value": {
+        "format": "number",
+        "decimals": 4,
+        "operation": "value",
+        "operands": [
+          {
+            "file": "outputs/tables/holdout_metrics.csv",
+            "match": {
+              "method": "sigmoid"
+            },
+            "column": "brier"
+          }
+        ]
+      },
+      "content.credit_risk.report.cost_change_value": {
+        "format": "signed_percent",
+        "decimals": 2,
+        "operation": "relative_change",
+        "operands": [
+          {
+            "file": "outputs/tables/holdout_policy_costs.csv",
+            "match": {
+              "fn_to_fp_cost_ratio": "5",
+              "policy": "empirical_minimum"
+            },
+            "column": "total_cost"
+          },
+          {
+            "file": "outputs/tables/holdout_policy_costs.csv",
+            "match": {
+              "fn_to_fp_cost_ratio": "5",
+              "policy": "fixed_0_50"
+            },
+            "column": "total_cost"
+          }
+        ]
+      }
+    }
+  },
+  "showcase": {
+    "frames": [
+      {
+        "chart": "plot-odds-ratios",
+        "caption": "content.credit_risk.chart.odds_ratios.title"
+      },
+      {
+        "chart": "plot-reliability",
+        "caption": "content.credit_risk.chart.reliability.title"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "content.credit_risk.report.holdout_records",
+        "metric": "content.credit_risk.report.holdout_records_value"
+      },
+      {
+        "label": "content.credit_risk.report.ap",
+        "metric": "content.credit_risk.report.ap_value"
+      }
+    ]
+  }
+}

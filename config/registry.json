@@ -42,10 +42,9 @@
   "projects": [
     {
       "id": "bike_sharing",
-      "source_path": "learning_labs/bike_sharing",
+      "source_path": "projects/bike_sharing",
       "collection_id": "learning",
       "published": true,
-      "route": "selected_projects/bike_sharing/reports/index.html",
       "primary_domain_id": "data_analytics",
       "secondary_domain_ids": [
         "machine_learning"
@@ -59,11 +58,12 @@
           "en": "How urban mobility patterns shape bicycle demand across days, hours and weather conditions.",
           "pt-BR": "Como os padrões de mobilidade urbana influenciam a demanda por bicicletas ao longo dos dias, horários e condições meteorológicas."
         }
-      }
+      },
+      "featured_order": 4
     },
     {
       "id": "credit_risk_modeling",
-      "source_path": "learning_labs/credit_risk_modeling",
+      "source_path": "projects/credit_risk_modeling",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
@@ -80,11 +80,12 @@
           "en": "Estimate default risk and examine the trade-offs behind lending decisions.",
           "pt-BR": "Estime o risco de inadimplência e explore os compromissos envolvidos nas decisões de crédito."
         }
-      }
+      },
+      "featured_order": 2
     },
     {
       "id": "python_hangman_game",
-      "source_path": "learning_labs/python_hangman_game",
+      "source_path": "projects/python_hangman_game",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "natural_language_processing",
@@ -104,7 +105,7 @@
     },
     {
       "id": "iris_species_classification",
-      "source_path": "learning_labs/iris_species_classification",
+      "source_path": "projects/iris_species_classification",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
@@ -124,7 +125,7 @@
     },
     {
       "id": "breast_cancer_classification",
-      "source_path": "learning_labs/breast_cancer_classification",
+      "source_path": "projects/breast_cancer_classification",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
@@ -144,7 +145,7 @@
     },
     {
       "id": "cardiovascular_patient_segmentation",
-      "source_path": "learning_labs/cardiovascular_patient_segmentation",
+      "source_path": "projects/cardiovascular_patient_segmentation",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
@@ -165,7 +166,7 @@
     },
     {
       "id": "diabetes_screening_and_risk_factor_analysis",
-      "source_path": "learning_labs/diabetes_screening_and_risk_factor_analysis",
+      "source_path": "projects/diabetes_screening_and_risk_factor_analysis",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "statistics_probability",
@@ -186,7 +187,7 @@
     },
     {
       "id": "labor_market_and_wage_modeling",
-      "source_path": "learning_labs/labor_market_and_wage_modeling",
+      "source_path": "projects/labor_market_and_wage_modeling",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "econometrics",
@@ -203,11 +204,12 @@
           "en": "Explore the determinants of earnings and the inequalities shaping the labor market.",
           "pt-BR": "Explore os determinantes dos rendimentos e as desigualdades do mercado de trabalho."
         }
-      }
+      },
+      "featured_order": 1
     },
     {
       "id": "wine_data_analysis",
-      "source_path": "learning_labs/wine_data_analysis",
+      "source_path": "projects/wine_data_analysis",
       "collection_id": "learning",
       "published": true,
       "primary_domain_id": "market_intelligence",
@@ -224,7 +226,8 @@
           "en": "Explore wine characteristics and discover patterns in composition, quality and value through interactive analysis.",
           "pt-BR": "Explore características dos vinhos e descubra padrões de composição, qualidade e valor em uma análise interativa."
         }
-      }
+      },
+      "featured_order": 3
     }
   ],
   "topics": [

@@ -47,7 +47,7 @@ The portfolio organizes projects into three collections, independently of featur
 
 #### Selected Projects
 
-No selected project is currently registered for this collection.
+The [website showcase](https://eduardojr-pereira.github.io/data-science-portfolio/#selected-works) features projects independently of their collection. The full catalog below retains the Learning Lab classification.
 
 <a id="learning-labs"></a>
 
@@ -55,15 +55,15 @@ No selected project is currently registered for this collection.
 
 | Project | Area and technologies | Resources |
 |---|---|---|
-| **Bike Sharing — Demand & Operational Insights** | Demand analytics · Regression and model evaluation · Python, pandas, scikit-learn, Plotly | [Documentation](./learning_labs/bike_sharing/README.md) · [Source Code](./learning_labs/bike_sharing/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/selected_projects/bike_sharing/reports/) |
-| **Credit Risk Modeling** | Predictive Modeling · Econometrics · Python, pandas, NumPy, scikit-learn, statsmodels, Matplotlib, Plotly | [Documentation](./learning_labs/credit_risk_modeling/README.md) · [Source Code](./learning_labs/credit_risk_modeling/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/credit_risk_modeling/reports/) |
-| **Hangman — Natural Language Processing & Probability** | Natural Language Processing · Probability · Python, JavaScript, Matplotlib, Plotly | [Documentation](./learning_labs/python_hangman_game/README.md) · [Source Code](./learning_labs/python_hangman_game/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/python_hangman_game/reports/) |
-| **Iris Species Classification** | Predictive Modeling · Data Analytics · Python, pandas, NumPy, scikit-learn, Matplotlib, Plotly, JavaScript | [Documentation](./learning_labs/iris_species_classification/README.md) · [Source Code](./learning_labs/iris_species_classification/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/iris_species_classification/reports/) |
-| **Breast Cancer Classification** | Predictive Modeling · Machine Learning · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/breast_cancer_classification/README.md) · [Source Code](./learning_labs/breast_cancer_classification/) |
-| **Cardiovascular Patient Segmentation** | Machine Learning · Data Analytics · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/cardiovascular_patient_segmentation/README.md) · [Source Code](./learning_labs/cardiovascular_patient_segmentation/) |
-| **Diabetes Screening and Risk Factor Analysis** | Data Analytics · Econometrics · Predictive Modeling · Python, pandas, NumPy, scikit-learn, Plotly | [Documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) · [Source Code](./learning_labs/diabetes_screening_and_risk_factor_analysis/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/learning_labs/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
-| **Labor Market and Wage Modeling** | Econometrics · Data Analytics · Predictive Modeling · Python, pandas, NumPy, Plotly | [Documentation](./learning_labs/labor_market_and_wage_modeling/README.md) · [Source Code](./learning_labs/labor_market_and_wage_modeling/) |
-| **Wine Data Analysis** | Data Analytics · Econometrics · Predictive Modeling · Python, pandas, scikit-learn, Plotly | [Documentation](./learning_labs/wine_data_analysis/README.md) · [Source Code](./learning_labs/wine_data_analysis/) |
+| **Bike Sharing — Demand & Operational Insights** | Demand analytics · Regression and model evaluation · `Python` `pandas` `scikit-learn` `Plotly` | [Documentation](./projects/bike_sharing/README.md) · [Source Code](./projects/bike_sharing/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
+| **Credit Risk Modeling** | Predictive Modeling · Econometrics · `Python` `pandas` `NumPy` `scikit-learn` `statsmodels` `Matplotlib` `Plotly` | [Documentation](./projects/credit_risk_modeling/README.md) · [Source Code](./projects/credit_risk_modeling/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
+| **Hangman — Natural Language Processing & Probability** | Natural Language Processing · Probability · `Python` `JavaScript` `Matplotlib` `Plotly` | [Documentation](./projects/python_hangman_game/README.md) · [Source Code](./projects/python_hangman_game/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
+| **Iris Species Classification** | Predictive Modeling · Data Analytics · `Python` `pandas` `NumPy` `scikit-learn` `Matplotlib` `Plotly` `JavaScript` | [Documentation](./projects/iris_species_classification/README.md) · [Source Code](./projects/iris_species_classification/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
+| **Breast Cancer Classification** | Predictive Modeling · Machine Learning · `Python` `pandas` `NumPy` `scikit-learn` `Plotly` | [Documentation](./projects/breast_cancer_classification/README.md) · [Source Code](./projects/breast_cancer_classification/) |
+| **Cardiovascular Patient Segmentation** | Machine Learning · Data Analytics · `Python` `pandas` `NumPy` `scikit-learn` `Plotly` | [Documentation](./projects/cardiovascular_patient_segmentation/README.md) · [Source Code](./projects/cardiovascular_patient_segmentation/) |
+| **Diabetes Screening and Risk Factor Analysis** | Data Analytics · Econometrics · Predictive Modeling · `Python` `pandas` `NumPy` `scikit-learn` `Plotly` | [Documentation](./projects/diabetes_screening_and_risk_factor_analysis/README.md) · [Source Code](./projects/diabetes_screening_and_risk_factor_analysis/) · [Live Demo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
+| **Labor Market and Wage Modeling** | Econometrics · Data Analytics · Predictive Modeling · `Python` `pandas` `NumPy` `Plotly` | [Documentation](./projects/labor_market_and_wage_modeling/README.md) · [Source Code](./projects/labor_market_and_wage_modeling/) |
+| **Wine Data Analysis** | Data Analytics · Econometrics · Predictive Modeling · `Python` `pandas` `scikit-learn` `Plotly` | [Documentation](./projects/wine_data_analysis/README.md) · [Source Code](./projects/wine_data_analysis/) |
 
 Bike Sharing examines historical daily and hourly demand patterns, rider segments and time-aware model evaluation. Credit Risk Modeling examines default, financial profiles, econometric analysis, probability calibration and decisions under hypothetical costs. Hangman compares four probabilistic guessing strategies in 24,000 controlled games. Iris introduces multiclass classification, PCA, clustering and interactive browser-based inference. Breast Cancer Classification compares retrospective diagnostic classifiers using nested validation; it is not a clinical tool.
 
@@ -90,12 +90,11 @@ No experiment is registered in this collection.
 ```text
 data-science-portfolio/
 ├── .github/
+│   ├── dependabot.yml
 │   └── workflows/
+│       ├── ci.yml
 │       └── pages.yml
 ├── .gitignore
-├── LICENSE-CODE.txt
-├── README.md
-├── README.pt-BR.md
 ├── config/
 │   └── registry.json
 ├── data_acquisition/
@@ -106,13 +105,17 @@ data-science-portfolio/
 │       └── test_snapshots.py
 ├── independent_experiments/
 │   └── .gitkeep
-├── learning_labs/
+├── LICENSE-CODE.txt
+├── projects/
 │   ├── bike_sharing/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── bike_sharing_analysis.ipynb
 │   │   ├── content/
-│   │   │   ├── charts/
+│   │   │   └── project_content.html
+│   │   ├── datasets/
+│   │   │   ├── day.csv
+│   │   │   └── hour.csv
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── plot_composition.json
 │   │   │   │   ├── plot_corr.json
 │   │   │   │   ├── plot_cv.json
@@ -128,29 +131,26 @@ data-science-portfolio/
 │   │   │   │   ├── plot_residuals.json
 │   │   │   │   ├── plot_seasonality.json
 │   │   │   │   ├── plot_weather.json
-│   │   │   │   └── plot_weekday.json
-│   │   │   └── project_content.html
-│   │   ├── datasets/
-│   │   │   ├── day.csv
-│   │   │   └── hour.csv
-│   │   ├── outputs/
-│   │   │   ├── figures/
-│   │   │   │   ├── correlation_matrix.png
-│   │   │   │   ├── cross_validation_comparison.png
-│   │   │   │   ├── demand_patterns.png
-│   │   │   │   ├── distributions.png
-│   │   │   │   ├── holdout_predictions.png
-│   │   │   │   ├── random_forest_importances.png
-│   │   │   │   ├── random_forest_tree_excerpt.png
-│   │   │   │   ├── rentals_by_weather.png
-│   │   │   │   ├── rider_type_mix.png
-│   │   │   │   └── weekday_and_season.png
+│   │   │   │   ├── plot_weekday.json
+│   │   │   │   └── pt-BR/
+│   │   │   │       ├── plot_composition.json
+│   │   │   │       ├── plot_corr.json
+│   │   │   │       ├── plot_cv.json
+│   │   │   │       ├── plot_demand.json
+│   │   │   │       ├── plot_holdout.json
+│   │   │   │       ├── plot_hourly_cv.json
+│   │   │   │       ├── plot_hourly_errors.json
+│   │   │   │       ├── plot_hourly_heatmap.json
+│   │   │   │       ├── plot_hourly_holdout.json
+│   │   │   │       ├── plot_hourly_profile.json
+│   │   │   │       ├── plot_hourly_workday.json
+│   │   │   │       ├── plot_importance.json
+│   │   │   │       ├── plot_residuals.json
+│   │   │   │       ├── plot_seasonality.json
+│   │   │   │       ├── plot_weather.json
+│   │   │   │       └── plot_weekday.json
 │   │   │   ├── hourly/
 │   │   │   │   ├── figures/
-│   │   │   │   │   ├── hourly_holdout.png
-│   │   │   │   │   ├── hourly_rider_segments.png
-│   │   │   │   │   ├── weekday_hour_heatmap.png
-│   │   │   │   │   └── workingday_hourly_profiles.png
 │   │   │   │   ├── metrics.json
 │   │   │   │   └── tables/
 │   │   │   │       ├── hourly_holdout_predictions.csv
@@ -161,8 +161,9 @@ data-science-portfolio/
 │   │   │       ├── holdout_predictions.csv
 │   │   │       ├── model_comparison.csv
 │   │   │       └── random_forest_feature_importance.csv
-│   │   ├── prepare_charts.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── requirements_interactive.txt
 │   │   ├── requirements_validation.txt
@@ -170,20 +171,26 @@ data-science-portfolio/
 │   │   │   └── test_chart_specs.py
 │   │   └── translations.json
 │   ├── breast_cancer_classification/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── breast_cancer_classification.ipynb
 │   │   ├── content/
-│   │   │   ├── charts/
+│   │   │   └── project_content.html
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── calibration_curves.json
 │   │   │   │   ├── class_distribution.json
 │   │   │   │   ├── fold_comparison.json
 │   │   │   │   ├── permutation_importance.json
 │   │   │   │   ├── precision_recall_curves.json
+│   │   │   │   ├── pt-BR/
+│   │   │   │   │   ├── calibration_curves.json
+│   │   │   │   │   ├── class_distribution.json
+│   │   │   │   │   ├── fold_comparison.json
+│   │   │   │   │   ├── permutation_importance.json
+│   │   │   │   │   ├── precision_recall_curves.json
+│   │   │   │   │   ├── roc_curves.json
+│   │   │   │   │   └── selected_confusion.json
 │   │   │   │   ├── roc_curves.json
 │   │   │   │   └── selected_confusion.json
-│   │   │   └── project_content.html
-│   │   ├── outputs/
 │   │   │   └── tables/
 │   │   │       ├── calibration_bins.csv
 │   │   │       ├── class_distribution.csv
@@ -193,20 +200,21 @@ data-science-portfolio/
 │   │   │       ├── inner_selection.csv
 │   │   │       ├── metrics.csv
 │   │   │       └── permutation_importance.csv
-│   │   ├── prepare_charts.py
 │   │   ├── prepare_data.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
 │   ├── cardiovascular_patient_segmentation/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── cardio_analysis.py
 │   │   ├── cardiovascular_patient_segmentation.ipynb
 │   │   ├── content/
-│   │   │   ├── charts/
+│   │   │   └── project_content.html
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── center_coverage.json
 │   │   │   │   ├── dbscan_noise.json
 │   │   │   │   ├── hierarchical_dendrogram.json
@@ -214,10 +222,18 @@ data-science-portfolio/
 │   │   │   │   ├── kmedoids_objective.json
 │   │   │   │   ├── median_ari_euclidean.json
 │   │   │   │   ├── median_ari_gower.json
+│   │   │   │   ├── pt-BR/
+│   │   │   │   │   ├── center_coverage.json
+│   │   │   │   │   ├── dbscan_noise.json
+│   │   │   │   │   ├── hierarchical_dendrogram.json
+│   │   │   │   │   ├── kmeans_objective.json
+│   │   │   │   │   ├── kmedoids_objective.json
+│   │   │   │   │   ├── median_ari_euclidean.json
+│   │   │   │   │   ├── median_ari_gower.json
+│   │   │   │   │   ├── silhouette_euclidean.json
+│   │   │   │   │   └── silhouette_gower.json
 │   │   │   │   ├── silhouette_euclidean.json
 │   │   │   │   └── silhouette_gower.json
-│   │   │   └── project_content.html
-│   │   ├── outputs/
 │   │   │   └── tables/
 │   │   │       ├── associations.csv
 │   │   │       ├── cluster_summary.csv
@@ -225,20 +241,23 @@ data-science-portfolio/
 │   │   │       ├── model_metrics.csv
 │   │   │       ├── sensitivity.csv
 │   │   │       └── stability_summary.csv
-│   │   ├── prepare_charts.py
 │   │   ├── prepare_data.py
 │   │   ├── project.json
 │   │   ├── public_outputs.py
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
 │   ├── credit_risk_modeling/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── content/
-│   │   │   ├── chart_templates.json
-│   │   │   ├── charts/
+│   │   │   └── project_content.html
+│   │   ├── credit_risk_modeling.ipynb
+│   │   ├── datasets/
+│   │   │   └── credit_card_default.xls
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── ablation.json
 │   │   │   │   ├── capacity_tradeoff.json
 │   │   │   │   ├── class_weights.json
@@ -248,31 +267,26 @@ data-science-portfolio/
 │   │   │   │   ├── odds_ratios.json
 │   │   │   │   ├── permutation_importance.json
 │   │   │   │   ├── policy_costs.json
+│   │   │   │   ├── pt-BR/
+│   │   │   │   │   ├── ablation.json
+│   │   │   │   │   ├── capacity_tradeoff.json
+│   │   │   │   │   ├── class_weights.json
+│   │   │   │   │   ├── ensemble_differences.json
+│   │   │   │   │   ├── initial_benchmark.json
+│   │   │   │   │   ├── monthly_finances.json
+│   │   │   │   │   ├── odds_ratios.json
+│   │   │   │   │   ├── permutation_importance.json
+│   │   │   │   │   ├── policy_costs.json
+│   │   │   │   │   ├── rating_diagnostics.json
+│   │   │   │   │   ├── reliability.json
+│   │   │   │   │   ├── sensitivity.json
+│   │   │   │   │   ├── status_rates.json
+│   │   │   │   │   └── subgroup_gaps.json
 │   │   │   │   ├── rating_diagnostics.json
 │   │   │   │   ├── reliability.json
 │   │   │   │   ├── sensitivity.json
 │   │   │   │   ├── status_rates.json
 │   │   │   │   └── subgroup_gaps.json
-│   │   │   └── project_content.html
-│   │   ├── credit_risk_modeling.ipynb
-│   │   ├── datasets/
-│   │   │   └── credit_card_default.xls
-│   │   ├── outputs/
-│   │   │   ├── figures/
-│   │   │   │   ├── ablation.png
-│   │   │   │   ├── capacity_tradeoff.png
-│   │   │   │   ├── class_weights.png
-│   │   │   │   ├── ensemble_differences.png
-│   │   │   │   ├── initial_benchmark.png
-│   │   │   │   ├── monthly_finances.png
-│   │   │   │   ├── odds_ratios.png
-│   │   │   │   ├── permutation_importance.png
-│   │   │   │   ├── policy_costs.png
-│   │   │   │   ├── rating_diagnostics.png
-│   │   │   │   ├── reliability.png
-│   │   │   │   ├── sensitivity.png
-│   │   │   │   ├── status_rates.png
-│   │   │   │   └── subgroup_gaps.png
 │   │   │   └── tables/
 │   │   │       ├── ablation.csv
 │   │   │       ├── class_weights.csv
@@ -295,17 +309,20 @@ data-science-portfolio/
 │   │   │       ├── permutation_importance.csv
 │   │   │       ├── status_rates.csv
 │   │   │       └── threshold_subgroup_gaps.csv
-│   │   ├── prepare_charts.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
 │   ├── diabetes_screening_and_risk_factor_analysis/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── content/
-│   │   │   ├── charts/
+│   │   │   └── project_content.html
+│   │   ├── diabetes_analysis.py
+│   │   ├── diabetes_screening_and_risk_factor_analysis.ipynb
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── benchmark.json
 │   │   │   │   ├── fasting_age_performance.json
 │   │   │   │   ├── fasting_ap.json
@@ -316,11 +333,19 @@ data-science-portfolio/
 │   │   │   │   ├── mec_ap.json
 │   │   │   │   ├── odds_ratios.json
 │   │   │   │   ├── prevalence_age.json
-│   │   │   │   └── prevalence_bmi.json
-│   │   │   └── project_content.html
-│   │   ├── diabetes_analysis.py
-│   │   ├── diabetes_screening_and_risk_factor_analysis.ipynb
-│   │   ├── outputs/
+│   │   │   │   ├── prevalence_bmi.json
+│   │   │   │   └── pt-BR/
+│   │   │   │       ├── benchmark.json
+│   │   │   │       ├── fasting_age_performance.json
+│   │   │   │       ├── fasting_ap.json
+│   │   │   │       ├── fasting_calibration.json
+│   │   │   │       ├── fasting_importance.json
+│   │   │   │       ├── fasting_pr.json
+│   │   │   │       ├── fasting_roc.json
+│   │   │   │       ├── mec_ap.json
+│   │   │   │       ├── odds_ratios.json
+│   │   │   │       ├── prevalence_age.json
+│   │   │   │       └── prevalence_bmi.json
 │   │   │   └── tables/
 │   │   │       ├── benchmark.csv
 │   │   │       ├── calibration_bins.csv
@@ -335,19 +360,24 @@ data-science-portfolio/
 │   │   │       ├── prevalence.csv
 │   │   │       ├── subgroup_metrics.csv
 │   │   │       └── survey_domains.csv
-│   │   ├── prepare_charts.py
 │   │   ├── prepare_data.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── survey_design.py
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   └── translations.json
 │   ├── iris_species_classification/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── content/
-│   │   │   ├── charts/
+│   │   │   ├── inference_model.json
+│   │   │   ├── interactive_lab.css
+│   │   │   ├── interactive_lab.js
+│   │   │   └── project_content.html
+│   │   ├── iris_species_classification.ipynb
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── cluster_evaluation.json
 │   │   │   │   ├── cluster_projection.json
 │   │   │   │   ├── confusion_matrix.json
@@ -362,29 +392,23 @@ data-science-portfolio/
 │   │   │   │   ├── pca_explained_variance.json
 │   │   │   │   ├── pca_projection_2d.json
 │   │   │   │   ├── pca_projection_3d.json
-│   │   │   │   └── petal_scatter.json
-│   │   │   ├── inference_model.json
-│   │   │   ├── interactive_lab.css
-│   │   │   ├── interactive_lab.js
-│   │   │   └── project_content.html
-│   │   ├── iris_species_classification.ipynb
-│   │   ├── outputs/
-│   │   │   ├── figures/
-│   │   │   │   ├── cluster_evaluation.png
-│   │   │   │   ├── cluster_projection.png
-│   │   │   │   ├── confusion_matrix.png
-│   │   │   │   ├── correlation_matrix.png
-│   │   │   │   ├── decision_boundaries.png
-│   │   │   │   ├── decision_tree.png
-│   │   │   │   ├── feature_boxplots.png
-│   │   │   │   ├── feature_distributions.png
-│   │   │   │   ├── knn_validation.png
-│   │   │   │   ├── model_comparison.png
-│   │   │   │   ├── pairplot.png
-│   │   │   │   ├── pca_explained_variance.png
-│   │   │   │   ├── pca_projection_2d.png
-│   │   │   │   ├── pca_projection_3d.png
-│   │   │   │   └── petal_scatter.png
+│   │   │   │   ├── petal_scatter.json
+│   │   │   │   └── pt-BR/
+│   │   │   │       ├── cluster_evaluation.json
+│   │   │   │       ├── cluster_projection.json
+│   │   │   │       ├── confusion_matrix.json
+│   │   │   │       ├── correlation_matrix.json
+│   │   │   │       ├── decision_boundaries.json
+│   │   │   │       ├── decision_tree.json
+│   │   │   │       ├── feature_boxplots.json
+│   │   │   │       ├── feature_distributions.json
+│   │   │   │       ├── knn_validation.json
+│   │   │   │       ├── model_comparison.json
+│   │   │   │       ├── pairplot.json
+│   │   │   │       ├── pca_explained_variance.json
+│   │   │   │       ├── pca_projection_2d.json
+│   │   │   │       ├── pca_projection_3d.json
+│   │   │   │       └── petal_scatter.json
 │   │   │   └── tables/
 │   │   │       ├── class_distribution.csv
 │   │   │       ├── classification_report.csv
@@ -399,8 +423,9 @@ data-science-portfolio/
 │   │   │       ├── knn_validation.csv
 │   │   │       ├── pca_explained_variance.csv
 │   │   │       └── statistics_by_species.csv
-│   │   ├── prepare_charts.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   ├── test_chart_specs.py
@@ -408,20 +433,26 @@ data-science-portfolio/
 │   │   │   └── test_web.py
 │   │   └── translations.json
 │   ├── labor_market_and_wage_modeling/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── content/
-│   │   │   ├── charts/
+│   │   │   └── project_content.html
+│   │   ├── labor_market_and_wage_modeling.ipynb
+│   │   ├── outputs/
+│   │   │   ├── figures/
 │   │   │   │   ├── decomposition.json
 │   │   │   │   ├── employee_proxy.json
 │   │   │   │   ├── hourly_means.json
 │   │   │   │   ├── model_rmse.json
+│   │   │   │   ├── pt-BR/
+│   │   │   │   │   ├── decomposition.json
+│   │   │   │   │   ├── employee_proxy.json
+│   │   │   │   │   ├── hourly_means.json
+│   │   │   │   │   ├── model_rmse.json
+│   │   │   │   │   ├── quantiles.json
+│   │   │   │   │   ├── sample_flow.json
+│   │   │   │   │   └── schooling.json
 │   │   │   │   ├── quantiles.json
 │   │   │   │   ├── sample_flow.json
 │   │   │   │   └── schooling.json
-│   │   │   └── project_content.html
-│   │   ├── labor_market_and_wage_modeling.ipynb
-│   │   ├── outputs/
 │   │   │   └── tables/
 │   │   │       ├── coefficients.csv
 │   │   │       ├── contrasts.csv
@@ -437,31 +468,19 @@ data-science-portfolio/
 │   │   │       ├── rare_position_sensitivity.csv
 │   │   │       ├── sample_flow.csv
 │   │   │       └── schooling_heterogeneity.csv
-│   │   ├── prepare_charts.py
 │   │   ├── prepare_data.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
 │   │   ├── requirements.txt
 │   │   ├── tests/
 │   │   │   └── test_saved_evidence.py
 │   │   ├── translations.json
 │   │   └── wage_analysis.py
-│   ├── plotly_notebook.py
 │   ├── python_hangman_game/
-│   │   ├── README.md
-│   │   ├── README.pt-BR.md
 │   │   ├── benchmark.py
 │   │   ├── content/
-│   │   │   ├── chart_templates.json
-│   │   │   ├── charts/
-│   │   │   │   ├── cost.json
-│   │   │   │   ├── difficulty.json
-│   │   │   │   ├── lengths.json
-│   │   │   │   ├── presence.json
-│   │   │   │   ├── vocabulary.json
-│   │   │   │   ├── wins.json
-│   │   │   │   └── zipf.json
 │   │   │   ├── game.css
-│   │   │   ├── game.html
 │   │   │   ├── game.js
 │   │   │   ├── licenses/
 │   │   │   │   └── THIRD-PARTY-NOTICES.txt
@@ -473,11 +492,29 @@ data-science-portfolio/
 │   │   ├── hangman.ipynb
 │   │   ├── hangman.py
 │   │   ├── outputs/
+│   │   │   ├── figures/
+│   │   │   │   ├── cost.json
+│   │   │   │   ├── difficulty.json
+│   │   │   │   ├── lengths.json
+│   │   │   │   ├── presence.json
+│   │   │   │   ├── pt-BR/
+│   │   │   │   │   ├── cost.json
+│   │   │   │   │   ├── difficulty.json
+│   │   │   │   │   ├── lengths.json
+│   │   │   │   │   ├── presence.json
+│   │   │   │   │   ├── vocabulary.json
+│   │   │   │   │   ├── wins.json
+│   │   │   │   │   └── zipf.json
+│   │   │   │   ├── vocabulary.json
+│   │   │   │   ├── wins.json
+│   │   │   │   └── zipf.json
 │   │   │   └── tables/
 │   │   │       ├── algorithm_evaluation.csv
 │   │   │       └── paired_comparisons.csv
-│   │   ├── prepare_charts.py
 │   │   ├── project.json
+│   │   ├── README.md
+│   │   ├── README.pt-BR.md
+│   │   ├── requirements.txt
 │   │   ├── strategies.py
 │   │   ├── tests/
 │   │   │   ├── test_hangman.py
@@ -489,23 +526,31 @@ data-science-portfolio/
 │       ├── 02_sensory_consumer.ipynb
 │       ├── 03_wine_economics.ipynb
 │       ├── 04_market_insights.ipynb
-│       ├── README.md
-│       ├── README.pt-BR.md
 │       ├── content/
-│       │   ├── charts/
+│       │   └── project_content.html
+│       ├── docs/
+│       │   └── scientific_protocol.md
+│       ├── outputs/
+│       │   ├── figures/
 │       │   │   ├── cultivar_centroids.json
 │       │   │   ├── leakage_diagnostic.json
 │       │   │   ├── pca_variance.json
+│       │   │   ├── pt-BR/
+│       │   │   │   ├── cultivar_centroids.json
+│       │   │   │   ├── leakage_diagnostic.json
+│       │   │   │   ├── pca_variance.json
+│       │   │   │   ├── quality_benchmark.json
+│       │   │   │   ├── quality_recall.json
+│       │   │   │   ├── retail_class_summary.json
+│       │   │   │   ├── retail_specifications.json
+│       │   │   │   ├── sensory_omnibus.json
+│       │   │   │   └── wtp_distribution.json
 │       │   │   ├── quality_benchmark.json
 │       │   │   ├── quality_recall.json
 │       │   │   ├── retail_class_summary.json
 │       │   │   ├── retail_specifications.json
 │       │   │   ├── sensory_omnibus.json
 │       │   │   └── wtp_distribution.json
-│       │   └── project_content.html
-│       ├── docs/
-│       │   └── scientific_protocol.md
-│       ├── outputs/
 │       │   ├── metrics.json
 │       │   └── tables/
 │       │       ├── chemical_correlations.csv
@@ -528,22 +573,23 @@ data-science-portfolio/
 │       │       ├── wtp_distribution.csv
 │       │       ├── wtp_gamma.csv
 │       │       └── wtp_logit.csv
-│       ├── prepare_charts.py
 │       ├── project.json
+│       ├── README.md
+│       ├── README.pt-BR.md
 │       ├── requirements.txt
 │       ├── tests/
 │       │   └── test_editorial.py
 │       └── translations.json
-└── selected_projects/
-    └── .gitkeep
+├── README.md
+└── README.pt-BR.md
 ```
 
 </details>
 
-Each project has its own documentation and structure. **Responsibility — `config/registry.json`:** declares stable IDs, source paths, collections, publication selection, feature order and optional public route overrides; conventional routes resolve from source paths. **Boundaries:** no institutional editorial copy, media, evidence or runtime logic. EP Brand owns institutional content. The builder derives the site plan in memory; no independent authorial plan is maintained. Featured projects consume the original declared charts and saved artifacts.
+Each project has its own documentation and structure. **Responsibility — `config/registry.json`:** declares stable IDs, source paths, collections, publication selection, feature order and optional public route overrides; conventional routes resolve from source paths. **Boundaries:** no institutional editorial copy, media, evidence or runtime logic. Design System owns institutional content. The builder derives the site plan in memory; no independent authorial plan is maintained. Featured projects consume the original declared charts and saved artifacts.
 
 - `config/` — Holds the single ordered project registry (`registry.json`); individual `project.json` files own bilingual metadata and references to existing documentation and notebooks.
-- Shared presentation infrastructure and site composition belong to Design System. The GitHub Pages workflow uses an explicit immutable EP commit and requires publication authorization.
+- Shared presentation infrastructure and site composition belong to Design System. The GitHub Pages workflow uses an explicit immutable Design System commit and requires publication authorization.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -566,13 +612,13 @@ Each project has its own documentation and structure. **Responsibility — `conf
 
 ### License
 
-**Wine Data Analysis:** derived aggregates from UCI Wine and Wine Quality and Mendeley Data (CC BY 4.0); British Columbia Liquor Distribution Branch (Open Government Licence – British Columbia). Contains information licensed under the Open Government Licence – British Columbia. No raw data, individual records or European results are redistributed. See [full attribution](./learning_labs/wine_data_analysis/README.md#references).
+**Wine Data Analysis:** derived aggregates from UCI Wine and Wine Quality and Mendeley Data (CC BY 4.0); British Columbia Liquor Distribution Branch (Open Government Licence – British Columbia). Contains information licensed under the Open Government Licence – British Columbia. No raw data, individual records or European results are redistributed. See [full attribution](./projects/wine_data_analysis/README.md#references).
 
-**PNAD Contínua — Q3 2026:** source IBGE, Continuous National Household Sample Survey. Original aggregate analytical results are attributed to IBGE; microdata, individual weights and original source documentation are not redistributed. The privacy policy is not a redistribution license. See the [project documentation](./learning_labs/labor_market_and_wage_modeling/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
+**PNAD Contínua — Q3 2026:** source IBGE, Continuous National Household Sample Survey. Original aggregate analytical results are attributed to IBGE; microdata, individual weights and original source documentation are not redistributed. The privacy policy is not a redistribution license. See the [project documentation](./projects/labor_market_and_wage_modeling/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
 
-**NHANES 2021–2023:** source CDC/NCHS, National Health and Nutrition Examination Survey, August 2021–August 2023. The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies; Portfolio licenses do not override third-party terms. The project distributes aggregate results only, without microdata or individual predictions. See the [project documentation](./learning_labs/diabetes_screening_and_risk_factor_analysis/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
+**NHANES 2021–2023:** source CDC/NCHS, National Health and Nutrition Examination Survey, August 2021–August 2023. The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies; Portfolio licenses do not override third-party terms. The project distributes aggregate results only, without microdata or individual predictions. See the [project documentation](./projects/diabetes_screening_and_risk_factor_analysis/README.md) and [shared acquisition contract](./data_acquisition/contract.md).
 
-**Hangman lexical data:** adaptations of wordfreq data are governed by CC BY-SA 4.0 to the extent of licensable rights, with original third-party notices. The noncommercial restriction for original editorial content does not apply to these data. See the [project data license and notices](./learning_labs/python_hangman_game/content/licenses/THIRD-PARTY-NOTICES.txt).
+**Hangman lexical data:** adaptations of wordfreq data are governed by CC BY-SA 4.0 to the extent of licensable rights, with original third-party notices. The noncommercial restriction for original editorial content does not apply to these data. See the [project data license and notices](./projects/python_hangman_game/content/licenses/THIRD-PARTY-NOTICES.txt).
 
 These licenses apply only where the author holds the necessary rights; code and editorial content may have different licenses.
 

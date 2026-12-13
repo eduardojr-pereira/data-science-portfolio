@@ -18,16 +18,16 @@ jobs:
       DESIGN_COMMIT: '4ab4a86265380ddfedb9ea97bb92b48b2a1acb8f'
       PYTHONDONTWRITEBYTECODE: '1'
       OPENBLAS_NUM_THREADS: '1'
-      EP_BRAND_ROOT: ${{ github.workspace }}/design
+      DESIGN_SYSTEM_ROOT: ${{ github.workspace }}/design
       PYTHONPATH: ${{ github.workspace }}/portfolio
     steps:
       - name: Check out portfolio
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: portfolio
           persist-credentials: false
       - name: Check out canonical shared infrastructure
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: eduardojr-pereira/design-system
           ref: ${{ env.DESIGN_COMMIT }}
@@ -40,7 +40,7 @@ jobs:
           test "$(git -C portfolio rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C design rev-parse HEAD)" = "$DESIGN_COMMIT"
       - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14.4'
       - name: Install canonical pinned validation dependencies
@@ -48,10 +48,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pin="$(grep -E '^nbformat==[0-9]+(\.[0-9]+)+$' learning_labs/credit_risk_modeling/requirements.txt)"
+          pin="$(grep -E '^nbformat==[0-9]+(\.[0-9]+)+$' projects/credit_risk_modeling/requirements.txt)"
           test "$(printf '%s\n' "$pin" | wc -l)" -eq 1
           python -m pip install -r "$GITHUB_WORKSPACE/design/requirements.txt" \
-            -r learning_labs/bike_sharing/requirements_validation.txt "$pin"
+            -r projects/bike_sharing/requirements_validation.txt "$pin"
           python -m pip check
       - name: Validate formal schemas
         working-directory: design
@@ -67,18 +67,17 @@ jobs:
           set -euo pipefail
           export TMPDIR="$RUNNER_TEMP"
           python -B -m unittest discover -s data_acquisition/tests -p test_snapshots.py
-          python -B learning_labs/python_hangman_game/tests/test_hangman.py
-          python -B learning_labs/credit_risk_modeling/tests/test_saved_evidence.py
-          python -B learning_labs/breast_cancer_classification/tests/test_saved_evidence.py
-          python -B learning_labs/cardiovascular_patient_segmentation/tests/test_saved_evidence.py
-          python -B learning_labs/diabetes_screening_and_risk_factor_analysis/tests/test_saved_evidence.py
-          python -B learning_labs/iris_species_classification/tests/test_saved_evidence.py
-          python -B learning_labs/iris_species_classification/tests/test_chart_specs.py
-          python -B learning_labs/labor_market_and_wage_modeling/tests/test_saved_evidence.py
-          python -B learning_labs/wine_data_analysis/tests/test_editorial.py
-          bike="$GITHUB_WORKSPACE/portfolio/learning_labs/bike_sharing"
-          python -B "$bike/prepare_charts.py" --project "$bike" --output "$RUNNER_TEMP/portfolio-ci-charts"
-          python -B "$bike/tests/test_chart_specs.py" --project "$bike" --prepared "$RUNNER_TEMP/portfolio-ci-charts" --brand "$GITHUB_WORKSPACE/design"
+          python -B projects/python_hangman_game/tests/test_hangman.py
+          python -B projects/credit_risk_modeling/tests/test_saved_evidence.py
+          python -B projects/breast_cancer_classification/tests/test_saved_evidence.py
+          python -B projects/cardiovascular_patient_segmentation/tests/test_saved_evidence.py
+          python -B projects/diabetes_screening_and_risk_factor_analysis/tests/test_saved_evidence.py
+          python -B projects/iris_species_classification/tests/test_saved_evidence.py
+          python -B projects/iris_species_classification/tests/test_chart_specs.py
+          python -B projects/labor_market_and_wage_modeling/tests/test_saved_evidence.py
+          python -B projects/wine_data_analysis/tests/test_editorial.py
+          bike="$GITHUB_WORKSPACE/portfolio/projects/bike_sharing"
+          python -B "$bike/tests/test_chart_specs.py" --project "$bike"
       - name: Verify source preservation
         if: always()
         shell: bash
