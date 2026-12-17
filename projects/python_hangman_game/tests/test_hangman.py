@@ -223,11 +223,12 @@ class SavedFigureTests(unittest.TestCase):
             exec(compile(''.join(notebook['cells'][9]['source']),'<historical aggregates>','exec'),scope)
             scope['benchmark_figures'](scope['results'])
         figures=scope['plotly_figures']; folder=root/'outputs/figures'
-        declared={Path(c['path']).stem for c in json.loads((root/'project.json').read_text())['report']['charts']}
-        self.assertEqual(set(figures),declared)
+        _, saved = chart_contract(root)
+        expected = {Path(item['path']).stem for item in saved}
+        self.assertEqual(set(figures),expected)
         self.assertEqual(len(figures),7)
-        self.assertEqual({p.stem for p in folder.glob('*.json')},declared)
-        self.assertEqual({p.stem for p in (folder/'pt-BR').glob('*.json')},declared)
+        self.assertEqual({p.stem for p in folder.glob('*.json')},expected)
+        self.assertEqual({p.stem for p in (folder/'pt-BR').glob('*.json')},expected)
         for name,figure in figures.items():
             en=json.loads((folder/f'{name}.json').read_text())
             pt=json.loads((folder/'pt-BR'/f'{name}.json').read_text())
@@ -241,5 +242,23 @@ class SavedFigureTests(unittest.TestCase):
             for a,b in zip(en['data'],pt['data'],strict=True):
                 assert_scientific_fields(a,b)
 
+
+
+
+def chart_contract(root):
+    # The report selection is independent of the complete saved scientific inventory.
+    mounted_names = ('presence', 'zipf', 'difficulty', 'wins', 'cost')
+    retained_only = ('vocabulary', 'lengths')
+    def descriptor(name):
+        return {'id': 'plot-' + name.replace('_', '-'),
+                'path': f'outputs/figures/{name}.json',
+                'label': f'content.hangman.chart.{name}.title'}
+    mounted = [descriptor(name) for name in mounted_names]
+    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
+    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
+    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
+    assert len({item['id'] for item in saved}) == len(saved)
+    assert len({item['path'] for item in saved}) == len(saved)
+    return mounted, saved
 
 if __name__=='__main__': unittest.main()

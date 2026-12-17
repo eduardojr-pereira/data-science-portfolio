@@ -29,16 +29,13 @@ def trace(name, index=0):
 
 class ChartTests(unittest.TestCase):
     def test_native_figures(self):
-        meta=read('project.json')['report']
+        mounted, charts = chart_contract(ROOT)
         messages=read('translations.json')
         self.assertEqual(set(messages['en']),set(messages['pt-BR']))
-        # Pairplot is retained for notebook reproduction, not the website.
-        self.assertEqual(len(meta['charts']),14)
-        self.assertEqual(len({item['id'] for item in meta['charts']}),14)
-        notebook_only={'id':'plot-pairplot','path':'outputs/figures/pairplot.json','label':'content.iris.chart.pairplot.title_text'}
-        self.assertNotIn(notebook_only['id'],{item['id'] for item in meta['charts']})
-        self.assertNotIn(notebook_only['path'],{item['path'] for item in meta['charts']})
-        charts=[*meta['charts'],notebook_only]
+        self.assertEqual(len(mounted),8)
+        self.assertEqual(len(charts),15)
+        self.assertNotIn('plot-pairplot',{item['id'] for item in mounted})
+        self.assertNotIn('outputs/figures/pairplot.json',{item['path'] for item in mounted})
         paths={item['path'] for item in charts}
         self.assertEqual(paths,{p.relative_to(ROOT).as_posix() for p in (ROOT/'outputs/figures').glob('*.json')})
         self.assertEqual({Path(p).name for p in paths},{p.name for p in (ROOT/'outputs/figures/pt-BR').glob('*.json')})
@@ -86,5 +83,23 @@ class ChartTests(unittest.TestCase):
         for name in ['petal_scatter','pca_projection_2d','pca_projection_3d']:
             self.assertEqual([len(trace(name,i)['x']) for i in range(3)],[40,40,40])
         self.assertEqual(sum(len(trace('cluster_projection',i)['x']) for i in range(3)),120)
+
+
+
+def chart_contract(root):
+    # The report selection is independent of the complete saved scientific inventory.
+    mounted_names = ('feature_boxplots', 'petal_scatter', 'model_comparison', 'confusion_matrix', 'pca_explained_variance', 'pca_projection_2d', 'cluster_evaluation', 'cluster_projection')
+    retained_only = ('feature_distributions', 'correlation_matrix', 'knn_validation', 'decision_tree', 'pca_projection_3d', 'decision_boundaries', 'pairplot')
+    def descriptor(name):
+        return {'id': 'plot-' + name.replace('_', '-'),
+                'path': f'outputs/figures/{name}.json',
+                'label': f'content.iris.chart.{name}.title_text'}
+    mounted = [descriptor(name) for name in mounted_names]
+    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
+    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
+    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
+    assert len({item['id'] for item in saved}) == len(saved)
+    assert len({item['path'] for item in saved}) == len(saved)
+    return mounted, saved
 
 if __name__ == '__main__': unittest.main(verbosity=2)

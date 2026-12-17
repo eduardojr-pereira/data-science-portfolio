@@ -57,12 +57,32 @@ class EvidenceTests(unittest.TestCase):
         artifacts=[f['path'] for f in p['report']['files'] if f['role']=='artifact']
         self.assertEqual(len(artifacts),13)
         self.assertEqual(set(artifacts),{f.relative_to(ROOT).as_posix() for f in (ROOT/'outputs/tables').glob('*.csv')})
-        declared={f['path'] for f in p['report']['charts']}
-        self.assertEqual(len(declared),14)
+        mounted, saved = chart_contract(ROOT)
+        declared={f['path'] for f in mounted}
+        self.assertEqual(len(declared),8)
         self.assertNotIn('outputs/figures/pairplot.json',declared)
-        expected=declared|{'outputs/figures/pairplot.json'}
+        expected={f['path'] for f in saved}
+        self.assertEqual(len(expected),15)
         expected|={str(Path(f).parent/'pt-BR'/Path(f).name) for f in expected}
         self.assertEqual(set(artifacts)|expected,{f.relative_to(ROOT).as_posix() for f in (ROOT/'outputs').rglob('*') if f.is_file()})
         for f in p['report']['files']: self.assertTrue((ROOT/f['path']).is_file(),f['path'])
+
+
+
+def chart_contract(root):
+    # The report selection is independent of the complete saved scientific inventory.
+    mounted_names = ('feature_boxplots', 'petal_scatter', 'model_comparison', 'confusion_matrix', 'pca_explained_variance', 'pca_projection_2d', 'cluster_evaluation', 'cluster_projection')
+    retained_only = ('feature_distributions', 'correlation_matrix', 'knn_validation', 'decision_tree', 'pca_projection_3d', 'decision_boundaries', 'pairplot')
+    def descriptor(name):
+        return {'id': 'plot-' + name.replace('_', '-'),
+                'path': f'outputs/figures/{name}.json',
+                'label': f'content.iris.chart.{name}.title_text'}
+    mounted = [descriptor(name) for name in mounted_names]
+    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
+    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
+    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
+    assert len({item['id'] for item in saved}) == len(saved)
+    assert len({item['path'] for item in saved}) == len(saved)
+    return mounted, saved
 
 if __name__=='__main__': unittest.main(verbosity=2)

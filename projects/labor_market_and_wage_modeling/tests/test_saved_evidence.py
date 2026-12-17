@@ -42,8 +42,8 @@ class Evidence(unittest.TestCase):
         scope = {}
         exec(compile(ast.Module(body=definitions,type_ignores=[]),'<notebook producer>','exec'),scope)
         figures = scope['build_figures'](P)
-        declared = json.loads((P/'project.json').read_text())['report']['charts']
-        paths = {Path(item['path']).stem: P/item['path'] for item in declared}
+        _, saved = chart_contract(P)
+        paths = {Path(item['path']).stem: P/item['path'] for item in saved}
         self.assertEqual(len(paths),7)
         self.assertEqual(set(figures),set(paths))
         self.assertEqual(set(paths.values()),set((P/'outputs/figures').glob('*.json')))
@@ -70,4 +70,22 @@ class Evidence(unittest.TestCase):
         x=np.column_stack([np.ones(6),np.arange(6.)]);y=np.arange(6.)*2+3;w=np.arange(1.,7.)
         np.testing.assert_allclose(fit(x,y,w)[0],[3,2]);np.testing.assert_allclose(fit(x,y,w*10)[0],[3,2]);np.testing.assert_allclose(quantiles_sorted(np.arange(1.,5.),np.ones(4),(.5,)),[2]);np.testing.assert_allclose(decomposition(x,y,w,x,y+1,w)[0],[-1,0,-1,0,-1],atol=1e-10)
         p=np.array([1.]);rep=np.repeat(p[None,:],200,axis=0);self.assertEqual(inference(p,rep)['se'],[0.]);self.assertEqual(split_group(np.array([b'a',b'a'])).tolist()[0],split_group(np.array([b'a',b'a'])).tolist()[1])
+
+
+def chart_contract(root):
+    # The report selection is independent of the complete saved scientific inventory.
+    mounted_names = ('hourly_means', 'employee_proxy', 'model_rmse', 'schooling', 'decomposition', 'quantiles')
+    retained_only = ('sample_flow',)
+    def descriptor(name):
+        return {'id': 'plot-' + name.replace('_', '-'),
+                'path': f'outputs/figures/{name}.json',
+                'label': f'content.wage.chart.{name}.title'}
+    mounted = [descriptor(name) for name in mounted_names]
+    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
+    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
+    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
+    assert len({item['id'] for item in saved}) == len(saved)
+    assert len({item['path'] for item in saved}) == len(saved)
+    return mounted, saved
+
 if __name__=='__main__':unittest.main(verbosity=2)
