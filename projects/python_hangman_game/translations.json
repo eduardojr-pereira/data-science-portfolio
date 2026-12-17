@@ -116,7 +116,19 @@
     "content.hangman.chart.cost.short_0": "EN Known",
     "content.hangman.chart.cost.short_1": "EN Unseen",
     "content.hangman.chart.cost.short_2": "PT-BR Known",
-    "content.hangman.chart.cost.short_3": "PT-BR Unseen"
+    "content.hangman.chart.cost.short_3": "PT-BR Unseen",
+    "content.hangman.metadata.section.play.title": "How should the next letter be chosen?",
+    "content.hangman.metadata.section.vocabulary.title": "What does the computer know before playing?",
+    "content.hangman.metadata.section.linguistic_analysis.title": "Do letter frequency and word rarity measure the same thing?",
+    "content.hangman.metadata.section.guessing_algorithms.title": "How can clues become decisions?",
+    "content.hangman.metadata.section.algorithm_evaluation.title": "What happens when the answer leaves the vocabulary?",
+    "content.hangman.metadata.section.conclusion.title": "Which strategy makes sense for the game?",
+    "content.hangman.report.r3_06.play.p1": "Play or watch the computer in a game allowing six errors. Each attempt provides information that may change the next choice. The experience compares strategies under the same rules; changing language does not replace the current round's word.",
+    "content.hangman.report.r3_06.vocabulary.p1": "The lexicon retains 211,868 entries, of which 211,456 are draw-eligible: 80,056 English and 131,400 Brazilian Portuguese. Wordfreq 3.1.1 lists were normalized and checked against local spelling dictionaries. Eligibility does not guarantee editorial suitability. Vocabulary coverage will be decisive in interpreting the results.",
+    "content.hangman.report.r3_06.linguistic_analysis.p1": "Letter presence in lexical entries informs an initial heuristic; each letter is counted once per entry and diacritics are folded for comparison. Zipf bands represent estimated corpus frequency. Entry counts are not running-text token frequencies. A rare word can have a pattern that makes computational filtering easier.",
+    "content.hangman.report.r3_06.guessing_algorithms.p1": "Random samples untried letters; Frequency uses global presence; Adaptive filters by length, revealed positions and misses; Entropy maximizes expected information over reveal patterns. Lexical and computational difficulty are distinct proxies without human-difficulty validation. Category transitions should be interpreted accordingly.",
+    "content.hangman.report.r3_06.algorithm_evaluation.p1": "The balanced experiment comprises 24,000 games: 500 words per language and difficulty, four strategies, and two scenarios. Closed includes the answer in the reference vocabulary; Unseen excludes the selected folded groups. Adaptive's mean win rate falls from 90.47% to 18.60%. Entropy is competitive and shows higher decision time on the machine used. The difference demonstrates dependence on the tested lexical conditions, not generalization to any corpus; timing excludes initialization, observation and I/O.",
+    "content.hangman.report.r3_06.conclusion.p1": "Adaptive remains the default because it combines competitive wins with lower decision time than Entropy on this machine, not because statistical superiority has been established. Having the word in the vocabulary is decisive; rare words may be easier for a dictionary-based solver. Next steps: independent corpora, human difficulty assessment and other hardware. Preserve caveats about previously inspected partitions, morphological relatives, one seeded random realization per word, imperfect filtering, and all attribution and licenses."
   },
   "pt-BR": {
     "content.hangman.play.mode": "Modo",
@@ -235,6 +247,18 @@
     "content.hangman.chart.cost.short_0": "EN Conh.",
     "content.hangman.chart.cost.short_1": "EN Novo",
     "content.hangman.chart.cost.short_2": "PT-BR Conh.",
-    "content.hangman.chart.cost.short_3": "PT-BR Novo"
+    "content.hangman.chart.cost.short_3": "PT-BR Novo",
+    "content.hangman.metadata.section.play.title": "Como escolher a próxima letra?",
+    "content.hangman.metadata.section.vocabulary.title": "O que o computador conhece antes de jogar?",
+    "content.hangman.metadata.section.linguistic_analysis.title": "Frequência de letras e raridade de palavras medem a mesma coisa?",
+    "content.hangman.metadata.section.guessing_algorithms.title": "Como transformar pistas em decisões?",
+    "content.hangman.metadata.section.algorithm_evaluation.title": "O que acontece quando a resposta sai do vocabulário?",
+    "content.hangman.metadata.section.conclusion.title": "Qual estratégia faz sentido para o jogo?",
+    "content.hangman.report.r3_06.play.p1": "Jogue ou observe o computador em uma partida com seis erros permitidos. A cada tentativa, informações novas podem mudar a escolha seguinte. A experiência permite comparar estratégias no mesmo conjunto de regras; a mudança de idioma não substitui a palavra da rodada em andamento.",
+    "content.hangman.report.r3_06.vocabulary.p1": "A base retém 211.868 entradas, das quais 211.456 são elegíveis ao sorteio: 80.056 em inglês e 131.400 em português brasileiro. As listas wordfreq 3.1.1 foram normalizadas e verificadas com dicionários ortográficos locais. Elegibilidade não garante adequação editorial. A cobertura do vocabulário será decisiva para interpretar os resultados.",
+    "content.hangman.report.r3_06.linguistic_analysis.p1": "A presença de letras em entradas lexicais orienta uma heurística inicial; cada letra é contada uma vez por entrada e diacríticos são dobrados para comparação. Faixas Zipf representam estimativas de frequência em corpus. Contagem de entradas não equivale a frequência de tokens no texto. Uma palavra rara pode apresentar um padrão que facilita a filtragem computacional.",
+    "content.hangman.report.r3_06.guessing_algorithms.p1": "Random sorteia letras ainda não usadas; Frequency utiliza a presença global; Adaptive filtra por comprimento, posições reveladas e erros; Entropy maximiza a informação esperada dos padrões de revelação. A dificuldade lexical e a computacional são proxies distintas, sem validação de dificuldade humana. A progressão das categorias deve ser interpretada nesse contexto.",
+    "content.hangman.report.r3_06.algorithm_evaluation.p1": "O experimento balanceado tem 24.000 partidas: 500 palavras por idioma e nível, quatro estratégias, dois cenários. Closed inclui a resposta no vocabulário de referência; Unseen exclui os grupos dobrados selecionados. A taxa média de vitórias de Adaptive cai de 90,47% para 18,60%. Entropy apresenta desempenho competitivo e maior tempo de decisão observado na máquina utilizada. A diferença demonstra dependência das condições lexicais testadas, não generalização para qualquer corpus; o tempo exclui inicialização, observação e I/O.",
+    "content.hangman.report.r3_06.conclusion.p1": "Adaptive permanece padrão por combinar vitórias competitivas com menor tempo de decisão que Entropy nesta máquina, não por superioridade estatística estabelecida. O conhecimento da palavra no vocabulário é determinante; palavras raras podem ser mais fáceis para um solver baseado em dicionário. Próximos passos: avaliar corpus independente, dificuldade humana e desempenho em outras máquinas. Preservar ressalvas de partição já consultada, parentes morfológicos, uma realização aleatória por palavra e filtragem imperfeita, além de todas as atribuições e licenças."
   }
 }

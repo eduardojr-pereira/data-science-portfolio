@@ -13,17 +13,36 @@ Boundaries: No acquisition, training, custom runtime or publication. #}
 {% if section.id == 'project_intro' %}
 {{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
 {% elif section.id == 'references' %}
-{{ r.references(section,[{'label':message(prefix+'uci_wine'),'href':'https://doi.org/10.24432/C5PC7J','description':none,'note':message(prefix+'uci_wine_terms')},{'label':message(prefix+'uci_quality'),'href':'https://doi.org/10.24432/C56S3T','description':none,'note':message(prefix+'uci_quality_terms')},{'label':message(prefix+'sensory_data'),'href':'https://doi.org/10.17632/f9wtj7s9b8.1','description':none,'note':message(prefix+'sensory_data_terms')},{'label':message(prefix+'bc_data'),'href':'https://open.canada.ca/data/en/dataset/e43be180-7511-4e6f-84d3-ad6c9f5c3e2b','description':none,'note':message(prefix+'bc_data_terms')}],[{'label':message(prefix+'paper'),'href':'https://doi.org/10.1016/j.dss.2009.05.016'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{{ r.references(section,[{'label':message(prefix+'uci_wine'),'href':'https://doi.org/10.24432/C5PC7J','description':none,'note':message(prefix+'uci_wine_terms')},{'label':message(prefix+'uci_quality'),'href':'https://doi.org/10.24432/C56S3T','description':none,'note':message(prefix+'uci_quality_terms')},{'label':message(prefix+'sensory_data'),'href':'https://doi.org/10.17632/f9wtj7s9b8.1','description':none,'note':message(prefix+'sensory_data_terms')},{'label':message(prefix+'bc_data'),'href':'https://open.canada.ca/data/en/dataset/e43be180-7511-4e6f-84d3-ad6c9f5c3e2b','description':none,'note':message(prefix+'bc_data_terms')}],[{'label':message(prefix+'paper'),'href':'https://doi.org/10.1016/j.dss.2009.05.016'}] + report.links.notebooks,[message(prefix+'provenance')]) }}
 {% elif section.id == 'conclusion' %}
-{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% call r.section(section) %}{% call a.prose(section_motion=true) %}
+{% if message("content.wine.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.conclusion.p1")) }}{% endif %}
+{% endcall %}{% endcall %}
 {% else %}
 {% call r.section(section) %}
 {% call a.prose(section_motion=true) %}
+{% if section.id == 'economics' %}
+{% if message("content.wine.report.r3_06.economics.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.economics.p1")) }}{% endif %}
+{% if message("content.wine.report.r3_06.economics.p2") %}{{ e.paragraph(message("content.wine.report.r3_06.economics.p2")) }}{% endif %}
+{% elif section.id == 'data' %}
+{% if message("content.wine.report.r3_06.data.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.data.p1")) }}{% endif %}
+{% elif section.id == 'composition' %}
+{% if message("content.wine.report.r3_06.composition.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.composition.p1")) }}{% endif %}
+{% elif section.id == 'quality' %}
+{% if message("content.wine.report.r3_06.quality.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.quality.p1")) }}{% endif %}
+{% elif section.id == 'leakage' %}
+{% if message("content.wine.report.r3_06.leakage.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.leakage.p1")) }}{% endif %}
+{% elif section.id == 'sensory' %}
+{% if message("content.wine.report.r3_06.sensory.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.sensory.p1")) }}{% endif %}
+{% elif section.id == 'conclusion' %}
+{% if message("content.wine.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.wine.report.r3_06.conclusion.p1")) }}{% endif %}
+{% else %}
 {{ e.paragraph(message(prefix+section.id)) }}
+{% endif %}
 {% endcall %}
 {% if section.id == 'composition' %}
 {{ a.metrics([{'label':message(prefix+'cultivar_label'),'value':message('content.wine.metric.cultivar')}],band=true,integrated=true) }}
-{{ p.prepared_chart(report.charts['plot-pca-variance']) }}
+
 {{ p.prepared_chart(report.charts['plot-cultivar-centroids']) }}
 {% endif %}
 {% if section.id == 'quality' %}

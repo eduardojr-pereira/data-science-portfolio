@@ -133,7 +133,10 @@ def select_threshold(y,p,w):
 
 def metrics(y,p,pred,w):
     y=np.asarray(y);p=np.asarray(p);pred=np.asarray(pred);w=np.asarray(w,float)
-    require(len(np.unique(y))==2 and np.isfinite(p).all() and (w>0).all(),'Invalid metric domain')
+    require(y.ndim==p.ndim==pred.ndim==w.ndim==1 and y.shape==p.shape==pred.shape==w.shape and y.size>0, 'Invalid metric shape')
+    require(np.isin(y,[0,1]).all() and len(np.unique(y))==2 and np.isin(pred,[0,1]).all(), 'Invalid binary metric domain')
+    require(np.isfinite(p).all() and ((p>=0)&(p<=1)).all(), 'Invalid probability domain')
+    require(np.isfinite(w).all() and (w>0).all() and np.isfinite(w.sum()), 'Invalid metric weights')
     tp=float(w[(y==1)&(pred==1)].sum());fn=float(w[(y==1)&(pred==0)].sum());tn=float(w[(y==0)&(pred==0)].sum());fp=float(w[(y==0)&(pred==1)].sum())
     div=lambda a,b:float(a/b) if b else None
     sens=div(tp,tp+fn);spec=div(tn,tn+fp)

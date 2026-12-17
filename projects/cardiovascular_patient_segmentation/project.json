@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "cardiovascular",
   "title": "content.cardiovascular.metadata.title",
   "subtitle": "content.cardiovascular.metadata.subtitle",
@@ -15,7 +15,9 @@
     "scikit_learn",
     "plotly"
   ],
-  "notebook": "cardiovascular_patient_segmentation.ipynb",
+  "notebooks": [
+    "cardiovascular_patient_segmentation.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -24,31 +26,38 @@
     },
     {
       "id": "data",
-      "label": "content.cardiovascular.metadata.section.data.label"
+      "label": "content.cardiovascular.metadata.section.data.label",
+      "title": "content.cardiovascular.metadata.section.data.title"
     },
     {
       "id": "methodology",
-      "label": "content.cardiovascular.metadata.section.methodology.label"
+      "label": "content.cardiovascular.metadata.section.methodology.label",
+      "title": "content.cardiovascular.metadata.section.methodology.title"
     },
     {
       "id": "geometry",
-      "label": "content.cardiovascular.metadata.section.geometry.label"
+      "label": "content.cardiovascular.metadata.section.geometry.label",
+      "title": "content.cardiovascular.metadata.section.geometry.title"
     },
     {
       "id": "validation",
-      "label": "content.cardiovascular.metadata.section.validation.label"
+      "label": "content.cardiovascular.metadata.section.validation.label",
+      "title": "content.cardiovascular.metadata.section.validation.title"
     },
     {
       "id": "density",
-      "label": "content.cardiovascular.metadata.section.density.label"
+      "label": "content.cardiovascular.metadata.section.density.label",
+      "title": "content.cardiovascular.metadata.section.density.title"
     },
     {
       "id": "sensitivity",
-      "label": "content.cardiovascular.metadata.section.sensitivity.label"
+      "label": "content.cardiovascular.metadata.section.sensitivity.label",
+      "title": "content.cardiovascular.metadata.section.sensitivity.title"
     },
     {
       "id": "conclusion",
-      "label": "content.cardiovascular.metadata.section.conclusion.label"
+      "label": "content.cardiovascular.metadata.section.conclusion.label",
+      "title": "content.cardiovascular.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -102,39 +111,14 @@
         "label": "content.cardiovascular.chart.center_coverage.title"
       },
       {
-        "id": "plot-kmedoids-objective",
-        "path": "outputs/figures/kmedoids_objective.json",
-        "label": "content.cardiovascular.chart.kmedoids_objective.title"
-      },
-      {
-        "id": "plot-kmeans-objective",
-        "path": "outputs/figures/kmeans_objective.json",
-        "label": "content.cardiovascular.chart.kmeans_objective.title"
-      },
-      {
-        "id": "plot-hierarchical-dendrogram",
-        "path": "outputs/figures/hierarchical_dendrogram.json",
-        "label": "content.cardiovascular.chart.hierarchical_dendrogram.title"
-      },
-      {
         "id": "plot-silhouette-gower",
         "path": "outputs/figures/silhouette_gower.json",
         "label": "content.cardiovascular.chart.silhouette_gower.title"
       },
       {
-        "id": "plot-silhouette-euclidean",
-        "path": "outputs/figures/silhouette_euclidean.json",
-        "label": "content.cardiovascular.chart.silhouette_euclidean.title"
-      },
-      {
         "id": "plot-median-ari-gower",
         "path": "outputs/figures/median_ari_gower.json",
         "label": "content.cardiovascular.chart.median_ari_gower.title"
-      },
-      {
-        "id": "plot-median-ari-euclidean",
-        "path": "outputs/figures/median_ari_euclidean.json",
-        "label": "content.cardiovascular.chart.median_ari_euclidean.title"
       },
       {
         "id": "plot-dbscan-noise",

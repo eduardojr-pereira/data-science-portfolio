@@ -13,13 +13,35 @@ Boundaries: No fitting, data acquisition, custom runtime or global presentation.
 {% if section.id == 'project_intro' %}
 {{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
 {% elif section.id == 'references' %}
-{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023','description':message(prefix+'data_description'),'note':message(prefix+'data_terms')}],[{'label':message(prefix+'benchmark_ref'),'href':'https://www.cdc.gov/nchs/products/databriefs/db516.htm'},{'label':message(prefix+'guidelines_ref'),'href':'https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx'},{'label':message(prefix+'terms_ref'),'href':'https://www.cdc.gov/nchs/policy/data-user-agreement.html'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023','description':message(prefix+'data_description'),'note':message(prefix+'data_terms')}],[{'label':message(prefix+'benchmark_ref'),'href':'https://www.cdc.gov/nchs/products/databriefs/db516.htm'},{'label':message(prefix+'guidelines_ref'),'href':'https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx'},{'label':message(prefix+'terms_ref'),'href':'https://www.cdc.gov/nchs/policy/data-user-agreement.html'}] + report.links.notebooks,[message(prefix+'provenance')]) }}
 {% elif section.id == 'conclusion' %}
-{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% call r.section(section) %}{% call a.prose(section_motion=true) %}
+{% if message("content.diabetes.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.conclusion.p1")) }}{% endif %}
+{% endcall %}{% endcall %}
 {% else %}
 {% call r.section(section) %}
 {% call a.prose(section_motion=true) %}
+{% if section.id == 'data' %}
+{% if message("content.diabetes.report.r3_06.data.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.data.p1")) }}{% endif %}
+{% elif section.id == 'epidemiology' %}
+{% if message("content.diabetes.report.r3_06.epidemiology.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.epidemiology.p1")) }}{% endif %}
+{% elif section.id == 'associations' %}
+{% if message("content.diabetes.report.r3_06.associations.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.associations.p1")) }}{% endif %}
+{% elif section.id == 'methodology' %}
+{% if message("content.diabetes.report.r3_06.methodology.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.methodology.p1")) }}{% endif %}
+{% elif section.id == 'screening' %}
+{% if message("content.diabetes.report.r3_06.screening.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.screening.p1")) }}{% endif %}
+{% elif section.id == 'evaluation' %}
+{% if message("content.diabetes.report.r3_06.evaluation.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.evaluation.p1")) }}{% endif %}
+{% elif section.id == 'interpretation' %}
+{% if message("content.diabetes.report.r3_06.interpretation.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.interpretation.p1")) }}{% endif %}
+{% elif section.id == 'laboratory' %}
+{% if message("content.diabetes.report.r3_06.laboratory.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.laboratory.p1")) }}{% endif %}
+{% elif section.id == 'conclusion' %}
+{% if message("content.diabetes.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.diabetes.report.r3_06.conclusion.p1")) }}{% endif %}
+{% else %}
 {{ e.paragraph(message(prefix+section.id)) }}
+{% endif %}
 {% endcall %}
 {% if section.id == 'epidemiology' %}
 {{ a.metrics([{'label':message(prefix+'fasting_n_label'),'value':message('content.diabetes.metric.fasting_n')}],band=true,integrated=true) }}
@@ -36,12 +58,12 @@ Boundaries: No fitting, data acquisition, custom runtime or global presentation.
 {% endif %}
 {% if section.id == 'evaluation' %}
 {{ a.metrics([{'label':message(prefix+'fasting_ap_label'),'value':message('content.diabetes.metric.fasting_ap')},{'label':message(prefix+'fasting_auc_label'),'value':message('content.diabetes.metric.fasting_auc')}],band=true,integrated=true) }}
-{{ p.prepared_chart(report.charts['plot-fasting-roc']) }}
+
 {{ p.prepared_chart(report.charts['plot-fasting-pr']) }}
 {{ p.prepared_chart(report.charts['plot-fasting-calibration']) }}
 {% endif %}
 {% if section.id == 'interpretation' %}
-{{ p.prepared_chart(report.charts['plot-fasting-importance']) }}
+
 {{ p.prepared_chart(report.charts['plot-fasting-age-performance']) }}
 {% endif %}
 {% if section.id == 'data' %}

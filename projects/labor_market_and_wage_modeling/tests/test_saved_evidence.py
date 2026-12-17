@@ -1,3 +1,6 @@
+"""Responsibility: Check saved Wage evidence and scientific contracts.
+Boundaries: No data acquisition or publication; reproduction tests use saved aggregates.
+"""
 from pathlib import Path
 import sys, json, unittest, math
 import pandas as pd
@@ -7,6 +10,13 @@ import nbformat
 P=Path(__file__).resolve().parents[1];sys.path.insert(0,str(P))
 import ast
 from wage_analysis import fit,inference,decomposition,quantiles_sorted,split_group
+
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
 
 def read(n):return pd.read_csv(P/'outputs/tables'/f'{n}.csv')
 class Evidence(unittest.TestCase):
@@ -53,8 +63,7 @@ class Evidence(unittest.TestCase):
                 en['layout'].pop('template',None)
                 self.assertEqual(produced,en)
                 for a,b in zip(en['data'],pt['data'],strict=True):
-                    for field in ('x','y','z','customdata','error_x','error_y','type'):
-                        if field in a: self.assertEqual(a[field],b[field])
+                    assert_scientific_fields(a,b)
 
     def test_notebook(self):nbformat.validate(nbformat.read(P/'labor_market_and_wage_modeling.ipynb',as_version=4))
     def test_synthetic(self):

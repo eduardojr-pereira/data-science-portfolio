@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "wine",
   "title": "content.wine.metadata.title",
   "subtitle": "content.wine.metadata.subtitle",
@@ -16,7 +16,12 @@
     "scikit_learn",
     "plotly"
   ],
-  "notebook": "01_composition_quality.ipynb",
+  "notebooks": [
+    "01_composition_quality.ipynb",
+    "02_sensory_consumer.ipynb",
+    "03_wine_economics.ipynb",
+    "04_market_insights.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -25,31 +30,38 @@
     },
     {
       "id": "economics",
-      "label": "content.wine.metadata.section.economics.label"
+      "label": "content.wine.metadata.section.economics.label",
+      "title": "content.wine.metadata.section.economics.title"
     },
     {
       "id": "data",
-      "label": "content.wine.metadata.section.data.label"
+      "label": "content.wine.metadata.section.data.label",
+      "title": "content.wine.metadata.section.data.title"
     },
     {
       "id": "composition",
-      "label": "content.wine.metadata.section.composition.label"
+      "label": "content.wine.metadata.section.composition.label",
+      "title": "content.wine.metadata.section.composition.title"
     },
     {
       "id": "quality",
-      "label": "content.wine.metadata.section.quality.label"
+      "label": "content.wine.metadata.section.quality.label",
+      "title": "content.wine.metadata.section.quality.title"
     },
     {
       "id": "leakage",
-      "label": "content.wine.metadata.section.leakage.label"
+      "label": "content.wine.metadata.section.leakage.label",
+      "title": "content.wine.metadata.section.leakage.title"
     },
     {
       "id": "sensory",
-      "label": "content.wine.metadata.section.sensory.label"
+      "label": "content.wine.metadata.section.sensory.label",
+      "title": "content.wine.metadata.section.sensory.title"
     },
     {
       "id": "conclusion",
-      "label": "content.wine.metadata.section.conclusion.label"
+      "label": "content.wine.metadata.section.conclusion.label",
+      "title": "content.wine.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -185,11 +197,6 @@
     ],
     "chart_fallback": "shared.plotly.unavailable",
     "charts": [
-      {
-        "id": "plot-pca-variance",
-        "path": "outputs/figures/pca_variance.json",
-        "label": "content.wine.chart.pca_variance.title"
-      },
       {
         "id": "plot-cultivar-centroids",
         "path": "outputs/figures/cultivar_centroids.json",

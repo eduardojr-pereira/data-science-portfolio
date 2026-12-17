@@ -1,5 +1,5 @@
-"""Retrospective, unsupervised segmentation of the UCI Heart Disease cohorts.
-The outcome and collection center never enter a distance or estimator.
+"""Responsibility: Retrospective unsupervised segmentation of the UCI Heart Disease cohorts.
+Boundaries: Outcome and collection center never enter a distance or estimator; no acquisition.
 """
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -35,6 +35,7 @@ def require(ok, msg):
 def digest(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def load_data(derived, pins):
+    require({'features.csv', 'observations.csv'} <= pins.keys(), 'Missing required input pins')
     derived=Path(derived).resolve()
     for name,pin in pins.items():
         p=derived/name

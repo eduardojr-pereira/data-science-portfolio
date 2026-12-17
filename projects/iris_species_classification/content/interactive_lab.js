@@ -2,12 +2,25 @@
  * Boundaries: No training, network inference, global preference state or storage. */
 (function(rootScope) {
   'use strict';
+  const vector = (v,n,check=Number.isFinite) => Array.isArray(v) && v.length===n && Array.from(v).every(check);
+  const classes=['setosa','versicolor','virginica'];
+  const features=['sepal_length','sepal_width','petal_length','petal_width'];
+  function validMeasurements(model,values) {
+    return vector(values,4,(v,i)=>Number.isFinite(v)&&v>=model.bounds[i][0]&&v<=model.bounds[i][1]);
+  }
   function predict(model, values) {
-    if (!Array.isArray(values) || values.length !== 4 || values.some((v,i) => !Number.isFinite(v) || v < model.bounds[i][0] || v > model.bounds[i][1])) throw new RangeError('Invalid measurements');
+    if (!model || model.schema_version!==1 || !vector(model.classes,3,(v,i)=>v===classes[i]) ||
+        !vector(model.features,4,(v,i)=>v===features[i]) || !vector(model.mean,4) ||
+        !vector(model.scale,4,v=>Number.isFinite(v)&&v>0) || !vector(model.coef,3,row=>vector(row,4)) ||
+        !vector(model.intercept,3) || !vector(model.bounds,4,b=>vector(b,2)&&b[0]<b[1]) ||
+        !validMeasurements(model,model.example)) throw new RangeError('Invalid model');
+    if (!validMeasurements(model,values)) throw new RangeError('Invalid measurements');
     const z = values.map((v,i)=>(v-model.mean[i])/model.scale[i]);
     const scores = model.coef.map((row,i)=>row.reduce((s,w,j)=>s+w*z[j],model.intercept[i]));
+    if (!vector(z,4) || !vector(scores,3)) throw new RangeError('Invalid scores');
     const max = Math.max(...scores), exp = scores.map(s=>Math.exp(s-max)), total=exp.reduce((a,b)=>a+b,0);
     const probabilities=exp.map(v=>v/total);
+    if (!vector(probabilities,3,v=>Number.isFinite(v)&&v>=0&&v<=1) || Math.abs(probabilities.reduce((a,b)=>a+b,0)-1)>1e-12) throw new RangeError('Invalid probabilities');
     return {index:probabilities.indexOf(Math.max(...probabilities)),probabilities};
   }
   if (typeof module === 'object' && module.exports) module.exports={predict};
@@ -21,12 +34,10 @@
     const bind=(n,key)=>i18n.bind(n,'text',ns+key);
     const status=el('p',root,{role:'status'});bind(status,'loading');
     fetch(root.dataset.modelUrl,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Model unavailable');return r.json();}).then(model=>{
-      if(model.schema_version!==1||model.classes.join(',')!=='setosa,versicolor,virginica'||model.scale.length!==4||model.scale.some(v=>!(v>0)))throw Error('Invalid model');
       predict(model,model.example);
       status.remove();
       const controls=el('div',root,{class:'iris-lab-controls'}), inputs=[], readings=[];
-      const names=['sepal_length','sepal_width','petal_length','petal_width'];
-      names.forEach((name,i)=>{
+      features.forEach((name,i)=>{
         const field=el('div',controls,{class:'iris-lab-field'}), id='iris-lab-'+name;
         const label=el('label',field,{for:id});bind(label,name);
         const reading=el('output',field,{for:id});readings.push(reading);

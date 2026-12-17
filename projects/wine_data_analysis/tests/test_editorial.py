@@ -1,3 +1,6 @@
+"""Responsibility: Check saved Wine editorial and scientific evidence.
+Boundaries: No publication or source mutation; reproduction tests use saved aggregates.
+"""
 from pathlib import Path
 import sys, json, csv, unittest
 from unittest.mock import patch
@@ -5,6 +8,13 @@ import pandas as pd
 import plotly.graph_objects as go
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
 class Editorial(unittest.TestCase):
     def test_charts(self):
         folder=ROOT/'outputs/figures'
@@ -39,8 +49,7 @@ class Editorial(unittest.TestCase):
                 self.assertEqual(actual,en)
                 self.assertEqual(len(en['data']),len(pt['data']))
                 for a,b in zip(en['data'],pt['data'],strict=True):
-                    for key in ('x','y','z','customdata','error_x','error_y','type'):
-                        if key in a: self.assertEqual(a[key],b[key])
+                    assert_scientific_fields(a,b)
     def test_metrics(self):
         m=json.loads((ROOT/'outputs/metrics.json').read_text())
         self.assertEqual(m['quality_rows'],6497)

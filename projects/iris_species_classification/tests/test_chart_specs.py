@@ -10,6 +10,13 @@ import plotly.graph_objects as go
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
 def read(name):
     return json.loads((ROOT / name).read_text())
 
@@ -44,8 +51,7 @@ class ChartTests(unittest.TestCase):
                 self.assertEqual(figure['layout']['paper_bgcolor'],'rgba(0,0,0,0)')
                 self.assertEqual(figure['layout']['plot_bgcolor'],'rgba(0,0,0,0)')
             for a,b in zip(en['data'],pt['data'],strict=True):
-                for key in ('x','y','z','customdata','error_x','error_y','type'):
-                    if key in a:self.assertEqual(a[key],b[key])
+                assert_scientific_fields(a,b)
     def test_native_panels(self):
         for name,count in [('feature_distributions',4),('feature_boxplots',4),('decision_boundaries',4),('cluster_evaluation',2),('pairplot',16)]:
             layout=read('outputs/figures/'+name+'.json')['layout']

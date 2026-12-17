@@ -15,7 +15,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      DESIGN_COMMIT: '9bd07a374c5d0c4d4f14727e8026899037dfd4e1'
       PYTHONDONTWRITEBYTECODE: '1'
       OPENBLAS_NUM_THREADS: '1'
       DESIGN_SYSTEM_ROOT: ${{ github.workspace }}/design
@@ -26,6 +25,22 @@ jobs:
         with:
           path: portfolio
           persist-credentials: false
+      - name: Read pinned Design System revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PIN'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path('portfolio/.github/design-system.sha')
+          if path.is_symlink() or not re.fullmatch(rb'[0-9a-f]{40}\n?', path.read_bytes()):
+              raise SystemExit('Invalid Design System pin')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              print('DESIGN_COMMIT=' + path.read_text().strip(), file=env)
+          PIN
+
       - name: Check out canonical shared infrastructure
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

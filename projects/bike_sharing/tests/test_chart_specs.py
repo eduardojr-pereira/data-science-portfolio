@@ -13,6 +13,13 @@ import pandas as pd
 import plotly.graph_objects as go
 
 
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', type=Path, required=True)
@@ -57,8 +64,7 @@ def main():
                         self.assertEqual(figure['layout']['paper_bgcolor'],'rgba(0,0,0,0)')
                         self.assertEqual(figure['layout']['plot_bgcolor'],'rgba(0,0,0,0)')
                     for a,b in zip(spec['data'],pt[ident]['data'],strict=True):
-                        for key in ('x','y','z','customdata','error_x','error_y','type'):
-                            if key in a:self.assertEqual(a[key],b[key])
+                        assert_scientific_fields(a,b)
         def test_semantic_palettes(self):
             choices={'weather':'x','weekday':'x','cv':'x','hourly-cv':'x','importance':'x','residuals':'y','hourly-errors':'y'}
             for ident,axis in choices.items():

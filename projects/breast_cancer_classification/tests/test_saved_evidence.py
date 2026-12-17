@@ -14,6 +14,15 @@ def read_table(name):
     with (ROOT / 'outputs/tables' / (name + '.csv')).open(newline='', encoding='utf-8') as file:
         return list(csv.DictReader(file))
 
+def figure_title_map(outputs, specs):
+    titles = [o['layout']['title']['text'] for o in outputs]
+    expected = [o['layout']['title']['text'] for o in specs]
+    assert len(titles) == len(set(titles)), 'Duplicate notebook figure title'
+    assert len(expected) == len(set(expected)), 'Duplicate saved figure title'
+    assert set(titles) == set(expected), 'Figure title mismatch'
+    return dict(zip(titles, outputs, strict=True))
+
+
 class SavedEvidenceTests(unittest.TestCase):
     def test_aggregate_consistency(self):
         folds = read_table('fold_metrics')
@@ -37,9 +46,9 @@ class SavedEvidenceTests(unittest.TestCase):
         outputs = [o['data']['application/vnd.plotly.v1+json'] for c in notebook['cells'] for o in c.get('outputs',[]) if 'application/vnd.plotly.v1+json' in o.get('data',{})]
         self.assertEqual(len(outputs), len(charts))
         # Check title bindings and trace coordinate equality against native MIME.
-        by_title = {o['layout']['title']['text']:o for o in outputs}
-        for chart in charts:
-            spec = json.loads(chart.read_text(encoding='utf-8'))
+        specs = [json.loads(chart.read_text(encoding='utf-8')) for chart in charts]
+        by_title = figure_title_map(outputs, specs)
+        for chart, spec in zip(charts, specs, strict=True):
             pt = json.loads((chart.parent/'pt-BR'/chart.name).read_text(encoding='utf-8'))
             actual = by_title[spec['layout']['title']['text']]
             for figure in (spec, pt):

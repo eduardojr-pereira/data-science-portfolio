@@ -55,8 +55,8 @@
           "pt-BR": "Demanda de Bicicletas Compartilhadas"
         },
         "subtitle": {
-          "en": "How urban mobility patterns shape bicycle demand across days, hours and weather conditions.",
-          "pt-BR": "Como os padrões de mobilidade urbana influenciam a demanda por bicicletas ao longo dos dias, horários e condições meteorológicas."
+          "en": "How can we anticipate demand for shared bicycles?",
+          "pt-BR": "Como antecipar a demanda por bicicletas compartilhadas?"
         }
       },
       "featured_order": 4
@@ -77,8 +77,8 @@
           "pt-BR": "Modelagem de Risco de Crédito"
         },
         "subtitle": {
-          "en": "Estimate default risk and examine the trade-offs behind lending decisions.",
-          "pt-BR": "Estime o risco de inadimplência e explore os compromissos envolvidos nas decisões de crédito."
+          "en": "How can default risk inform lending decisions?",
+          "pt-BR": "Como transformar o risco de inadimplência em decisões de crédito?"
         }
       },
       "featured_order": 2
@@ -98,8 +98,8 @@
           "pt-BR": "Jogo da Forca em Python"
         },
         "subtitle": {
-          "en": "Play a bilingual word game built with probability, vocabulary structure and interactive logic.",
-          "pt-BR": "Experimente um jogo de palavras bilíngue que combina probabilidade, vocabulário e lógica interativa."
+          "en": "Can language patterns improve a guessing strategy?",
+          "pt-BR": "Como os padrões linguísticos podem melhorar uma estratégia de adivinhação?"
         }
       }
     },
@@ -118,8 +118,8 @@
           "pt-BR": "Classificação de Espécies de Íris"
         },
         "subtitle": {
-          "en": "Explore how a model distinguishes flower species through an interactive experiment.",
-          "pt-BR": "Explore como um modelo distingue espécies de flores em um experimento interativo."
+          "en": "Can flower measurements help identify an iris species?",
+          "pt-BR": "É possível identificar uma espécie de íris pelas medidas de suas flores?"
         }
       }
     },
@@ -138,8 +138,8 @@
           "pt-BR": "Classificação de Câncer de Mama"
         },
         "subtitle": {
-          "en": "Investigate how diagnostic measurements support the distinction between benign and malignant tumors.",
-          "pt-BR": "Investigue como medidas diagnósticas ajudam a distinguir tumores benignos e malignos."
+          "en": "How reliable is benign versus malignant classification in this sample?",
+          "pt-BR": "Quão confiável é a classificação entre tumores benignos e malignos nesta amostra?"
         }
       }
     },
@@ -159,8 +159,8 @@
           "pt-BR": "Segmentação de Pacientes Cardiovasculares"
         },
         "subtitle": {
-          "en": "Discover distinct patient profiles through patterns in cardiovascular health indicators.",
-          "pt-BR": "Descubra perfis de pacientes a partir de padrões nos indicadores de saúde cardiovascular."
+          "en": "Are there distinct patient profiles in cardiovascular data?",
+          "pt-BR": "Existem perfis distintos de pacientes nos dados cardiovasculares?"
         }
       }
     },
@@ -180,8 +180,8 @@
           "pt-BR": "Rastreamento de Diabetes"
         },
         "subtitle": {
-          "en": "Examine risk factors and evaluate data-driven screening strategies.",
-          "pt-BR": "Examine fatores de risco e avalie estratégias de rastreamento orientadas por dados."
+          "en": "Can non-laboratory measures inform diabetes screening?",
+          "pt-BR": "Até que ponto medidas não laboratoriais ajudam no rastreamento de diabetes?"
         }
       }
     },
@@ -201,8 +201,8 @@
           "pt-BR": "Mercado de Trabalho e Modelagem Salarial"
         },
         "subtitle": {
-          "en": "Explore the determinants of earnings and the inequalities shaping the labor market.",
-          "pt-BR": "Explore os determinantes dos rendimentos e as desigualdades do mercado de trabalho."
+          "en": "Which factors are associated with differences in labor earnings?",
+          "pt-BR": "Quais fatores estão associados às diferenças de rendimento do trabalho?"
         }
       },
       "featured_order": 1
@@ -223,8 +223,8 @@
           "pt-BR": "Análise de Dados de Vinhos"
         },
         "subtitle": {
-          "en": "Explore wine characteristics and discover patterns in composition, quality and value through interactive analysis.",
-          "pt-BR": "Explore características dos vinhos e descubra padrões de composição, qualidade e valor em uma análise interativa."
+          "en": "What shapes wine value, quality and consumer preferences?",
+          "pt-BR": "O que explica o valor, a qualidade e as preferências no mercado de vinhos?"
         }
       },
       "featured_order": 3

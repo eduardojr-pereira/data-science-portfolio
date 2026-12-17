@@ -14,9 +14,20 @@ import ast
 import plotly.graph_objects as go
 
 
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
 def rows(name):
     with (ROOT/'outputs/tables'/f'{name}.csv').open(encoding='utf-8', newline='') as f:
         return list(csv.DictReader(f))
+
+
+def assert_fold_set(rows):
+    assert sorted(int(row['fold']) for row in rows) == list(range(4)), "Unexpected fold IDs"
 
 
 class SavedEvidence(unittest.TestCase):
@@ -66,7 +77,7 @@ class SavedEvidence(unittest.TestCase):
     def test_fold_coverage(self):
         for r in rows('metrics'):
             subset=[f for f in rows('fold_metrics') if all(f[k]==r[k] for k in ('cohort','variant','model'))]
-            self.assertEqual(len(subset),4)
+            assert_fold_set(subset)
             self.assertEqual(sum(int(f['test_n']) for f in subset),int(r['n']))
             self.assertEqual(sum(int(f['positive_n']) for f in subset),int(r['positive_n']))
             self.assertTrue(all(int(f['train_n'])+int(f['test_n'])==int(r['n']) for f in subset))
@@ -103,8 +114,7 @@ class SavedEvidence(unittest.TestCase):
                 en['layout'].pop('template',None)
                 self.assertEqual(produced,en)
                 for a,b in zip(en['data'],pt['data'],strict=True):
-                    for field in ('x','y','z','customdata','error_x','error_y','type'):
-                        if field in a: self.assertEqual(a[field],b[field])
+                    assert_scientific_fields(a,b)
 
     def test_public_boundaries(self):
         declared = json.loads((ROOT/'project.json').read_text())['report']['charts']

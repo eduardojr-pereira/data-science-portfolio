@@ -1,4 +1,6 @@
-"""Saved publication-view checks; no fit, network or writes."""
+"""Responsibility: Check saved Cardiovascular publication-view evidence.
+Boundaries: No fit, network, notebook execution or writes.
+"""
 import csv,json,math,hashlib,ast
 import plotly.graph_objects as go
 from pathlib import Path
@@ -6,6 +8,14 @@ P=Path(__file__).resolve().parents[1]
 
 def rows(name):
     with (P/'outputs/tables'/f'{name}.csv').open(newline='',encoding='utf-8') as f:return list(csv.DictReader(f))
+
+def native_mime_map(outputs, charts):
+    pairs = [(''.join(o['data']['text/plain']).removeprefix('Plotly figure: '),
+              o['data']['application/vnd.plotly.v1+json']) for o in outputs
+             if 'application/vnd.plotly.v1+json' in o.get('data', {})]
+    assert len(pairs) == len(charts) and {name for name, _ in pairs} == charts, 'Native figure ID mismatch'
+    return dict(pairs)
+
 
 def main():
     m=rows('model_metrics');assert len(m)==78 and len({(r['scenario'],r['config']) for r in m})==78
@@ -24,7 +34,7 @@ def main():
     n=json.loads((P/'cardiovascular_patient_segmentation.ipynb').read_text());assert len(n['cells'])==28
     c=[c for c in n['cells'] if c['cell_type']=='code'];assert len(c)==12 and [x['execution_count'] for x in c]==list(range(1,13))
     assert all(o['output_type']!='error' for x in c for o in x['outputs'])
-    mime={''.join(o['data']['text/plain']).removeprefix('Plotly figure: '):o['data']['application/vnd.plotly.v1+json'] for x in c for o in x['outputs'] if 'application/vnd.plotly.v1+json' in o.get('data',{})};assert set(mime)==charts
+    mime=native_mime_map([o for x in c for o in x['outputs']], charts)
     messages=json.loads((P/'translations.json').read_text());assert set(messages['en'])==set(messages['pt-BR'])
     declared=json.loads((P/'project.json').read_text())['report']['charts']
     assert {Path(item['path']).stem for item in declared}==charts

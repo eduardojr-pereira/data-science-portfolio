@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "iris",
   "title": "content.iris.metadata.title",
   "subtitle": "content.iris.metadata.subtitle",
@@ -16,7 +16,9 @@
     "scikit_learn",
     "plotly"
   ],
-  "notebook": "iris_species_classification.ipynb",
+  "notebooks": [
+    "iris_species_classification.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -25,39 +27,48 @@
     },
     {
       "id": "interactive_lab",
-      "label": "content.iris.metadata.section.interactive_lab.label"
+      "label": "content.iris.metadata.section.interactive_lab.label",
+      "title": "content.iris.metadata.section.interactive_lab.title"
     },
     {
       "id": "explore",
-      "label": "content.iris.metadata.section.explore.label"
+      "label": "content.iris.metadata.section.explore.label",
+      "title": "content.iris.metadata.section.explore.title"
     },
     {
       "id": "descriptive_analysis",
-      "label": "content.iris.metadata.section.descriptive_analysis.label"
+      "label": "content.iris.metadata.section.descriptive_analysis.label",
+      "title": "content.iris.metadata.section.descriptive_analysis.title"
     },
     {
       "id": "exploratory_analysis",
-      "label": "content.iris.metadata.section.exploratory_analysis.label"
+      "label": "content.iris.metadata.section.exploratory_analysis.label",
+      "title": "content.iris.metadata.section.exploratory_analysis.title"
     },
     {
       "id": "classification",
-      "label": "content.iris.metadata.section.classification.label"
+      "label": "content.iris.metadata.section.classification.label",
+      "title": "content.iris.metadata.section.classification.title"
     },
     {
       "id": "model_evaluation",
-      "label": "content.iris.metadata.section.model_evaluation.label"
+      "label": "content.iris.metadata.section.model_evaluation.label",
+      "title": "content.iris.metadata.section.model_evaluation.title"
     },
     {
       "id": "dimensionality_reduction",
-      "label": "content.iris.metadata.section.dimensionality_reduction.label"
+      "label": "content.iris.metadata.section.dimensionality_reduction.label",
+      "title": "content.iris.metadata.section.dimensionality_reduction.title"
     },
     {
       "id": "clustering",
-      "label": "content.iris.metadata.section.clustering.label"
+      "label": "content.iris.metadata.section.clustering.label",
+      "title": "content.iris.metadata.section.clustering.title"
     },
     {
       "id": "conclusion",
-      "label": "content.iris.metadata.section.conclusion.label"
+      "label": "content.iris.metadata.section.conclusion.label",
+      "title": "content.iris.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -160,11 +171,6 @@
     "chart_fallback": "shared.plotly.unavailable",
     "charts": [
       {
-        "id": "plot-feature-distributions",
-        "path": "outputs/figures/feature_distributions.json",
-        "label": "content.iris.chart.feature_distributions.title_text"
-      },
-      {
         "id": "plot-feature-boxplots",
         "path": "outputs/figures/feature_boxplots.json",
         "label": "content.iris.chart.feature_boxplots.title_text"
@@ -175,24 +181,9 @@
         "label": "content.iris.chart.petal_scatter.title_text"
       },
       {
-        "id": "plot-correlation-matrix",
-        "path": "outputs/figures/correlation_matrix.json",
-        "label": "content.iris.chart.correlation_matrix.title_text"
-      },
-      {
-        "id": "plot-knn-validation",
-        "path": "outputs/figures/knn_validation.json",
-        "label": "content.iris.chart.knn_validation.title_text"
-      },
-      {
         "id": "plot-model-comparison",
         "path": "outputs/figures/model_comparison.json",
         "label": "content.iris.chart.model_comparison.title_text"
-      },
-      {
-        "id": "plot-decision-tree",
-        "path": "outputs/figures/decision_tree.json",
-        "label": "content.iris.chart.decision_tree.title_text"
       },
       {
         "id": "plot-confusion-matrix",
@@ -208,16 +199,6 @@
         "id": "plot-pca-projection-2d",
         "path": "outputs/figures/pca_projection_2d.json",
         "label": "content.iris.chart.pca_projection_2d.title_text"
-      },
-      {
-        "id": "plot-pca-projection-3d",
-        "path": "outputs/figures/pca_projection_3d.json",
-        "label": "content.iris.chart.pca_projection_3d.title_text"
-      },
-      {
-        "id": "plot-decision-boundaries",
-        "path": "outputs/figures/decision_boundaries.json",
-        "label": "content.iris.chart.decision_boundaries.title_text"
       },
       {
         "id": "plot-cluster-evaluation",

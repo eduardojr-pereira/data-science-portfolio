@@ -12,13 +12,31 @@
 {% if section.id == 'project_intro' %}
 {{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
 {% elif section.id == 'references' %}
-{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://doi.org/10.24432/C52P4X','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'validation_ref'),'href':'https://scikit-learn.org/stable/modules/clustering.html'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://doi.org/10.24432/C52P4X','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'validation_ref'),'href':'https://scikit-learn.org/stable/modules/clustering.html'}] + report.links.notebooks,[message(prefix+'provenance')]) }}
 {% elif section.id == 'conclusion' %}
-{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% call r.section(section) %}{% call a.prose(section_motion=true) %}
+{% if message("content.cardiovascular.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.conclusion.p1")) }}{% endif %}
+{% endcall %}{% endcall %}
 {% else %}
 {% call r.section(section) %}
 {% call a.prose(section_motion=true) %}
+{% if section.id == 'data' %}
+{% if message("content.cardiovascular.report.r3_06.data.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.data.p1")) }}{% endif %}
+{% elif section.id == 'methodology' %}
+{% if message("content.cardiovascular.report.r3_06.methodology.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.methodology.p1")) }}{% endif %}
+{% elif section.id == 'geometry' %}
+{% if message("content.cardiovascular.report.r3_06.geometry.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.geometry.p1")) }}{% endif %}
+{% elif section.id == 'validation' %}
+{% if message("content.cardiovascular.report.r3_06.validation.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.validation.p1")) }}{% endif %}
+{% elif section.id == 'density' %}
+{% if message("content.cardiovascular.report.r3_06.density.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.density.p1")) }}{% endif %}
+{% elif section.id == 'sensitivity' %}
+{% if message("content.cardiovascular.report.r3_06.sensitivity.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.sensitivity.p1")) }}{% endif %}
+{% elif section.id == 'conclusion' %}
+{% if message("content.cardiovascular.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.cardiovascular.report.r3_06.conclusion.p1")) }}{% endif %}
+{% else %}
 {{ e.paragraph(message(prefix+section.id)) }}
+{% endif %}
 {% endcall %}
 {% if section.id == 'validation' %}
 {{ a.metrics([{'label':message('content.cardiovascular.report.clusters_label'),'value':message('content.cardiovascular.metric.clusters')},{'label':message('content.cardiovascular.report.silhouette_label'),'value':message('content.cardiovascular.metric.silhouette')},{'label':message('content.cardiovascular.report.median_ari_label'),'value':message('content.cardiovascular.metric.median_ari')},{'label':message('content.cardiovascular.report.valid_repeats_label'),'value':message('content.cardiovascular.metric.valid_repeats')}],band=true,integrated=true) }}
@@ -30,15 +48,15 @@
 {{ p.prepared_chart(report.charts['plot-center-coverage']) }}
 {% endif %}
 {% if section.id == 'geometry' %}
-{{ p.prepared_chart(report.charts['plot-kmedoids-objective']) }}
-{{ p.prepared_chart(report.charts['plot-kmeans-objective']) }}
-{{ p.prepared_chart(report.charts['plot-hierarchical-dendrogram']) }}
+
+
+
 {% endif %}
 {% if section.id == 'validation' %}
 {{ p.prepared_chart(report.charts['plot-silhouette-gower']) }}
-{{ p.prepared_chart(report.charts['plot-silhouette-euclidean']) }}
+
 {{ p.prepared_chart(report.charts['plot-median-ari-gower']) }}
-{{ p.prepared_chart(report.charts['plot-median-ari-euclidean']) }}
+
 {% endif %}
 {% if section.id == 'density' %}
 {{ p.prepared_chart(report.charts['plot-dbscan-noise']) }}

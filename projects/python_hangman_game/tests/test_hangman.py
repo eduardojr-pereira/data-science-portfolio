@@ -1,4 +1,6 @@
-"""Regression of original rules and new public-state, lexical and strategy contracts."""
+"""Responsibility: Check Hangman rules, vocabulary, strategies and saved figure contracts.
+Boundaries: No acquisition or benchmark execution; figure reproduction is separate.
+"""
 import json
 from pathlib import Path
 import random
@@ -11,6 +13,13 @@ from engine import Game, MAX_ERRORS, Outcome, fold, letter, spelling
 from hangman import DRAWINGS, MESSAGES, run_game
 from strategies import Guesser, Strategy, consistent, information_gain, revelation_pattern
 from vocabulary import COLUMNS, DrawSession, Entry, Vocabulary
+
+
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
 
 
 class GameTests(unittest.TestCase):
@@ -94,6 +103,12 @@ class VocabularyTests(unittest.TestCase):
     def test_schema_rejects_duplicate_and_wrong_type(self):
         for rows in (self.rows + [self.rows[0]], [['gato',400,'easy','easy',1]], [['gato',True,'easy','easy',True]]):
             with self.assertRaises(ValueError): self.load(rows)
+
+    def test_schema_rejects_malformed_rows(self):
+        for rows in (None, {}, [None], ['abcde'], [[123,400,'easy','easy',True]],
+                     [['gato',400,'easy','easy']], [['gato',400,[], 'easy',True]]):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                self.load(rows)
 
     def test_seed_and_no_folded_repetition(self):
         v = self.load(self.rows)
@@ -224,8 +239,7 @@ class SavedFigureTests(unittest.TestCase):
             actual['layout'].pop('template',None);en['layout'].pop('template',None)
             self.assertEqual(actual,en)
             for a,b in zip(en['data'],pt['data'],strict=True):
-                for k in ('x','y','z','customdata','error_x','error_y','type'):
-                    if k in a:self.assertEqual(a[k],b[k])
+                assert_scientific_fields(a,b)
 
 
 if __name__=='__main__': unittest.main()

@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "credit_risk",
   "title": "content.credit_risk.metadata.title",
   "subtitle": "content.credit_risk.metadata.subtitle",
@@ -17,7 +17,9 @@
     "statsmodels",
     "plotly"
   ],
-  "notebook": "credit_risk_modeling.ipynb",
+  "notebooks": [
+    "credit_risk_modeling.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -26,35 +28,43 @@
     },
     {
       "id": "explore",
-      "label": "content.credit_risk.metadata.section.explore.label"
+      "label": "content.credit_risk.metadata.section.explore.label",
+      "title": "content.credit_risk.metadata.section.explore.title"
     },
     {
       "id": "financial_profile",
-      "label": "content.credit_risk.metadata.section.financial_profile.label"
+      "label": "content.credit_risk.metadata.section.financial_profile.label",
+      "title": "content.credit_risk.metadata.section.financial_profile.title"
     },
     {
       "id": "econometric_analysis",
-      "label": "content.credit_risk.metadata.section.econometric_analysis.label"
+      "label": "content.credit_risk.metadata.section.econometric_analysis.label",
+      "title": "content.credit_risk.metadata.section.econometric_analysis.title"
     },
     {
       "id": "predictive_modeling",
-      "label": "content.credit_risk.metadata.section.predictive_modeling.label"
+      "label": "content.credit_risk.metadata.section.predictive_modeling.label",
+      "title": "content.credit_risk.metadata.section.predictive_modeling.title"
     },
     {
       "id": "calibration_decisions",
-      "label": "content.credit_risk.metadata.section.calibration_decisions.label"
+      "label": "content.credit_risk.metadata.section.calibration_decisions.label",
+      "title": "content.credit_risk.metadata.section.calibration_decisions.title"
     },
     {
       "id": "portfolio_risk",
-      "label": "content.credit_risk.metadata.section.portfolio_risk.label"
+      "label": "content.credit_risk.metadata.section.portfolio_risk.label",
+      "title": "content.credit_risk.metadata.section.portfolio_risk.title"
     },
     {
       "id": "governance",
-      "label": "content.credit_risk.metadata.section.governance.label"
+      "label": "content.credit_risk.metadata.section.governance.label",
+      "title": "content.credit_risk.metadata.section.governance.title"
     },
     {
       "id": "conclusion",
-      "label": "content.credit_risk.metadata.section.conclusion.label"
+      "label": "content.credit_risk.metadata.section.conclusion.label",
+      "title": "content.credit_risk.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -187,11 +197,6 @@
     "chart_fallback": "shared.plotly.unavailable",
     "charts": [
       {
-        "id": "plot-monthly-finances",
-        "path": "outputs/figures/monthly_finances.json",
-        "label": "content.credit_risk.chart.monthly_finances.title"
-      },
-      {
         "id": "plot-status-rates",
         "path": "outputs/figures/status_rates.json",
         "label": "content.credit_risk.chart.status_rates.title"
@@ -205,21 +210,6 @@
         "id": "plot-initial-benchmark",
         "path": "outputs/figures/initial_benchmark.json",
         "label": "content.credit_risk.chart.initial_benchmark.title"
-      },
-      {
-        "id": "plot-ablation",
-        "path": "outputs/figures/ablation.json",
-        "label": "content.credit_risk.chart.ablation.title"
-      },
-      {
-        "id": "plot-class-weights",
-        "path": "outputs/figures/class_weights.json",
-        "label": "content.credit_risk.chart.class_weights.title"
-      },
-      {
-        "id": "plot-permutation-importance",
-        "path": "outputs/figures/permutation_importance.json",
-        "label": "content.credit_risk.chart.permutation_importance.title"
       },
       {
         "id": "plot-reliability",

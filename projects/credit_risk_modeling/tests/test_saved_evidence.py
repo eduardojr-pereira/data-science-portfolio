@@ -21,6 +21,13 @@ FIGURES = ('monthly_finances', 'status_rates', 'odds_ratios', 'initial_benchmark
            'ablation', 'class_weights', 'ensemble_differences', 'permutation_importance',
            'reliability', 'policy_costs', 'sensitivity', 'rating_diagnostics',
            'capacity_tradeoff', 'subgroup_gaps')
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -87,10 +94,7 @@ class SavedEvidenceTests(unittest.TestCase):
                     self.assertEqual(spec['layout']['paper_bgcolor'],'rgba(0,0,0,0)')
                     self.assertEqual(spec['layout']['plot_bgcolor'],'rgba(0,0,0,0)')
                 for a,b,c,h in zip(actual['data'],en['data'],pt['data'],historical[name]['data'],strict=True):
-                    for k in ('x','y','z','customdata','error_x','error_y','type'):
-                        if k in a:self.assertEqual(a[k],b[k],name)
-                        if k in b:self.assertEqual(b[k],c[k],name)
-                        if k in h:self.assertEqual(h[k],b[k],name)
+                    assert_scientific_fields(a,b,c,h)
 
     def test_saved_tables(self):
         extract_saved_table=native_producer()['extract_saved_table']

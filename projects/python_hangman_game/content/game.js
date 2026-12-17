@@ -109,7 +109,7 @@
         const parts=[svg('circle',{cx:126,cy:48,r:16}),svg('path',{d:'M126 64 V106'}),svg('path',{d:'M126 76 L102 94'}),svg('path',{d:'M126 76 L150 94'}),svg('path',{d:'M126 106 L106 135'}),svg('path',{d:'M126 106 L146 135'})];
         const wordPanel=el('div',{class:'hm-word-panel'},board);const mask=el('p',{'data-hm':'mask',class:'hm-mask'},wordPanel), errors=el('p',{'data-hm':'errors'},wordPanel), misses=el('p',{'data-hm':'misses'},wordPanel), answer=el('p',{'data-hm':'answer'},wordPanel);
         const keyboard=el('div',{class:'hm-keyboard',role:'group'});i18n.bind(keyboard,'aria-label',ns+'keyboard');
-        const keys=new Map();for(const c of alphabet){const n=el('button',{type:'button','data-letter':c},keyboard);n.textContent=c.toUpperCase();n.addEventListener('click',()=>{guess(c);keyboard.focus();});keys.set(c,n);}
+        const keys=new Map();for(const c of alphabet){const n=el('button',{type:'button','data-letter':c},keyboard);n.textContent=c.toUpperCase();n.addEventListener('click',()=>{guess(c);if(game&&!game.finished)keyboard.focus();});keys.set(c,n);}
         const next=button(root,'next',()=>{if(game&&!game.finished&&round.mode==='computer')guess(round.guesser.choose(round.strategy,game.public));});
         const note=el('p',{class:'hm-note'});bind(note,'note');
         const accentNote=el('p',{class:'hm-note','data-hm':'accent-note',hidden:''});bind(accentNote,'accent_note');
@@ -128,7 +128,7 @@
             // Separate explicit abandonment from new-round controls.
             reset.hidden=!active;reset.disabled=busy; settingsVisibility();bind(status,statusKey,statusArgs);
         }
-        const reset=button(root,'reset',()=>{game=null;round=null;secret.value='';setStatus('ready');render();});
+        const reset=button(root,'reset',()=>{game=null;round=null;secret.value='';setStatus('ready');render();start.focus();});
         async function load(lang){
             if(cache.has(lang))return cache.get(lang);
             const url=new URL(lang==='en'?root.dataset.enUrl:root.dataset.ptUrl,document.baseURI);
@@ -148,7 +148,7 @@
             }catch(e){setStatus(['invalid_word','pool_exhausted'].includes(e.message)?e.message:'data_error');}
             finally{manual='';busy=false;render();if(game&&!game.finished)(config.mode==='computer'?next:keyboard).focus();}
         }
-        function guess(c){if(!game||game.finished||busy)return;const outcome=game.guess(c);setStatus(game.won?'won':game.lost?'lost':outcome,{letter:fold(c).toUpperCase()});render();}
+        function guess(c){if(!game||game.finished||busy)return;const outcome=game.guess(c);setStatus(game.won?'won':game.lost?'lost':outcome,{letter:fold(c).toUpperCase()});render();if(game.finished)start.focus();}
         keyboard.tabIndex=0;
         root.addEventListener('keydown',e=>{if(!game||game.finished||round.mode==='computer'||busy||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||e.target.closest('input,textarea,[data-ui-dropdown]'))return;try{letter(e.key);}catch{return;}e.preventDefault();guess(e.key);});
         mode.addEventListener('ui:filterchange',()=>{secret.value='';settingsVisibility();});
