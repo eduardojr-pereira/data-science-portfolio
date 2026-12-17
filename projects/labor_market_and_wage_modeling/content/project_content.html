@@ -13,17 +13,35 @@ Boundaries: No analytical calculation, acquisition, custom runtime or publicatio
 {% if section.id == 'project_intro' %}
 {{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
 {% elif section.id == 'references' %}
-{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html','description':message(prefix+'data_description'),'note':message(prefix+'data_terms')}],[{'label':message(prefix+'benchmark_ref'),'href':'https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Comentarios_Sinteticos/2026_3_trimestre/pnadc_202603_trimestre_comentarios_sinteticos_Brasil.pdf'},{'label':message(prefix+'survey_ref'),'href':'https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R'},{'label':message(prefix+'bootstrap_ref'),'href':'https://rdrr.io/cran/survey/src/R/surveyrep.R'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'provenance')]) }}
+{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html','description':message(prefix+'data_description'),'note':message(prefix+'data_terms')}],[{'label':message(prefix+'benchmark_ref'),'href':'https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Comentarios_Sinteticos/2026_3_trimestre/pnadc_202603_trimestre_comentarios_sinteticos_Brasil.pdf'},{'label':message(prefix+'survey_ref'),'href':'https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R'},{'label':message(prefix+'bootstrap_ref'),'href':'https://rdrr.io/cran/survey/src/R/surveyrep.R'}] + report.links.notebooks,[message(prefix+'provenance')]) }}
 {% elif section.id == 'conclusion' %}
-{{ r.conclusion(section,[{'label':message(prefix+'finding'),'body':[message(prefix+'finding_body')]}],limitations=[message(prefix+'limitations')],next_steps=[message(prefix+'next_steps')],columns=1) }}
+{% call r.section(section) %}{% call a.prose(section_motion=true) %}
+{% if message("content.wage.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.conclusion.p1")) }}{% endif %}
+{% if message("content.wage.report.r3_06.conclusion.p2") %}{{ e.paragraph(message("content.wage.report.r3_06.conclusion.p2")) }}{% endif %}
+{% endcall %}{% endcall %}
 {% else %}
 {% call r.section(section) %}
 {% call a.prose(section_motion=true) %}
+{% if section.id == 'data' %}
+{% if message("content.wage.report.r3_06.data.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.data.p1")) }}{% endif %}
+{% elif section.id == 'distribution' %}
+{% if message("content.wage.report.r3_06.distribution.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.distribution.p1")) }}{% endif %}
+{% elif section.id == 'econometrics' %}
+{% if message("content.wage.report.r3_06.econometrics.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.econometrics.p1")) }}{% endif %}
+{% elif section.id == 'decomposition' %}
+{% if message("content.wage.report.r3_06.decomposition.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.decomposition.p1")) }}{% endif %}
+{% elif section.id == 'evaluation' %}
+{% if message("content.wage.report.r3_06.evaluation.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.evaluation.p1")) }}{% endif %}
+{% elif section.id == 'conclusion' %}
+{% if message("content.wage.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.wage.report.r3_06.conclusion.p1")) }}{% endif %}
+{% if message("content.wage.report.r3_06.conclusion.p2") %}{{ e.paragraph(message("content.wage.report.r3_06.conclusion.p2")) }}{% endif %}
+{% else %}
 {{ e.paragraph(message(prefix+section.id)) }}
+{% endif %}
 {% endcall %}
 {% if section.id == 'data' %}
 {{ a.metrics([{'label':message(prefix+'eligible_label'),'value':message('content.wage.metric.eligible')}],band=true,integrated=true) }}
-{{ p.prepared_chart(report.charts['plot-sample-flow']) }}
+
 {% endif %}
 {% if section.id == 'distribution' %}
 {{ a.metrics([{'label':message(prefix+'hourly_mean_label'),'value':message('content.wage.metric.hourly_mean')}],band=true,integrated=true) }}

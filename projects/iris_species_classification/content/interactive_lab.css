@@ -7,6 +7,11 @@
 [data-iris-lab] button { min-height:44px; padding:.5rem 1rem; border:1px solid var(--ui-color-border); border-radius:.4rem; background:var(--ui-color-bg); color:var(--ui-color-text); justify-self:start; }
 [data-iris-lab] .iris-lab-result { display:grid; gap:var(--ui-space-2); }
 [data-iris-lab] .iris-lab-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center; gap:var(--ui-space-2); }
+[data-iris-lab] .iris-lab-row > span { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:30em) {
+  [data-iris-lab] .iris-lab-row { grid-template-columns:minmax(0,1fr) auto; }
+  [data-iris-lab] .iris-lab-row > span:first-child { grid-column:1 / -1; }
+}
 [data-iris-lab] meter { width:100%; min-width:0; accent-color:var(--ui-color-accent); }
 [data-iris-lab] .iris-lab-note { font-size:var(--ui-text-sm); color:var(--ui-color-muted); }
 [data-iris-lab] meter::-webkit-meter-bar { background:var(--ui-color-bg); border:1px solid var(--ui-color-border); }

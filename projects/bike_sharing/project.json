@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "bike",
   "description": "content.bike.metadata.description",
   "technologies": [
@@ -8,7 +8,9 @@
     "scikit_learn",
     "plotly"
   ],
-  "notebook": "bike_sharing_analysis.ipynb",
+  "notebooks": [
+    "bike_sharing_analysis.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -42,7 +44,8 @@
     },
     {
       "id": "conclusion",
-      "label": "content.bike.metadata.section.conclusion.label"
+      "label": "content.bike.metadata.section.conclusion.label",
+      "title": "content.bike.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -141,16 +144,6 @@
         "label": "content.bike.chart.hourly-errors.title"
       },
       {
-        "id": "plot-hourly-heatmap",
-        "path": "outputs/figures/plot_hourly_heatmap.json",
-        "label": "content.bike.chart.hourly-heatmap.title"
-      },
-      {
-        "id": "plot-hourly-holdout",
-        "path": "outputs/figures/plot_hourly_holdout.json",
-        "label": "content.bike.chart.hourly-holdout.title"
-      },
-      {
         "id": "plot-hourly-profile",
         "path": "outputs/figures/plot_hourly_profile.json",
         "label": "content.bike.chart.hourly-profile.title"
@@ -161,16 +154,6 @@
         "label": "content.bike.chart.hourly-workday.title"
       },
       {
-        "id": "plot-importance",
-        "path": "outputs/figures/plot_importance.json",
-        "label": "content.bike.chart.importance.title"
-      },
-      {
-        "id": "plot-residuals",
-        "path": "outputs/figures/plot_residuals.json",
-        "label": "content.bike.chart.residuals.title"
-      },
-      {
         "id": "plot-seasonality",
         "path": "outputs/figures/plot_seasonality.json",
         "label": "content.bike.chart.seasonality.title"
@@ -179,11 +162,6 @@
         "id": "plot-weather",
         "path": "outputs/figures/plot_weather.json",
         "label": "content.bike.chart.weather.title"
-      },
-      {
-        "id": "plot-weekday",
-        "path": "outputs/figures/plot_weekday.json",
-        "label": "content.bike.chart.weekday.title"
       }
     ],
     "badges": [

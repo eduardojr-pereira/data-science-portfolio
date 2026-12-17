@@ -6,6 +6,7 @@
 {% import 'components/web/disclosure.html' as d %}
 {% import 'components/web/plotly.html' as p %}
 {% import 'components/web/editorial.html' as e %}
+{% import 'components/web/motion.html' as motion %}
 {% import 'components/web/navigation.html' as n %}
 
 {% macro content(sections, report) %}
@@ -14,7 +15,7 @@
 {% for section in sections.values() %}{% if section.id == 'project_intro' %}{{ h.report_hero(report, section, message(prefix+'context'), [message(prefix+'objective1'), message(prefix+'objective2'), message(prefix+'objective3')]) }}
 {% elif section.id == 'explore' %}{% call r.section(section) %}
 {{ a.metrics([overview[2],overview[0],overview[1]],protagonist=true,section_motion=true) }}
-{% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+'explore')) }}{% endcall %}
+{% call a.prose(section_motion=true) %}{% if message("content.bike.report.r3_06.explore.p1") %}{{ e.paragraph(message("content.bike.report.r3_06.explore.p1")) }}{% endif %}{% endcall %}
 {% call a.grid(1,section_motion=true) %}
 {% call d.indexed_item(1,message(sections['daily_demand'].label),false) %}{% call a.prose() %}{{ e.paragraph(message(prefix+'growth')) }}{{ n.text_link(message(sections['daily_demand'].title),'#'+sections['daily_demand'].fragment,false) }}{% endcall %}{% endcall %}
 {% call d.indexed_item(2,message(sections['hourly_demand'].label)) %}{% call a.prose() %}{{ e.paragraph(message(prefix+'peak')) }}{{ n.text_link(message(sections['hourly_demand'].title),'#'+sections['hourly_demand'].fragment,false) }}{% endcall %}{% endcall %}
@@ -22,46 +23,47 @@
 {% endcall %}
 {% elif section.id == 'daily_demand' %}{% call r.section(section) %}
 {{ p.prepared_chart(report.charts['plot-demand']) }}
-{% call a.grid(2) %}{{ p.prepared_chart(report.charts['plot-seasonality']) }}{{ p.prepared_chart(report.charts['plot-composition']) }}{{ p.prepared_chart(report.charts['plot-weather']) }}{{ p.prepared_chart(report.charts['plot-weekday']) }}{% endcall %}
-{% call a.grid(evidence=true,reverse=true) %}
-{% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+'corr')) }}{% endcall %}
+{% call a.grid(2) %}{{ p.prepared_chart(report.charts['plot-seasonality']) }}{{ p.prepared_chart(report.charts['plot-composition']) }}{{ p.prepared_chart(report.charts['plot-weather']) }}{% endcall %}
+{% call a.grid(1) %}
+<div class="ui-prose ui-body-text ui-container"{{ motion.section(order=2) }}>{% if message("content.bike.report.r3_06.daily_demand.p1") %}{{ e.paragraph(message("content.bike.report.r3_06.daily_demand.p1")) }}{% endif %}
+{% if message("content.bike.report.r3_06.daily_demand.p2") %}{{ e.paragraph(message("content.bike.report.r3_06.daily_demand.p2")) }}{% endif %}
+{% if message("content.bike.report.r3_06.daily_demand.p3") %}{{ e.paragraph(message("content.bike.report.r3_06.daily_demand.p3")) }}{% endif %}</div>
 {% endcall %}
 {% endcall %}
 {% elif section.id == 'hourly_demand' %}{% call r.section(section) %}
 {{ p.prepared_chart(report.charts['plot-hourly-profile']) }}
-{{ p.prepared_chart(report.charts['plot-hourly-heatmap']) }}
+
 {% call a.grid(evidence=true) %}
 {{ p.prepared_chart(report.charts['plot-hourly-workday']) }}
-{% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+'peak')) }}{% endcall %}
+{% call a.prose(section_motion=true) %}{% if message("content.bike.report.r3_06.hourly_demand.p1") %}{{ e.paragraph(message("content.bike.report.r3_06.hourly_demand.p1")) }}{% endif %}{% endcall %}
 {% endcall %}
 {{ r.artifact_links(report.artifacts, ['outputs/hourly/tables/mean_rentals_by_hour.csv']) }}
 {% endcall %}
 {% elif section.id == 'daily_models' %}{% call r.section(section) %}
 {% call r.validation_summary() %}
-{% call a.prose() %}{{ e.paragraph(message(prefix+'daily_method')) }}{% endcall %}
+{% call a.prose() %}{% if message("content.bike.report.r3_06.daily_models.p1") %}{{ e.paragraph(message("content.bike.report.r3_06.daily_models.p1")) }}{% endif %}
+{% if message("content.bike.report.r3_06.daily_models.p2") %}{{ e.paragraph(message("content.bike.report.r3_06.daily_models.p2")) }}{% endif %}{% endcall %}
 {{ a.metrics([{'label':message(prefix+'rmse'),'value':message(prefix+'daily_rmse'),'note':message(prefix+'daily_error_unit')},{'label':message(prefix+'mae'),'value':message(prefix+'daily_mae'),'note':message(prefix+'daily_error_unit')},{'label':message(prefix+'r2'),'value':message(prefix+'daily_r2')}],band=true,integrated=true) }}
 {% endcall %}
-{% for id in ['plot-cv','plot-holdout','plot-residuals'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}
+{% for id in ['plot-cv','plot-holdout'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}
 {% call a.grid(evidence=true,reverse=true) %}
-{{ p.prepared_chart(report.charts['plot-importance']) }}
+
 {% call a.prose(section_motion=true) %}{{ e.paragraph(message(prefix+'importance')) }}{% endcall %}
 {% endcall %}
 {{ r.artifact_links(report.artifacts, ['outputs/tables/holdout_predictions.csv', 'outputs/tables/model_comparison.csv', 'outputs/tables/random_forest_feature_importance.csv']) }}
 {% endcall %}
 {% elif section.id == 'hourly_models' %}{% call r.section(section) %}
 {% call r.validation_summary() %}
-{% call a.prose() %}{{ e.paragraph(message(prefix+'hourly_method')) }}{% endcall %}
+{% call a.prose() %}{% if message("content.bike.report.r3_06.hourly_models.p1") %}{{ e.paragraph(message("content.bike.report.r3_06.hourly_models.p1")) }}{% endif %}
+{% if message("content.bike.report.r3_06.hourly_models.p2") %}{{ e.paragraph(message("content.bike.report.r3_06.hourly_models.p2")) }}{% endif %}{% endcall %}
 {{ a.metrics([{'label':message(prefix+'rmse'),'value':message(prefix+'hourly_rmse'),'note':message(prefix+'hourly_error_unit')},{'label':message(prefix+'mae'),'value':message(prefix+'hourly_mae'),'note':message(prefix+'hourly_error_unit')},{'label':message(prefix+'r2'),'value':message(prefix+'hourly_r2')}],band=true,integrated=true) }}
 {% endcall %}
-{% for id in ['plot-hourly-cv','plot-hourly-holdout','plot-hourly-errors'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}
+{% for id in ['plot-hourly-cv','plot-hourly-errors'] %}{{ p.prepared_chart(report.charts[id]) }}{% endfor %}
 {{ r.artifact_links(report.artifacts, ['outputs/hourly/tables/hourly_holdout_predictions.csv', 'outputs/hourly/tables/hourly_model_comparison.csv']) }}
 {% endcall %}
-{% elif section.id == 'conclusion' %}{% set conclusions = [
-    {'label':message(prefix+'conclusion.growth.title'),'comment':message(prefix+'conclusion.growth.comment'),'body':[message(prefix+'conclusion.growth.body1'),message(prefix+'conclusion.growth.body2')]},
-    {'label':message(prefix+'conclusion.patterns.title'),'comment':message(prefix+'conclusion.patterns.comment'),'body':[message(prefix+'conclusion.patterns.body1'),message(prefix+'conclusion.patterns.body2')]},
-    {'label':message(prefix+'conclusion.daily.title'),'comment':message(prefix+'conclusion.daily.comment'),'body':[message(prefix+'conclusion.daily.body1'),message(prefix+'conclusion.daily.body2')]},
-    {'label':message(prefix+'conclusion.hourly.title'),'comment':message(prefix+'conclusion.hourly.comment'),'body':[message(prefix+'conclusion.hourly.body1'),message(prefix+'conclusion.hourly.body2')]}
-] %}
-{{ r.conclusion(section,conclusions,limitations=[message(prefix+'limitations'),message(prefix+'conclusion.limitations2')],next_steps=[message(prefix+'conclusion.next1'),message(prefix+'conclusion.next2'),message(prefix+'conclusion.next3')],columns=2) }}
-{% elif section.id == 'references' %}{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'kb_ml'),'href':report.links.knowledge_base ~ '/tree/main/05_machine_learning'},{'label':message(prefix+'kb_viz'),'href':report.links.knowledge_base ~ '/tree/main/02_data_analysis_visualization'},{'label':message(prefix+'pitfalls'),'href':'https://scikit-learn.org/stable/common_pitfalls.html'},{'label':message(prefix+'cv_ref'),'href':'https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html'},{'label':message('shared.project.notebook'),'href':report.links.notebook}],[message(prefix+'method1'),message(prefix+'method2'),message(prefix+'method3')]) }}
+{% elif section.id == 'conclusion' %}{% call r.section(section) %}{% call a.prose(section_motion=true) %}
+{% if message("content.bike.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.bike.report.r3_06.conclusion.p1")) }}{% endif %}
+{% if message("content.bike.report.r3_06.conclusion.p2") %}{{ e.paragraph(message("content.bike.report.r3_06.conclusion.p2")) }}{% endif %}
+{% endcall %}{% endcall %}
+{% elif section.id == 'references' %}{{ r.references(section,[{'label':message(prefix+'data_source'),'href':'https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset','description':message(prefix+'data_description'),'note':message(prefix+'data_license'),'licenses':[dict(report.badges.cc_by_4_0_data,href='https://creativecommons.org/licenses/by/4.0/')]}],[{'label':message(prefix+'kb_ml'),'href':report.links.knowledge_base ~ '/tree/main/05_machine_learning'},{'label':message(prefix+'kb_viz'),'href':report.links.knowledge_base ~ '/tree/main/02_data_analysis_visualization'},{'label':message(prefix+'pitfalls'),'href':'https://scikit-learn.org/stable/common_pitfalls.html'},{'label':message(prefix+'cv_ref'),'href':'https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html'}] + report.links.notebooks,[message(prefix+'method1'),message(prefix+'method2'),message(prefix+'method3')]) }}
 {% endif %}{% endfor %}{% endmacro %}

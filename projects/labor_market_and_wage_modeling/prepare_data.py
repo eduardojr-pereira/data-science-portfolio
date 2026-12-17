@@ -1,5 +1,5 @@
-"""Pinned PNAD snapshot acquisition and bounded private reconstruction.
-Run deliberately; never called by the report or saved-evidence notebook.
+"""Responsibility: Pinned PNAD snapshot acquisition and bounded private reconstruction.
+Boundaries: Explicit invocation only; never called by the report or saved-evidence notebook.
 """
 from pathlib import Path
 from hashlib import sha256
@@ -22,6 +22,7 @@ def parse_layout(raw):
         m=re.fullmatch(r'@(\d+)\s+(\w+)\s+(\$?)(\d+)\.\s*/\*\s*(.*?)\s*\*/\s*',line)
         require(m is not None,f'Unrecognized SAS input line: {line}')
         pos,name,typ,width,desc=m.groups(); require(name not in out,'Duplicate field')
+        require(int(width)>0, 'Nonpositive SAS field width')
         out[name]={'start':int(pos),'width':int(width),'type':'character' if typ else 'numeric','description':desc}
     covered=[p for a in out.values() for p in range(a['start'],a['start']+a['width'])]
     require(len(out)==420 and covered==list(range(1,WIDTH+1)),'SAS layout not exact contiguous 3478-byte contract')

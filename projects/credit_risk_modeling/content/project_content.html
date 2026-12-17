@@ -40,30 +40,15 @@
         {
             'label': message(prefix+'glm_reference'),
             'href': 'https://www.statsmodels.org/stable/glm.html'
-        },
-        {
-            'label': message('shared.project.notebook'),
-            'href': report.links.notebook
         }
-    ],
+    ] + report.links.notebooks,
     [message(prefix+'provenance')]
 ) }}
 
 {% elif section.id == 'conclusion' %}
-{{ r.conclusion(
-    section,
-    [{
-        'label': message(prefix+'cost_change'),
-        'comment': message(prefix+'cost_change_value'),
-        'body': [
-            message(prefix+'calibration_decisions'),
-            message(prefix+'portfolio_risk')
-        ]
-    }],
-    limitations=[message(prefix+'limitations')],
-    next_steps=[message(prefix+'next_steps')],
-    columns=1
-) }}
+{% call r.section(section) %}{% call a.prose(section_motion=true) %}
+{% if message("content.credit_risk.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.conclusion.p1")) }}{% endif %}
+{% endcall %}{% endcall %}
 
 {% else %}
 {% call r.section(section) %}
@@ -85,12 +70,32 @@
 
 {% call a.prose(section_motion=true) %}
 
+{% if section.id == 'explore' %}
+{% if message("content.credit_risk.report.r3_06.explore.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.explore.p1")) }}{% endif %}
+{% elif section.id == 'financial_profile' %}
+{% if message("content.credit_risk.report.r3_06.financial_profile.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.financial_profile.p1")) }}{% endif %}
+{% elif section.id == 'econometric_analysis' %}
+{% if message("content.credit_risk.report.r3_06.econometric_analysis.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.econometric_analysis.p1")) }}{% endif %}
+{% elif section.id == 'predictive_modeling' %}
+{% if message("content.credit_risk.report.r3_06.predictive_modeling.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.predictive_modeling.p1")) }}{% endif %}
+{% elif section.id == 'calibration_decisions' %}
+{% if message("content.credit_risk.report.r3_06.calibration_decisions.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.calibration_decisions.p1")) }}{% endif %}
+{% if message("content.credit_risk.report.r3_06.calibration_decisions.p2") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.calibration_decisions.p2")) }}{% endif %}
+{% elif section.id == 'portfolio_risk' %}
+{% if message("content.credit_risk.report.r3_06.portfolio_risk.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.portfolio_risk.p1")) }}{% endif %}
+{% if message("content.credit_risk.report.r3_06.portfolio_risk.p2") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.portfolio_risk.p2")) }}{% endif %}
+{% elif section.id == 'governance' %}
+{% if message("content.credit_risk.report.r3_06.governance.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.governance.p1")) }}{% endif %}
+{% elif section.id == 'conclusion' %}
+{% if message("content.credit_risk.report.r3_06.conclusion.p1") %}{{ e.paragraph(message("content.credit_risk.report.r3_06.conclusion.p1")) }}{% endif %}
+{% else %}
 {{ e.paragraph(message(prefix+section.id)) }}
+{% endif %}
 
 {% endcall %}
 
 {% if section.id == 'financial_profile' %}
-{{ p.prepared_chart(report.charts['plot-monthly-finances']) }}
+
 {{ p.prepared_chart(report.charts['plot-status-rates']) }}
 {% endif %}
 {% if section.id == 'econometric_analysis' %}
@@ -98,11 +103,11 @@
 {% endif %}
 {% if section.id == 'predictive_modeling' %}
 {{ p.prepared_chart(report.charts['plot-initial-benchmark']) }}
-{{ p.prepared_chart(report.charts['plot-ablation']) }}
-{{ p.prepared_chart(report.charts['plot-class-weights']) }}
+
+
 {% endif %}
 {% if section.id == 'governance' %}
-{{ p.prepared_chart(report.charts['plot-permutation-importance']) }}
+
 {{ p.prepared_chart(report.charts['plot-subgroup-gaps']) }}
 {% endif %}
 {% if section.id == 'calibration_decisions' %}

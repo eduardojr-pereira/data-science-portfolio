@@ -14,9 +14,20 @@ import ast
 import plotly.graph_objects as go
 
 
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
 def rows(name):
     with (ROOT/'outputs/tables'/f'{name}.csv').open(encoding='utf-8', newline='') as f:
         return list(csv.DictReader(f))
+
+
+def assert_fold_set(rows):
+    assert sorted(int(row['fold']) for row in rows) == list(range(4)), "Unexpected fold IDs"
 
 
 class SavedEvidence(unittest.TestCase):
@@ -66,7 +77,7 @@ class SavedEvidence(unittest.TestCase):
     def test_fold_coverage(self):
         for r in rows('metrics'):
             subset=[f for f in rows('fold_metrics') if all(f[k]==r[k] for k in ('cohort','variant','model'))]
-            self.assertEqual(len(subset),4)
+            assert_fold_set(subset)
             self.assertEqual(sum(int(f['test_n']) for f in subset),int(r['n']))
             self.assertEqual(sum(int(f['positive_n']) for f in subset),int(r['positive_n']))
             self.assertTrue(all(int(f['train_n'])+int(f['test_n'])==int(r['n']) for f in subset))
@@ -82,8 +93,8 @@ class SavedEvidence(unittest.TestCase):
         scope = {}
         exec(compile(ast.Module(body=definitions,type_ignores=[]),'<notebook producer>','exec'),scope)
         figures = scope['build_figures'](ROOT)
-        declared = json.loads((ROOT/'project.json').read_text())['report']['charts']
-        paths = {Path(item['path']).stem: ROOT/item['path'] for item in declared}
+        _, saved = chart_contract(ROOT)
+        paths = {Path(item['path']).stem: ROOT/item['path'] for item in saved}
         self.assertEqual(len(paths),11)
         self.assertEqual(set(figures),set(paths))
         self.assertEqual(set(paths.values()),set((ROOT/'outputs/figures').glob('*.json')))
@@ -103,12 +114,11 @@ class SavedEvidence(unittest.TestCase):
                 en['layout'].pop('template',None)
                 self.assertEqual(produced,en)
                 for a,b in zip(en['data'],pt['data'],strict=True):
-                    for field in ('x','y','z','customdata','error_x','error_y','type'):
-                        if field in a: self.assertEqual(a[field],b[field])
+                    assert_scientific_fields(a,b)
 
     def test_public_boundaries(self):
-        declared = json.loads((ROOT/'project.json').read_text())['report']['charts']
-        en = {ROOT/item['path'] for item in declared}
+        _, saved = chart_contract(ROOT)
+        en = {ROOT/item['path'] for item in saved}
         pt = {path.parent/'pt-BR'/path.name for path in en}
         self.assertEqual(set((ROOT/'outputs').rglob('*.json')), en | pt)
         self.assertFalse(list(ROOT.glob('LICENSE*')))
@@ -116,5 +126,23 @@ class SavedEvidence(unittest.TestCase):
         for p in ROOT.rglob('*'):
             if p.is_file() and p.suffix in ('.py','.csv','.md','.ipynb','.json'):
                 self.assertNotIn('/home/' + 'eduardo',p.read_text(encoding='utf-8'),p.name)
+
+
+
+def chart_contract(root):
+    # The report selection is independent of the complete saved scientific inventory.
+    mounted_names = ('benchmark', 'prevalence_age', 'prevalence_bmi', 'odds_ratios', 'mec_ap', 'fasting_ap', 'fasting_pr', 'fasting_calibration', 'fasting_age_performance')
+    retained_only = ('fasting_importance', 'fasting_roc')
+    def descriptor(name):
+        return {'id': 'plot-' + name.replace('_', '-'),
+                'path': f'outputs/figures/{name}.json',
+                'label': f'content.diabetes.chart.{name}.title'}
+    mounted = [descriptor(name) for name in mounted_names]
+    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
+    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
+    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
+    assert len({item['id'] for item in saved}) == len(saved)
+    assert len({item['path'] for item in saved}) == len(saved)
+    return mounted, saved
 
 if __name__=='__main__': unittest.main()

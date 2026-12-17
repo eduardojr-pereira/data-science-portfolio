@@ -36,6 +36,31 @@ class SnapshotTests(unittest.TestCase):
     def run_acquire(self, resource=None, opener=lambda *_: Response(), attempts=1):
         return _acquire(resource or self.resource, self.root, timeout=1, attempts=attempts, opener=opener)
 
+    def test_https_syntax(self):
+        for url in ('https://bad host/path', 'https://example.invalid/\x7f', 'https://example.invalid/\\path',
+                    'https://example.invalid:bad', 'https://example.invalid:65536', 'https://@example.invalid', 'https://user:pass@example.invalid'):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                replace(self.resource, url=url)
+        self.assertEqual(replace(self.resource, url='https://example.invalid/a%20b?x=1').url,
+                         'https://example.invalid/a%20b?x=1')
+
+    def test_receipt_field_types(self):
+        import json
+        path = self.run_acquire()
+        target = path / 'receipt.json'
+        original = verify_snapshot(path, self.resource)
+        for key, value in (('format_version', True), ('format_version', 1.0), ('resource', []),
+                           ('size_bytes', float(original['size_bytes'])), ('size_bytes', True),
+                           ('sha256', []), ('resolved_url', None)):
+            target.write_text(json.dumps({**original, key: value}), encoding='utf-8')
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                verify_snapshot(path, self.resource)
+        target.write_text('[]', encoding='utf-8')
+        with self.assertRaises(ValueError):
+            verify_snapshot(path, self.resource)
+        target.write_text(json.dumps(original), encoding='utf-8')
+        self.assertEqual(verify_snapshot(path, self.resource), original)
+
     def test_snapshot_and_offline_pin(self):
         path = self.run_acquire()
         receipt = verify_snapshot(path, self.resource)

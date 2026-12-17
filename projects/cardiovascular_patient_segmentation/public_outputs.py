@@ -1,4 +1,6 @@
-"""Derive the publication view from private analytical summaries; no fitting or acquisition."""
+"""Responsibility: Derive the publication view from private analytical summaries.
+Boundaries: No fitting or acquisition; preserve suppression of small outcome counts.
+"""
 from pathlib import Path
 import pandas as pd
 
@@ -10,10 +12,14 @@ TABLES = ('coverage','model_metrics','stability_summary','sensitivity','associat
 
 def cluster_summary(profiles):
     outcomes=profiles['outcomes']
-    if outcomes.empty:
-        return pd.DataFrame(columns=['cluster','records','median_age','disease_present','observed_fraction'])
-    totals=outcomes.groupby('cluster',sort=True)[['records','disease_present']].sum().reset_index()
     age=profiles['profiles'].loc[profiles['profiles'].feature=='age',['cluster','median']].rename(columns={'median':'median_age'})
+    if outcomes.empty and age.empty:
+        return pd.DataFrame(columns=['cluster','records','median_age','disease_present','observed_fraction'])
+    if outcomes.cluster.isna().any() or age.cluster.isna().any():
+        raise ValueError('Missing cluster identifier')
+    totals=outcomes.groupby('cluster',sort=True)[['records','disease_present']].sum().reset_index()
+    if set(totals.cluster) != set(age.cluster):
+        raise ValueError('Incomplete cluster profile join')
     totals=totals.merge(age,on='cluster',validate='one_to_one')
     if (totals.records<5).any():
         raise ValueError('Small cluster: review publication manually')

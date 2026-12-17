@@ -38,7 +38,7 @@ def run(project, ep, data, evidence, browser_path=None):
     validate_bindings(html.decode(),dictionaries)
     static={'/':(html,'text/html; charset=utf-8'),'/game.js':((content/'game.js').read_bytes(),'text/javascript'),'/game.css':((content/'game.css').read_bytes(),'text/css')}
     print('FIXTURE: canonical shell resources and actual report game macro',flush=True)
-    counts=Counter(); faults=set(); checks=[]; errors=[]; screens=[]
+    counts=Counter(); faults=set(); malformed=set(); checks=[]; errors=[]; screens=[]
     diagnostics={'responses':[], 'console':[], 'page_errors':errors, 'request_failures':[], 'checks':checks}
     # Loopback-only origin; never expose the private data to a LAN or public host.
     class Handler(BaseHTTPRequestHandler):
@@ -47,6 +47,7 @@ def run(project, ep, data, evidence, browser_path=None):
             path=urlsplit(self.path).path
             counts[path]+=1
             if path in faults: code,body,mime=503,b'Unavailable','text/plain'
+            elif path in malformed: code,body,mime=200,b'{"rows":null}','application/json'
             elif path in ('/en.json','/pt_br.json'): code,body,mime=200,(data/path[1:]).read_bytes(),'application/json'
             elif path in static: code=200;body,mime=static[path]
             elif path.startswith('/shared/'):
@@ -197,7 +198,8 @@ def run(project, ep, data, evidence, browser_path=None):
             require(counts['/en.json']==1,'English cache not reused');passed('English cache')
             # Fault injection before Portuguese is cached; verify no silent fallback.
             locale('pt-BR');faults.add('/pt_br.json');begin('single',level='easy');require('indisponível' in h('status').inner_text(),'Missing data fallback');faults.clear();passed('dataset failure')
-            begin('single',level='easy');require(h('mask').inner_text()!='—','Missing random word');stable('en','light');require('Brazilian Portuguese' in h('round-language').inner_text(),'Frozen Portuguese locale');reset();locale('pt-BR');begin('single',level='hard');require(counts['/pt_br.json']==2,'Portuguese cache not reused');passed('single player both difficulty and language/cache contracts')
+            malformed.add('/pt_br.json');begin('single',level='easy');require('indisponível' in h('status').inner_text(),'Malformed vocabulary fallback');malformed.clear();passed('malformed dataset HTTP 200')
+            begin('single',level='easy');require(h('mask').inner_text()!='—','Missing random word');stable('en','light');require('Brazilian Portuguese' in h('round-language').inner_text(),'Frozen Portuguese locale');reset();locale('pt-BR');begin('single',level='hard');require(counts['/pt_br.json']==3,'Portuguese cache not reused');passed('single player both difficulty and language/cache contracts')
             for width in (320,768,1440):
                 page.set_viewport_size({'width':width,'height':900});require(page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Horizontal overflow '+str(width));
                 for t in ('light','dark'):

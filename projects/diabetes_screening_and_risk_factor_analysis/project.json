@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "diabetes",
   "title": "content.diabetes.metadata.title",
   "subtitle": "content.diabetes.metadata.subtitle",
@@ -16,7 +16,9 @@
     "scikit_learn",
     "plotly"
   ],
-  "notebook": "diabetes_screening_and_risk_factor_analysis.ipynb",
+  "notebooks": [
+    "diabetes_screening_and_risk_factor_analysis.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -25,39 +27,48 @@
     },
     {
       "id": "data",
-      "label": "content.diabetes.metadata.section.data.label"
+      "label": "content.diabetes.metadata.section.data.label",
+      "title": "content.diabetes.metadata.section.data.title"
     },
     {
       "id": "epidemiology",
-      "label": "content.diabetes.metadata.section.epidemiology.label"
+      "label": "content.diabetes.metadata.section.epidemiology.label",
+      "title": "content.diabetes.metadata.section.epidemiology.title"
     },
     {
       "id": "associations",
-      "label": "content.diabetes.metadata.section.associations.label"
+      "label": "content.diabetes.metadata.section.associations.label",
+      "title": "content.diabetes.metadata.section.associations.title"
     },
     {
       "id": "methodology",
-      "label": "content.diabetes.metadata.section.methodology.label"
+      "label": "content.diabetes.metadata.section.methodology.label",
+      "title": "content.diabetes.metadata.section.methodology.title"
     },
     {
       "id": "screening",
-      "label": "content.diabetes.metadata.section.screening.label"
+      "label": "content.diabetes.metadata.section.screening.label",
+      "title": "content.diabetes.metadata.section.screening.title"
     },
     {
       "id": "evaluation",
-      "label": "content.diabetes.metadata.section.evaluation.label"
+      "label": "content.diabetes.metadata.section.evaluation.label",
+      "title": "content.diabetes.metadata.section.evaluation.title"
     },
     {
       "id": "interpretation",
-      "label": "content.diabetes.metadata.section.interpretation.label"
+      "label": "content.diabetes.metadata.section.interpretation.label",
+      "title": "content.diabetes.metadata.section.interpretation.title"
     },
     {
       "id": "laboratory",
-      "label": "content.diabetes.metadata.section.laboratory.label"
+      "label": "content.diabetes.metadata.section.laboratory.label",
+      "title": "content.diabetes.metadata.section.laboratory.title"
     },
     {
       "id": "conclusion",
-      "label": "content.diabetes.metadata.section.conclusion.label"
+      "label": "content.diabetes.metadata.section.conclusion.label",
+      "title": "content.diabetes.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -178,11 +189,6 @@
         "label": "content.diabetes.chart.fasting_ap.title"
       },
       {
-        "id": "plot-fasting-roc",
-        "path": "outputs/figures/fasting_roc.json",
-        "label": "content.diabetes.chart.fasting_roc.title"
-      },
-      {
         "id": "plot-fasting-pr",
         "path": "outputs/figures/fasting_pr.json",
         "label": "content.diabetes.chart.fasting_pr.title"
@@ -191,11 +197,6 @@
         "id": "plot-fasting-calibration",
         "path": "outputs/figures/fasting_calibration.json",
         "label": "content.diabetes.chart.fasting_calibration.title"
-      },
-      {
-        "id": "plot-fasting-importance",
-        "path": "outputs/figures/fasting_importance.json",
-        "label": "content.diabetes.chart.fasting_importance.title"
       },
       {
         "id": "plot-fasting-age-performance",

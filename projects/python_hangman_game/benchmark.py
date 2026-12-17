@@ -1,4 +1,6 @@
-"""Reproducible paired Hangman benchmark; private evidence is stored externally."""
+"""Responsibility: Reproducible paired Hangman benchmark.
+Boundaries: Private evidence stored externally; explicit execution only.
+"""
 from __future__ import annotations
 from collections import Counter, defaultdict
 import hashlib
@@ -144,6 +146,10 @@ def existing_trials(db, rows):
         tid,*values=row
         if tid not in expected or tuple(values[:5])!=expected[tid]: raise RuntimeError('Unexpected completed trial')
         m=dict(zip(FIELDS,values[5:]))
+        if any(type(m[k]) is not int for k in FIELDS if k not in ('reduction_sum','gain_sum')):
+            raise RuntimeError('Invalid saved integer result')
+        if any(type(m[k]) not in (int,float) or not math.isfinite(m[k]) for k in ('reduction_sum','gain_sum')):
+            raise RuntimeError('Invalid saved real result')
         if not (m['win'] in (0,1) and 0<=m['errors']<=6 and 1<=m['guesses']<=26 and m['hits']+m['errors']==m['guesses'] and (m['win']==1)==(m['errors']<6) and m['choice_ns']>=0 and 0<=m['fallback']<=m['observed_turns']<=m['guesses'] and m['measured_turns']==m['observed_turns']-m['fallback'] and 0<=m['reduction_sum']<=m['measured_turns'] and 0<=m['gain_sum']<=26*m['measured_turns'] and all(math.isfinite(m[k]) for k in FIELDS)):
             raise RuntimeError('Invalid saved result')
         if values[3] in ('random','frequency') and m['observed_turns']!=0: raise RuntimeError('Unexpected observation')

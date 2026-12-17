@@ -23,8 +23,11 @@ DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
 
 def _https(url: str) -> None:
+    if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url) or "\\" in url:
+        raise ValueError("Invalid HTTPS URL syntax")
     parts = urlsplit(url)
-    if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.fragment:
+    if (parts.scheme != "https" or not parts.hostname or parts.username is not None or parts.password is not None
+            or parts.fragment or parts.netloc.endswith(":") or (parts.port is not None and not 0 < parts.port <= 65535)):
         raise ValueError("Expected an HTTPS URL without credentials or fragment")
 
 
@@ -87,9 +90,11 @@ def verify_snapshot(path: Path, resource: Resource) -> dict:
     if {item.name for item in path.iterdir()} != {resource.filename, "receipt.json"}:
         raise ValueError("Unexpected snapshot entries")
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-    if receipt.get("format_version") != FORMAT_VERSION:
+    if not isinstance(receipt, dict) or type(receipt.get("format_version")) is not int or receipt["format_version"] != FORMAT_VERSION:
         raise ValueError("Unsupported receipt version")
-    recorded = receipt.get("resource", {})
+    recorded = receipt.get("resource")
+    if not isinstance(recorded, dict) or type(receipt.get("size_bytes")) is not int or not isinstance(receipt.get("sha256"), str) or not DIGEST.fullmatch(receipt["sha256"]) or not isinstance(receipt.get("resolved_url"), str):
+        raise ValueError("Invalid snapshot receipt fields")
     # The same resource may later be pinned or given a stricter byte limit.
     identity = ("source_id", "release", "resource_id", "url", "filename", "terms_url", "attribution")
     if any(recorded.get(key) != getattr(resource, key) for key in identity):

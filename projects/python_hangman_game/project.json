@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "hangman",
   "title": "content.hangman.metadata.title",
   "subtitle": "content.hangman.metadata.subtitle",
@@ -16,7 +16,9 @@
     "css",
     "plotly"
   ],
-  "notebook": "hangman.ipynb",
+  "notebooks": [
+    "hangman.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -25,27 +27,33 @@
     },
     {
       "id": "play",
-      "label": "content.hangman.metadata.section.play"
+      "label": "content.hangman.metadata.section.play",
+      "title": "content.hangman.metadata.section.play.title"
     },
     {
       "id": "vocabulary",
-      "label": "content.hangman.metadata.section.vocabulary"
+      "label": "content.hangman.metadata.section.vocabulary",
+      "title": "content.hangman.metadata.section.vocabulary.title"
     },
     {
       "id": "linguistic_analysis",
-      "label": "content.hangman.metadata.section.linguistic_analysis"
+      "label": "content.hangman.metadata.section.linguistic_analysis",
+      "title": "content.hangman.metadata.section.linguistic_analysis.title"
     },
     {
       "id": "guessing_algorithms",
-      "label": "content.hangman.metadata.section.guessing_algorithms"
+      "label": "content.hangman.metadata.section.guessing_algorithms",
+      "title": "content.hangman.metadata.section.guessing_algorithms.title"
     },
     {
       "id": "algorithm_evaluation",
-      "label": "content.hangman.metadata.section.algorithm_evaluation"
+      "label": "content.hangman.metadata.section.algorithm_evaluation",
+      "title": "content.hangman.metadata.section.algorithm_evaluation.title"
     },
     {
       "id": "conclusion",
-      "label": "content.hangman.metadata.section.conclusion"
+      "label": "content.hangman.metadata.section.conclusion",
+      "title": "content.hangman.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -89,16 +97,6 @@
     ],
     "chart_fallback": "shared.plotly.unavailable",
     "charts": [
-      {
-        "id": "plot-vocabulary",
-        "path": "outputs/figures/vocabulary.json",
-        "label": "content.hangman.chart.vocabulary.title"
-      },
-      {
-        "id": "plot-lengths",
-        "path": "outputs/figures/lengths.json",
-        "label": "content.hangman.chart.lengths.title"
-      },
       {
         "id": "plot-presence",
         "path": "outputs/figures/presence.json",

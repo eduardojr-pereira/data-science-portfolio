@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "breast_cancer",
   "title": "content.breast_cancer.metadata.title",
   "subtitle": "content.breast_cancer.metadata.subtitle",
@@ -16,7 +16,9 @@
     "scikit_learn",
     "plotly"
   ],
-  "notebook": "breast_cancer_classification.ipynb",
+  "notebooks": [
+    "breast_cancer_classification.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -25,31 +27,38 @@
     },
     {
       "id": "data",
-      "label": "content.breast_cancer.metadata.section.data.label"
+      "label": "content.breast_cancer.metadata.section.data.label",
+      "title": "content.breast_cancer.metadata.section.data.title"
     },
     {
       "id": "methodology",
-      "label": "content.breast_cancer.metadata.section.methodology.label"
+      "label": "content.breast_cancer.metadata.section.methodology.label",
+      "title": "content.breast_cancer.metadata.section.methodology.title"
     },
     {
       "id": "discrimination",
-      "label": "content.breast_cancer.metadata.section.discrimination.label"
+      "label": "content.breast_cancer.metadata.section.discrimination.label",
+      "title": "content.breast_cancer.metadata.section.discrimination.title"
     },
     {
       "id": "calibration",
-      "label": "content.breast_cancer.metadata.section.calibration.label"
+      "label": "content.breast_cancer.metadata.section.calibration.label",
+      "title": "content.breast_cancer.metadata.section.calibration.title"
     },
     {
       "id": "errors",
-      "label": "content.breast_cancer.metadata.section.errors.label"
+      "label": "content.breast_cancer.metadata.section.errors.label",
+      "title": "content.breast_cancer.metadata.section.errors.title"
     },
     {
       "id": "interpretation",
-      "label": "content.breast_cancer.metadata.section.interpretation.label"
+      "label": "content.breast_cancer.metadata.section.interpretation.label",
+      "title": "content.breast_cancer.metadata.section.interpretation.title"
     },
     {
       "id": "conclusion",
-      "label": "content.breast_cancer.metadata.section.conclusion.label"
+      "label": "content.breast_cancer.metadata.section.conclusion.label",
+      "title": "content.breast_cancer.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -109,16 +118,6 @@
     ],
     "chart_fallback": "shared.plotly.unavailable",
     "charts": [
-      {
-        "id": "plot-class-distribution",
-        "path": "outputs/figures/class_distribution.json",
-        "label": "content.breast_cancer.chart.class_distribution.title"
-      },
-      {
-        "id": "plot-roc-curves",
-        "path": "outputs/figures/roc_curves.json",
-        "label": "content.breast_cancer.chart.roc_curves.title"
-      },
       {
         "id": "plot-precision-recall-curves",
         "path": "outputs/figures/precision_recall_curves.json",

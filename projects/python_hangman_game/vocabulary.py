@@ -1,4 +1,6 @@
-"""Read the canonical lexical schema and sample eligible entries in memory."""
+"""Responsibility: Read the canonical lexical schema and sample eligible entries in memory.
+Boundaries: No acquisition or benchmark execution.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -35,12 +37,16 @@ class Vocabulary:
     def load(cls, directory: Path, language: str) -> Vocabulary:
         filename, dictionary = LANGUAGES[language]
         payload = json.loads((directory / filename).read_text(encoding='utf-8'))
-        if payload.get('columns') != COLUMNS or payload.get('dictionary') != dictionary:
+        if (not isinstance(payload, dict) or payload.get('columns') != COLUMNS
+                or payload.get('dictionary') != dictionary or not isinstance(payload.get('rows'), list)):
             raise ValueError('invalid_schema')
         entries = []
         seen = set()
-        for w, z, proxy, game, eligible in payload['rows']:
-            if (spelling(w) != w or w in seen or type(z) is not int or not 101 <= z <= 900
+        for row in payload['rows']:
+            if not isinstance(row, list) or len(row) != len(COLUMNS):
+                raise ValueError('invalid_entry')
+            w, z, proxy, game, eligible = row
+            if (not isinstance(w, str) or spelling(w) != w or w in seen or type(z) is not int or not 101 <= z <= 900
                     or proxy not in LEVELS or game not in LEVELS or type(eligible) is not bool):
                 raise ValueError('invalid_entry')
             seen.add(w)

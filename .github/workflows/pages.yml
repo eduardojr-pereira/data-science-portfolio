@@ -28,9 +28,6 @@ jobs:
     permissions:
       contents: read
       pages: read
-    env:
-      # Keep this reviewed pin synchronized with ci.yml at release.
-      DESIGN_COMMIT: '9bd07a374c5d0c4d4f14727e8026899037dfd4e1'
     steps:
       - name: Validate release inputs
         env:
@@ -38,7 +35,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$DESIGN_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           if [[ "$PUBLISH" == true ]]; then
             [[ "$GITHUB_REF" == refs/heads/main ]]
           fi
@@ -48,6 +44,22 @@ jobs:
         with:
           path: portfolio
           persist-credentials: false
+
+      - name: Read pinned Design System revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PIN'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path('portfolio/.github/design-system.sha')
+          if path.is_symlink() or not re.fullmatch(rb'[0-9a-f]{40}\n?', path.read_bytes()):
+              raise SystemExit('Invalid Design System pin')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              print('DESIGN_COMMIT=' + path.read_text().strip(), file=env)
+          PIN
 
       - name: Check out canonical Design System
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -92,10 +104,10 @@ jobs:
           test -z "$(find "$site" -type l -print -quit)"
           test -z "$(find "$site" -mindepth 1 -name '.*' ! -path "$site/.nojekyll" -print -quit)"
 
-      - name: Verify project source links before deployment
-        if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+      - name: Verify project source links
         working-directory: design-system
         env:
+          CHECK_HTTP: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
           PORTFOLIO_ROOT: ${{ github.workspace }}/portfolio
           SITE_ROOT: ${{ runner.temp }}/portfolio-pages
         shell: bash
@@ -124,13 +136,17 @@ jobs:
                   ('a', 'data-ui-href-en', documentation['en']),
                   ('a', 'data-ui-href-pt-br', documentation['pt-BR']),
               }
-              if links['notebook']:
-                  expected.add(('a', 'href', links['notebook']))
+              for notebook in links['notebooks']:
+                  expected.add(('a', 'href', notebook['href']))
               document = Document((site / record['route']).read_text(encoding='utf-8'))
               missing = expected - set(document.links)
               if missing:
                   raise SystemExit(f"Missing project source links: {record['id']}: {sorted(missing)}")
               destinations.update(url for _, _, url in expected)
+
+          if os.environ['CHECK_HTTP'] != 'true':
+              print(f'PASS: {len(destinations)} structural destinations')
+              sys.exit(0)
 
           for url in sorted(destinations):
               request = Request(url, headers={'User-Agent': 'Portfolio release validation'})
@@ -144,6 +160,15 @@ jobs:
       - name: Configure GitHub Pages
         if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Verify source preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for repo in portfolio design-system; do
+            git -C "$repo" diff --exit-code HEAD
+            test -z "$(git -C "$repo" status --porcelain=v1 --untracked-files=all)"
+          done
 
       - name: Upload Pages artifact
         if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}

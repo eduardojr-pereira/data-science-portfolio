@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "wage",
   "title": "content.wage.metadata.title",
   "subtitle": "content.wage.metadata.subtitle",
@@ -14,7 +14,9 @@
     "numpy",
     "plotly"
   ],
-  "notebook": "labor_market_and_wage_modeling.ipynb",
+  "notebooks": [
+    "labor_market_and_wage_modeling.ipynb"
+  ],
   "sections": [
     {
       "id": "project_intro",
@@ -23,27 +25,33 @@
     },
     {
       "id": "data",
-      "label": "content.wage.metadata.section.data.label"
+      "label": "content.wage.metadata.section.data.label",
+      "title": "content.wage.metadata.section.data.title"
     },
     {
       "id": "distribution",
-      "label": "content.wage.metadata.section.distribution.label"
+      "label": "content.wage.metadata.section.distribution.label",
+      "title": "content.wage.metadata.section.distribution.title"
     },
     {
       "id": "econometrics",
-      "label": "content.wage.metadata.section.econometrics.label"
+      "label": "content.wage.metadata.section.econometrics.label",
+      "title": "content.wage.metadata.section.econometrics.title"
     },
     {
       "id": "decomposition",
-      "label": "content.wage.metadata.section.decomposition.label"
+      "label": "content.wage.metadata.section.decomposition.label",
+      "title": "content.wage.metadata.section.decomposition.title"
     },
     {
       "id": "evaluation",
-      "label": "content.wage.metadata.section.evaluation.label"
+      "label": "content.wage.metadata.section.evaluation.label",
+      "title": "content.wage.metadata.section.evaluation.title"
     },
     {
       "id": "conclusion",
-      "label": "content.wage.metadata.section.conclusion.label"
+      "label": "content.wage.metadata.section.conclusion.label",
+      "title": "content.wage.metadata.section.conclusion.title"
     },
     {
       "id": "references",
@@ -139,11 +147,6 @@
     ],
     "chart_fallback": "shared.plotly.unavailable",
     "charts": [
-      {
-        "id": "plot-sample-flow",
-        "path": "outputs/figures/sample_flow.json",
-        "label": "content.wage.chart.sample_flow.title"
-      },
       {
         "id": "plot-hourly-means",
         "path": "outputs/figures/hourly_means.json",

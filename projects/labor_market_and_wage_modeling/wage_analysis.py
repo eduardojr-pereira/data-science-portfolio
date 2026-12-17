@@ -1,4 +1,6 @@
-"""Survey-weighted labor income analysis; explicit execution only. No acquisition or row-level export."""
+"""Responsibility: Compute weighted wage analyses and statistical summaries.
+Boundaries: No acquisition or row-level export.
+"""
 import hashlib
 import numpy as np
 Z=1.95996398454
@@ -10,8 +12,14 @@ def numeric(a):
     t=np.char.strip(a); out=np.full(len(t),np.nan); present=t!=b''; out[present]=t[present].astype(float); return out
 
 def metric(y,p,w):
+    y,p,w=map(np.asarray,(y,p,w))
+    require(y.ndim==p.ndim==w.ndim==1 and y.shape==p.shape==w.shape and y.size>0, 'Invalid metric shape')
+    require(np.isfinite(y).all() and np.isfinite(p).all(), 'Nonfinite metric values')
+    require(np.isfinite(w).all() and (w>=0).all() and np.isfinite(w.sum()) and w.sum()>0, 'Invalid metric weights')
     e=y-p; mu=np.average(y,weights=w)
-    return {'weighted_mae_log':float(np.average(abs(e),weights=w)), 'weighted_rmse_log':float(np.sqrt(np.average(e**2,weights=w))), 'weighted_r2_log':float(1-np.sum(w*e**2)/np.sum(w*(y-mu)**2))}
+    denominator=np.sum(w*(y-mu)**2)
+    require(np.isfinite(denominator) and denominator>0, 'Invalid R2 denominator')
+    return {'weighted_mae_log':float(np.average(abs(e),weights=w)), 'weighted_rmse_log':float(np.sqrt(np.average(e**2,weights=w))), 'weighted_r2_log':float(1-np.sum(w*e**2)/denominator)}
 
 def split_group(upa):
     unique,inv=np.unique(upa,return_inverse=True)

@@ -17,6 +17,7 @@ class SurveyDesign:
         self.h = np.asarray(strata, dtype=float)
         self.j = np.asarray(psu, dtype=float)
         require(self.w.ndim==self.h.ndim==self.j.ndim==1 and len(self.w)==len(self.h)==len(self.j), 'Invalid design shape')
+        require(self.w.size>0, 'Empty survey design')
         require(np.isfinite(self.w).all() and (self.w>0).all(), 'Design requires all and only positive-weight rows')
         require(np.isfinite(self.h).all() and np.isfinite(self.j).all(), 'Missing design identifiers')
         self.groups = [[(self.h==h)&(self.j==j) for j in np.unique(self.j[self.h==h])] for h in np.unique(self.h)]

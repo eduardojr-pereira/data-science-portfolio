@@ -13,23 +13,54 @@ import pandas as pd
 import plotly.graph_objects as go
 
 
+def assert_scientific_fields(*traces):
+    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
+        assert all((field in trace) == (field in traces[0]) for trace in traces), field
+        if field in traces[0]:
+            assert all(trace[field] == traces[0][field] for trace in traces), field
+
+
+def figure_inventory(charts, actual, translated):
+    """Keep the presentation selection separate from saved scientific evidence."""
+    mounted_ids = ('composition', 'cv', 'demand', 'holdout', 'hourly-cv',
+                   'hourly-errors', 'hourly-profile', 'hourly-workday',
+                   'seasonality', 'weather')
+    evidence_only_ids = ('corr', 'hourly-heatmap', 'hourly-holdout',
+                         'importance', 'residuals', 'weekday')
+
+    def descriptor(name):
+        return {'id': 'plot-' + name,
+                'path': 'outputs/figures/plot_' + name.replace('-', '_') + '.json',
+                'label': 'content.bike.chart.' + name + '.title'}
+
+    mounted = [descriptor(name) for name in mounted_ids]
+    evidence_only = [descriptor(name) for name in evidence_only_ids]
+    expected_mounted = {item['id']: item for item in mounted}
+    if len(charts) != len(mounted) or len({item['id'] for item in charts}) != len(charts):
+        raise ValueError('Mounted chart count or identity differs')
+    if {item['id']: item for item in charts} != expected_mounted:
+        raise ValueError('Mounted chart selection differs')
+    combined = [*charts, *evidence_only]
+    for field in ('id', 'path', 'label'):
+        if len({item[field] for item in combined}) != len(combined):
+            raise ValueError('Duplicate scientific chart ' + field)
+    expected = {item['path'] for item in combined}
+    if actual != expected:
+        raise ValueError(f'Chart file inventory differs: {actual ^ expected}')
+    if translated != {Path(path).name for path in expected}:
+        raise ValueError('Translated chart inventory differs')
+    return combined
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', type=Path, required=True)
     args = parser.parse_args()
     root = args.project
     charts = json.loads((root/'project.json').read_text(encoding='utf-8'))['report']['charts']
-    # The correlation matrix remains notebook evidence, not a website mount.
-    notebook_only = {'id': 'plot-corr', 'path': 'outputs/figures/plot_corr.json', 'label': 'content.bike.chart.corr.title'}
-    assert all(item['id'] != notebook_only['id'] and item['path'] != notebook_only['path'] for item in charts)
-    charts = [*charts, notebook_only]
-    expected = {item['path'] for item in charts}
     actual = {path.relative_to(root).as_posix() for path in (root/'outputs/figures').glob('*.json')}
-    if actual != expected:
-        raise ValueError(f'Chart file inventory differs: {actual ^ expected}')
     translated = {path.name for path in (root/'outputs/figures/pt-BR').glob('*.json')}
-    if translated != {Path(path).name for path in expected}:
-        raise ValueError('Translated chart inventory differs')
+    charts = figure_inventory(charts, actual, translated)
     specs = {item['id']:json.loads((root/item['path']).read_text()) for item in charts}
     pt = {item['id']:json.loads((root/Path(item['path']).parent/'pt-BR'/Path(item['path']).name).read_text()) for item in charts}
     messages=json.loads((root/'translations.json').read_text())
@@ -57,8 +88,7 @@ def main():
                         self.assertEqual(figure['layout']['paper_bgcolor'],'rgba(0,0,0,0)')
                         self.assertEqual(figure['layout']['plot_bgcolor'],'rgba(0,0,0,0)')
                     for a,b in zip(spec['data'],pt[ident]['data'],strict=True):
-                        for key in ('x','y','z','customdata','error_x','error_y','type'):
-                            if key in a:self.assertEqual(a[key],b[key])
+                        assert_scientific_fields(a,b)
         def test_semantic_palettes(self):
             choices={'weather':'x','weekday':'x','cv':'x','hourly-cv':'x','importance':'x','residuals':'y','hourly-errors':'y'}
             for ident,axis in choices.items():
