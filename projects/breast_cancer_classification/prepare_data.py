@@ -53,6 +53,8 @@ def validate(data, names):
         if label not in EXPECTED:
             raise ValueError(f'Unexpected target at row {n}')
         labels[label] += 1
+        if any('_' in v for v in values):
+            raise ValueError(f'Invalid decimal field at row {n}')
         try:
             numeric = tuple(Decimal(v) for v in values)
         except InvalidOperation as exc:

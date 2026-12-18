@@ -96,6 +96,8 @@ def doc_contract(data):
         require(marker is not None, 'Documentation missing field: '+field)
         positions.append(marker.start())
     require(positions==sorted(positions),'Documented column order mismatch')
+    for heading in (r'5\.\s*Number of Instances:', r'6\.\s*Number of Attributes', r'10\.\s*Class Distribution:'):
+        require(re.search(heading, doc, re.I) is not None, 'Missing documentation heading')
     counts, classes = {}, {}
     labels={'cleveland':'Cleveland','hungary':'Hungarian','switzerland':'Switzerland','va_long_beach':'Long Beach VA'}
     row_section = re.split(r'5\.\s*Number of Instances:',doc,flags=re.I)[-1].split('6. Number of Attributes')[0]
