@@ -211,7 +211,7 @@ Third-party terms are separate from the licenses of original code and editorial 
 
 ### Contact
 
-[Portfolio](https://eduardojr-pereira.github.io/data-science-portfolio/) · [GitHub](https://github.com/eduardojr-pereira)
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/">Portfolio</a> · <a href="https://github.com/eduardojr-pereira">GitHub</a></p>
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

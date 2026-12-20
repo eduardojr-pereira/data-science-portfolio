@@ -211,7 +211,7 @@ Os termos de terceiros são independentes das licenças do código e do conteúd
 
 ### Contato
 
-[Portfolio](https://eduardojr-pereira.github.io/data-science-portfolio/) · [GitHub](https://github.com/eduardojr-pereira)
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/">Portfólio</a> · <a href="https://github.com/eduardojr-pereira">GitHub</a></p>
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
