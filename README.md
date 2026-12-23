@@ -29,7 +29,7 @@ The projects combine exploratory data analysis, statistical inference, econometr
 | [Breast Cancer Classification](./projects/breast_cancer_classification/README.md) | Binary classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
 | [Cardiovascular Patient Segmentation](./projects/cardiovascular_patient_segmentation/README.md) | Clustering | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
 | [Diabetes Screening and Risk Factor Analysis](./projects/diabetes_screening_and_risk_factor_analysis/README.md) | Risk factor analysis | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
-| [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied econometrics | — |
+| [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied econometrics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html) |
 | [Wine Data Analysis](./projects/wine_data_analysis/README.md) | Quality and markets | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
 
 See the [validation results and limitations](./VALIDATION.md#english) for all projects.

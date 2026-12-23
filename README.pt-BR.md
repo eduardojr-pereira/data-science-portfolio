@@ -29,7 +29,7 @@ Os projetos combinam análise exploratória de dados, inferência estatística, 
 | [Classificação de Câncer de Mama](./projects/breast_cancer_classification/README.pt-BR.md) | Classificação binária | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
 | [Segmentação de Pacientes Cardiovasculares](./projects/cardiovascular_patient_segmentation/README.pt-BR.md) | Agrupamento | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
 | [Triagem de Diabetes e Análise de Fatores de Risco](./projects/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md) | Fatores de risco | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
-| [Mercado de Trabalho e Modelagem de Rendimentos](./projects/labor_market_and_wage_modeling/README.pt-BR.md) | Econometria aplicada | — |
+| [Mercado de Trabalho e Modelagem de Rendimentos](./projects/labor_market_and_wage_modeling/README.pt-BR.md) | Econometria aplicada | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html) |
 | [Análise de Dados de Vinhos](./projects/wine_data_analysis/README.pt-BR.md) | Qualidade e mercados | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
 
 Consulte os [resultados e limitações da validação](./VALIDATION.md#portugues) de todos os projetos.
