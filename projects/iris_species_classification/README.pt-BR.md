@@ -1,22 +1,14 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
-
 <div align="center">
 
 # Classificação de Espécies Iris
+
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
 *Uma introdução à Ciência de Dados e ao Aprendizado de Máquina*
 
 </div>
 
 <p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html"><strong>Explore o projeto interativo</strong></a></p>
-
-<div align="center">
-
-[Visão Geral](#overview) · [Metodologia](#methodology) · [Resultados e Interpretação](#results) · [Recursos do Projeto](#resources) · [Instalação e Configuração](#installation) · [Testes e Validação](#validation) · [Referências](#references) · [Licença](#license) · [Contato](#contact)
-
-</div>
 
 ---
 
@@ -34,8 +26,6 @@ Este laboratório introdutório explora a classificação multiclasse de espéci
 | Treinamento / teste reservado | 120 / 30 |
 | Folds de desenvolvimento | 5 |
 | Figuras / tabelas do notebook | 15 / 13 |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -93,8 +83,6 @@ Este laboratório introdutório explora a classificação multiclasse de espéci
 > [!NOTE]
 > Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências e instruções específicas do projeto.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -120,8 +108,6 @@ Regressão logística e SVM empatam no F1 macro de desenvolvimento; a ordem pred
 Dados históricos pequenos; o teste reservado já foi examinado e não constitui validação externa independente. As probabilidades não foram calibradas independentemente.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -214,8 +200,6 @@ O Laboratório Interativo executa a regressão logística congelada inteiramente
 
 O relatório utiliza o builder canônico EP e o adaptador Plotly compartilhado. O notebook é responsável pelos exports analíticos; o relatório não treina modelos.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -234,29 +218,11 @@ A execução registrada utiliza Python 3.14.4. As versões das bibliotecas const
 
 Compare os resultados antes de substituir qualquer arquivo versionado. O notebook grava os outputs somente na cópia isolada. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testes e Validação
-
-**Proveniência da execução.** A regeneração Plotly registrada executou 23 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
-
-A reprodução local compara os índices das partições, os cinco folds, a seleção do modelo, métricas, matriz de confusão, variância da PCA e índices de agrupamento com as evidências científicas validadas. As figuras Plotly nativas preservam as cores científicas definidas pelo notebook; os PNGs históricos permanecem nas evidências originais. O relatório utiliza os serviços globais de tema e idioma. Aceite em navegador e publicação são etapas separadas.
-
-Os testes a seguir não executam o notebook nem ajustam modelos:
-
-```bash
-python -B tests/test_saved_evidence.py
-python -B tests/test_chart_specs.py
-python -B tests/test_web.py
-```
-
-O teste web requer Playwright e Chromium disponíveis no ambiente. Para testar a interface integrada, sirva o site construído localmente e passe `--url` com o endereço do relatório. A conferência de gráficos compara vínculos tabulares e estrutura; não reconstitui independentemente todas as geometrias sem reexecução.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+[Registros de validação](../../VALIDATION.md#iris-species-classification-pt-br).
 
 ---
 
@@ -268,8 +234,6 @@ O teste web requer Playwright e Chromium disponíveis no ambiente. Para testar a
 - [scikit-learn: load_iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) e [cuidados metodológicos](https://scikit-learn.org/stable/common_pitfalls.html).
 - [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
 - [Base de Conhecimento de Machine Learning](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning).
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -284,27 +248,3 @@ Código executável original: MIT; material editorial original: CC BY-NC 4.0, qu
 | [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit) | Código autoral |
 | [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0) | Conteúdo editorial autoral |
 | [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | Dataset UCI original |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
 <div align="center">
 
 # Breast Cancer Classification
 
+<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+
 *Retrospective Diagnostic Classification and Nested Validation*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Methodology](#methodology) · [Results and Interpretation](#results) · [Project Resources](#resources) · [Setup and Installation](#installation) · [Testing and Validation](#validation) · [References](#references) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -31,8 +23,6 @@ This Learning Lab examines cell-nucleus measurements from digitized fine-needle 
 | Benign / malignant | 357 / 212 |
 | Outer / inner folds | 5 / 4 |
 | Charts / tables | 7 / 8 |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -73,8 +63,6 @@ This Learning Lab examines cell-nucleus measurements from digitized fine-needle 
 > [!NOTE]
 > See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -97,8 +85,6 @@ SVM was internally selected in all five outer folds. At the fixed threshold ther
 Single historical dataset; no external holdout, prospective clinical validation, causal inference or deployment model. Permutation importance is sensitive to correlated features. OOF curves combine fold-specific estimators. The threshold is not recommended for clinical decisions.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -158,8 +144,6 @@ breast_cancer_classification/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -206,29 +190,11 @@ PY
 
 For an exact rerun of the preserved notebook, the original verified `analytical.csv` and `provenance.json` must already be present at the derived path above. A newly generated provenance receipt may differ in timestamps and local paths; it must not be presented as the original or used to bypass the notebook's hash guard. Independent readers can verify the analytical transformation and inspect the saved outputs using the public code and official source files; an exact end-to-end rerun with newly acquired provenance is not provided by this release. Do not run acquisition automatically as part of the notebook or site build.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testing and Validation
-
-**Execution provenance.** The recorded Plotly regeneration executed 10 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
-
-Original execution on 2026-12-09: 10 code cells, 2,845 OOF predictions, 25 fold evaluation records, seven figures and 28 locale/theme combinations. Independent reconciliation of saved artifacts checked 25 partitions, 550 metric/count values and 41 calibration bins without refitting models. The analytical acceptance was limited to these checks. The published notebook preserves all sources, numerical results, figures and execution counts. The 375 identical SVC FutureWarnings in scikit-learn 1.9.1 were condensed into one editorial warning retaining the count and removing the private local path. The original was preserved privately. The announced removal of the probability parameter in 1.11 requires a separate compatibility assessment and scientific revalidation; training code was not changed.
-
-Integration validation covered seven figures across two languages, two themes and desktop/mobile Chromium viewports (56/56 presentations), without refitting. The complete published site passed the recorded HTTP 200, size and SHA-256 audit for 213/213 public files. These checks do not establish human visual acceptance, cross-browser compatibility, clinical validity, a clean installation or an independent full scientific reproduction.
-
-Saved-evidence test, without fitting or network access:
-
-```bash
-python -B tests/test_saved_evidence.py
-```
-
-Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8affffc466b8c997ef7dd3da306051`.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+[Validation records](../../VALIDATION.md#breast-cancer-classification).
 
 ---
 
@@ -241,8 +207,6 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 - [scikit-learn: nested cross-validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html).
 - [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -252,27 +216,3 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 Original code and editorial content follow the Portfolio institutional licenses within the scope of the author’s rights: MIT and CC BY-NC 4.0. The original WDBC dataset is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); attribution appears in References. Third-party materials retain their terms.
 
 [Portfolio licenses](../../README.md#license)
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

@@ -1,18 +1,14 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
 <div align="center">
 
 # Wine Data Analysis
+
+<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 *From chemical composition to consumer preferences and market dynamics*
 
 </div>
 
 <p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html"><strong>Explore the interactive project</strong></a></p>
-
-[Overview](#overview) · [Methodology](#methodology) · [Results and Operational Insights](#results) · [Project Resources](#resources) · [Setup and Installation](#installation) · [Testing and Validation](#validation) · [References](#references) · [License](#license) · [Contact](#contact)
 
 ---
 
@@ -21,8 +17,6 @@
 ### Overview
 
 Integrated study of chemical composition, quality, sensory perception, willingness to pay and posted catalog prices. Independent sources; no individual-level cross-source linkage. European market analysis remains private.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -53,8 +47,6 @@ Standardized descriptive PCA; nested cultivar classification; prediction of grad
 > [!NOTE]
 > See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -71,8 +63,6 @@ Standardized descriptive PCA; nested cultivar classification; prediction of grad
 | Median posted price (CAD) | 75.00 |
 
 Separate diagnostic: 98.17% for profiles present in training versus 58.28% for absent profiles under conventional random folds. Not a valid generalization assessment. Rare grades remain difficult to identify; folds were adaptively reused; no independent external test. R4 is exploratory, not a replacement for R3. No causal or direct cross-market price comparison.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -152,32 +142,21 @@ wine_data_analysis/
 ```
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="installation"></a>
 
 ### Setup and Installation
 
-Open the four notebooks from the project root in an environment with the pinned pandas, Plotly and IPython dependencies in `requirements.txt` and a Jupyter kernel. Run `python -B tests/test_editorial.py` to check aggregate reading and figure construction. This procedure does not rerun the science. Full reproduction requires the identified snapshots and authenticated scientific code retained outside this candidate; standalone scientific reproduction is not provided by this package. A clean installation has not been validated.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+Open the four notebooks from the project root in an environment with the pinned pandas, Plotly and IPython dependencies in `requirements.txt` and a Jupyter kernel. Full reproduction requires the identified snapshots and authenticated scientific code retained outside this candidate; standalone scientific reproduction is not provided by this package. A clean installation has not been validated.
 
 ---
-
 
 The notebooks independently produce native English figures from the distributed aggregate tables; the report consumes the public figures and corresponding Portuguese translations. No Design System checkout is required for notebook execution.
 
 <a id="validation"></a>
 
-### Testing and Validation
-
-**Execution provenance.** The recorded Plotly regeneration executed 34 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebooks preserve their pre-regeneration output and execution-metadata state, including missing counters where applicable; they are not a complete transcript of that later run. Figures were regenerated separately.
-
-Four scientific notebooks previously executed; 6,497 audited M02 predictions, 5,318 groups and zero group overlap in grouped folds. Editorial tests concern reading and presentation, not a new scientific evaluation. The integrated candidate passed the canonical Builder and the focused desktop/mobile browser checks in both languages and themes. Visual review is limited to the captured evidence; public delivery remains a separate validation.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+[Validation records](../../VALIDATION.md#wine-data-analysis).
 
 ---
 
@@ -193,8 +172,6 @@ Four scientific notebooks previously executed; 6,497 audited M02 predictions, 5,
 - Cortez et al. (2009). [Modeling wine preferences by data mining from physicochemical properties](https://doi.org/10.1016/j.dss.2009.05.016).
 - [Scientific protocol and provenance](./docs/scientific_protocol.md)
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -202,16 +179,3 @@ Four scientific notebooks previously executed; 6,497 audited M02 predictions, 5,
 ### License
 
 Third-party terms are separate from the licenses of original code and editorial content. The four source datasets are attributed in References. The proposed distributed results are derived aggregates; no raw data, participant identifiers or individual comments are included. The European source remains excluded. See the Portfolio-wide source notices in the [central documentation](../../README.md#license).
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-### Contact
-
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/">Portfolio</a> · <a href="https://github.com/eduardojr-pereira">GitHub</a></p>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-

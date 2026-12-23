@@ -1,25 +1,14 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
-
 <div align="center">
 
 # Jogo da Forca
+
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
 *Processamento de Linguagem Natural e Probabilidade*
 
 </div>
 
 <p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
-
-
-
-<div align="center">
-
-[Visão Geral](#overview) · [Metodologia](#methodology) · [Resultados e Implicações Linguísticas](#results) · [Recursos do Projeto](#resources) · [Instalação e Configuração](#installation)<br>
-[Testes e Validação](#validation) · [Referências](#references) · [Licença](#license) · [Contato](#contact)
-
-</div>
 
 ---
 
@@ -39,8 +28,6 @@ Um jogo com limite de seis erros oferece um ambiente controlado para exploraçã
 | Algoritmos | 4 |
 | Estratos experimentais | 48 |
 | Gráficos interativos | 7 |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -79,8 +66,6 @@ Um jogo com limite de seis erros oferece um ambiente controlado para exploraçã
 > [!NOTE]
 > Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências do notebook e instruções.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -108,8 +93,6 @@ A partição diagnóstica já havia sido inspecionada; não se trata de validaç
 A filtragem lexical é heurística; palavras inadequadas ou ambíguas podem permanecer.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -182,8 +165,6 @@ python_hangman_game/
 
 Os dois JSONs lexicais acompanham a licença dos dados e os avisos originais. O banco de resultados executado permanece separado.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -201,25 +182,11 @@ python -B hangman.py --language pt-BR --vocabulary-dir content/vocabulary
 
 O modo de dois jogadores funciona sem léxico. Os modos individual e computador precisam do vocabulário correspondente. Para o notebook, utilize o protocolo e os caminhos de evidências autorizados descritos nele; não repita o benchmark apenas para construir o site.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testes e Validação
-
-**Proveniência da execução.** A regeneração Plotly registrada executou 8 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. As 24.000 partidas históricas não foram repetidas individualmente. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
-
-```bash
-python -B -m unittest discover -s tests -p test_hangman.py
-```
-
-Validação registrada: 24 testes unitários, 12 casos diferenciais determinísticos Python/JavaScript, 13 grupos de testes em fixture privada no navegador, 24.000 partidas em 48 estratos, 36 contrastes pareados e 8 células de código do notebook executadas. Regressão integrada: 32/32 cenários Chromium; refinamentos visuais: 12/12 mais 12/12 cenários direcionados. Não se reivindica certificação integral de acessibilidade ou validação independente entre navegadores.
-
-Status científico: PASS_WITH_LIMITATIONS. Não se reivindica validação humana ou externa independente.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+[Registros de validação](../../VALIDATION.md#python-hangman-game-pt-br).
 
 ---
 
@@ -232,8 +199,6 @@ Status científico: PASS_WITH_LIMITATIONS. Não se reivindica validação humana
 - SCOWL / EN-US; VERO / PT-BR — [avisos originais](./content/licenses/THIRD-PARTY-NOTICES.txt).
 
 O NOTICE histórico preserva os créditos dos corpora de origem, OpenSubtitles e autores do SUBTLEX. Os dados SUBTLEX são disponibilizados gratuitamente.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -254,27 +219,3 @@ As licenças se aplicam apenas ao material sobre o qual o autor detém os direit
 Os vocabulários adaptam dados do wordfreq 3.1.1 (Robyn Speer, 2022; CC BY-SA 4.0). Alterações: normalização Unicode, verificação ortográfica com SCOWL (EN-US) e VERO (PT-BR), filtragem e classificação de dificuldade e elegibilidade para sorteio. O código do wordfreq é Apache 2.0. Os dicionários mantêm seus direitos e avisos originais; não se concedem aqui direitos sobre materiais de terceiros. A MIT abrange somente código autoral; CC BY-NC 4.0 abrange somente conteúdo editorial autoral independente, não os dados lexicais nem suas adaptações CC BY-SA. Não se reivindica endosso ou confirmação dos autores dos dicionários. Consulte a licença dos dados e os avisos originais.
 
 [Identidade EP Brand](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#brand-identity).
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

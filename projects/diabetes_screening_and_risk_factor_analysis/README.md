@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
 <div align="center">
 
 # Diabetes Screening and Risk Factor Analysis
 
+<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
+
 *Survey-weighted Epidemiology and Cross-sectional Classification*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Methodology](#methodology) · [Results and Interpretation](#results) · [Project Resources](#resources) · [Setup and Installation](#installation) · [Testing and Validation](#validation) · [References](#references) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -31,8 +23,6 @@ Learning Lab using NHANES 2021–2023: epidemiology, classification of reported 
 | Fasting domain | 2,938 |
 | Configurations | 20 |
 | Charts / tables | 11 / 13 |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -76,8 +66,6 @@ Learning Lab using NHANES 2021–2023: epidemiology, classification of reported 
 
 SciPy and statsmodels support survey inference.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -99,8 +87,6 @@ In screening 2,529 participants without reported diagnosis (156 flags), B2 logis
 Cross-sectional; no incident-risk, clinical or external validation; low precision and subgroup heterogeneity. Exploratory complete-case inference without multiplicity adjustment. Logit-t intervals and project reliability screen are not the official NCHS standards. Underweight estimates suppressed; sparse calibration bins omitted; curves on fixed grid, AP/AUC on private OOF scores. No design-based predictive CIs; dependent folds. Unknown pregnancy retained. No central independent microdata reproduction.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -176,8 +162,6 @@ diabetes_screening_and_risk_factor_analysis/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -205,23 +189,11 @@ epidemiology, prediction = analyze(frame)
 
 The original run read a private intermediate CSV; conversion or version differences may alter a new run. Independent reconstruction was not executed at this stage.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testing and Validation
-
-**Execution provenance.** The recorded Plotly regeneration executed 11 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
-
-Scientific execution on 2026-12-10: 20 configurations, 80 outer folds, six synthetic design tests, benchmark matching three estimates and SEs at displayed precision. Aggregate evidence reconciled before presentation. The following test neither fits predictive models nor accesses the network.
-
-```bash
-python -B tests/test_saved_evidence.py
-```
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+[Validation records](../../VALIDATION.md#diabetes-screening-and-risk-factor-analysis).
 
 ---
 
@@ -234,8 +206,6 @@ python -B tests/test_saved_evidence.py
 - [NHANES analytic guidelines](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx).
 - [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base).
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -243,27 +213,3 @@ python -B tests/test_saved_evidence.py
 ### License
 
 [Portfolio licenses](../../README.md#license). The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies to NHANES data; attribution to CDC/NCHS. No duplicated local license or reassignment of third-party rights.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
