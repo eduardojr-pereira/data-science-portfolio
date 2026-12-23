@@ -22,9 +22,9 @@ The projects combine exploratory data analysis, statistical inference, econometr
 
 | Project | Focus | Demo |
 |---|---|:---:|
-| [Bike Sharing — Demand & Operational Insights](./projects/bike_sharing/README.md) | Demand analytics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
+| [Bike Sharing](./projects/bike_sharing/README.md) | Demand analytics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
 | [Credit Risk Modeling](./projects/credit_risk_modeling/README.md) | Credit risk | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
-| [Hangman — Natural Language Processing & Probability](./projects/python_hangman_game/README.md) | NLP and probability | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
+| [Hangman Game](./projects/python_hangman_game/README.md) | NLP and probability | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
 | [Iris Species Classification](./projects/iris_species_classification/README.md) | Multiclass classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
 | [Breast Cancer Classification](./projects/breast_cancer_classification/README.md) | Binary classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
 | [Cardiovascular Patient Segmentation](./projects/cardiovascular_patient_segmentation/README.md) | Clustering | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |

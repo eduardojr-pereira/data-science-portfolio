@@ -22,9 +22,9 @@ Os projetos combinam análise exploratória de dados, inferência estatística, 
 
 | Projeto | Foco | Demo |
 |---|---|:---:|
-| [Bike Sharing — Demanda e Análise Operacional](./projects/bike_sharing/README.pt-BR.md) | Análise de demanda | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
-| [Credit Risk Modeling](./projects/credit_risk_modeling/README.pt-BR.md) | Risco de crédito | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
-| [Jogo da Forca — Processamento de Linguagem Natural e Probabilidade](./projects/python_hangman_game/README.pt-BR.md) | PLN e probabilidade | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
+| [Bike Sharing](./projects/bike_sharing/README.pt-BR.md) | Análise de demanda | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
+| [Modelagem de Risco de Crédito](./projects/credit_risk_modeling/README.pt-BR.md) | Risco de crédito | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
+| [Jogo da Forca](./projects/python_hangman_game/README.pt-BR.md) | PLN e probabilidade | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
 | [Classificação de Espécies de Iris](./projects/iris_species_classification/README.pt-BR.md) | Classificação multiclasse | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
 | [Classificação de Câncer de Mama](./projects/breast_cancer_classification/README.pt-BR.md) | Classificação binária | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
 | [Segmentação de Pacientes Cardiovasculares](./projects/cardiovascular_patient_segmentation/README.pt-BR.md) | Agrupamento | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
