@@ -6,7 +6,13 @@
 
 <p align="center"><a href="#portugues">Ler em português</a></p>
 
-*Private reporting and responsible disclosure.*
+<p align="center">
+<a href="https://github.com/eduardojr-pereira/data-science-portfolio/actions/workflows/github-code-scanning/codeql"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
+<img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled">
+<a href="https://github.com/eduardojr-pereira/data-science-portfolio/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
+</p>
+
+*How to report security concerns and help protect the integrity of this repository.*
 
 </div>
 
@@ -18,7 +24,17 @@ This policy covers the portfolio website, interactive applications, project note
 
 Report security issues that affect this repository. For issues in third-party software, report them to the upstream maintainer as well, where appropriate. Ordinary bugs and academic or analytical corrections are not security vulnerabilities.
 
-### Reporting a vulnerability
+---
+
+### Safe Usage
+
+Review code, dependencies and data acquisition instructions before execution. Use isolated environments and do not expose credentials or sensitive data in notebooks, reports or artifacts.
+
+---
+
+<a id="reporting-a-vulnerability"></a>
+
+### Reporting Vulnerabilities
 
 Use GitHub's [private vulnerability reporting](https://github.com/eduardojr-pereira/data-science-portfolio/security/advisories/new) feature to submit a report privately.
 
@@ -31,7 +47,15 @@ Include, where applicable:
 
 Do not post vulnerabilities, credentials, personal data, or exploit details in public issues, discussions, or pull requests.
 
-### Responsible disclosure
+---
+
+### Vulnerability Management
+
+CodeQL and Dependabot support the review of code and dependencies. Findings are assessed according to impact, affected components and available remediation, including workflows and Design System integration.
+
+---
+
+### Responsible Disclosure
 
 Avoid accessing, modifying, or disclosing other people's data or disrupting services. Do not test against systems without authorization. Share only the minimum evidence needed to demonstrate the issue. Coordinate any public disclosure with the maintainer through the private report.
 
@@ -47,7 +71,13 @@ Reports are reviewed on a best-effort basis. Confirmed issues are assessed accor
 
 <p align="center"><a href="#english">Read in English</a></p>
 
-*Relato privado e divulgação responsável.*
+<p align="center">
+<a href="https://github.com/eduardojr-pereira/data-science-portfolio/actions/workflows/github-code-scanning/codeql"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/codeql_enabled.svg" alt="CodeQL — Enabled"></a>
+<img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/dependabot_enabled.svg" alt="Dependabot — Enabled">
+<a href="https://github.com/eduardojr-pereira/data-science-portfolio/security/advisories/new"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/security/private_reporting_enabled.svg" alt="Private Reporting — Enabled"></a>
+</p>
+
+*Como comunicar problemas de segurança e contribuir para a proteção e a integridade deste repositório.*
 
 </div>
 
@@ -57,9 +87,25 @@ Reports are reviewed on a best-effort basis. Confirmed issues are assessed accor
 
 Esta política cobre o website, aplicações interativas, notebooks, artefatos publicados, workflows e dependências mantidas neste repositório. Relate problemas de terceiros também ao mantenedor original quando pertinente. Erros comuns e correções acadêmicas não são vulnerabilidades.
 
+---
+
+### Uso Seguro
+
+Revise o código, as dependências e as instruções de aquisição de dados antes da execução. Use ambientes isolados e não exponha credenciais ou dados sensíveis em notebooks, relatórios ou artefatos.
+
+---
+
 ### Relato de Vulnerabilidades
 
 Use o [relato privado do GitHub](https://github.com/eduardojr-pereira/data-science-portfolio/security/advisories/new). Informe componente, versão ou commit, impacto, reprodução segura, classificação CWE quando aplicável e evidências sem dados sensíveis. Não publique vulnerabilidades, credenciais, dados pessoais ou detalhes de exploração em issues, discussões ou pull requests.
+
+---
+
+### Gestão de Vulnerabilidades
+
+CodeQL e Dependabot apoiam a revisão do código e das dependências. Os achados são avaliados conforme impacto, componentes afetados e opções de correção, incluindo workflows e integração com o Design System.
+
+---
 
 ### Divulgação Responsável
 

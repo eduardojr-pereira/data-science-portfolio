@@ -18,23 +18,24 @@
 
 All nine projects belong to Learning Labs; website features are independent of that classification.
 
-| Project | Focus | Demo |
+The projects combine exploratory data analysis, statistical inference, econometrics, and predictive modeling according to their analytical objectives.
+
+| Project | Analytical Focus | Report |
 |---|---|:---:|
-| [Bike Sharing — Demand & Operational Insights](./projects/bike_sharing/README.md) | Demand analytics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
-| [Credit Risk Modeling](./projects/credit_risk_modeling/README.md) | Credit risk | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
-| [Hangman — Natural Language Processing & Probability](./projects/python_hangman_game/README.md) | NLP and probability | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
-| [Iris Species Classification](./projects/iris_species_classification/README.md) | Multiclass classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
-| [Breast Cancer Classification](./projects/breast_cancer_classification/README.md) | Binary classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
-| [Cardiovascular Patient Segmentation](./projects/cardiovascular_patient_segmentation/README.md) | Clustering | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
-| [Diabetes Screening and Risk Factor Analysis](./projects/diabetes_screening_and_risk_factor_analysis/README.md) | Risk factor analysis | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
-| [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied econometrics | — |
-| [Wine Data Analysis](./projects/wine_data_analysis/README.md) | Quality and markets | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
+| [Bike Sharing](./projects/bike_sharing/README.md) | Demand Analysis | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
+| [Breast Cancer Classification](./projects/breast_cancer_classification/README.md) | Binary Classification | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
+| [Cardiovascular Patient Segmentation](./projects/cardiovascular_patient_segmentation/README.md) | Patient Clustering | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
+| [Credit Risk Modeling](./projects/credit_risk_modeling/README.md) | Credit Risk Assessment | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
+| [Diabetes Screening and Risk Factor Analysis](./projects/diabetes_screening_and_risk_factor_analysis/README.md) | Health Risk Analysis | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
+| [Hangman Game](./projects/python_hangman_game/README.md) | NLP & Probability | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
+| [Iris Species Classification](./projects/iris_species_classification/README.md) | Multiclass Classification | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
+| [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied Econometrics | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html) |
+| [Wine Data Analysis](./projects/wine_data_analysis/README.md) | Quality & Market Analysis | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
 
----
+See the [validation results and limitations](./VALIDATION.md#english) for all projects.
 
-### Methods and Reproducibility
-
-Projects combine exploratory analysis, statistical inference, econometrics and predictive modeling as appropriate. Notebooks, project-specific dependencies and saved evidence document the analytical workflow; data acquisition and full reproduction may require separate prerequisites. See each project for methods and results, the [validation records](./VALIDATION.md#english) and [architecture](./ARCHITECTURE.md#english). Retrospective results do not establish production validity.
+> [!CAUTION]
+> Computational reproducibility depends on data availability and the execution environment. Retrospective findings and computational validation do not, by themselves, establish suitability for production use.
 
 ---
 
@@ -42,25 +43,43 @@ Projects combine exploratory analysis, statistical inference, econometrics and p
 
 ### Directory Structure
 
+Clone the complete repository:
+
+```bash
+git clone https://github.com/eduardojr-pereira/data-science-portfolio.git
+cd data-science-portfolio
+```
+
+Consult the [setup guide](./CONTRIBUTING.md#setup) and the instructions specific to each project. See the [architecture documentation](./ARCHITECTURE.md#english) for repository organization and shared infrastructure.
+
 <details>
-<summary><strong>Repository layout</strong></summary>
+<summary><strong>Repository tree (selected directories)</strong></summary>
 
 ```text
 .
 ├── .github/
 ├── config/
 ├── data_acquisition/
-├── independent_experiments/
-└── projects/
-    ├── bike_sharing/
-    ├── credit_risk_modeling/
-    ├── python_hangman_game/
-    ├── iris_species_classification/
-    ├── breast_cancer_classification/
-    ├── cardiovascular_patient_segmentation/
-    ├── diabetes_screening_and_risk_factor_analysis/
-    ├── labor_market_and_wage_modeling/
-    └── wine_data_analysis/
+├── projects/
+│   ├── bike_sharing/
+│   ├── credit_risk_modeling/
+│   ├── python_hangman_game/
+│   ├── iris_species_classification/
+│   ├── breast_cancer_classification/
+│   ├── cardiovascular_patient_segmentation/
+│   ├── diabetes_screening_and_risk_factor_analysis/
+│   ├── labor_market_and_wage_modeling/
+│   └── wine_data_analysis/
+├── .gitattributes
+├── .gitignore
+├── ARCHITECTURE.md
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE.md
+├── README.md
+├── README.pt-BR.md
+├── SECURITY.md
+└── VALIDATION.md
 ```
 
 </details>
@@ -71,10 +90,14 @@ Projects combine exploratory analysis, statistical inference, econometrics and p
 
 ### Licensing
 
-Original code is MIT; original editorial content is CC BY-NC 4.0 where applicable. See [licensing and attribution](./LICENSE.md#english).
+The original source code is licensed under the [MIT License](./LICENSE.md#mit), and the original editorial and analytical content under [CC BY-NC 4.0](./LICENSE.md#cc-by-nc-4-0), where applicable.
+
+Third-party materials remain subject to their respective licensing terms. See the [License](./LICENSE.md#english) for details.
 
 ---
 
 ### Contributions and Security
 
-See [contribution guidelines](./CONTRIBUTING.md#english) and [security](./SECURITY.md#english).
+Contributions are welcome. Please consult the [Contribution Guidelines](./CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](./SECURITY.md#english).

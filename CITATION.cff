@@ -1,14 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it using these metadata."
-title: Data Science Portfolio
+message: "If you use this repository in your work, please cite it using the following metadata."
+title: "Data Science Portfolio"
+type: software
 authors:
   - family-names: Pereira
     given-names: Eduardo Junior
-repository-code: https://github.com/eduardojr-pereira/data-science-portfolio
-abstract: "Applied projects in economics, data science and analytics, with notebooks and documented analytical evidence."
+repository-code: "https://github.com/eduardojr-pereira/data-science-portfolio"
+abstract: "A collection of applied projects in economics, data science and analytics, supported by computational notebooks, technical documentation and analytical evidence."
 keywords:
   - data science
   - economics
   - econometrics
   - machine learning
+  - Python
   - data analytics
