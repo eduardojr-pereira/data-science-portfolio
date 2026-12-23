@@ -66,7 +66,7 @@ When required by the project README, add shared resources from the sparse checko
 git sparse-checkout add config data_acquisition
 ```
 
-[Architecture / Arquitetura](./ARCHITECTURE.md#english)
+[Architecture](./ARCHITECTURE.md#english)
 
 #### 2. Prepare the virtual environment
 
@@ -281,7 +281,7 @@ Quando indicado pelo README do projeto, adicione os recursos compartilhados a pa
 git sparse-checkout add config data_acquisition
 ```
 
-[Architecture / Arquitetura](./ARCHITECTURE.md#portugues)
+[Arquitetura](./ARCHITECTURE.md#portugues)
 
 #### 2. Prepare o ambiente virtual
 
@@ -422,6 +422,6 @@ As regras do `.gitignore` não se aplicam a arquivos já rastreados pelo Git, qu
 > [!CAUTION]
 > A presença de um arquivo no repositório não comprova que sua publicação esteja autorizada.
 
-As informações sobre a origem dos dados e as limitações de redistribuição estão documentadas nas respectivos projetos.
+As informações sobre a origem dos dados e as limitações de redistribuição estão documentadas nos respectivos projetos.
 
 Consulte a [arquitetura](./ARCHITECTURE.md#portugues), as [licenças aplicáveis](./LICENSE.md#portugues) e a [Política de Segurança](./SECURITY.md#portugues).
