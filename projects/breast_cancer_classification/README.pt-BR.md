@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
-
 <div align="center">
 
 # Classificação de Câncer de Mama
 
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
+
 *Classificação diagnóstica retrospectiva e validação aninhada*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview) · [Metodologia](#methodology) · [Resultados e Interpretação](#results) · [Recursos do Projeto](#resources) · [Instalação e Configuração](#installation) · [Testes e Validação](#validation) · [Referências](#references) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -31,8 +23,6 @@ Este Learning Lab analisa medidas de núcleos celulares de imagens digitalizadas
 | Benignos / malignos | 357 / 212 |
 | Folds externos / internos | 5 / 4 |
 | Gráficos / tabelas | 7 / 8 |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -73,8 +63,6 @@ Este Learning Lab analisa medidas de núcleos celulares de imagens digitalizadas
 > [!NOTE]
 > Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências e instruções específicas do projeto.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -97,8 +85,6 @@ SVM foi selecionado internamente nos cinco folds externos. No limiar fixo, foram
 Dataset único e histórico; sem holdout externo, validação clínica prospectiva, inferência causal ou modelo para implantação. A importância por permutação é sensível à correlação entre atributos. As curvas OOF combinam estimadores de folds diferentes. O limiar não é recomendado para decisões clínicas.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -158,8 +144,6 @@ breast_cancer_classification/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -206,29 +190,11 @@ PY
 
 Para uma reexecução exata do notebook preservado, os arquivos originais e verificados `analytical.csv` e `provenance.json` precisam estar disponíveis no caminho derivado acima. Um novo recibo de proveniência pode diferir em datas e caminhos locais; não deve ser apresentado como original nem usado para contornar a verificação de hash do notebook. Leitores independentes podem verificar a transformação analítica e inspecionar os outputs salvos com o código público e os arquivos oficiais; esta publicação não fornece uma reexecução integral exata com proveniência recém-adquirida. Não execute a aquisição automaticamente no notebook ou durante o build do site.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testes e Validação
-
-**Proveniência da execução.** A regeneração Plotly registrada executou 10 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
-
-Execução original em 09/12/2026: 10 células de código, 2.845 predições OOF, 25 registros de avaliação por fold, sete figuras e 28 combinações de idioma/tema. A reconciliação independente dos artefatos salvos verificou 25 particionamentos, 550 valores de métricas/contagens e 41 bins de calibração, sem reajustar modelos. O aceite analítico limitou-se a essas verificações. O notebook publicado preserva todas as fontes, resultados numéricos, figuras e contagens de execução. As 375 ocorrências idênticas de FutureWarning do SVC em scikit-learn 1.9.1 foram condensadas em um aviso editorial que mantém a contagem e omite o caminho local privado. O original foi preservado privadamente. A remoção anunciada do parâmetro probability em 1.11 exige avaliação específica de compatibilidade e revalidação científica; o código de treino não foi alterado.
-
-A validação de integração abrangeu sete figuras em dois idiomas, dois temas e viewports desktop/mobile do Chromium (56/56 apresentações), sem reajuste dos modelos. O site publicado passou na auditoria registrada de HTTP 200, tamanho e SHA-256 para 213/213 arquivos públicos. Essas verificações não certificam aceite visual humano, compatibilidade entre navegadores, validade clínica, instalação limpa ou reprodução científica integral independente.
-
-Teste de evidência salva, sem treino ou rede:
-
-```bash
-python -B tests/test_saved_evidence.py
-```
-
-Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c55a8affffc466b8c997ef7dd3da306051`.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+[Registros de validação](../../VALIDATION.md#breast-cancer-classification-pt-br).
 
 ---
 
@@ -241,8 +207,6 @@ Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c5
 - [scikit-learn: nested cross-validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html).
 - [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -252,27 +216,3 @@ Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c5
 O código e conteúdo autorais seguem as licenças institucionais do Portfolio, no escopo dos direitos do autor: MIT e CC BY-NC 4.0. O dataset WDBC original é [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); atribuição na seção Referências. Materiais de terceiros mantêm seus termos.
 
 [Licenças do Portfolio](../../README.pt-BR.md#license)
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

@@ -35,3 +35,10 @@ Thumbs.db
 *.old
 *.orig
 .readme_backups/
+
+# Local coverage, build and packaging artifacts
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/

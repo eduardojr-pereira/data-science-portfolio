@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
-
 <div align="center">
 
 # Triagem de Diabetes e Análise de Fatores de Risco
 
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
+
 *Epidemiologia ponderada e classificação transversal*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview) · [Metodologia](#methodology) · [Resultados e Interpretação](#results) · [Recursos do Projeto](#resources) · [Instalação e Configuração](#installation) · [Testes e Validação](#validation) · [Referências](#references) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -31,8 +23,6 @@ Learning Lab com NHANES 2021–2023: epidemiologia, classificação do diagnóst
 | Domínio de jejum | 2,938 |
 | Configurações | 20 |
 | Gráficos / tabelas | 11 / 13 |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -76,8 +66,6 @@ Learning Lab com NHANES 2021–2023: epidemiologia, classificação do diagnóst
 
 SciPy e statsmodels apoiam a inferência amostral.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -99,8 +87,6 @@ Na triagem de 2.529 participantes sem diagnóstico autorrelatado (156 flags), a 
 Transversal, sem incidência futura, validação clínica ou externa; baixa precisão e heterogeneidade de subgrupos. Inferência exploratória por casos completos, sem multiplicidade. IC logit-t e filtro de confiabilidade próprios, não equivalentes aos padrões oficiais NCHS. Estimativas de baixo peso suprimidas; bins esparsos omitidos; curvas em grade fixa, métricas AP/AUC nos scores OOF privados. Métricas preditivas não incluem IC de desenho; folds dependentes. Gestação desconhecida mantida. Sem reprodução central dos microdados.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -176,8 +162,6 @@ diabetes_screening_and_risk_factor_analysis/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -205,23 +189,11 @@ epidemiology, prediction = analyze(frame)
 
 O run original leu um CSV intermediário privado; diferenças de conversão numérica ou versões podem alterar resultados de uma nova execução. A reconstrução independente não foi executada nesta etapa.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testes e Validação
-
-**Proveniência da execução.** A regeneração Plotly registrada executou 11 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
-
-Execução científica em 10/12/2026: 20 configurações, 80 folds externos, seis testes sintéticos de desenho, benchmark com três estimativas e erros-padrão na precisão publicada. Evidências agregadas reconciliadas antes da apresentação. O teste abaixo não treina nem acessa a rede.
-
-```bash
-python -B tests/test_saved_evidence.py
-```
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+[Registros de validação](../../VALIDATION.md#diabetes-screening-and-risk-factor-analysis-pt-br).
 
 ---
 
@@ -234,8 +206,6 @@ python -B tests/test_saved_evidence.py
 - [NHANES analytic guidelines](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx).
 - [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base).
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -243,27 +213,3 @@ python -B tests/test_saved_evidence.py
 ### Licença
 
 [Licenças do portfólio](../../README.pt-BR.md#license). Aplicam-se os [termos de uso do NCHS](https://www.cdc.gov/nchs/policy/data-user-agreement.html) aos dados NHANES; atribuição ao CDC/NCHS. Não há licença local duplicada nem reclassificação dos direitos de terceiros.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

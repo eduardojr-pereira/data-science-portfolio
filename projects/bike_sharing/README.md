@@ -1,23 +1,14 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
 <div align="center">
 
 # Bike Sharing Demand Analysis
+
+<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 *Historical daily and hourly demand, rider behavior, chronological model validation, and interactive operational insights.*
 
 </div>
 
 <p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html"><strong>Explore the interactive project</strong></a></p>
-
-<div align="center">
-
-[Overview](#overview) · [Methodology](#methodology) · [Results and Operational Insights](#results) · [Project Resources](#resources) · [Setup and Installation](#installation)<br>
-[Testing and Validation](#validation) · [References](#references) · [License](#license) · [Contact](#contact)
-
-</div>
 
 ---
 
@@ -35,13 +26,12 @@ This case study examines Capital Bikeshare (Washington, D.C., 2011–2012) to un
 | Period | 2011–2012 |
 | Interactive charts | 16 |
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="methodology"></a>
 
 <a id="technologies"></a>
+
 
 ### Methodology
 
@@ -76,8 +66,6 @@ This case study examines Capital Bikeshare (Washington, D.C., 2011–2012) to un
 
 > [!NOTE]
 > See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -124,7 +112,25 @@ Absolute errors use different units (rentals per day and hour). Negative daily R
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+#### Analytical definitions and colour presentation
+
+The 16 chart identifiers and definitions are preserved: daily rider selector and date range, monthly/yearly daily means, annual rider totals, weather/weekday means and counts, Pearson correlations, CV means and standard deviations, chronological holdouts, observed-minus-estimated residuals, top 12 illustrative Random Forest impurity importances, hourly profiles, weekday/hour means, working-day profiles and hourly MAE. Missing hours are not imputed; exported predictions are not recomputed. The selected daily model is Polynomial ridge, not the illustrative Random Forest. The hourly heatmap uses localized numerical weekday codes in hover (0=Sunday); the contract does not translate two-dimensional per-cell text. Technical feature identifiers in the correlation and importance charts are preserved.
+
+The report consumes 15 of the 16 native notebook figures directly; the correlation matrix remains in the scientific evidence and is not mounted on the website. Technical feature identifiers remain unchanged.
+
+| Palette | Applications |
+|---|---|
+| EP Muted Pastel | 7 categorical charts |
+| Nuuk | 6 charts: weather (codes 1–4), daily and hourly CV RMSE, importance, hourly heatmap and hourly MAE |
+| Vik | 2 charts: correlation and signed residuals with symmetric zero-centred limits |
+| VikO | 1 chart: weekday (0–6, periodic domain 0–7) |
+
+CV text remains in hover rather than on bars; the selected daily model retains a pattern cue. Coordinates, error bars, translations and original outputs are preserved.
+
+#### Showcase integration
+
+`project.json` selects three original charts and two derived metrics; `translations.json` owns labels and captions. Daily change normalizes annual totals by 365 and 366 days; peak mean uses `hr=17`, column `cnt`, in the hourly CSV. No duplicate results, images or institutional content. Design System owns presentation infrastructure.
 
 ---
 
@@ -216,8 +222,6 @@ bike_sharing/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -277,82 +281,13 @@ The notebook also produces a fitted-estimator tree illustration for internal use
 
 **Common temporal protocol.** The protocol uses an 80/20 unique-date split and four expanding CV folds with one intervening calendar day, sample fold-RMSE dispersion (`ddof=1`), training-only preprocessing, and mean, median and calendar-group reference baselines (weekday for daily; hour and working-day type for hourly; unseen groups fall back to the training mean). Reference baselines are reported separately from the predefined candidate comparison (the daily median candidate is retained). Selection never uses holdout results; record RMSE, MAE, R² and signed bias. Missing date-hour combinations remain missing. Hourly CV details follow the daily JSON `candidate_cv` / `fold_rmse` contract; the CSV is a summary. The repeatedly inspected holdout is retrospective, not independent validation or operational forecasting evidence.
 
-The reference environment is Linux. The 25 code cells executed successfully on 2026-12-05. The three dependency profiles passed `pip check` of the installed environment and three offline dry-runs on 2026-12-06. These checks do not establish clean installation or absence of vulnerabilities.
-
 To build the full site, follow the [builder contract](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md) with a full Portfolio checkout.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
 <a id="validation"></a>
 
-### Testing and Validation
-
-**Execution provenance.** The recorded Plotly regeneration executed 25 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
-
-| Check | Recorded evidence |
-|---|---|
-| Data integrity | No nulls or duplicate date-hour pairs; totals reconciled and target identity checked |
-| Original `day.csv` | SHA-256 `a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be` |
-| Original `hour.csv` | SHA-256 `e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f` |
-| UCI archive retrieved on 2026-12-01 (UTC) | SHA-256 `b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401` |
-| Source verification | Both versioned CSV files are byte-identical to the retrieved UCI distribution. |
-| Historical output integrity | The earlier isolated run verified 22 exports against its manifest by SHA-256; historical PNGs are no longer distributed. |
-| Evidence lineage | The notebook produces 16 native public figures from data and analytical outputs. `project.json` declares the report resources. |
-| Provenance limitation | The recorded execution establishes local reproducibility of this protocol, not independent holdout performance. |
-| Notebook | 57 cells, including 25 code cells, all executed without errors. Saved outputs originate from the authenticated analytical run. |
-| Report | Integrated build and browser tests passed locally; not equivalent to a notebook rerun |
-
-#### Recorded analytical execution
-
-Recorded in an isolated copy on 2026-12-05 (UTC): 25 code cells, 22 exports, and verified RMSE, MAE and R² for both selected models. The analytical input and executed notebook hashes identify the run; the repository notebook hash identifies the distributed artifact.
-
-Python 3.14.4; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2, cycler 0.12.1, nbformat 5.11.1, nbclient 0.11.0, jupyter-client 8.10.0, ipykernel 7.4.0, joblib 1.6.0.
-
-- EP SHA: `6b90b2e665c25e4400a0b65025f01ec51d9a86f5`
-- EP catalog SHA-256: `ebdc1b3bf3b8c519da4b28f345effbd233594a1ec8501abf97b2d885db92e71c`
-- Source notebook SHA-256: `02907dcc0a26a48ad34ede3d078c92f5e43d5803d5672bab7c29891cc766cfaa`
-- Executed analytical notebook SHA-256: `73d0ed6ae7223027a48dd38e0641f788cdfc555e166436259ce77b7d5c950b38`
-- Original execution manifest SHA-256: `5e22499609bcb60bcc8f46833b647dfbdf8a996cbe4adcc168d4cc04698d5805`
-- Historical distributed notebook SHA-256: `6e9a06d7ec7c639ff0b8c9261c2d0e6767070327b0d8243e41fb2be747a98920`
-
-#### Native figure and saved evidence validation
-
-Use a compatible existing environment or deliberately provision one from `requirements_validation.txt`. The following checks read the existing datasets, predictions, metrics and native figures; they neither fit models nor modify outputs.
-
-```bash
-python -B tests/test_chart_specs.py --project .
-```
-
-The 23 tests cover the 16 native figures in both languages, the temporal protocol, cross-validation folds and statistics, holdout coverage, training-only references, and metrics recomputed from saved evidence. The regression uses tolerances appropriate to stored precision. Full notebook reproduction and website validation are separate operations.
-
-<details>
-<summary><strong>Analytical definitions and colour presentation</strong></summary>
-
-The 16 chart identifiers and definitions are preserved: daily rider selector and date range, monthly/yearly daily means, annual rider totals, weather/weekday means and counts, Pearson correlations, CV means and standard deviations, chronological holdouts, observed-minus-estimated residuals, top 12 illustrative Random Forest impurity importances, hourly profiles, weekday/hour means, working-day profiles and hourly MAE. Missing hours are not imputed; exported predictions are not recomputed. The selected daily model is Polynomial ridge, not the illustrative Random Forest. The hourly heatmap uses localized numerical weekday codes in hover (0=Sunday); the contract does not translate two-dimensional per-cell text. Technical feature identifiers in the correlation and importance charts are preserved.
-
-The report consumes 15 of the 16 native notebook figures directly; the correlation matrix remains in the scientific evidence and is not mounted on the website. Technical feature identifiers remain unchanged.
-
-| Palette | Applications |
-|---|---|
-| EP Muted Pastel | 7 categorical charts |
-| Nuuk | 6 charts: weather (codes 1–4), daily and hourly CV RMSE, importance, hourly heatmap and hourly MAE |
-| Vik | 2 charts: correlation and signed residuals with symmetric zero-centred limits |
-| VikO | 1 chart: weekday (0–6, periodic domain 0–7) |
-
-CV text remains in hover rather than on bars; the selected daily model retains a pattern cue. Coordinates, error bars, translations and original outputs are preserved.
-
-</details>
-
-<details>
-<summary><strong>Showcase integration</strong></summary>
-
-`project.json` selects three original charts and two derived metrics; `translations.json` owns labels and captions. Daily change normalizes annual totals by 365 and 366 days; peak mean uses `hr=17`, column `cnt`, in the hourly CSV. No duplicate results, images or institutional content. Design System owns presentation infrastructure.
-
-</details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+[Validation records](../../VALIDATION.md#bike-sharing).
 
 ---
 
@@ -378,8 +313,6 @@ CV text remains in hover rather than on bars; the selected daily model retains a
 The three showcase chart references resolve to the report specifications. The 12 study SVGs with unresolved redistribution rights are excluded from distribution. Their hashes and provenance are documented in the [immutable Git record](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). This reference grants no rights. Original analytical data and outputs remain preserved.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -414,27 +347,3 @@ The distributed UCI CSV files are unmodified, as verified on 2026-12-01. Their C
 
 > [!WARNING]
 > Third-party data, libraries and EP Brand components retain their respective license terms. Review provenance, redistribution rights and applicable notices before releasing additional projects or data.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

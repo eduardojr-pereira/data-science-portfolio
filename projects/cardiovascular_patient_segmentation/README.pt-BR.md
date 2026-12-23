@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
-
 <div align="center">
 
 # Segmentação de Pacientes Cardiovasculares
 
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
+
 *Segmentação multicêntrica exploratória e estabilidade*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview) · [Metodologia](#methodology) · [Resultados e Interpretação](#results) · [Recursos do Projeto](#resources) · [Instalação e Configuração](#installation) · [Testes e Validação](#validation) · [Referências](#references) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -29,8 +21,6 @@ Coortes históricas UCI Heart Disease (Cleveland 303, Hungary 294, Switzerland 1
 | A — multicêntrico | 920 | 8 | 234 |
 | B — conservador | 920 | 4 | 2 |
 | C — Cleveland | 303 | 13 | 6 |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -73,8 +63,6 @@ Coortes históricas UCI Heart Disease (Cleveland 303, Hungary 294, Switzerland 1
 
 SciPy e Jupyter: agrupamento hierárquico e notebook; versões em [requirements](./requirements.txt).
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -107,8 +95,6 @@ V de Cramér: centro 0,3774; desfecho binário observado 0,5672. São associaç�
 Cobertura desigual por centro, Gower por pares possivelmente não métrico, gravidade ordinal conjunta não comparável (discrepância Hungary), reamostragens dependentes, limiares heurísticos, otimização local de medoids e ausência de validação externa ou clínica. Um ARI DBSCAN de C foi indefinido. A exclusão de sexo foi bloqueada pelo controle de sobreposição. O PCA privado reteve apenas 226/920 registros (24,57%); foi omitido, assim como tabelas finas de grupo × centro e perfis, para evitar interpretação enganosa e exposição de células pequenas. Nenhuma previsão individual ou dado de paciente é divulgado.
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -172,8 +158,6 @@ cardiovascular_patient_segmentation/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -194,7 +178,6 @@ python -B public_outputs.py /path/to/private/export /path/to/new/external/view
 ```
 
 ```bash
-python -B tests/test_saved_evidence.py
 ```
 
 Pins da execução original:
@@ -204,19 +187,11 @@ Pins da execução original:
 - UCI ZIP SHA-256: `b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc`
 - Original executed notebook SHA-256: `0d38f68f81546f44654a983391f08557f420d4236567630a929d3fd8f4ef2cdf`
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testes e Validação
-
-**Proveniência da execução.** A regeneração Plotly registrada executou 12 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
-
-Execução local original: 28 células (12 código), 72 configurações mais seis referências k=1, 90 subamostras, 51.432 atribuições, 2.160 registros de reamostragem (2.159 ARIs válidos), 11 gráficos e 44 combinações idioma/tema. Reconciliação central: 38/38 hashes de artefatos, todos os registros ARI salvos, 11/11 vínculos MIME e 10/10 gráficos deriváveis das tabelas; geometria do dendrograma, dados brutos, medianas e reajuste integral não reproduzidos independentemente. Sensibilidade B/C recalculada pelas partições salvas; demais confrontadas com recibo. O candidato à publicação preserva a evidência numérica; células de exibição e Markdown explicativo foram editados editorialmente, não reexecutados. Nove outputs MIME e specs mantidos sem alteração; uma nova exibição agregada deriva de tabelas salvas. Não se alega aceite visual em navegador, reprodução integral independente ou validade clínica. O kernel original alertou sobre TCP sem criptografia; exposição efetiva não determinada. Evidências privadas preservadas.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+[Registros de validação](../../VALIDATION.md#cardiovascular-patient-segmentation-pt-br).
 
 ---
 
@@ -230,8 +205,6 @@ Execução local original: 28 células (12 código), 72 configurações mais sei
 - [Data Science Knowledge Base — Machine Learning](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning).
 - [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -239,27 +212,3 @@ Execução local original: 28 células (12 código), 72 configurações mais sei
 ### Licença
 
 Código e conteúdo editorial originais seguem as licenças institucionais do portfólio no âmbito dos direitos do autor: MIT e CC BY-NC 4.0. O dataset UCI Heart Disease possui [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com atribuição acima. Materiais de terceiros mantêm seus termos. [Licenças do portfólio](../../README.pt-BR.md#license).
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

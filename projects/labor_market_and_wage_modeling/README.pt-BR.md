@@ -1,18 +1,10 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
-
 <div align="center">
 
 # Mercado de Trabalho e Modelagem de Rendimentos
 
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
+
 *Econometria de Amostras Complexas e Predição de Rendimentos por Grupos*
-
-</div>
-
-<div align="center">
-
-[Visão geral](#overview) · [Metodologia](#methodology) · [Resultados e interpretação](#results) · [Recursos do projeto](#resources) · [Configuração e instalação](#installation) · [Testes e validação](#validation) · [Referências](#references) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -24,8 +16,6 @@
 
 PNAD Contínua 2026T3: estimativas ponderadas, modelos de Mincer, decomposição por sexo e avaliação fixa por UPA. Estudo exploratório, não destinado à definição de salários.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="methodology"></a>
@@ -35,7 +25,6 @@ PNAD Contínua 2026T3: estimativas ponderadas, modelos de Mincer, decomposição
 533.366 registros únicos; 238.460 ocupados com 14+ anos, renda habitual positiva, 1–120 horas semanais e covariáveis completas. Renda de todos os trabalhos, 52/12 semanas por mês e 27 deflatores Habitual verificados. 200 pesos replicados calibrados; covariância centrada na estimativa completa, escala 1/199. Oito indicadores oficiais coincidem no arredondamento publicado.
 
 Modelos ponderados de Mincer e ampliado para log da renda. Escolaridade limitada a 16+; experiência potencial = max(idade − escolaridade − 6, 0). Controles ampliados: sexo, residência urbana, região e posição na ocupação (VD4009). Associações estimadas, não retornos causais. Excluir os 21 trabalhadores familiares auxiliares altera coeficientes comuns em no máximo 0,00005223 unidade log; seu coeficiente não é destacado.
-
 
 <a id="technologies"></a>
 
@@ -60,8 +49,6 @@ Modelos ponderados de Mincer e ampliado para log da renda. Escolaridade limitada
 > [!NOTE]
 > Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências e instruções específicas do projeto.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -77,8 +64,6 @@ Partição fixa por UPA: 190.298 desenvolvimento e 48.162 holdout, sem sobreposi
 Oito indicadores oficiais coincidem no arredondamento, três covariâncias do piloto foram reproduzidas independentemente e a sensibilidade da categoria rara é mínima nos coeficientes comuns.
 
 Transversal, condicionado à ocupação e à renda válida; sem identificação causal, equivalência externa em R, regressão quantílica ou validação temporal. Intervalos normais exploratórios e sem ajuste por comparações múltiplas; quantis sem intervalos inferenciais.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -144,8 +129,6 @@ labor_market_and_wage_modeling/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -167,23 +150,11 @@ a, weights, factors = reconstruct("/path/to/private/snapshots", "/path/to/new/pr
 results = analyze(a, weights, factors)
 ```
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testes e validação
-
-**Proveniência da execução.** A regeneração Plotly registrada executou 22 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
-
-Oito indicadores oficiais coincidem no arredondamento, três covariâncias do piloto foram reproduzidas independentemente e a sensibilidade da categoria rara é mínima nos coeficientes comuns.
-
-```bash
-python -B tests/test_saved_evidence.py
-```
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+[Registros de validação](../../VALIDATION.md#labor-market-and-wage-modeling-pt-br).
 
 ---
 
@@ -197,8 +168,6 @@ python -B tests/test_saved_evidence.py
 - [survey](https://rdrr.io/cran/survey/src/R/surveyrep.R)
 - [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base)
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="license"></a>
@@ -206,27 +175,3 @@ python -B tests/test_saved_evidence.py
 ### Licença
 
 [Licenças do portfólio](../../README.pt-BR.md#license). Atribuição: IBGE. Sem redistribuição de registros brutos ou documentação de origem; consultar licenças do portfólio.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="Logo EP" height="90"></a>
-
-Vamos trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="E-mail" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

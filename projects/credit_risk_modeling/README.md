@@ -1,23 +1,14 @@
-<a id="readme-top"></a>
-
-<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
-
 <div align="center">
 
 # Credit Risk Modeling
+
+<p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
 *Predictive analytics, econometrics and financial risk management.*
 
 </div>
 
 <p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/index.html"><strong>Explore the interactive project</strong></a></p>
-
-<div align="center">
-
-[Overview](#overview) · [Methodology](#methodology) · [Results and Economic Implications](#results) · [Project Resources](#resources) · [Setup and Installation](#installation)<br>
-[Testing and Validation](#validation) · [References](#references) · [License](#license) · [Contact](#contact)
-
-</div>
 
 ---
 
@@ -35,8 +26,6 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 | Holdout defaults | 1,329 |
 | Cross-validation fits | 405 |
 | Analytical notebook figures | 14 |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -90,8 +79,6 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 > [!NOTE]
 > See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="results"></a>
@@ -143,8 +130,6 @@ Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="resources"></a>
@@ -160,10 +145,8 @@ Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss
 | [Dependencies](./requirements.txt) | Reference analytical profile |
 | [Saved tables](./outputs/tables/) | 20 CSV tables and extraction provenance |
 | [Interactive specifications](./outputs/figures/) | 14 native English figures and Portuguese translations |
-| [Tests](./tests/test_saved_evidence.py) | Verify notebook, dataset, figures, tables and chart data |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
-Run `python -B tests/test_saved_evidence.py` from the project directory in a compatible environment. The tests verify the dataset and notebook, reconstruct the 14 native figures from authenticated saved CSVs using notebook-local producer definitions, and compare the saved HTML tables with CSVs without fitting models. For a full reproduction, execute the notebook in an isolated copy outside Git.
 
 <details>
 <summary><strong>Project tree</strong></summary>
@@ -239,8 +222,6 @@ credit_risk_modeling/
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="installation"></a>
@@ -280,36 +261,11 @@ PYCODE
 
 Full execution includes 405 CV fits, final fits and the already frozen evaluation. Do not use the holdout for renewed selection. Existing outputs can be inspected without rerunning.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="validation"></a>
 
-### Testing and Validation
-
-The report displays 13 of the 14 native figures. The paired ensemble-difference figure remains saved scientific evidence and is not mounted on the website.
-
-**Execution provenance.** The recorded Plotly regeneration executed 48 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
-
-| Check | Evidence |
-|---|---|
-| Data | 30,000 records; no source nulls; six partition-isolation checks |
-| Reproduction | Historical scientific run: 48 code cells, 14 PNGs, 40 reconciliation checks passed; focused tests reconstruct figures without retraining |
-| Coverage | Selected initial benchmark, ablation and econometric metrics; later experiment tables and probabilities; holdout reproduced |
-| Notebook | 134 cells, 14 chapters; no error outputs |
-| Limitation | Local reproduction with the same data and partitions; not external validation |
-
-The hashes identify the analytical freeze on 2026-12-06, the original inputs and the distributed notebook. The analytical freeze identifies the recorded execution; the distributed hash identifies the repository artifact.
-
-| Artifact | SHA-256 |
-|---|---|
-| UCI ZIP | `56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602` |
-| XLS | `30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933` |
-| Notebook — analytical freeze | `76c2f2119f24b3a7b15b80f038b229ae41c71d90e1af9bd5adee33378418cf09` |
-| Distributed notebook | `d64f9b8e9dfeed82bc60e36eaffc9c78af7b7e5a723c8344b24ee3f46943d7f6` |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+[Validation records](../../VALIDATION.md#credit-risk-modeling).
 
 ---
 
@@ -324,8 +280,6 @@ The hashes identify the analytical freeze on 2026-12-06, the original inputs and
 - [statsmodels — Generalized linear models](https://www.statsmodels.org/stable/glm.html)
 - [Basel Committee on Banking Supervision — Basel Framework, CRE35](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15)
 - [IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17)](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/)
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -342,27 +296,3 @@ Licenses apply only where the author holds the necessary rights. Original execut
 | [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | [UCI — Default of Credit Card Clients](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) |
 
 [EP Brand identity](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

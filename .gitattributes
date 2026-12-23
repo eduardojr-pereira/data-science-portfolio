@@ -1,0 +1,14 @@
+# Preserve existing source and data bytes; avoid implicit normalization.
+* -text
+
+# Binary formats (including future analytical exports).
+*.xls binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.parquet binary
+*.joblib binary
+*.zip binary
