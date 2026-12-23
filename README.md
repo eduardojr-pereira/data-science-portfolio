@@ -20,17 +20,17 @@ All nine projects belong to Learning Labs; website features are independent of t
 
 The projects combine exploratory data analysis, statistical inference, econometrics, and predictive modeling according to their analytical objectives.
 
-| Project | Focus | Demo |
+| Project | Analytical Focus | Report |
 |---|---|:---:|
-| [Bike Sharing](./projects/bike_sharing/README.md) | Demand analytics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
-| [Credit Risk Modeling](./projects/credit_risk_modeling/README.md) | Credit risk | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
-| [Hangman Game](./projects/python_hangman_game/README.md) | NLP and probability | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
-| [Iris Species Classification](./projects/iris_species_classification/README.md) | Multiclass classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
-| [Breast Cancer Classification](./projects/breast_cancer_classification/README.md) | Binary classification | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
-| [Cardiovascular Patient Segmentation](./projects/cardiovascular_patient_segmentation/README.md) | Clustering | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
-| [Diabetes Screening and Risk Factor Analysis](./projects/diabetes_screening_and_risk_factor_analysis/README.md) | Risk factor analysis | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
-| [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied econometrics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html) |
-| [Wine Data Analysis](./projects/wine_data_analysis/README.md) | Quality and markets | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
+| [Bike Sharing](./projects/bike_sharing/README.md) | Demand Analysis | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
+| [Breast Cancer Classification](./projects/breast_cancer_classification/README.md) | Binary Classification | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
+| [Cardiovascular Patient Segmentation](./projects/cardiovascular_patient_segmentation/README.md) | Patient Clustering | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
+| [Credit Risk Modeling](./projects/credit_risk_modeling/README.md) | Credit Risk Assessment | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
+| [Diabetes Screening and Risk Factor Analysis](./projects/diabetes_screening_and_risk_factor_analysis/README.md) | Health Risk Analysis | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
+| [Hangman Game](./projects/python_hangman_game/README.md) | NLP & Probability | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
+| [Iris Species Classification](./projects/iris_species_classification/README.md) | Multiclass Classification | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
+| [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied Econometrics | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html) |
+| [Wine Data Analysis](./projects/wine_data_analysis/README.md) | Quality & Market Analysis | [View ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
 
 See the [validation results and limitations](./VALIDATION.md#english) for all projects.
 
