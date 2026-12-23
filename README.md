@@ -18,6 +18,8 @@
 
 All nine projects belong to Learning Labs; website features are independent of that classification.
 
+The projects combine exploratory data analysis, statistical inference, econometrics, and predictive modeling according to their analytical objectives.
+
 | Project | Focus | Demo |
 |---|---|:---:|
 | [Bike Sharing — Demand & Operational Insights](./projects/bike_sharing/README.md) | Demand analytics | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
@@ -30,11 +32,10 @@ All nine projects belong to Learning Labs; website features are independent of t
 | [Labor Market and Wage Modeling](./projects/labor_market_and_wage_modeling/README.md) | Applied econometrics | — |
 | [Wine Data Analysis](./projects/wine_data_analysis/README.md) | Quality and markets | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
 
----
+See the [validation results and limitations](./VALIDATION.md#english) for all projects.
 
-### Methods and Reproducibility
-
-Projects combine exploratory analysis, statistical inference, econometrics and predictive modeling as appropriate. Notebooks, project-specific dependencies and saved evidence document the analytical workflow; data acquisition and full reproduction may require separate prerequisites. See each project for methods and results, the [validation records](./VALIDATION.md#english) and [architecture](./ARCHITECTURE.md#english). Retrospective results do not establish production validity.
+> [!CAUTION]
+> Computational reproducibility depends on data availability and the execution environment. Retrospective findings and computational validation do not, by themselves, establish suitability for production use.
 
 ---
 
@@ -42,8 +43,17 @@ Projects combine exploratory analysis, statistical inference, econometrics and p
 
 ### Directory Structure
 
+Clone the complete repository:
+
+```bash
+git clone https://github.com/eduardojr-pereira/data-science-portfolio.git
+cd data-science-portfolio
+```
+
+Consult the [setup guide](./CONTRIBUTING.md#setup) and the instructions specific to each project. See the [architecture documentation](./ARCHITECTURE.md#english) for repository organization and shared infrastructure.
+
 <details>
-<summary><strong>Repository layout</strong></summary>
+<summary><strong>Repository tree (selected directories)</strong></summary>
 
 ```text
 .
@@ -71,10 +81,14 @@ Projects combine exploratory analysis, statistical inference, econometrics and p
 
 ### Licensing
 
-Original code is MIT; original editorial content is CC BY-NC 4.0 where applicable. See [licensing and attribution](./LICENSE.md#english).
+The original source code is licensed under the [MIT License](./LICENSE.md#mit), and the original editorial and analytical content under [CC BY-NC 4.0](./LICENSE.md#cc-by-nc-4-0), where applicable.
+
+Third-party materials remain subject to their respective licensing terms. See the [License](./LICENSE.md#english) for details.
 
 ---
 
 ### Contributions and Security
 
-See [contribution guidelines](./CONTRIBUTING.md#english) and [security](./SECURITY.md#english).
+Contributions are welcome. Please consult the [Contribution Guidelines](./CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](./SECURITY.md#english).

@@ -18,6 +18,8 @@
 
 Os nove projetos integram a coleção Laboratórios de Aprendizado; os destaques do website são independentes dessa classificação.
 
+Os projetos combinam análise exploratória de dados, inferência estatística, econometria e modelagem preditiva de acordo com seus objetivos analíticos.
+
 | Projeto | Foco | Demo |
 |---|---|:---:|
 | [Bike Sharing — Demanda e Análise Operacional](./projects/bike_sharing/README.pt-BR.md) | Análise de demanda | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
@@ -30,11 +32,10 @@ Os nove projetos integram a coleção Laboratórios de Aprendizado; os destaques
 | [Mercado de Trabalho e Modelagem de Rendimentos](./projects/labor_market_and_wage_modeling/README.pt-BR.md) | Econometria aplicada | — |
 | [Análise de Dados de Vinhos](./projects/wine_data_analysis/README.pt-BR.md) | Qualidade e mercados | [↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
 
----
+Consulte os [resultados e limitações da validação](./VALIDATION.md#portugues) de todos os projetos.
 
-### Métodos e Reprodutibilidade
-
-Os projetos combinam análise exploratória, inferência estatística, econometria e modelagem preditiva, conforme o problema. Notebooks, dependências específicas e evidências salvas documentam o fluxo analítico; a aquisição de dados e a reprodução integral podem exigir pré-requisitos adicionais. Consulte a metodologia e os resultados de cada projeto, os [registros de validação](./VALIDATION.md#portugues) e a [arquitetura](./ARCHITECTURE.md#portugues). Os resultados retrospectivos não constituem validação para produção.
+> [!CAUTION]
+> A reprodutibilidade computacional depende da disponibilidade dos dados e do ambiente de execução. Resultados retrospectivos e validações computacionais não estabelecem, por si só, a adequação ao uso em produção.
 
 ---
 
@@ -42,8 +43,17 @@ Os projetos combinam análise exploratória, inferência estatística, econometr
 
 ### Estrutura de Diretórios
 
+Clone o repositório completo:
+
+```bash
+git clone https://github.com/eduardojr-pereira/data-science-portfolio.git
+cd data-science-portfolio
+```
+
+Consulte o [guia de instalação](./CONTRIBUTING.md#setup-pt-br) e as instruções específicas de cada projeto. Consulte a [documentação de arquitetura](./ARCHITECTURE.md#portugues) para a organização do repositório e a infraestrutura compartilhada.
+
 <details>
-<summary><strong>Organização do repositório</strong></summary>
+<summary><strong>Árvore do repositório (diretórios selecionados)</strong></summary>
 
 ```text
 .
@@ -71,10 +81,14 @@ Os projetos combinam análise exploratória, inferência estatística, econometr
 
 ### Licenciamento
 
-Código autoral MIT; conteúdo editorial autoral CC BY-NC 4.0, quando aplicável. Consulte [licenciamento e atribuições](./LICENSE.md#portugues).
+O código-fonte autoral é licenciado sob a [licença MIT](./LICENSE.md#mit-pt-br), e o conteúdo editorial e analítico autoral sob [CC BY-NC 4.0](./LICENSE.md#cc-by-nc-4-0-pt-br), quando aplicável.
+
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](./LICENSE.md#portugues) para mais detalhes.
 
 ---
 
 ### Contribuições e Segurança
 
-Consulte [contribuições](./CONTRIBUTING.md#portugues) e [segurança](./SECURITY.md#portugues).
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](./CONTRIBUTING.md#portugues) antes de enviar issues ou pull requests.
+
+Para relatar vulnerabilidades de segurança, siga a [Política de Segurança](./SECURITY.md#portugues).
