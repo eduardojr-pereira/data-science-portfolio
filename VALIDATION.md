@@ -70,7 +70,7 @@ Python 3.14.4; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2,
 
 #### Native figure and saved evidence validation
 
-Use a compatible existing environment or deliberately provision one from `requirements_validation.txt`. The following checks read the existing datasets, predictions, metrics and native figures; they neither fit models nor modify outputs.
+Use a compatible existing environment or deliberately provision one from `requirements.txt`. The following checks read the existing datasets, predictions, metrics and native figures; they neither fit models nor modify outputs.
 
 ```bash
 python -B tests/test_chart_specs.py --project .
@@ -78,7 +78,9 @@ python -B tests/test_chart_specs.py --project .
 
 The 23 tests cover the 16 native figures in both languages, the temporal protocol, cross-validation folds and statistics, holdout coverage, training-only references, and metrics recomputed from saved evidence. The regression uses tolerances appropriate to stored precision. Full notebook reproduction and website validation are separate operations.
 
-The reference environment is Linux. The 25 code cells executed successfully on 2026-12-05. The three dependency profiles passed `pip check` of the installed environment and three offline dry-runs on 2026-12-06. These checks do not establish clean installation or absence of vulnerabilities.
+The reference environment is Linux. The 25 code cells executed successfully on 2026-12-05. The three dependency profiles passed `pip check` of the installed environment and three offline dry-runs on 2026-12-06. Those historical checks did not establish clean installation or absence of vulnerabilities.
+
+**Consolidated environment validation (2026-12-23).** A clean Linux virtual environment using CPython 3.14.4 and pip 26.2 successfully installed all 99 pinned dependencies from the consolidated `requirements.txt` using binary distributions. `pip check` reported no broken requirements, and all 23 saved-evidence tests passed. This validation did not rerun the notebook or establish cross-platform compatibility or absence of vulnerabilities.
 
 [Project documentation](./projects/bike_sharing/README.md)
 
@@ -390,7 +392,7 @@ Python 3.14.4; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2,
 
 #### Validação de figuras nativas e evidências salvas
 
-Utilize um ambiente compatível existente ou configure intencionalmente um conforme `requirements_validation.txt`. Os controles abaixo leem datasets, previsões, métricas e figuras nativas existentes; não ajustam modelos nem alteram outputs.
+Utilize um ambiente compatível existente ou configure intencionalmente um conforme `requirements.txt`. Os controles abaixo leem datasets, previsões, métricas e figuras nativas existentes; não ajustam modelos nem alteram outputs.
 
 ```bash
 python -B tests/test_chart_specs.py --project .
@@ -398,7 +400,9 @@ python -B tests/test_chart_specs.py --project .
 
 Os 23 testes cobrem as 16 figuras nativas nos dois idiomas, protocolo temporal, folds e estatísticas da validação cruzada, cobertura do holdout, referências calculadas apenas no treino e métricas recalculadas a partir das evidências salvas. A regressão utiliza tolerâncias compatíveis com a precisão armazenada. Reprodução integral do notebook e validação do website são operações separadas.
 
-O ambiente de referência é Linux. As 25 células de código foram executadas com sucesso em 2026-12-05. Os três perfis de dependências passaram por `pip check` do ambiente instalado e três dry-runs offline em 06/12/2026. Esses testes não comprovam instalação limpa nem ausência de vulnerabilidades.
+O ambiente de referência é Linux. As 25 células de código foram executadas com sucesso em 2026-12-05. Os três perfis de dependências passaram por `pip check` do ambiente instalado e três dry-runs offline em 06/12/2026. Esses testes históricos não comprovaram instalação limpa nem ausência de vulnerabilidades.
+
+**Validação do ambiente consolidado (23/12/2026).** Um ambiente virtual limpo em Linux, com CPython 3.14.4 e pip 26.2, permitiu instalar as 99 dependências com versões fixadas do `requirements.txt` consolidado utilizando distribuições binárias. O `pip check` não identificou conflitos e os 23 testes de evidências armazenadas foram aprovados. Essa validação não reexecutou o notebook nem comprovou compatibilidade multiplataforma ou ausência de vulnerabilidades.
 
 [Documentação do projeto](./projects/bike_sharing/README.pt-BR.md)
 
