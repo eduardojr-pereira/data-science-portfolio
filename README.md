@@ -60,17 +60,26 @@ Consult the [setup guide](./CONTRIBUTING.md#setup) and the instructions specific
 ├── .github/
 ├── config/
 ├── data_acquisition/
-├── independent_experiments/
-└── projects/
-    ├── bike_sharing/
-    ├── credit_risk_modeling/
-    ├── python_hangman_game/
-    ├── iris_species_classification/
-    ├── breast_cancer_classification/
-    ├── cardiovascular_patient_segmentation/
-    ├── diabetes_screening_and_risk_factor_analysis/
-    ├── labor_market_and_wage_modeling/
-    └── wine_data_analysis/
+├── projects/
+│   ├── bike_sharing/
+│   ├── credit_risk_modeling/
+│   ├── python_hangman_game/
+│   ├── iris_species_classification/
+│   ├── breast_cancer_classification/
+│   ├── cardiovascular_patient_segmentation/
+│   ├── diabetes_screening_and_risk_factor_analysis/
+│   ├── labor_market_and_wage_modeling/
+│   └── wine_data_analysis/
+├── .gitattributes
+├── .gitignore
+├── ARCHITECTURE.md
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE.md
+├── README.md
+├── README.pt-BR.md
+├── SECURITY.md
+└── VALIDATION.md
 ```
 
 </details>
