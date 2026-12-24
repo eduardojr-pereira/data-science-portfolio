@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 # Classificação de Espécies Iris
@@ -14,24 +16,19 @@
 
 <a id="overview"></a>
 
-### Visão Geral
+<a id="data-sources"></a>
 
-Este laboratório introdutório explora a classificação multiclasse de espécies Iris a partir de quatro medidas de flores. O conjunto de dados é a variante incluída no scikit-learn. O notebook integra estatística descritiva, exploração, aprendizado supervisionado, PCA, agrupamento e exercícios guiados.
+### Fontes de Dados
 
-| Indicador | Valor |
-|---|---:|
-| Observações | 150 |
-| Perfis distintos | 149 |
-| Classes | 3 |
-| Treinamento / teste reservado | 120 / 30 |
-| Folds de desenvolvimento | 5 |
-| Figuras / tabelas do notebook | 15 / 13 |
+O laboratório utiliza a variante do conjunto Iris distribuída pelo [scikit-learn (`load_iris`)](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html). A referência original é Fisher, R. A. (1988), [Iris](https://doi.org/10.24432/C56C76), UCI Machine Learning Repository, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A análise utiliza a variante distribuída, não uma nova aquisição da UCI. São 150 observações, 149 perfis distintos e três espécies, com quatro medidas de sépalas e pétalas. O notebook integra exploração, classificação, PCA, agrupamento e exercícios guiados.
 
 ---
 
 <a id="methodology"></a>
 
-### Metodologia
+### Metodologia e Tecnologias
+
+#### Metodologia
 
 1. Verificar dimensões, valores ausentes e perfis idênticos.
 2. Agrupar perfis repetidos antes da separação estratificada e dos cinco folds de desenvolvimento.
@@ -44,44 +41,17 @@ Este laboratório introdutório explora a classificação multiclasse de espéci
 
 #### Tecnologias
 
-`Python`
+| Categoria | Tecnologias |
+|---|---|
+| Programação | [Python](https://docs.python.org/3/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Computação Numérica | [NumPy](https://numpy.org/doc/) |
+| Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
+| Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
+| Visualização de Dados | [Plotly](https://plotly.com/python/) |
+| Interface web | [JavaScript](https://developer.mozilla.org/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/docs/Web/HTML), [CSS](https://developer.mozilla.org/docs/Web/CSS) |
 
-> Execução analítica
-
-`pandas`
-
-> Dados e tabelas
-
-`NumPy`
-
-> Processamento numérico
-
-`scikit-learn`
-
-> Pré-processamento, modelos e validação
-
-`Plotly`
-
-> Gráficos interativos
-
-`JupyterLab`
-
-> Execução e inspeção do notebook
-
-`JavaScript`
-
-> Inferência no navegador
-
-`HTML5`
-
-> Composição do relatório
-
-`CSS`
-
-> Estilos responsivos do laboratório
-
-> [!NOTE]
-> Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências e instruções específicas do projeto.
+As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para as instruções de ambiente.
 
 ---
 
@@ -100,98 +70,44 @@ Este laboratório introdutório explora a classificação multiclasse de espéci
 | Dois primeiros componentes da PCA | 95,9895% |
 | Maior índice silhouette | 0,570962 (K=2) |
 
-Regressão logística e SVM empatam no F1 macro de desenvolvimento; a ordem predefinida resolve o empate. O classificador selecionado acerta 27 das 30 observações reservadas. Dois grupos maximizam o silhouette examinado; três grupos são apresentados para fins didáticos. A partição reservada já foi examinada, e o dataset histórico público é pequeno: os resultados não estabelecem generalização externa. As probabilidades não foram calibradas independentemente.
-
-<details>
-<summary><strong>Limitações e próximos passos</strong></summary>
-
-Dados históricos pequenos; o teste reservado já foi examinado e não constitui validação externa independente. As probabilidades não foram calibradas independentemente.
-
-</details>
+Regressão logística e SVM empatam no F1 macro de desenvolvimento; a ordem predefinida resolve o empate. O classificador selecionado acerta 27 das 30 observações reservadas. Dois grupos maximizam o silhouette examinado; três grupos são apresentados para fins didáticos.
 
 ---
 
 <a id="resources"></a>
 
-### Recursos do Projeto
+### Recursos e Referências
 
-[Notebook](./iris_species_classification.ipynb) · [Relatório interativo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html)
+#### Recursos do Projeto
 
 | Recurso | Finalidade |
 |---|---|
-| [Notebook](./iris_species_classification.ipynb) | Análise executada e outputs preservados |
-| [Testes](./tests/) | Evidências, gráficos e navegador |
-| [Requisitos](./requirements.txt) | Versões do ambiente de referência |
+| [Notebook](./iris_species_classification.ipynb) | Análise e exercícios guiados |
+| [Tabelas](./outputs/tables/) | 13 tabelas analíticas |
+| [Gráficos](./outputs/figures/) | 15 figuras nativas e traduções |
+| [Testes](./tests/) | Validação de evidências, gráficos e navegador |
+| [Laboratório Interativo](./content/) | Inferência no navegador e conteúdo |
+| [Metadata](./project.json) · [Translations](./translations.json) | Contratos e traduções do relatório |
 
 <a id="contents"></a>
 
 <details>
-<summary><strong>Árvore do projeto</strong></summary>
+<summary><strong>Estrutura do Projeto</strong></summary>
 
 ```text
 iris_species_classification/
 ├── content/
-│   ├── inference_model.json
-│   ├── interactive_lab.css
-│   ├── interactive_lab.js
-│   └── project_content.html
-├── iris_species_classification.ipynb
 ├── outputs/
 │   ├── figures/
-│   │   ├── cluster_evaluation.json
-│   │   ├── cluster_projection.json
-│   │   ├── confusion_matrix.json
-│   │   ├── correlation_matrix.json
-│   │   ├── decision_boundaries.json
-│   │   ├── decision_tree.json
-│   │   ├── feature_boxplots.json
-│   │   ├── feature_distributions.json
-│   │   ├── knn_validation.json
-│   │   ├── model_comparison.json
-│   │   ├── pairplot.json
-│   │   ├── pca_explained_variance.json
-│   │   ├── pca_projection_2d.json
-│   │   ├── pca_projection_3d.json
-│   │   ├── petal_scatter.json
 │   │   └── pt-BR/
-│   │       ├── cluster_evaluation.json
-│   │       ├── cluster_projection.json
-│   │       ├── confusion_matrix.json
-│   │       ├── correlation_matrix.json
-│   │       ├── decision_boundaries.json
-│   │       ├── decision_tree.json
-│   │       ├── feature_boxplots.json
-│   │       ├── feature_distributions.json
-│   │       ├── knn_validation.json
-│   │       ├── model_comparison.json
-│   │       ├── pairplot.json
-│   │       ├── pca_explained_variance.json
-│   │       ├── pca_projection_2d.json
-│   │       ├── pca_projection_3d.json
-│   │       └── petal_scatter.json
 │   └── tables/
-│       ├── class_distribution.csv
-│       ├── classification_report.csv
-│       ├── cluster_evaluation.csv
-│       ├── cluster_species_comparison.csv
-│       ├── confusion_matrix.csv
-│       ├── correlation_matrix.csv
-│       ├── cross_validation_results.csv
-│       ├── data_quality.csv
-│       ├── descriptive_statistics.csv
-│       ├── holdout_metrics.csv
-│       ├── knn_validation.csv
-│       ├── pca_explained_variance.csv
-│       └── statistics_by_species.csv
-├── project.json
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
 ├── tests/
-│   ├── test_chart_specs.py
-│   ├── test_saved_evidence.py
-│   └── test_web.py
-└── translations.json
+├── iris_species_classification.ipynb
+├── project.json
+├── translations.json
+├── requirements.txt
+├── README.md
+└── README.pt-BR.md
 ```
 
 </details>
@@ -199,6 +115,28 @@ iris_species_classification/
 O Laboratório Interativo executa a regressão logística congelada inteiramente no navegador. O StandardScaler e os coeficientes multinomiais são exportados do reajuste somente no treino; as probabilidades estimadas não são calibradas independentemente.
 
 O relatório utiliza o builder canônico EP e o adaptador Plotly compartilhado. O notebook é responsável pelos exports analíticos; o relatório não treina modelos.
+
+<a id="references"></a>
+
+#### Referências
+
+| Referência | Acesso |
+|---|---|
+| Cuidados metodológicos | [scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) |
+| Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
+| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
+| Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
+| Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
+| Máquinas de Vetores de Suporte | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/08_svm.pdf) |
+| Árvores e Ensembles | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
+| Avaliação de Classificadores | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
+| Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
+| K-Means e Agrupamento Hierárquico | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/15_kmeans_hierarquico.pdf) |
+| DBSCAN e Avaliação de Agrupamento | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/16_dbscan_avaliacao.pdf) |
+| Interpretabilidade e Reprodutibilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+
+Os guias técnicos da Knowledge Base estão em português.
 
 ---
 
@@ -208,9 +146,31 @@ O relatório utiliza o builder canônico EP e o adaptador Plotly compartilhado. 
 
 ### Instalação e Configuração
 
-O relatório exibe 14 das 15 figuras nativas. O pairplot permanece como evidência científica salva e não é montado no website.
+Siga as etapas 1 e 2 do [guia geral de instalação](../../CONTRIBUTING.md#setup-pt-br), utilizando o diretório deste projeto. A partir da raiz do repositório, acesse o diretório do projeto:
 
-**Visualização científica.** O notebook produz autonomamente figuras Plotly nativas em inglês a partir dos seus insumos analíticos, em um diretório isolado. O relatório consome essas figuras e as traduções correspondentes em português brasileiro. Os PNGs históricos são preservados no arquivo de evidências original, não utilizados como insumos. O notebook não exige checkout do Design System.
+```bash
+cd projects/iris_species_classification
+```
+
+#### 1. Instale as dependências e verifique o ambiente
+
+```bash
+python -m pip install --only-binary=:all: pip==26.2
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+```
+
+#### 2. Inicie o JupyterLab e verifique o kernel
+
+```bash
+python -m jupyterlab iris_species_classification.ipynb
+```
+
+Selecione o kernel correspondente ao ambiente isolado e verifique `sys.executable`.
+
+#### 3. Reprodução científica isolada
+
+O notebook produz autonomamente figuras Plotly nativas em inglês a partir dos seus insumos analíticos, em um diretório isolado. O relatório consome essas figuras e as traduções correspondentes em português brasileiro. Os PNGs históricos são preservados no arquivo de evidências original, não utilizados como insumos. O notebook não exige checkout do Design System.
 
 Utilize um ambiente Python compatível existente ou configure intencionalmente um conforme `requirements.txt`. Copie o projeto para fora do Git, abra o notebook no diretório isolado e selecione **Restart Kernel → Run All Cells**. Não é necessário baixar o dataset nem utilizar checkout do Design System.
 
@@ -222,29 +182,52 @@ Compare os resultados antes de substituir qualquer arquivo versionado. O noteboo
 
 <a id="validation"></a>
 
+### Testes e Validação
+
 [Registros de validação](../../VALIDATION.md#iris-species-classification-pt-br).
 
----
+> [!CAUTION]
+> O conjunto histórico é pequeno e o teste reservado já foi examinado; não constitui validação externa independente. As probabilidades não foram calibradas independentemente.
 
-<a id="references"></a>
+<details>
+<summary><strong>Ambiente Registrado</strong></summary>
 
-### Referências
+A execução histórica utilizou Python 3.14.4. As nove versões originais foram preservadas e JupyterLab 4.6.6 foi acrescentado; instalação limpa pendente.
 
-- Fisher, R. A. (1988). [Iris](https://doi.org/10.24432/C56C76) [Dataset]. UCI Machine Learning Repository.
-- [scikit-learn: load_iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) e [cuidados metodológicos](https://scikit-learn.org/stable/common_pitfalls.html).
-- [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
-- [Base de Conhecimento de Machine Learning](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning).
+</details>
+
+<details>
+<summary><strong>Detalhes da validação técnica</strong></summary>
+
+Regeneração histórica: 23 células. Nesta revisão, 3 testes de evidências e 5 testes de gráficos passaram sem reajuste. O contrato declara oito gráficos montados e 15 figuras preservadas; a interface integrada não foi revalidada.
+
+</details>
+
+<details>
+<summary><strong>Reproduza a validação</strong></summary>
+
+```bash
+python -m pip check
+python -B tests/test_saved_evidence.py
+python -B tests/test_chart_specs.py
+```
+
+</details>
 
 ---
 
 <a id="license"></a>
 
-### Licença
+### Licenciamento
 
-Código executável original: MIT; material editorial original: CC BY-NC 4.0, quando o autor detiver os direitos necessários. Materiais de terceiros mantêm seus termos. O conjunto de dados UCI original é [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); esta análise utiliza a variante incluída no scikit-learn. Os recursos de identidade EP seguem os [termos de marca](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
+O código-fonte original é licenciado sob a [Licença MIT](../../LICENSE.md#mit-pt-br), e o conteúdo editorial original sob a [CC BY-NC 4.0](../../LICENSE.md#cc-by-nc-4-0-pt-br), no âmbito dos direitos do autor.
 
-| Licença | Escopo |
-|:---:|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit) | Código autoral |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0) | Conteúdo editorial autoral |
-| [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | Dataset UCI original |
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../../LICENSE.md#portugues) para mais detalhes.
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../../CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](../../SECURITY.md#portugues).

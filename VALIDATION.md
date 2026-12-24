@@ -166,6 +166,8 @@ Scientific status: PASS_WITH_LIMITATIONS. No independent human or external valid
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 23 code cells |
+| Saved evidence and charts | **PASS** | 8/8 tests without refitting |
+| Clean environment | **PASS** | Python 3.14.4; pip 26.2; 10 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 23 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -496,6 +498,8 @@ Status científico: PASS_WITH_LIMITATIONS. Não se reivindica validação humana
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 23 células de código |
+| Evidências e gráficos | **PASS** | 8/8 testes sem reajuste |
+| Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 10 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 23 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.

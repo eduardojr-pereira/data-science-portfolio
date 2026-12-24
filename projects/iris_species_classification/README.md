@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 # Iris Species Classification
@@ -14,24 +16,19 @@
 
 <a id="overview"></a>
 
-### Overview
+<a id="data-sources"></a>
 
-This introductory Learning Lab explores multiclass classification of Iris species using four flower measurements. The dataset is the variant bundled with scikit-learn. The notebook integrates descriptive statistics, exploration, supervised learning, PCA, clustering and guided exercises.
+### Data Sources
 
-| Indicator | Value |
-|---|---:|
-| Observations | 150 |
-| Distinct feature profiles | 149 |
-| Classes | 3 |
-| Training / reserved test | 120 / 30 |
-| Development folds | 5 |
-| Notebook figures / tables | 15 / 13 |
+The lab uses the Iris variant bundled with [scikit-learn (`load_iris`)](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html). The original dataset reference is Fisher, R. A. (1988), [Iris](https://doi.org/10.24432/C56C76), UCI Machine Learning Repository, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The analysis uses the bundled variant, not a fresh UCI acquisition. It contains 150 observations, 149 distinct profiles and three species, with four sepal and petal measurements. The notebook integrates exploration, classification, PCA, clustering and guided exercises.
 
 ---
 
 <a id="methodology"></a>
 
-### Methodology
+### Methodology and Technologies
+
+#### Methodology
 
 1. Verify dimensions, missing values and identical feature profiles.
 2. Group repeated profiles before the stratified split and five development folds.
@@ -44,44 +41,17 @@ This introductory Learning Lab explores multiclass classification of Iris specie
 
 #### Technologies
 
-`Python`
+| Category | Technologies |
+|---|---|
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
+| Interface web | [JavaScript](https://developer.mozilla.org/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/docs/Web/HTML), [CSS](https://developer.mozilla.org/docs/Web/CSS) |
 
-> Analytical execution
-
-`pandas`
-
-> Data and tables
-
-`NumPy`
-
-> Numerical processing
-
-`scikit-learn`
-
-> Preprocessing, models and validation
-
-`Plotly`
-
-> Interactive charts
-
-`JupyterLab`
-
-> Notebook execution and inspection
-
-`JavaScript`
-
-> Browser inference
-
-`HTML5`
-
-> Report composition
-
-`CSS`
-
-> Responsive laboratory styling
-
-> [!NOTE]
-> See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
+Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for environment instructions.
 
 ---
 
@@ -100,98 +70,44 @@ This introductory Learning Lab explores multiclass classification of Iris specie
 | First two PCA components | 95.9895% |
 | Highest silhouette score | 0.570962 (K=2) |
 
-Logistic regression ties with SVM on development macro F1; the predefined order resolves the tie. The selected classifier correctly identifies 27 of 30 held-out observations. Two clusters maximize the examined silhouette scores; the three-cluster example is educational. The reserved split has already been examined, and the public historical dataset is small: these results do not establish external generalization. Model probabilities are not independently calibrated.
-
-<details>
-<summary><strong>Limitations and next steps</strong></summary>
-
-Small historical dataset; the reserved test split has already been inspected and is not independent external validation. Probabilities are not independently calibrated.
-
-</details>
+Logistic regression ties with SVM on development macro F1; the predefined order resolves the tie. The selected classifier correctly identifies 27 of 30 held-out observations. Two clusters maximize the examined silhouette scores; the three-cluster example is educational.
 
 ---
 
 <a id="resources"></a>
 
-### Project Resources
+### Resources and References
 
-[Notebook](./iris_species_classification.ipynb) · [Interactive report](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html)
+#### Project Resources
 
 | Resource | Purpose |
 |---|---|
-| [Notebook](./iris_species_classification.ipynb) | Executed analysis and saved outputs |
+| [Notebook](./iris_species_classification.ipynb) | Analysis and guided exercises |
+| [Outputs](./outputs/tables/) | 13 analytical tables |
+| [Chart specifications](./outputs/figures/) | 15 native figures and translations |
 | [Tests](./tests/) | Evidence, chart and browser validation |
-| [Requirements](./requirements.txt) | Reference environment versions |
+| [Interactive Lab](./content/) | Browser inference and content |
+| [Metadata](./project.json) · [Translations](./translations.json) | Report contracts and translations |
 
 <a id="contents"></a>
 
 <details>
-<summary><strong>Project tree</strong></summary>
+<summary><strong>Project Structure</strong></summary>
 
 ```text
 iris_species_classification/
 ├── content/
-│   ├── inference_model.json
-│   ├── interactive_lab.css
-│   ├── interactive_lab.js
-│   └── project_content.html
-├── iris_species_classification.ipynb
 ├── outputs/
 │   ├── figures/
-│   │   ├── cluster_evaluation.json
-│   │   ├── cluster_projection.json
-│   │   ├── confusion_matrix.json
-│   │   ├── correlation_matrix.json
-│   │   ├── decision_boundaries.json
-│   │   ├── decision_tree.json
-│   │   ├── feature_boxplots.json
-│   │   ├── feature_distributions.json
-│   │   ├── knn_validation.json
-│   │   ├── model_comparison.json
-│   │   ├── pairplot.json
-│   │   ├── pca_explained_variance.json
-│   │   ├── pca_projection_2d.json
-│   │   ├── pca_projection_3d.json
-│   │   ├── petal_scatter.json
 │   │   └── pt-BR/
-│   │       ├── cluster_evaluation.json
-│   │       ├── cluster_projection.json
-│   │       ├── confusion_matrix.json
-│   │       ├── correlation_matrix.json
-│   │       ├── decision_boundaries.json
-│   │       ├── decision_tree.json
-│   │       ├── feature_boxplots.json
-│   │       ├── feature_distributions.json
-│   │       ├── knn_validation.json
-│   │       ├── model_comparison.json
-│   │       ├── pairplot.json
-│   │       ├── pca_explained_variance.json
-│   │       ├── pca_projection_2d.json
-│   │       ├── pca_projection_3d.json
-│   │       └── petal_scatter.json
 │   └── tables/
-│       ├── class_distribution.csv
-│       ├── classification_report.csv
-│       ├── cluster_evaluation.csv
-│       ├── cluster_species_comparison.csv
-│       ├── confusion_matrix.csv
-│       ├── correlation_matrix.csv
-│       ├── cross_validation_results.csv
-│       ├── data_quality.csv
-│       ├── descriptive_statistics.csv
-│       ├── holdout_metrics.csv
-│       ├── knn_validation.csv
-│       ├── pca_explained_variance.csv
-│       └── statistics_by_species.csv
-├── project.json
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
 ├── tests/
-│   ├── test_chart_specs.py
-│   ├── test_saved_evidence.py
-│   └── test_web.py
-└── translations.json
+├── iris_species_classification.ipynb
+├── project.json
+├── translations.json
+├── requirements.txt
+├── README.md
+└── README.pt-BR.md
 ```
 
 </details>
@@ -199,6 +115,28 @@ iris_species_classification/
 The Interactive Lab runs the frozen logistic regression entirely in the browser. Its StandardScaler and multinomial coefficients are exported from the training-only refit; model probability estimates are not independently calibrated.
 
 The report uses the canonical EP builder and the shared Plotly adapter. The notebook is responsible for analytical exports; the report does not train models.
+
+<a id="references"></a>
+
+#### References
+
+| Reference | Access |
+|---|---|
+| Common pitfalls | [scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) |
+| Scientific Colour Maps | [Official website](https://www.fabiocrameri.ch/colourmaps/) |
+| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
+| Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
+| Logistic Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
+| Support Vector Machines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/08_svm.pdf) |
+| Trees and Ensembles | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
+| Classifier Evaluation | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
+| Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
+| K-Means and Hierarchical Clustering | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/15_kmeans_hierarquico.pdf) |
+| DBSCAN and Clustering Evaluation | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/16_dbscan_avaliacao.pdf) |
+| Interpretability and Reproducibility | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+
+The Knowledge Base technical guides are in Portuguese.
 
 ---
 
@@ -208,9 +146,31 @@ The report uses the canonical EP builder and the shared Plotly adapter. The note
 
 ### Setup and Installation
 
-The report displays 14 of the 15 native figures. The pairplot remains saved scientific evidence and is not mounted on the website.
+Follow steps 1 and 2 of the [general setup guide](../../CONTRIBUTING.md#setup), using this project’s directory. From the repository root, enter the project directory:
 
-**Scientific visualization.** The notebook independently produces native English Plotly figures from its analytical inputs in an isolated project directory. The report consumes those figures and the corresponding Brazilian Portuguese translations. Historical PNGs are retained in the original evidence archive, not used as inputs. No Design System checkout is required to run the notebook.
+```bash
+cd projects/iris_species_classification
+```
+
+#### 1. Install dependencies and verify the environment
+
+```bash
+python -m pip install --only-binary=:all: pip==26.2
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+```
+
+#### 2. Start JupyterLab and verify the kernel
+
+```bash
+python -m jupyterlab iris_species_classification.ipynb
+```
+
+Select the kernel corresponding to the isolated environment and verify `sys.executable`.
+
+#### 3. Isolated scientific reproduction
+
+The notebook independently produces native English Plotly figures from its analytical inputs in an isolated project directory. The report consumes those figures and the corresponding Brazilian Portuguese translations. Historical PNGs are retained in the original evidence archive, not used as inputs. No Design System checkout is required to run the notebook.
 
 Use a compatible existing environment or deliberately provision one from `requirements.txt`. Copy the project outside Git, open the notebook from that isolated project directory and choose **Restart Kernel → Run All Cells**. No dataset download or Design System checkout is required.
 
@@ -222,29 +182,52 @@ Compare results before replacing any versioned file. The notebook writes outputs
 
 <a id="validation"></a>
 
+### Testing and Validation
+
 [Validation records](../../VALIDATION.md#iris-species-classification).
 
----
+> [!CAUTION]
+> The historical dataset is small and the reserved test split has already been examined; it is not independent external validation. Probabilities are not independently calibrated.
 
-<a id="references"></a>
+<details>
+<summary><strong>Recorded Environment</strong></summary>
 
-### References
+Historical execution used Python 3.14.4. The nine original versions were preserved and JupyterLab 4.6.6 added; clean installation is pending.
 
-- Fisher, R. A. (1988). [Iris](https://doi.org/10.24432/C56C76) [Dataset]. UCI Machine Learning Repository.
-- [scikit-learn: load_iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) and [common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html).
-- [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
-- [Machine Learning Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning).
+</details>
+
+<details>
+<summary><strong>Technical validation details</strong></summary>
+
+Historical regeneration: 23 cells. In this revision, three evidence tests and five chart tests passed without refitting. The contract declares eight mounted charts and 15 retained figures; the integrated interface was not revalidated.
+
+</details>
+
+<details>
+<summary><strong>Reproduce the validation</strong></summary>
+
+```bash
+python -m pip check
+python -B tests/test_saved_evidence.py
+python -B tests/test_chart_specs.py
+```
+
+</details>
 
 ---
 
 <a id="license"></a>
 
-### License
+### Licensing
 
-Original executable code: MIT; original editorial material: CC BY-NC 4.0, where the author holds the necessary rights. Third-party materials retain their terms. The original UCI dataset is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); this analysis uses the bundled scikit-learn variant. EP identity assets follow the [brand identity terms](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
+The original source code is licensed under the [MIT License](../../LICENSE.md#mit), and the original editorial content under [CC BY-NC 4.0](../../LICENSE.md#cc-by-nc-4-0), within the scope of the author’s rights.
 
-| License | Scope |
-|:---:|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit) | Original code |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0) | Original editorial content |
-| [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | Original UCI dataset |
+Third-party materials remain subject to their respective licensing terms. See the [License](../../LICENSE.md#english) for details.
+
+---
+
+### Contributions and Security
+
+Contributions are welcome. Please consult the [Contribution Guidelines](../../CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](../../SECURITY.md#english).
