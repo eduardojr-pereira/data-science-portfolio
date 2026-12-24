@@ -260,6 +260,8 @@ python -B tests/test_saved_evidence.py
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 20 configurations; 80 outer folds |
+| Clean environment | **PASS** | 13 declared dependencies; maintainer confirmation |
+| Saved evidence | **PASS** | 7 tests in isolated baseline |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 11 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -588,6 +590,8 @@ python -B tests/test_saved_evidence.py
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 20 configurações; 80 folds externos |
+| Ambiente limpo | **PASS** | 13 dependências declaradas; confirmação do mantenedor |
+| Evidências salvas | **PASS** | 7 testes na baseline isolada |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 11 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
