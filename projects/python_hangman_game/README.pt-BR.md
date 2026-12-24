@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 # Jogo da Forca
@@ -10,67 +12,53 @@
 
 <p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
 
----
-
 <a id="overview"></a>
 
-### Visão Geral
+---
 
-Um jogo de palavras bilíngue e uma comparação controlada de quatro estratégias probabilísticas de adivinhação.
+<a id="data-sources"></a>
 
-Um jogo com limite de seis erros oferece um ambiente controlado para exploração lexical, probabilidade condicional e teoria da informação.
+### Fontes de Dados
 
-| Indicador | Valor |
-|---|---:|
-| Entradas lexicais | 211.868 |
-| Entradas elegíveis | 211.456 |
-| Partidas experimentais | 24.000 |
-| Algoritmos | 4 |
-| Estratos experimentais | 48 |
-| Gráficos interativos | 7 |
+Um jogo de palavras bilíngue e uma comparação controlada de quatro estratégias probabilísticas de adivinhação. A fonte lexical é o [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/) (Robyn Speer, 2022), verificada com SCOWL (EN-US) e VERO (PT-BR). Os vocabulários adaptados são distribuídos em `content/vocabulary/` sob CC BY-SA 4.0, com os [avisos originais](./content/licenses/THIRD-PARTY-NOTICES.txt).
+
+Das 211.868 entradas retidas, 211.456 são elegíveis para sorteio: 80.056 em inglês (99,65%) e 131.400 em português brasileiro (99,90%). As 280 e 132 entradas restantes, respectivamente, são inelegíveis. As contagens descrevem entradas lexicais, não frequências de tokens em textos corridos.
+
+> [!CAUTION]
+> A filtragem lexical é heurística; a elegibilidade não garante adequação editorial. Palavras inadequadas ou ambíguas podem permanecer.
 
 ---
 
 <a id="methodology"></a>
 
-### Metodologia
+### Metodologia e Tecnologias
 
-1. As listas de frequência do wordfreq 3.1.1 foram normalizadas e verificadas com dicionários ortográficos locais. O léxico retido tem 211.868 entradas; 211.456 são elegíveis para sorteio. A elegibilidade não garante adequação editorial. Inglês: 80.056 elegíveis (99,65%), 280 não elegíveis (0,35%). Português brasileiro: 131.400 elegíveis (99,90%), 132 não elegíveis (0,10%). A escala logarítmica torna ambos os grupos visíveis.
-2. As contagens descrevem as entradas lexicais retidas, não a frequência de tokens em textos corridos. A presença conta cada letra uma vez por entrada; diacríticos são normalizados para comparação. As faixas Zipf descrevem frequência estimada no corpus.
-3. Random sorteia letras não tentadas; Frequency ordena a presença global; Adaptive filtra por comprimento, posições reveladas e erros; Entropy maximiza informação esperada sobre padrões de revelação. Familiaridade lexical e dificuldade computacional são proxies distintos.
-4. O experimento balanceado contém 24.000 partidas: 500 palavras por idioma e dificuldade, quatro estratégias e dois cenários. Closed inclui a resposta no vocabulário de referência; Unseen exclui todos os grupos normalizados selecionados. O tempo de decisão exclui inicialização, observação e E/S.
-5. Utilizar comparações pareadas contra Random, intervalos de Wilson por estrato e evidências agregadas preservadas.
+#### Metodologia
+
+O jogo permite seis erros distintos. Tentativas repetidas ou inválidas não consomem chances. A implementação de terminal separa estado do jogo, vocabulário e estratégias; a implementação no navegador oferece uma versão interativa.
+
+1. A presença conta cada letra uma vez por entrada; diacríticos são normalizados para comparação. As faixas Zipf descrevem frequência estimada no corpus.
+2. Random sorteia letras não tentadas; Frequency ordena a presença global; Adaptive filtra por comprimento, posições reveladas e erros; Entropy maximiza informação esperada sobre padrões de revelação. Familiaridade lexical e dificuldade computacional são proxies distintos.
+3. O experimento balanceado contém 24.000 partidas: 500 palavras por idioma e dificuldade, quatro estratégias e dois cenários. Closed inclui a resposta no vocabulário de referência; Unseen exclui todos os grupos normalizados selecionados. O tempo de decisão exclui inicialização, observação e E/S.
+4. A análise utiliza comparações pareadas contra Random, intervalos de Wilson por estrato e evidências agregadas preservadas.
+
+<a id="technologies"></a>
 
 #### Tecnologias
 
-`Python`
-
-> Motor, processamento lexical e experimentos
-
-`JavaScript`
-
-> Jogo e estratégias no navegador
-
-`HTML5`
-
-> Composição do relatório
-
-`CSS`
-
-> Estilos responsivos do componente
-
-`Plotly`
-
-> Gráficos interativos do relatório
-
-> [!NOTE]
-> Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências do notebook e instruções.
+| Tecnologia | Finalidade |
+|---|---|
+| [Python](https://docs.python.org/3/) | Motor, processamento lexical e experimentos |
+| [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | Jogo e estratégias no navegador |
+| [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) · [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) | Composição e estilos responsivos |
+| [Plotly](https://plotly.com/python/) | Figuras científicas |
+| [JupyterLab](https://jupyterlab.readthedocs.io/) · [IPython](https://ipython.readthedocs.io/) | Ambiente do notebook |
 
 ---
 
 <a id="results"></a>
 
-### Resultados e Implicações Linguísticas
+### Resultados e Interpretação
 
 #### Desempenho experimental
 
@@ -85,137 +73,152 @@ Adaptive é a estratégia padrão por combinar vitórias observadas competitivas
 
 O benchmark é balanceado entre idiomas e níveis, e não ponderado pela prevalência lexical.
 
-<details>
-<summary><strong>Limitações e próximos passos</strong></summary>
 
-A partição diagnóstica já havia sido inspecionada; não se trata de validação externa independente. Uma realização aleatória por palavra, possíveis parentes morfológicos entre partições, ausência de validação humana da dificuldade e tempos específicos da máquina. Não foi demonstrada superioridade estatística de Adaptive sobre Entropy.
-
-A filtragem lexical é heurística; palavras inadequadas ou ambíguas podem permanecer.
-
-</details>
+Não foi demonstrada superioridade estatística de Adaptive sobre Entropy.
 
 ---
 
 <a id="resources"></a>
 
-### Recursos do Projeto
+### Recursos e Referências
 
-As fontes, os vocabulários, o notebook científico e os resultados agregados estão incluídos. As evidências privadas de execução são preservadas separadamente.
+#### Recursos do Projeto
 
 | Recurso | Finalidade |
 |---|---|
-| [hangman.ipynb](./hangman.ipynb) | Análise científica |
-| [hangman.py](./hangman.py) | Jogo no terminal |
-| [benchmark.py](./benchmark.py) | Análise experimental |
-| [outputs/tables/](./outputs/tables/) | Métricas agregadas e comparações pareadas |
-| [content/](./content/) | Fontes do relatório e jogo interativo |
-| [THIRD-PARTY-NOTICES.txt](./content/licenses/THIRD-PARTY-NOTICES.txt) | Avisos de terceiros |
+| [Notebook](./hangman.ipynb) | Análise lexical e visualização dos agregados históricos |
+| [Jogo no terminal](./hangman.py) · [Motor](./engine.py) · [Estratégias](./strategies.py) | Regras e algoritmos de adivinhação |
+| [Carregador](./vocabulary.py) · [Léxicos](./content/vocabulary/) | Dados lexicais e elegibilidade |
+| [Benchmark](./benchmark.py) · [Tabelas](./outputs/tables/) | Protocolo experimental e resultados agregados |
+| [Figuras](./outputs/figures/) | Sete figuras nativas e traduções em português |
+| [Testes](./tests/) | Validação funcional e no navegador |
+| [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/) | Relatório bilíngue e jogo no navegador |
 
 <details>
-<summary><strong>Árvore do projeto</strong></summary>
+<summary><strong>Estrutura do Projeto</strong></summary>
 
 ```text
 python_hangman_game/
-├── benchmark.py
-├── content/
-│   ├── game.css
-│   ├── game.js
-│   ├── licenses/
-│   │   └── THIRD-PARTY-NOTICES.txt
-│   ├── project_content.html
-│   └── vocabulary/
-│       ├── en.json
-│       └── pt_br.json
-├── engine.py
-├── hangman.ipynb
-├── hangman.py
-├── outputs/
-│   ├── figures/
-│   │   ├── cost.json
-│   │   ├── difficulty.json
-│   │   ├── lengths.json
-│   │   ├── presence.json
-│   │   ├── pt-BR/
-│   │   │   ├── cost.json
-│   │   │   ├── difficulty.json
-│   │   │   ├── lengths.json
-│   │   │   ├── presence.json
-│   │   │   ├── vocabulary.json
-│   │   │   ├── wins.json
-│   │   │   └── zipf.json
-│   │   ├── vocabulary.json
-│   │   ├── wins.json
-│   │   └── zipf.json
-│   └── tables/
-│       ├── algorithm_evaluation.csv
-│       └── paired_comparisons.csv
-├── project.json
-├── README.md
-├── README.pt-BR.md
-├── requirements.txt
-├── strategies.py
+├── README.md / README.pt-BR.md
+├── hangman.ipynb / hangman.py
+├── engine.py / strategies.py / vocabulary.py / benchmark.py
+├── content/ (jogo, vocabulários, avisos)
+├── outputs/ (figuras, tabelas)
 ├── tests/
-│   ├── test_hangman.py
-│   └── test_web.py
-├── translations.json
-└── vocabulary.py
+├── project.json / translations.json
+└── requirements.txt
 ```
 
 </details>
 
-Os dois JSONs lexicais acompanham a licença dos dados e os avisos originais. O banco de resultados executado permanece separado.
+<a id="references"></a>
+
+#### Referências
+
+| Referência | Acesso |
+|---|---|
+| Shannon (1948), A Mathematical Theory of Communication | [DOI](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) |
+| Processamento de Linguagem Natural | [Knowledge Base — Área 06](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
+| Fundamentos de PLN | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/01_fundamentos_pln.pdf) |
+| Tokenização e Normalização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/03_tokenizacao_normalizacao.pdf) |
+| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Amostragem e Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/04_amostragem_e_experimentos.pdf) |
+| Fundamentos de Probabilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/05_fundamentos_de_probabilidade.pdf) |
+| Inferência e Intervalos de Confiança | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) |
+| Testes de Hipóteses | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/08_testes_de_hipoteses.pdf) |
 
 ---
 
 <a id="installation"></a>
 
+<a id="usage"></a>
+
 ### Instalação e Configuração
 
-**Visualização científica.** O notebook produz autonomamente figuras Plotly nativas em inglês a partir dos seus insumos analíticos, em um diretório isolado. O relatório consome essas figuras e as traduções correspondentes em português brasileiro. Os PNGs históricos são preservados no arquivo de evidências original, não utilizados como insumos. O notebook não exige checkout do Design System. O notebook reproduz a análise lexical e os gráficos a partir dos vocabulários e agregados históricos; o banco de partidas individuais não foi localizado e não há repetição das partidas.
+Siga os passos 1 e 2 do [guia geral de instalação](../../CONTRIBUTING.md#setup-pt-br), utilizando o diretório deste projeto.
 
-O motor de terminal utiliza módulos da biblioteca padrão Python. Para executar o notebook, instale as dependências fixadas em `requirements.txt` em um ambiente com kernel Jupyter. Os léxicos incluídos estão em `content/vocabulary/`; preserve a licença dos dados e os avisos originais.
+```bash
+cd projects/python_hangman_game
+```
+
+#### 1. Instalar dependências e verificar o ambiente
+
+```bash
+python -m pip install --only-binary=:all: pip==26.2
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+```
+
+#### 2. Iniciar o JupyterLab e verificar o kernel
+
+```bash
+python -m jupyterlab hangman.ipynb
+```
+
+Selecione o kernel isolado e verifique `sys.executable`.
+
+#### 3. Jogar e reproduzir a análise
 
 ```bash
 python -B hangman.py --language pt-BR
 python -B hangman.py --language pt-BR --vocabulary-dir content/vocabulary
 ```
 
-O modo de dois jogadores funciona sem léxico. Os modos individual e computador precisam do vocabulário correspondente. Para o notebook, utilize o protocolo e os caminhos de evidências autorizados descritos nele; não repita o benchmark apenas para construir o site.
+O jogo no terminal utiliza a biblioteca padrão. O modo de dois jogadores dispensa léxico; os modos individual e computador exigem o vocabulário correspondente. Execute o notebook em cópia isolada com os léxicos incluídos e tabelas agregadas salvas. Ele regenera figuras Plotly nativas em inglês; as traduções em português são preservadas separadamente. Não é necessário checkout do Design System nem repetir o benchmark para executar o notebook. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
 
 ---
 
 <a id="validation"></a>
 
+### Testes e Validação
+
 [Registros de validação](../../VALIDATION.md#python-hangman-game-pt-br).
 
----
+> [!CAUTION]
+> A partição diagnóstica já havia sido inspecionada. Uma realização aleatória por palavra, possíveis parentes morfológicos entre partições, ausência de validação humana da dificuldade e tempos específicos da máquina limitam a interpretação. O banco histórico de partidas individuais não foi localizado; as 24.000 partidas não foram repetidas. Não se reivindica validação externa independente nem certificação integral de acessibilidade.
 
-<a id="references"></a>
+<details>
+<summary><strong>Ambiente Registrado</strong></summary>
 
-### Referências
+Ambiente limpo Linux: Python 3.14.4, pip 26.2, três dependências declaradas, JupyterLab 4.6.6 e `pip check` aprovado. Os 26 testes Python passaram em 4,368 s.
 
-- Robyn Speer — [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/); [avisos e termos originais](./content/licenses/THIRD-PARTY-NOTICES.txt).
-- [Claude E. Shannon — A Mathematical Theory of Communication (1948)](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x).
-- SCOWL / EN-US; VERO / PT-BR — [avisos originais](./content/licenses/THIRD-PARTY-NOTICES.txt).
+</details>
 
-O NOTICE histórico preserva os créditos dos corpora de origem, OpenSubtitles e autores do SUBTLEX. Os dados SUBTLEX são disponibilizados gratuitamente.
+<details>
+<summary><strong>Detalhes da validação técnica</strong></summary>
+
+A evidência histórica inclui 24 testes unitários, 12 casos diferenciais determinísticos Python/JavaScript, 13 grupos de testes no navegador e oito células executadas. A baseline atual passou em 26 testes Python, incluindo contratos das figuras e dos agregados salvos. Os resultados históricos no navegador não constituem nova validação no navegador.
+
+</details>
+
+<details>
+<summary><strong>Reproduzir a validação</strong></summary>
+
+```bash
+python -m pip check
+python -B -m unittest discover -s tests -p test_hangman.py
+```
+
+</details>
 
 ---
 
 <a id="license"></a>
 
-### Licença
+### Licenciamento
 
-As licenças se aplicam apenas ao material sobre o qual o autor detém os direitos necessários. O conteúdo editorial autoral independente não impõe restrições não comerciais aos dados CC BY-SA.
+O código-fonte original é licenciado sob a [Licença MIT](../../LICENSE.md#mit-pt-br), e o conteúdo editorial original sob a [CC BY-NC 4.0](../../LICENSE.md#cc-by-nc-4-0-pt-br), no âmbito dos direitos do autor.
 
-| Licença | Escopo |
-|---|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#mit) | Código autoral |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0) | Conteúdo editorial autoral independente |
-| [![CC BY-SA 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_sa_4_0_data.svg)](https://creativecommons.org/licenses/by-sa/4.0/) | Dados wordfreq e adaptações lexicais; [licença e escopo](./content/licenses/THIRD-PARTY-NOTICES.txt) |
-| [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | Código wordfreq |
-| Termos de terceiros | [SCOWL / VERO](./content/licenses/THIRD-PARTY-NOTICES.txt) |
+Os dados lexicais adaptados do wordfreq 3.1.1 permanecem sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); o código do wordfreq é Apache 2.0. As adaptações incluem normalização Unicode, verificação ortográfica, filtragem e classificação de dificuldade e elegibilidade. SCOWL e VERO mantêm seus termos originais. Os [avisos de terceiros](./content/licenses/THIRD-PARTY-NOTICES.txt) preservam créditos dos corpora, incluindo OpenSubtitles e SUBTLEX. Não se reivindica endosso. A licença editorial não impõe restrições não comerciais aos dados CC BY-SA.
 
-Os vocabulários adaptam dados do wordfreq 3.1.1 (Robyn Speer, 2022; CC BY-SA 4.0). Alterações: normalização Unicode, verificação ortográfica com SCOWL (EN-US) e VERO (PT-BR), filtragem e classificação de dificuldade e elegibilidade para sorteio. O código do wordfreq é Apache 2.0. Os dicionários mantêm seus direitos e avisos originais; não se concedem aqui direitos sobre materiais de terceiros. A MIT abrange somente código autoral; CC BY-NC 4.0 abrange somente conteúdo editorial autoral independente, não os dados lexicais nem suas adaptações CC BY-SA. Não se reivindica endosso ou confirmação dos autores dos dicionários. Consulte a licença dos dados e os avisos originais.
+Materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../../LICENSE.md#portugues) para detalhes.
 
-[Identidade EP Brand](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.pt-BR.md#brand-identity).
+---
+
+<a id="contributions"></a>
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../../CONTRIBUTING.md#portugues) antes de enviar issues ou pull requests.
+
+Para relatar vulnerabilidades de segurança, siga a [Política de Segurança](../../SECURITY.md#portugues).

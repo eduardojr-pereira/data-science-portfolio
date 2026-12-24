@@ -138,6 +138,8 @@ Run `python -B tests/test_saved_evidence.py` from the project directory in a com
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 24 unit tests; 8 code cells |
+| Python tests | **PASS** | 26/26; 4.368 s; historical aggregate evidence checked |
+| Clean environment | **PASS** | Python 3.14.4; pip 26.2; 3 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 8 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The 24,000 historical games were not replayed individually. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -472,6 +474,8 @@ Execute `python -B tests/test_saved_evidence.py` no diretório do projeto, em am
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 24 testes unitários; 8 células de código |
+| Testes Python | **PASS** | 26/26; 4,368 s; evidências agregadas históricas verificadas |
+| Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 3 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 8 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. As 24.000 partidas históricas não foram repetidas individualmente. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.

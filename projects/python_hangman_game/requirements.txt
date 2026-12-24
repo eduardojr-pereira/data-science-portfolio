@@ -1,3 +1,4 @@
 # Notebook dependencies only; terminal and browser games do not require these packages.
+jupyterlab==4.6.6
 ipython==9.18.1
 plotly==7.1.0
