@@ -90,14 +90,12 @@ SVM foi selecionado internamente nos cinco partições externos. No limiar fixo,
 
 | Recurso | Finalidade |
 |---|---|
-| [Notebook](./breast_cancer_classification.ipynb) | Análise científica |
-| [Tabelas](./outputs/tables/) | Oito tabelas analíticas |
-| [Figuras](./outputs/figures/) | Sete figuras Plotly nativas e traduções |
+| [Notebook](./breast_cancer_classification.ipynb) | Classificação diagnóstica e calibração de probabilidades |
+| [Resultados exportados](./outputs/tables/) | Oito tabelas analíticas |
+| [Especificações dos gráficos](./outputs/figures/) | 7 figuras JSON nativas em inglês e traduções em português |
 | [Preparação dos dados](./prepare_data.py) | Validação e transformação da fonte |
-| [Testes](./tests/) | Verificação de evidências armazenadas |
-| [Metadados](./project.json) | Contrato de publicação |
-| [Traduções](./translations.json) | Rótulos bilíngues |
-| [Conteúdo](./content/) | Conteúdo do relatório |
+| [Testes](./tests/) | Validação das evidências armazenadas |
+| [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
 <a id="contents"></a>
 
@@ -122,23 +120,32 @@ breast_cancer_classification/
 
 </details>
 
+<details>
+<summary><strong>Especificações de visualização e integração</strong></summary>
+
+O relatório bilíngue integra sete figuras Plotly nativas e suas traduções em português. As figuras e as tabelas analíticas são mantidas como evidências armazenadas; a integração não exige novo ajuste dos modelos. Os contratos de publicação, os rótulos bilíngues e o conteúdo editorial são mantidos nos respectivos recursos indicados acima.
+
+</details>
+
 <a id="references"></a>
 
 #### Referências
 
 | Referência | Acesso |
 |---|---|
-| scikit-learn — nested cross-validation | [Acessar](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
-| Scientific Colour Maps | [Acessar](https://www.fabiocrameri.ch/colourmaps/) |
-| Knowledge Base — Machine Learning | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
-| Metodologia de Experimentos (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
-| Preparação de Dados e Pipelines (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
-| Regressão Logística (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
-| Support Vector Machines (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/08_svm.pdf) |
-| Árvores e Ensembles (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
-| Avaliação de Classificadores (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
-| Validação e Otimização (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
-| Interpretabilidade e Reprodutibilidade (KB, PT-BR) | [Acessar](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+| Validação cruzada aninhada | [scikit-learn — validação cruzada aninhada](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
+| Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
+| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
+| Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
+| Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
+| Máquinas de Vetores de Suporte | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/08_svm.pdf) |
+| Árvores e Ensembles | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
+| Avaliação de Classificadores | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
+| Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
+| Interpretabilidade e Reprodutibilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+
+Os guias técnicos da Knowledge Base estão em português.
 
 ---
 
