@@ -6,7 +6,7 @@
 
 <p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Natural Language Processing & Probability*
+*Natural language processing and probability*
 
 </div>
 

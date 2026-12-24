@@ -65,8 +65,8 @@ Referência NCHS reproduzida na precisão publicada: 11,3% diagnosticado, 4,5% n
 
 | Coorte / modelo | AP B1 | AP B2 | AUC B1 | AUC B2 |
 |---|---:|---:|---:|---:|
-| MEC / Random Forest | 0.2426 | 0.3257 | 0.7399 | 0.7939 |
-| Jejum / Logistic | 0.0883 | 0.1740 | 0.6700 | 0.7691 |
+| MEC / Random Forest | 0,2426 | 0,3257 | 0,7399 | 0,7939 |
+| Jejum / Logistic | 0,0883 | 0,1740 | 0,6700 | 0,7691 |
 
 Na triagem de 2.529 participantes sem diagnóstico autorrelatado (156 flags), a logística B2 apresentou sensibilidade de 83,87%, especificidade de 57,84% e precisão de aproximadamente 9,6%. A especificidade nos adultos de 60+ foi de cerca de 21%. Não há superioridade estatística demonstrada nem vencedor definitivo.
 

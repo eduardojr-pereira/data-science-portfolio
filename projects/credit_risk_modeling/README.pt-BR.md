@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# Credit Risk Modeling
+# Modelagem de Risco de Crédito
 
 <p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 

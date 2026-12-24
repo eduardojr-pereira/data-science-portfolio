@@ -2,11 +2,11 @@
 
 <div align="center">
 
-# Classificação de Espécies Iris
+# Classificação de Espécies de Iris
 
 <p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
-*Uma introdução à Ciência de Dados e ao Aprendizado de Máquina*
+*Uma introdução à ciência de dados e ao aprendizado de máquina*
 
 </div>
 

@@ -6,7 +6,7 @@
 
 <p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Complex Survey Econometrics and Grouped Wage Prediction*
+*Complex survey econometrics and grouped wage prediction*
 
 </div>
 

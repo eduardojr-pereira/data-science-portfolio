@@ -2,9 +2,9 @@
 
 <div align="center">
 
-# Wine Data Analysis
+# Análise de Dados de Vinhos
 
-<p align="center"><a href="../../README.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
+<p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
 *Da composição química às preferências do consumidor e à dinâmica de mercado*
 
@@ -143,7 +143,7 @@ Siga as etapas 1 e 2 do [guia geral de instalação](../../CONTRIBUTING.md#setup
 cd projects/wine_data_analysis
 ```
 
-#### 1. Instalar dependências e verificar o ambiente
+#### 1. Instale as dependências e verifique o ambiente
 
 ```bash
 python -m pip install --only-binary=:all: pip==26.2
@@ -151,7 +151,7 @@ python -m pip install --only-binary=:all: -r requirements.txt
 python -m pip check
 ```
 
-#### 2. Iniciar o JupyterLab e verificar o kernel
+#### 2. Inicie o JupyterLab e verifique o kernel
 
 ```bash
 python -m jupyterlab

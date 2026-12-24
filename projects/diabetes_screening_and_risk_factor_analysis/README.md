@@ -8,7 +8,7 @@
 
 <p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Survey-weighted Epidemiology and Cross-sectional Classification*
+*Survey-weighted epidemiology and cross-sectional classification*
 
 </div>
 

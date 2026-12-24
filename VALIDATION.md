@@ -429,7 +429,7 @@ O ambiente de referência é Linux. As 25 células de código foram executadas c
 <a id="credit-risk-modeling-pt-br"></a>
 
 <details>
-<summary><strong>Credit Risk Modeling</strong></summary>
+<summary><strong>Modelagem de Risco de Crédito</strong></summary>
 
 #### Resultados da Validação
 
@@ -499,7 +499,7 @@ Status científico: PASS_WITH_LIMITATIONS. Não se reivindica validação humana
 <a id="iris-species-classification-pt-br"></a>
 
 <details>
-<summary><strong>Classificação de Espécies Iris</strong></summary>
+<summary><strong>Classificação de Espécies de Iris</strong></summary>
 
 #### Resultados da Validação
 
@@ -651,7 +651,7 @@ python -B tests/test_saved_evidence.py
 <a id="wine-data-analysis-pt-br"></a>
 
 <details>
-<summary><strong>Wine Data Analysis</strong></summary>
+<summary><strong>Análise de Dados de Vinhos</strong></summary>
 
 #### Resultados da Validação
 

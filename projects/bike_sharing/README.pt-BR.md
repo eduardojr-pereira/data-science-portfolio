@@ -206,7 +206,7 @@ python -m pip install --only-binary=:all: -r requirements.txt
 python -m pip check
 ```
 
-#### 2. Inicie o JupyterLab e confira o kernel
+#### 2. Inicie o JupyterLab e verifique o kernel
 
 ```bash
 python -m jupyterlab bike_sharing_analysis.ipynb

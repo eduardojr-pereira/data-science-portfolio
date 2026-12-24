@@ -6,7 +6,7 @@
 
 <p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
-*Econometria de Amostras Complexas e Predição de Rendimentos por Grupos*
+*Econometria de amostras complexas e predição de rendimentos por grupos*
 
 </div>
 

@@ -6,7 +6,7 @@
 
 <p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
-*Processamento de Linguagem Natural e Probabilidade*
+*Processamento de linguagem natural e probabilidade*
 
 </div>
 
@@ -141,7 +141,7 @@ Siga os passos 1 e 2 do [guia geral de instalação](../../CONTRIBUTING.md#setup
 cd projects/python_hangman_game
 ```
 
-#### 1. Instalar dependências e verificar o ambiente
+#### 1. Instale as dependências e verifique o ambiente
 
 ```bash
 python -m pip install --only-binary=:all: pip==26.2
@@ -149,7 +149,7 @@ python -m pip install --only-binary=:all: -r requirements.txt
 python -m pip check
 ```
 
-#### 2. Iniciar o JupyterLab e verificar o kernel
+#### 2. Inicie o JupyterLab e verifique o kernel
 
 ```bash
 python -m jupyterlab hangman.ipynb
@@ -157,7 +157,7 @@ python -m jupyterlab hangman.ipynb
 
 Selecione o kernel isolado e verifique `sys.executable`.
 
-#### 3. Jogar e reproduzir a análise
+#### 3. Jogue e reproduza a análise
 
 ```bash
 python -B hangman.py --language pt-BR

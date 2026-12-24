@@ -6,7 +6,7 @@
 
 <p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*An Introduction to Data Science and Machine Learning*
+*An introduction to data science and machine learning*
 
 </div>
 
