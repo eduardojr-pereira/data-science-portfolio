@@ -1,3 +1,7 @@
+<a id="readme-top"></a>
+
+<a id="overview"></a>
+
 <div align="center">
 
 # Credit Risk Modeling
@@ -12,72 +16,47 @@
 
 ---
 
-<a id="overview"></a>
+<a id="data-sources"></a>
 
-### Overview
+### Data Sources
 
-An applied study of next-month default among credit card clients in Taiwan in 2005. The analysis combines econometrics, probabilistic classification and economic decision analysis. It examines whether risk estimates can inform flagging and financial prioritization under assumed costs and exposure, without treating default classification as prediction of realized credit losses.
+The [Default of Credit Card Clients](https://doi.org/10.24432/C55S3H) dataset by I.-C. Yeh (2016), distributed by UCI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), contains 30,000 records from Taiwan in 2005. The [original XLS](./datasets/credit_card_default.xls) retains the source workbook contents under a normalized filename. The study uses 19 original financial predictors; the outcome is next-month default.
 
-| Indicator | Value |
-|---|---:|
-| Records | 30,000 |
-| Original financial predictors | 19 |
-| Holdout | 6,004 |
-| Holdout defaults | 1,329 |
-| Cross-validation fits | 405 |
-| Analytical notebook figures | 14 |
+> [!CAUTION]
+> Historical Taiwanese data, without external or temporal validation.
 
 ---
 
 <a id="methodology"></a>
 
-### Methodology
+### Methodology and Technologies
+
+An applied study of next-month default among credit card clients in Taiwan in 2005. The analysis combines econometrics, probabilistic classification and economic decision analysis. It examines whether risk estimates can inform flagging and financial prioritization under assumed costs and exposure, without treating default classification as prediction of realized credit losses.
+
+#### Methodology
 
 1. **Data integrity:** verify the original XLS, missing values, undocumented codes and repeated financial profiles. Retain records with conflicting outcomes within identical profiles.
 2. **Experimental design:** group-isolated development (18,000), calibration (2,997), threshold selection (2,999) and holdout (6,004); five development folds.
 3. **Features:** 19 original financial predictors and derived attributes; 602 undefined payment-to-positive-bill ratios in development, represented by zero during preprocessing with a structural indicator. Imputation alternatives were not isolated experimentally.
 4. **Econometrics and classification:** binomial GLM with group-clustered robust errors; benchmarks, ablation, bounded tuning and class weighting. Exclude sex, age, education and marital status from training.
 5. **Selection and decision:** equally weight two CatBoost models, fit sigmoid calibration on the calibration partition and select thresholds on the dedicated threshold partition only.
-6. **Financial risk and governance:** simulate EL = PD × LGD × EAD, examine operational capacity, grouped permutation importance and demographic differences. Freeze decisions before evaluating the holdout.
+6. **Financial risk and governance:** simulate EL = PD × LGD × EAD (expected loss, probability of default, loss given default and exposure at default, respectively), examine operational capacity, grouped permutation importance and demographic differences. Freeze decisions before evaluating the holdout.
 
 <a id="technologies"></a>
 
 #### Technologies
 
-`Python`
+| Category | Technologies |
+|---|---|
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/), [SciPy](https://docs.scipy.org/doc/scipy/), [threadpoolctl](https://github.com/joblib/threadpoolctl) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Machine Learning | [scikit-learn](https://scikit-learn.org/stable/), [CatBoost](https://catboost.ai/), [XGBoost](https://xgboost.readthedocs.io/), [LightGBM](https://lightgbm.readthedocs.io/) |
+| Econometrics | [statsmodels](https://www.statsmodels.org/stable/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
 
-> Analytical execution
-
-`pandas`
-
-> Data and tables
-
-`NumPy`
-
-> Numerical processing
-
-`scikit-learn`
-
-> Validation, preprocessing and calibration
-
-`Plotly`
-
-> Analytical figures
-
-`statsmodels`
-
-> Econometric inference
-
-`CatBoost` `XGBoost` `LightGBM`
-
-> Boosting classifier comparison
-
-`IPython` `ipykernel`
-
-> Notebook execution
-
-> [!NOTE]
-> See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
+Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for environment instructions.
 
 ---
 
@@ -85,7 +64,7 @@ An applied study of next-month default among credit card clients in Taiwan in 20
 
 <a id="business-context"></a>
 
-### Results and Economic Implications
+### Results and Interpretation
 
 #### Predictive performance
 
@@ -110,6 +89,8 @@ The 26.35% reduction refers to hypothetical misclassification cost units, not mo
 
 #### Portfolio risk (holdout)
 
+CCF denotes the assumed credit conversion factor.
+
 | Scenario | LGD | CCF | EL (NT$ million) |
 |---|---:|---:|---:|
 | Favorable | 30% | 0% | 19.50 |
@@ -118,109 +99,68 @@ The 26.35% reduction refers to hypothetical misclassification cost units, not mo
 
 Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss proxy was NT$ 54.66 million. Both depend on exposure and severity assumptions. With capacity for 600 contacts, ranking by EL covered NT$ 24.58 million of that proxy versus NT$ 18.39 million when ranking by PD (+33.65%), while capturing fewer defaults (301 versus 432). Ranking by EL maximizes its own sum by construction; comparison against the outcome-conditioned proxy is more informative but does not measure losses actually prevented.
 
-<details>
-<summary><strong>Limitations and next steps</strong></summary>
-
-- Historical Taiwanese data; no external or temporal validation.
-- Repeated selection on the same folds; small gains do not establish statistical superiority.
-- No observed LGD, EAD or intervention efficacy; sensitivity scenarios are not macroeconomic forecasts or Basel/IFRS 9 regulatory measurements.
-- Permutation importance concentrated in repayment status; econometric associations and importance do not establish causality.
-- Performance differences by age, education and other groups; excluding demographic predictors does not establish fairness. Small groups do not support conclusions.
-- Investigate stability on new data, alternative imputation and calibration, and verifiable operational costs before any real application.
-
-</details>
 
 ---
 
 <a id="resources"></a>
 
-### Project Resources
+### Resources and References
+
+#### Project Resources
 
 <a id="contents"></a>
 
 | Resource | Purpose |
 |---|---|
-| [Notebook](./credit_risk_modeling.ipynb) | Full investigation and executed outputs |
-| [Dataset](./datasets/credit_card_default.xls) | Original UCI XLS with normalized filename |
-| [Dependencies](./requirements.txt) | Reference analytical profile |
-| [Saved tables](./outputs/tables/) | 20 CSV tables and extraction provenance |
-| [Interactive specifications](./outputs/figures/) | 14 native English figures and Portuguese translations |
+| [Notebook](./credit_risk_modeling.ipynb) | Default classification and economic decision analysis |
+| [Outputs](./outputs/tables/) | 20 CSV tables and extraction provenance |
+| [Chart specifications](./outputs/figures/) | 14 native English JSON figures and Portuguese translations |
+| [Tests](./tests/) | Saved-evidence validation |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
-
 <details>
-<summary><strong>Project tree</strong></summary>
+<summary><strong>Project Structure</strong></summary>
 
 ```text
 credit_risk_modeling/
 ├── content/
-│   └── project_content.html
-├── credit_risk_modeling.ipynb
 ├── datasets/
-│   └── credit_card_default.xls
 ├── outputs/
 │   ├── figures/
-│   │   ├── ablation.json
-│   │   ├── capacity_tradeoff.json
-│   │   ├── class_weights.json
-│   │   ├── ensemble_differences.json
-│   │   ├── initial_benchmark.json
-│   │   ├── monthly_finances.json
-│   │   ├── odds_ratios.json
-│   │   ├── permutation_importance.json
-│   │   ├── policy_costs.json
-│   │   ├── pt-BR/
-│   │   │   ├── ablation.json
-│   │   │   ├── capacity_tradeoff.json
-│   │   │   ├── class_weights.json
-│   │   │   ├── ensemble_differences.json
-│   │   │   ├── initial_benchmark.json
-│   │   │   ├── monthly_finances.json
-│   │   │   ├── odds_ratios.json
-│   │   │   ├── permutation_importance.json
-│   │   │   ├── policy_costs.json
-│   │   │   ├── rating_diagnostics.json
-│   │   │   ├── reliability.json
-│   │   │   ├── sensitivity.json
-│   │   │   ├── status_rates.json
-│   │   │   └── subgroup_gaps.json
-│   │   ├── rating_diagnostics.json
-│   │   ├── reliability.json
-│   │   ├── sensitivity.json
-│   │   ├── status_rates.json
-│   │   └── subgroup_gaps.json
+│   │   └── pt-BR/
 │   └── tables/
-│       ├── ablation.csv
-│       ├── class_weights.csv
-│       ├── development_class_distribution.csv
-│       ├── ensemble_comparison.csv
-│       ├── ensemble_differences.csv
-│       ├── extraction_manifest.json
-│       ├── holdout_capacity.csv
-│       ├── holdout_metrics.csv
-│       ├── holdout_policy_costs.csv
-│       ├── holdout_ratings.csv
-│       ├── holdout_reliability.csv
-│       ├── holdout_scenarios.csv
-│       ├── holdout_sensitivity.csv
-│       ├── holdout_subgroup_gaps.csv
-│       ├── initial_feature_comparison.csv
-│       ├── monthly_finances.csv
-│       ├── odds_ratios.csv
-│       ├── partitions.csv
-│       ├── permutation_importance.csv
-│       ├── status_rates.csv
-│       └── threshold_subgroup_gaps.csv
+├── tests/
+├── credit_risk_modeling.ipynb
 ├── project.json
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
-├── tests/
-│   └── test_saved_evidence.py
 └── translations.json
 ```
 
 </details>
+
+<a id="references"></a>
+
+#### References
+
+| Reference | Access |
+|---|---|
+| Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480. | [DOI](https://doi.org/10.1016/j.eswa.2007.12.020) |
+| scikit-learn — StratifiedGroupKFold | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
+| scikit-learn — Probability calibration | [scikit-learn](https://scikit-learn.org/stable/modules/calibration.html) |
+| statsmodels — Generalized linear models | [statsmodels](https://www.statsmodels.org/stable/glm.html) |
+| Basel Committee on Banking Supervision — Basel Framework, CRE35 | [BIS](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15) |
+| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS Foundation](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
+| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
+| Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
+| Trees and Ensembles | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
+| Classifier Evaluation | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
+| Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
+| Interpretability and Reproducibility | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+
+The Knowledge Base technical guides are in Portuguese.
 
 ---
 
@@ -228,24 +168,39 @@ credit_risk_modeling/
 
 ### Setup and Installation
 
-<a id="usage"></a>
-
-From an isolated copy of the project directory, use CPython 3.14.4 on Linux. Keep the environment outside the repository. The dependency profile records the locally verified environment; it is not a complete immutable record of the analytical execution environment. Clean installation on other platforms has not been validated.
+Follow steps 1 and 2 of the [general setup guide](../../CONTRIBUTING.md#setup), using this project’s directory. From the repository root, enter the project directory:
 
 ```bash
-python3.14 -m venv "$HOME/credit-risk-env"
-PY="$HOME/credit-risk-env/bin/python"
-"$PY" -m pip install --only-binary=:all: -r requirements.txt
-"$PY" -m pip check
+cd projects/credit_risk_modeling
 ```
+
+#### 1. Install dependencies and verify the environment
+
+```bash
+python -m pip install --only-binary=:all: pip==26.2
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+```
+
+#### 2. Start JupyterLab and verify the kernel
+
+```bash
+python -m jupyterlab credit_risk_modeling.ipynb
+```
+
+Select the kernel corresponding to the isolated environment and verify `sys.executable`. Inspect saved outputs without executing the notebook in the repository.
+
+<a id="usage"></a>
+
+#### 3. Isolated reproduction
 
 To reproduce in a separate copy, from the directory containing the notebook and `datasets/`, use:
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
-"$PY" -m ipykernel install --user --name credit_risk_reproduction
-"$PY" - <<'PYCODE'
+python -m ipykernel install --user --name credit_risk_reproduction
+python - <<'PYCODE'
 from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
@@ -265,34 +220,59 @@ Full execution includes 405 CV fits, final fits and the already frozen evaluatio
 
 <a id="validation"></a>
 
-[Validation records](../../VALIDATION.md#credit-risk-modeling).
+### Testing and Validation
 
----
+See the [validation records](../../VALIDATION.md#credit-risk-modeling).
 
-<a id="references"></a>
+<details>
+<summary><strong>Recorded Environment</strong></summary>
 
-### References
+Linux x86-64; CPython 3.14.4; pip 26.2. Clean installation of all 65 pinned requirements (64 historical pins plus JupyterLab 4.6.6) passed using wheels only, with `pip check` and JupyterLab version verification. Cross-platform installation and a new full scientific run were not verified.
 
-- [Yeh, I.-C. (2016). *Default of Credit Card Clients* [Dataset]. UCI Machine Learning Repository.](https://doi.org/10.24432/C55S3H)
-- [Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480.](https://doi.org/10.1016/j.eswa.2007.12.020)
-- [scikit-learn — StratifiedGroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html)
-- [scikit-learn — Probability calibration](https://scikit-learn.org/stable/modules/calibration.html)
-- [statsmodels — Generalized linear models](https://www.statsmodels.org/stable/glm.html)
-- [Basel Committee on Banking Supervision — Basel Framework, CRE35](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15)
-- [IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17)](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/)
+</details>
+
+<details>
+<summary><strong>Technical validation details</strong></summary>
+
+Historical execution: 48 code cells, 40 reconciliation checks, 134 notebook cells and 14 native figures (13 in the report). All three saved-evidence tests passed in the clean environment: source and notebook, 14 reconstructed figures and saved tables. No models were refitted.
+
+</details>
+
+<details>
+<summary><strong>Reproduce the validation</strong></summary>
+
+```bash
+python -m pip check
+python -B tests/test_saved_evidence.py
+```
+
+</details>
+
+<details>
+<summary><strong>Limitations and next steps</strong></summary>
+
+- Repeated selection on the same folds; small gains do not establish statistical superiority.
+- No observed LGD, EAD or intervention efficacy; sensitivity scenarios are not macroeconomic forecasts or Basel/IFRS 9 regulatory measurements.
+- Permutation importance concentrated in repayment status; econometric associations and importance do not establish causality.
+- Performance differences by age, education and other groups; excluding demographic predictors does not establish fairness. Small groups do not support conclusions.
+- Investigate stability on new data, alternative imputation and calibration, and verifiable operational costs before any real application.
+
+</details>
 
 ---
 
 <a id="license"></a>
 
-### License
+### Licensing
 
-Licenses apply only where the author holds the necessary rights. Original executable code: MIT; original editorial and analytical content: CC BY-NC 4.0. Third-party data and materials retain their respective terms. The UCI XLS is distributed under CC BY 4.0, with attribution to I.-C. Yeh and unchanged workbook contents.
+The original source code is licensed under the [MIT License](../../LICENSE.md#mit), and the original editorial content under [CC BY-NC 4.0](../../LICENSE.md#cc-by-nc-4-0), within the scope of the author’s rights.
 
-| License | Scope |
-|---|---|
-| [![MIT](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/mit.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#mit) | Original code |
-| [![CC BY-NC 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_nc_4_0.svg)](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#cc-by-nc-4-0) | Original editorial content |
-| [![CC BY 4.0](https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/badges/licenses/cc_by_4_0_data.svg)](https://creativecommons.org/licenses/by/4.0/) | [UCI — Default of Credit Card Clients](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) |
+Third-party materials remain subject to their respective licensing terms. See the [License](../../LICENSE.md#english) for details.
 
-[EP Brand identity](https://github.com/eduardojr-pereira/design-system/blob/main/LICENSE.md#brand-identity).
+---
+
+### Contributions and Security
+
+Contributions are welcome. Please consult the [Contribution Guidelines](../../CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](../../SECURITY.md#english).

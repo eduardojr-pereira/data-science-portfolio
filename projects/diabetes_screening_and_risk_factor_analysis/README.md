@@ -1,34 +1,36 @@
+<a id="readme-top"></a>
+
+<a id="overview"></a>
+
 <div align="center">
 
 # Diabetes Screening and Risk Factor Analysis
 
 <p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Survey-weighted Epidemiology and Cross-sectional Classification*
+*Survey-weighted epidemiology and cross-sectional classification*
 
 </div>
 
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+
 ---
 
-<a id="overview"></a>
+<a id="data-sources"></a>
 
-### Overview
+### Data Sources
 
 Learning Lab using NHANES 2021–2023: epidemiology, classification of reported diagnosis and screening for glycemic flags without reported diagnosis. Cross-sectional study, not incident-risk prediction or a clinical tool.
 
-| Indicator | Value |
-|---|---:|
-| NHANES | 11,933 |
-| Adults | 7,809 |
-| Fasting domain | 2,938 |
-| Configurations | 20 |
-| Charts / tables | 11 / 13 |
+The source is [NHANES August 2021–August 2023](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023), published by CDC/NCHS. It includes 11,933 participants, 7,809 adults and 2,938 in the fasting domain. Seven modules (DEMO_L, DIQ_L, BMX_L, BPXO_L, SMQ_L, GHB_L and GLU_L) use verified XPORT files and codebooks. Microdata remain private under the [acquisition contract](../../data_acquisition/contract.md). The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies.
 
 ---
 
 <a id="methodology"></a>
 
-### Methodology
+### Methodology and Technologies
+
+#### Methodology
 
 1. Verify seven XPORTs and seven codebooks, recover binary-confirmed zero values, and merge on SEQN without deleting rows.
 2. Estimate prevalence using specific weights, strata and PSU; retain the positive-weight base for domain analysis.
@@ -41,30 +43,17 @@ Learning Lab using NHANES 2021–2023: epidemiology, classification of reported 
 
 #### Technologies
 
-`Python`
+| Category | Technologies |
+|---|---|
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/), [SciPy](https://docs.scipy.org/doc/scipy/), [threadpoolctl](https://github.com/joblib/threadpoolctl) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
+| Statistical Inference | [statsmodels](https://www.statsmodels.org/stable/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
 
-> Execution
-
-`pandas`
-
-> Tables
-
-`NumPy`
-
-> Numerical processing
-
-`scikit-learn`
-
-> Modeling
-
-`Plotly`
-
-> Shared visualization
-
-> [!NOTE]
-> See [requirements.txt](./requirements.txt) and [Setup and Installation](#installation) for project-specific dependencies and instructions.
-
-SciPy and statsmodels support survey inference.
+Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for environment instructions.
 
 ---
 
@@ -92,16 +81,26 @@ Cross-sectional; no incident-risk, clinical or external validation; low precisio
 
 <a id="resources"></a>
 
-### Project Resources
+### Resources and References
 
-[Interactive report](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) · [Notebook](./diabetes_screening_and_risk_factor_analysis.ipynb) · [Tables](./outputs/tables/) · [Plotly charts](./outputs/figures/)
+#### Project Resources
+
+| Resource | Purpose |
+|---|---|
+| [Notebook](./diabetes_screening_and_risk_factor_analysis.ipynb) | Aggregate evidence |
+| [Outputs](./outputs/tables/) | 13 analytical tables |
+| [Chart specifications](./outputs/figures/) | 11 native figures and translations |
+| [Data preparation](./prepare_data.py) | Data reconstruction |
+| [Analysis](./diabetes_analysis.py) · [Survey design](./survey_design.py) | Inference and classification |
+| [Tests](./tests/test_saved_evidence.py) | Saved-evidence validation |
+| [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
 The notebook produces native English Plotly figures from saved aggregate evidence without refitting. The report consumes those outputs and the corresponding Portuguese translations.
 
 <a id="contents"></a>
 
 <details>
-<summary><strong>Project tree</strong></summary>
+<summary><strong>Project Structure</strong></summary>
 
 ```text
 diabetes_screening_and_risk_factor_analysis/
@@ -164,11 +163,55 @@ diabetes_screening_and_risk_factor_analysis/
 
 ---
 
+<a id="references"></a>
+
+#### References
+
+| Reference | Access |
+|---|---|
+| NCHS Data Brief 516 | [Published benchmark](https://www.cdc.gov/nchs/products/databriefs/db516.htm) |
+| NHANES | [Analytic guidelines](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx) |
+| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
+| Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
+| Logistic Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
+| Trees and Ensembles | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
+| Classifier Evaluation | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
+| Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
+| Interpretability and Reproducibility | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+| Statistics | [Knowledge Base — Area 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+
+---
+
 <a id="installation"></a>
 
 ### Setup and Installation
 
-Use a compatible environment with [requirements.txt](./requirements.txt). The evidence notebook neither downloads data nor fits models. For independent scientific reproduction, explicitly run from an isolated copy with verified snapshots under the [shared contract](../../data_acquisition/contract.md). Source, pins and reconstruction are in `prepare_data.py`. Do not publish records or individual results. Original versions are recorded in requirements; no clean-install or byte-identical reproduction certification.
+Follow steps 1 and 2 of the [general setup guide](../../CONTRIBUTING.md#setup), using this project’s directory. From the repository root, enter the project directory:
+
+```bash
+cd projects/diabetes_screening_and_risk_factor_analysis
+```
+
+#### 1. Install dependencies and verify the environment
+
+```bash
+python -m pip install --only-binary=:all: pip==26.2
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+```
+
+#### 2. Start JupyterLab and verify the kernel
+
+```bash
+python -m jupyterlab diabetes_screening_and_risk_factor_analysis.ipynb
+```
+
+Select the kernel corresponding to the isolated environment and verify `sys.executable`. Inspect saved outputs without executing the notebook in the repository.
+
+#### 3. Isolated scientific reproduction
+
+The evidence notebook neither downloads data nor fits models. Use an isolated copy and verified private snapshots under the acquisition contract. Do not publish individual records.
 
 ```bash
 export PORTFOLIO_ROOT=/path/to/data-science-portfolio
@@ -193,23 +236,48 @@ The original run read a private intermediate CSV; conversion or version differen
 
 <a id="validation"></a>
 
-[Validation records](../../VALIDATION.md#diabetes-screening-and-risk-factor-analysis).
+### Testing and Validation
 
----
+See the [validation records](../../VALIDATION.md#diabetes-screening-and-risk-factor-analysis).
 
-<a id="references"></a>
+<details>
+<summary><strong>Recorded Environment</strong></summary>
 
-### References
+The maintainer confirmed clean installation of the 13 declared dependencies, including JupyterLab 4.6.6. Original versions were preserved.
 
-- CDC/NCHS: [NHANES August 2021–August 2023](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?Cycle=2021-2023).
-- [NCHS Data Brief 516](https://www.cdc.gov/nchs/products/databriefs/db516.htm).
-- [NHANES analytic guidelines](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx).
-- [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base).
+</details>
+
+<details>
+<summary><strong>Technical validation details</strong></summary>
+
+Historical scientific execution: 20 configurations, 80 outer folds and six synthetic design tests. Plotly regeneration used 11 code cells and aggregate evidence without refitting. Seven saved-evidence tests passed in the isolated baseline copy; this does not certify independent microdata reproduction.
+
+</details>
+
+<details>
+<summary><strong>Reproduce the validation</strong></summary>
+
+```bash
+python -m pip check
+python -B tests/test_saved_evidence.py
+```
+
+</details>
 
 ---
 
 <a id="license"></a>
 
-### License
+### Licensing
 
-[Portfolio licenses](../../README.md#license). The [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html) applies to NHANES data; attribution to CDC/NCHS. No duplicated local license or reassignment of third-party rights.
+The original source code is licensed under the [MIT License](../../LICENSE.md#mit), and the original editorial content under [CC BY-NC 4.0](../../LICENSE.md#cc-by-nc-4-0), within the scope of the author’s rights.
+
+Third-party materials remain subject to their respective licensing terms. See the [License](../../LICENSE.md#english) for details.
+
+---
+
+### Contributions and Security
+
+Contributions are welcome. Please consult the [Contribution Guidelines](../../CONTRIBUTING.md#english) before submitting issues or pull requests.
+
+To report security vulnerabilities, please follow the [Security Policy](../../SECURITY.md#english).

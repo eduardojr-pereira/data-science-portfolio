@@ -1,67 +1,68 @@
+<a id="readme-top"></a>
+
+<a id="overview"></a>
+
 <div align="center">
 
 # Classificação de Câncer de Mama
 
 <p align="center"><a href="../../README.pt-BR.md#projects">← Projetos</a> | <a href="./README.md">Read in English</a></p>
 
-*Classificação diagnóstica retrospectiva e validação aninhada*
+*Análise retrospectiva da classificação diagnóstica do câncer de mama a partir de medidas de núcleos celulares, aprendizado supervisionado, validação cruzada aninhada e calibração de probabilidades.*
 
 </div>
 
+
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+
 ---
 
-<a id="overview"></a>
+<a id="data-sources"></a>
 
-### Visão Geral
+### Fontes de Dados
 
-Este Learning Lab analisa medidas de núcleos celulares de imagens digitalizadas de punções aspirativas por agulha fina no dataset histórico WDBC. O objetivo é comparar classificadores binários e examinar discriminação, calibração e erros. Não é rastreamento populacional, previsão de risco futuro ou ferramenta clínica.
+O estudo utiliza o [conjunto Breast Cancer Wisconsin (Diagnostic) (WDBC)](https://archive.ics.uci.edu/dataset/17/breast-cancer-wisconsin-diagnostic), publicado por Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993) no UCI Machine Learning Repository ([DOI: 10.24432/C5DW2B](https://doi.org/10.24432/C5DW2B)). Contém 569 observações, sendo 357 casos benignos e 212 malignos, e 30 preditores derivados de medidas de núcleos celulares em imagens digitalizadas de punções aspirativas por agulha fina.
 
-| Indicador | Valor |
-|---|---:|
-| Observações | 569 |
-| Preditores | 30 |
-| Benignos / malignos | 357 / 212 |
-| Folds externos / internos | 5 / 4 |
-| Gráficos / tabelas | 7 / 8 |
+Os arquivos oficiais são [`wdbc.data`](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data) e [`wdbc.names`](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.names). O conjunto é licenciado sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dados brutos, entradas analíticas, predições individuais, membros das partições e proveniência original são mantidos privadamente conforme o [contrato compartilhado de aquisição](../../data_acquisition/contract.md).
+
+> [!CAUTION]
+> Este conjunto histórico único permite estudar classificação diagnóstica retrospectiva, não rastreamento populacional ou previsão de risco futuro.
 
 ---
 
 <a id="methodology"></a>
 
-### Metodologia
+### Metodologia e Tecnologias
 
-1. Verificar hashes, dimensões, ausência de valores não finitos e perfis duplicados; excluir o identificador.
-2. Fixar 30 atributos, semente 42 e limiar 0,5 antes da avaliação.
-3. Comparar Dummy prior, regressão logística (C: 0,1; 1; 10), SVM RBF (C: 0,5; 2; 8; gamma: scale ou 0,01) e floresta aleatória (120 árvores, profundidade 4 ou ilimitada, folhas mínimas 1 ou 5).
-4. Selecionar hiperparâmetros e família por AP média nos quatro folds internos, dentro de cada fold externo; excluir Dummy da seleção de família. Ajustar a escala exclusivamente no treino, com calibração sigmoide do SVM em três folds internos de cada ajuste.
-5. Avaliar os cinco folds externos, probabilidades OOF, calibração em dez bins e importância por permutação nos testes externos apenas para interpretação.
+#### Metodologia
+
+A análise compara classificadores binários quanto à discriminação, calibração e erros de classificação. A verificação da fonte e a preparação dos atributos precedem a validação cruzada aninhada. A seleção de hiperparâmetros e famílias ocorre exclusivamente nas partições internas, enquanto as externas estimam o desempenho em observações excluídas do ajuste.
+
+<details>
+<summary><strong>Protocolo de validação aninhada</strong></summary>
+
+1. Foram verificados hashes, dimensões, valores não finitos e perfis duplicados; o identificador foi excluído.
+2. Os 30 atributos, a semente 42 e o limiar 0,5 foram definidos antes da avaliação.
+3. A comparação incluiu o Dummy baseado nas proporções das classes, regressão logística (C: 0,1; 1; 10), máquina de vetores de suporte (SVM) com função de base radial (RBF) (C: 0,5; 2; 8; gamma: scale ou 0,01) e floresta aleatória (120 árvores, profundidade 4 ou ilimitada, folhas mínimas 1 ou 5).
+4. Os hiperparâmetros e a família foram selecionados pela precisão média (average precision, AP) em quatro partições internas de cada partição externa; o Dummy foi excluído da seleção de família. A escala foi ajustada exclusivamente no treino, com calibração sigmoide do SVM em três partições internas de cada ajuste.
+5. A avaliação utilizou cinco partições externas, probabilidades fora da amostra (out-of-fold, OOF), dez intervalos de calibração e importância por permutação nos testes externos apenas para interpretação.
+
+</details>
 
 <a id="technologies"></a>
 
 #### Tecnologias
 
-`Python`
+| Categoria | Tecnologias |
+|---|---|
+| Programação | [Python](https://docs.python.org/3/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/), [ipykernel](https://ipykernel.readthedocs.io/) |
+| Computação Numérica | [NumPy](https://numpy.org/doc/) |
+| Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
+| Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
+| Visualização de Dados | [Plotly](https://plotly.com/python/) |
 
-> Execução
-
-`pandas`
-
-> Tabelas
-
-`NumPy`
-
-> Processamento numérico
-
-`scikit-learn`
-
-> Modelos e validação
-
-`Plotly`
-
-> Visualização científica compartilhada
-
-> [!NOTE]
-> Consulte [requirements.txt](./requirements.txt) e [Instalação e Configuração](#installation) para as dependências e instruções específicas do projeto.
+As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para as instruções de ambiente.
 
 ---
 
@@ -77,72 +78,74 @@ Este Learning Lab analisa medidas de núcleos celulares de imagens digitalizadas
 | Floresta aleatória | 0,987552 | 0,985274 | 0,987613 | 0,952548 | 0,034693 |
 | Seleção interna | 0,994465 | 0,994018 | 0,995283 | 0,975395 | 0,022094 |
 
-SVM foi selecionado internamente nos cinco folds externos. No limiar fixo, foram 353 verdadeiros negativos, 4 falsos positivos, 10 falsos negativos e 202 verdadeiros positivos; sensibilidade 0,952830 e especificidade 0,988796. A regressão logística teve AP média externa ligeiramente superior. Não há teste de superioridade estatística. A AP é distinta da área trapezoidal sob a curva precision–recall; o desvio-padrão entre folds dependentes não é intervalo de confiança.
-
-<details>
-<summary><strong>Limitações</strong></summary>
-
-Dataset único e histórico; sem holdout externo, validação clínica prospectiva, inferência causal ou modelo para implantação. A importância por permutação é sensível à correlação entre atributos. As curvas OOF combinam estimadores de folds diferentes. O limiar não é recomendado para decisões clínicas.
-
-</details>
+SVM foi selecionado internamente nos cinco partições externos. No limiar fixo, foram 353 verdadeiros negativos, 4 falsos positivos, 10 falsos negativos e 202 verdadeiros positivos; sensibilidade 0,952830 e especificidade 0,988796. A regressão logística teve AP média externa ligeiramente superior. Não há teste de superioridade estatística. A AP é distinta da área trapezoidal sob a curva precision–recall; o desvio-padrão entre partições dependentes não é intervalo de confiança.
 
 ---
 
 <a id="resources"></a>
 
-### Recursos do Projeto
+### Recursos e Referências
 
-[Relatório interativo](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) · [Notebook](./breast_cancer_classification.ipynb) · [Tabelas](./outputs/tables/) · [Gráficos Plotly](./outputs/figures/)
+#### Recursos do Projeto
 
-O notebook produz figuras Plotly nativas; [prepare_data.py](./prepare_data.py) valida a origem e prepara os dados. O relatório consome as figuras públicas e as traduções correspondentes em português.
+| Recurso | Finalidade |
+|---|---|
+| [Notebook](./breast_cancer_classification.ipynb) | Classificação diagnóstica e calibração de probabilidades |
+| [Resultados exportados](./outputs/tables/) | Oito tabelas analíticas |
+| [Especificações dos gráficos](./outputs/figures/) | 7 figuras JSON nativas em inglês e traduções em português |
+| [Preparação dos dados](./prepare_data.py) | Validação e transformação da fonte |
+| [Testes](./tests/) | Validação das evidências armazenadas |
+| [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
 <a id="contents"></a>
 
 <details>
-<summary><strong>Árvore do projeto</strong></summary>
+<summary><strong>Estrutura do Projeto</strong></summary>
 
 ```text
 breast_cancer_classification/
 ├── breast_cancer_classification.ipynb
 ├── content/
-│   └── project_content.html
 ├── outputs/
 │   ├── figures/
-│   │   ├── calibration_curves.json
-│   │   ├── class_distribution.json
-│   │   ├── fold_comparison.json
-│   │   ├── permutation_importance.json
-│   │   ├── precision_recall_curves.json
-│   │   ├── pt-BR/
-│   │   │   ├── calibration_curves.json
-│   │   │   ├── class_distribution.json
-│   │   │   ├── fold_comparison.json
-│   │   │   ├── permutation_importance.json
-│   │   │   ├── precision_recall_curves.json
-│   │   │   ├── roc_curves.json
-│   │   │   └── selected_confusion.json
-│   │   ├── roc_curves.json
-│   │   └── selected_confusion.json
 │   └── tables/
-│       ├── calibration_bins.csv
-│       ├── class_distribution.csv
-│       ├── confusion_matrix.csv
-│       ├── feature_summary.csv
-│       ├── fold_metrics.csv
-│       ├── inner_selection.csv
-│       ├── metrics.csv
-│       └── permutation_importance.csv
 ├── prepare_data.py
 ├── project.json
 ├── README.md
 ├── README.pt-BR.md
 ├── requirements.txt
 ├── tests/
-│   └── test_saved_evidence.py
 └── translations.json
 ```
 
 </details>
+
+<details>
+<summary><strong>Especificações de visualização e integração</strong></summary>
+
+O relatório bilíngue integra sete figuras Plotly nativas e suas traduções em português. As figuras e as tabelas analíticas são mantidas como evidências armazenadas; a integração não exige novo ajuste dos modelos. Os contratos de publicação, os rótulos bilíngues e o conteúdo editorial são mantidos nos respectivos recursos indicados acima.
+
+</details>
+
+<a id="references"></a>
+
+#### Referências
+
+| Referência | Acesso |
+|---|---|
+| Validação cruzada aninhada | [scikit-learn — validação cruzada aninhada](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
+| Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
+| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
+| Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
+| Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
+| Máquinas de Vetores de Suporte | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/08_svm.pdf) |
+| Árvores e Ensembles | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
+| Avaliação de Classificadores | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
+| Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
+| Interpretabilidade e Reprodutibilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
+
+Os guias técnicos da Knowledge Base estão em português.
 
 ---
 
@@ -150,7 +153,32 @@ breast_cancer_classification/
 
 ### Instalação e Configuração
 
-Use um ambiente compatível com [requirements.txt](./requirements.txt). Python 3.14.4 e as versões de NumPy, pandas, scikit-learn, Plotly, nbformat, nbclient, IPython e ipykernel constam da execução; o pin auxiliar de jupyter-client foi confirmado no ambiente local de referência. Não é uma certificação de instalação limpa. A reprodução integral é deliberada e inclui treino: copie o projeto para fora do Git, use o checkout correspondente do Portfolio, configure as variáveis abaixo e execute todas as células a partir da cópia isolada. O dataset privado deve estar previamente preparado; o notebook não o baixa. O destino deve ser novo e externo ao Git.
+Siga as etapas 1 e 2 do [guia geral de instalação](../../CONTRIBUTING.md#setup-pt-br), utilizando o diretório deste projeto. A partir da raiz do repositório, acesse o diretório do projeto:
+
+```bash
+cd projects/breast_cancer_classification
+```
+
+#### 1. Instale as dependências e verifique o ambiente
+
+```bash
+python -m pip install --only-binary=:all: pip==26.2
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+```
+
+#### 2. Inicie o JupyterLab e verifique o kernel
+
+```bash
+python -m jupyterlab breast_cancer_classification.ipynb
+```
+
+Selecione o kernel correspondente ao ambiente isolado e verifique `sys.executable`. Inspecione os resultados armazenados sem executar o notebook no repositório. A execução integral exige uma cópia fora do Git, o checkout correspondente do Portfolio, dados privados verificados e um novo diretório externo de saída.
+
+#### 3. Prepare e verifique a entrada analítica
+
+<details>
+<summary><strong>Proveniência histórica da execução e verificação da entrada</strong></summary>
 
 ```bash
 export PORTFOLIO_ROOT=/path/to/data-science-portfolio
@@ -166,11 +194,9 @@ Revisões de execução:
 - `analytical.csv` SHA-256: `7c351d3266a59443aacecf4a9b372ed31ed29a24a8b68de2cd0e20f15feb07f6`
 - `provenance.json` SHA-256: `65f4179668918c9fc1b53ac579ec720660d08923717d924511bdcf922ecc033a`
 
-O notebook verifica os dois arquivos em `$WDBC_DATA_ROOT/derived/breast_cancer_classification/1381857e116b14543240cf631e1d85480bebfb8fe884cc3a657c459c052c1e18/`. As revisões acima identificam a execução científica histórica, não o commit posterior de publicação. O conjunto bruto, a entrada analítica, as predições individuais, os membros dos folds e a proveniência original são preservados privadamente e não integram o repositório público.
+O notebook verifica os dois arquivos em `$WDBC_DATA_ROOT/derived/breast_cancer_classification/1381857e116b14543240cf631e1d85480bebfb8fe884cc3a657c459c052c1e18/`. As revisões acima identificam a execução científica histórica, não o commit posterior de publicação.
 
-#### Preparação e verificação da entrada analítica
-
-Adquira separadamente os arquivos oficiais [wdbc.data](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data) e [wdbc.names](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.names), conforme o [contrato compartilhado de aquisição](../../data_acquisition/contract.md). Use um diretório privado confiável fora do Git e do build público e confira os digests observados abaixo; são hashes dos snapshots registrados, não checksums fornecidos pela UCI. No diretório isolado do projeto que contém `prepare_data.py`, substitua os caminhos pelos arquivos locais existentes e execute a verificação offline a seguir. Ela reconstrói e confere o CSV analítico em memória, sem ajuste de modelos ou escrita de arquivos.
+Adquira separadamente os dois arquivos oficiais indicados em [Fontes de Dados](#data-sources), conforme o contrato de aquisição. Use um diretório privado confiável fora do Git e do build público e confira os hashes observados abaixo; são hashes dos snapshots registrados, não checksums fornecidos pela UCI. No diretório isolado do projeto que contém `prepare_data.py`, substitua os caminhos pelos arquivos locais existentes e execute a verificação offline a seguir. Ela reconstrói e confere o CSV analítico em memória, sem ajuste de modelos ou escrita de arquivos.
 
 ```bash
 python -B - /path/to/wdbc.data /path/to/wdbc.names <<'PY'
@@ -188,31 +214,75 @@ print(quality)
 PY
 ```
 
-Para uma reexecução exata do notebook preservado, os arquivos originais e verificados `analytical.csv` e `provenance.json` precisam estar disponíveis no caminho derivado acima. Um novo recibo de proveniência pode diferir em datas e caminhos locais; não deve ser apresentado como original nem usado para contornar a verificação de hash do notebook. Leitores independentes podem verificar a transformação analítica e inspecionar os outputs salvos com o código público e os arquivos oficiais; esta publicação não fornece uma reexecução integral exata com proveniência recém-adquirida. Não execute a aquisição automaticamente no notebook ou durante o build do site.
+Para uma reexecução exata do notebook preservado, os arquivos originais e verificados `analytical.csv` e `provenance.json` precisam estar disponíveis no caminho derivado acima. Um novo recibo de proveniência pode diferir em datas e caminhos locais; não deve ser apresentado como original nem usado para contornar a verificação de hash do notebook. Leitores independentes podem verificar a transformação analítica e inspecionar os resultados armazenados com o código público e os arquivos oficiais; esta publicação não fornece uma reexecução integral exata com proveniência recém-adquirida. Não execute a aquisição automaticamente no notebook ou durante o build do site.
+
+</details>
 
 ---
 
 <a id="validation"></a>
 
-[Registros de validação](../../VALIDATION.md#breast-cancer-classification-pt-br).
+### Testes e Validação
 
----
+Consulte os [resultados, ambientes registrados e limites da validação](../../VALIDATION.md#breast-cancer-classification-pt-br). Os detalhes técnicos e procedimentos de reprodução permanecem abaixo.
 
-<a id="references"></a>
+<details>
+<summary><strong>Ambiente Registrado</strong></summary>
 
-### Referências
+**Execução histórica:** Python 3.14.4; NumPy 2.5.4; pandas 3.1.1; scikit-learn 1.9.1; Plotly 7.1.0; nbformat 5.11.1; nbclient 0.11.0; IPython 9.18.1; ipykernel 7.4.0.
 
-- Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993). [Breast Cancer Wisconsin (Diagnostic)](https://doi.org/10.24432/C5DW2B) [Dataset]. UCI Machine Learning Repository.
-- [UCI dataset 17](https://archive.ics.uci.edu/dataset/17/breast-cancer-wisconsin-diagnostic).
-- [scikit-learn: nested cross-validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html).
-- [Scientific Colour Maps](https://www.fabiocrameri.ch/colourmaps/).
+**Ambiente local de referência:** jupyter-client 8.10.0.
+
+**Instalação limpa posterior:** CPython 3.14.4, pip 26.2 e as dez dependências declaradas, incluindo JupyterLab 4.6.6. Essas versões não constituem uma lista completa de dependências transitivas.
+
+</details>
+
+<details>
+<summary><strong>Detalhes técnicos da validação</strong></summary>
+
+**Proveniência da execução.** A regeneração Plotly registrada executou 10 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos resultados e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+
+**Execução original.** Em 09/12/2026: 10 células de código, 2.845 predições OOF, 25 registros de avaliação por partição, sete figuras e 28 combinações de idioma/tema.
+
+**Reconciliação das evidências.** A reconciliação independente dos artefatos salvos verificou 25 particionamentos, 550 valores de métricas/contagens e 41 intervalos de calibração, sem reajustar modelos. O aceite analítico limitou-se a essas verificações. O notebook publicado preserva todas as fontes, resultados numéricos, figuras e contagens de execução.
+
+**Aviso de compatibilidade.** As 375 ocorrências idênticas de FutureWarning do SVC em scikit-learn 1.9.1 foram condensadas em um aviso editorial que mantém a contagem e omite o caminho local privado. O original foi preservado privadamente. A remoção anunciada do parâmetro probability em 1.11 exige avaliação específica de compatibilidade e revalidação científica; o código de treino não foi alterado.
+
+**Validação de integração.** A validação abrangeu sete figuras em dois idiomas, dois temas e áreas de visualização em computadores e dispositivos móveis do Chromium (56/56 apresentações), sem reajuste dos modelos. O site publicado passou na auditoria registrada de HTTP 200, tamanho e SHA-256 para 213/213 arquivos públicos. Essas verificações não certificam aceite visual humano, compatibilidade entre navegadores, validade clínica, instalação limpa ou reprodução científica integral independente.
+
+**Validação do ambiente limpo.** Um ambiente virtual Linux separado, com CPython 3.14.4 e pip 26.2, instalou as dez dependências declaradas utilizando distribuições binárias, incluindo JupyterLab 4.6.6. As dez verificações de versões e importações foram aprovadas, o `pip check` não identificou conflitos e os dois testes de evidências armazenadas foram aprovados. O repositório permaneceu inalterado.
+
+</details>
+
+<details>
+<summary><strong>Reproduzir a validação</strong></summary>
+
+No diretório do projeto, verifique as dependências e evidências armazenadas sem ajustar modelos ou acessar a rede:
+
+```bash
+python -m pip check
+python -B tests/test_saved_evidence.py
+```
+
+</details>
+
+> [!CAUTION]
+> Não há conjunto de teste externo independente, validação clínica prospectiva, inferência causal ou modelo para implantação. A importância por permutação é sensível à correlação entre atributos; as curvas OOF combinam estimadores de partições distintas. O limiar não é recomendado para decisões clínicas. A instalação limpa não comprova compatibilidade multiplataforma, ausência de vulnerabilidades ou reprodução científica integral independente.
 
 ---
 
 <a id="license"></a>
 
-### Licença
+### Licenciamento
 
-O código e conteúdo autorais seguem as licenças institucionais do Portfolio, no escopo dos direitos do autor: MIT e CC BY-NC 4.0. O dataset WDBC original é [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); atribuição na seção Referências. Materiais de terceiros mantêm seus termos.
+O código-fonte original é licenciado sob a [Licença MIT](../../LICENSE.md#mit-pt-br), e o conteúdo editorial original sob a [CC BY-NC 4.0](../../LICENSE.md#cc-by-nc-4-0-pt-br), no âmbito dos direitos do autor.
 
-[Licenças do Portfolio](../../README.pt-BR.md#license)
+Os materiais de terceiros permanecem sujeitos aos respectivos termos de licenciamento. Consulte a [Licença](../../LICENSE.md#portugues) para mais detalhes.
+
+---
+
+### Contribuições e Segurança
+
+Contribuições são bem-vindas. Consulte as [Diretrizes de Contribuição](../../CONTRIBUTING.md#portugues) antes de abrir issues ou pull requests.
+
+Para reportar vulnerabilidades de segurança, siga a [Política de Segurança](../../SECURITY.md#portugues).

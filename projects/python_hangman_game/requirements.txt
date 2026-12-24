@@ -1,3 +1,10 @@
+# Python Hangman Game dependencies
+# Reference interpreter: CPython 3.14.4.
 # Notebook dependencies only; terminal and browser games do not require these packages.
+
+# Interactive Computing
 ipython==9.18.1
+jupyterlab==4.6.6
+
+# Data Visualization
 plotly==7.1.0

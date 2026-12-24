@@ -70,7 +70,7 @@ Python 3.14.4; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2,
 
 #### Native figure and saved evidence validation
 
-Use a compatible existing environment or deliberately provision one from `requirements_validation.txt`. The following checks read the existing datasets, predictions, metrics and native figures; they neither fit models nor modify outputs.
+Use a compatible existing environment or deliberately provision one from `requirements.txt`. The following checks read the existing datasets, predictions, metrics and native figures; they neither fit models nor modify outputs.
 
 ```bash
 python -B tests/test_chart_specs.py --project .
@@ -78,7 +78,9 @@ python -B tests/test_chart_specs.py --project .
 
 The 23 tests cover the 16 native figures in both languages, the temporal protocol, cross-validation folds and statistics, holdout coverage, training-only references, and metrics recomputed from saved evidence. The regression uses tolerances appropriate to stored precision. Full notebook reproduction and website validation are separate operations.
 
-The reference environment is Linux. The 25 code cells executed successfully on 2026-12-05. The three dependency profiles passed `pip check` of the installed environment and three offline dry-runs on 2026-12-06. These checks do not establish clean installation or absence of vulnerabilities.
+The reference environment is Linux. The 25 code cells executed successfully on 2026-12-05. The three dependency profiles passed `pip check` of the installed environment and three offline dry-runs on 2026-12-06. Those historical checks did not establish clean installation or absence of vulnerabilities.
+
+**Consolidated environment validation (2026-12-23).** A clean Linux virtual environment using CPython 3.14.4 and pip 26.2 successfully installed all 99 pinned dependencies from the consolidated `requirements.txt` using binary distributions. `pip check` reported no broken requirements, and all 23 saved-evidence tests passed. This validation did not rerun the notebook or establish cross-platform compatibility or absence of vulnerabilities.
 
 [Project documentation](./projects/bike_sharing/README.md)
 
@@ -103,7 +105,9 @@ The report displays 13 of the 14 native figures. The paired ensemble-difference 
 | Reproduction | **Recorded** | Historical scientific run: 48 code cells, 14 PNGs, 40 reconciliation checks passed; focused tests reconstruct figures without retraining |
 | Coverage | **Recorded** | Selected initial benchmark, ablation and econometric metrics; later experiment tables and probabilities; holdout reproduced |
 | Notebook | **Recorded** | 134 cells, 14 chapters; no error outputs |
-| Limitation | **Not verified** | Local reproduction with the same data and partitions; not external validation |
+| Clean installation | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 65 pinned requirements; wheels only; pip check; JupyterLab 4.6.6 |
+| Saved evidence | **PASS** | 3/3 tests in the clean environment; no refitting |
+| Limitation | **Not verified** | New full scientific execution, external validation and cross-platform installation |
 
 The hashes identify the analytical freeze on 2026-12-06, the original inputs and the distributed notebook. The analytical freeze identifies the recorded execution; the distributed hash identifies the repository artifact.
 
@@ -134,6 +138,8 @@ Run `python -B tests/test_saved_evidence.py` from the project directory in a com
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 24 unit tests; 8 code cells |
+| Python tests | **PASS** | 26/26; 4.368 s; historical aggregate evidence checked |
+| Clean environment | **PASS** | Python 3.14.4; pip 26.2; 3 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 8 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The 24,000 historical games were not replayed individually. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -162,6 +168,8 @@ Scientific status: PASS_WITH_LIMITATIONS. No independent human or external valid
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 23 code cells |
+| Saved evidence and charts | **PASS** | 8/8 tests without refitting |
+| Clean environment | **PASS** | Python 3.14.4; pip 26.2; 10 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 23 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -212,6 +220,8 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 
 [Project documentation](./projects/breast_cancer_classification/README.md)
 
+**Clean environment validation.** A separate Linux virtual environment with CPython 3.14.4 and pip 26.2 installed all ten declared dependencies using binary distributions, including JupyterLab 4.6.6. All ten version and import checks passed, `pip check` reported no broken requirements, and both saved-evidence tests passed. The repository remained unchanged.
+
 </details>
 
 ---
@@ -226,7 +236,9 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 12 code cells; 38/38 artifact hashes |
-| New execution | **Not verified** | Not performed in this documentation revision |
+| Clean installation | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 12 pinned dependencies; wheels only; pip check; JupyterLab 4.6.6 |
+| Saved-evidence validation | **PASS** | 78 metrics; 2,159 valid ARIs; selection; five cluster summaries; nine chart arrays; six tables; notebook structure; no refit |
+| New full notebook execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 12 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
 
@@ -252,6 +264,8 @@ python -B tests/test_saved_evidence.py
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 20 configurations; 80 outer folds |
+| Clean environment | **PASS** | 13 declared dependencies; maintainer confirmation |
+| Saved evidence | **PASS** | 7 tests in isolated baseline |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 11 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -278,6 +292,8 @@ python -B tests/test_saved_evidence.py
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | Eight official indicators match rounding |
+| Saved evidence | **PASS** | 9/9 tests; no private microdata refit |
+| Clean environment | **PASS** | Python 3.14.4; pip 26.2; 6 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 22 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -304,6 +320,8 @@ python -B tests/test_saved_evidence.py
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | Four notebooks; 6,497 audited predictions |
+| Clean environment | **PASS** | Linux; CPython 3.14.4; pip 26.2; four declared pins installed from wheels; `pip check` passed |
+| Editorial tests | **PASS** | 3/3 in 0.617 s; eight `Pandas4Warning` messages for `float_precision` across three notebooks |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 34 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebooks preserve their pre-regeneration output and execution-metadata state, including missing counters where applicable; they are not a complete transcript of that later run. Figures were regenerated separately.
@@ -390,7 +408,7 @@ Python 3.14.4; numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2,
 
 #### Validação de figuras nativas e evidências salvas
 
-Utilize um ambiente compatível existente ou configure intencionalmente um conforme `requirements_validation.txt`. Os controles abaixo leem datasets, previsões, métricas e figuras nativas existentes; não ajustam modelos nem alteram outputs.
+Utilize um ambiente compatível existente ou configure intencionalmente um conforme `requirements.txt`. Os controles abaixo leem datasets, previsões, métricas e figuras nativas existentes; não ajustam modelos nem alteram outputs.
 
 ```bash
 python -B tests/test_chart_specs.py --project .
@@ -398,7 +416,9 @@ python -B tests/test_chart_specs.py --project .
 
 Os 23 testes cobrem as 16 figuras nativas nos dois idiomas, protocolo temporal, folds e estatísticas da validação cruzada, cobertura do holdout, referências calculadas apenas no treino e métricas recalculadas a partir das evidências salvas. A regressão utiliza tolerâncias compatíveis com a precisão armazenada. Reprodução integral do notebook e validação do website são operações separadas.
 
-O ambiente de referência é Linux. As 25 células de código foram executadas com sucesso em 2026-12-05. Os três perfis de dependências passaram por `pip check` do ambiente instalado e três dry-runs offline em 06/12/2026. Esses testes não comprovam instalação limpa nem ausência de vulnerabilidades.
+O ambiente de referência é Linux. As 25 células de código foram executadas com sucesso em 2026-12-05. Os três perfis de dependências passaram por `pip check` do ambiente instalado e três dry-runs offline em 06/12/2026. Esses testes históricos não comprovaram instalação limpa nem ausência de vulnerabilidades.
+
+**Validação do ambiente consolidado (23/12/2026).** Um ambiente virtual limpo em Linux, com CPython 3.14.4 e pip 26.2, permitiu instalar as 99 dependências com versões fixadas do `requirements.txt` consolidado utilizando distribuições binárias. O `pip check` não identificou conflitos e os 23 testes de evidências armazenadas foram aprovados. Essa validação não reexecutou o notebook nem comprovou compatibilidade multiplataforma ou ausência de vulnerabilidades.
 
 [Documentação do projeto](./projects/bike_sharing/README.pt-BR.md)
 
@@ -409,7 +429,7 @@ O ambiente de referência é Linux. As 25 células de código foram executadas c
 <a id="credit-risk-modeling-pt-br"></a>
 
 <details>
-<summary><strong>Credit Risk Modeling</strong></summary>
+<summary><strong>Modelagem de Risco de Crédito</strong></summary>
 
 #### Resultados da Validação
 
@@ -423,7 +443,9 @@ O relatório exibe 13 das 14 figuras nativas. O gráfico de diferenças pareadas
 | Reprodução | **Registrado** | Execução científica histórica: 48 células de código, 14 PNGs e 40 controles aprovados; testes focados reconstroem figuras sem novo treinamento |
 | Abrangência | **Registrado** | Métricas selecionadas de benchmark inicial, ablação e econometria; tabelas e probabilidades dos experimentos posteriores; holdout reproduzido |
 | Notebook | **Registrado** | 134 células, 14 capítulos; sem outputs de erro |
-| Limitação | **Não verificado** | Reprodução no ambiente local com os mesmos dados e partições; não validação externa |
+| Instalação limpa | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 65 requisitos fixados; apenas wheels; pip check; JupyterLab 4.6.6 |
+| Evidências armazenadas | **PASS** | 3/3 testes no ambiente limpo; sem novo ajuste de modelos |
+| Limitação | **Não verificado** | Nova execução científica integral, validação externa e instalação multiplataforma |
 
 Os hashes identificam o registro analítico de 06/12/2026, as entradas originais e o notebook distribuído. O registro analítico identifica a execução; o hash do notebook distribuído identifica o artefato do repositório.
 
@@ -454,6 +476,8 @@ Execute `python -B tests/test_saved_evidence.py` no diretório do projeto, em am
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 24 testes unitários; 8 células de código |
+| Testes Python | **PASS** | 26/26; 4,368 s; evidências agregadas históricas verificadas |
+| Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 3 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 8 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. As 24.000 partidas históricas não foram repetidas individualmente. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
@@ -475,13 +499,15 @@ Status científico: PASS_WITH_LIMITATIONS. Não se reivindica validação humana
 <a id="iris-species-classification-pt-br"></a>
 
 <details>
-<summary><strong>Classificação de Espécies Iris</strong></summary>
+<summary><strong>Classificação de Espécies de Iris</strong></summary>
 
 #### Resultados da Validação
 
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 23 células de código |
+| Evidências e gráficos | **PASS** | 8/8 testes sem reajuste |
+| Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 10 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 23 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
@@ -532,6 +558,8 @@ Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c5
 
 [Documentação do projeto](./projects/breast_cancer_classification/README.pt-BR.md)
 
+**Validação do ambiente limpo.** Um ambiente virtual Linux separado, com CPython 3.14.4 e pip 26.2, instalou as dez dependências declaradas utilizando distribuições binárias, incluindo JupyterLab 4.6.6. As dez verificações de versões e importações foram aprovadas, o `pip check` não identificou conflitos e os dois testes de evidências armazenadas foram aprovados. O repositório permaneceu inalterado.
+
 </details>
 
 ---
@@ -546,7 +574,9 @@ Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c5
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 12 células de código; 38/38 hashes de artefatos |
-| Nova execução | **Não verificado** | Não realizada nesta revisão documental |
+| Instalação limpa | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 12 dependências fixadas; somente wheels; pip check; JupyterLab 4.6.6 |
+| Validação de evidências salvas | **PASS** | 78 métricas; 2.159 ARIs válidos; seleção; cinco resumos de grupos; nove arrays de gráficos; seis tabelas; estrutura do notebook; sem reajuste |
+| Nova execução integral do notebook | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 12 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
 
@@ -572,6 +602,8 @@ python -B tests/test_saved_evidence.py
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 20 configurações; 80 folds externos |
+| Ambiente limpo | **PASS** | 13 dependências declaradas; confirmação do mantenedor |
+| Evidências salvas | **PASS** | 7 testes na baseline isolada |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 11 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
@@ -598,6 +630,8 @@ python -B tests/test_saved_evidence.py
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | Oito indicadores oficiais coincidem no arredondamento |
+| Evidências salvas | **PASS** | 9/9 testes; sem reajuste com microdados privados |
+| Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 6 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 22 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
@@ -617,13 +651,15 @@ python -B tests/test_saved_evidence.py
 <a id="wine-data-analysis-pt-br"></a>
 
 <details>
-<summary><strong>Wine Data Analysis</strong></summary>
+<summary><strong>Análise de Dados de Vinhos</strong></summary>
 
 #### Resultados da Validação
 
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | Quatro notebooks; 6.497 predições auditadas |
+| Ambiente limpo | **PASS** | Linux; CPython 3.14.4; pip 26.2; quatro dependências declaradas instaladas por wheels; `pip check` aprovado |
+| Testes editoriais | **PASS** | 3/3 em 0,617 s; oito avisos `Pandas4Warning` relativos a `float_precision` em três notebooks |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 34 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. Os notebooks distribuídos preservam o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constituem uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.

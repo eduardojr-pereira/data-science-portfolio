@@ -110,7 +110,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Bike Sharing provides additional `requirements_interactive.txt` and `requirements_validation.txt` profiles. Follow its README; the former includes JupyterLab.
+Bike Sharing includes analytical, interactive and validation dependencies in its `requirements.txt`. Follow its README.
 
 #### 4. Start JupyterLab and verify the kernel
 
@@ -325,7 +325,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-O Bike Sharing possui perfis adicionais `requirements_interactive.txt` e `requirements_validation.txt`. Siga o README correspondente; o primeiro inclui JupyterLab.
+O Bike Sharing reúne dependências analíticas, interativas e de validação em seu `requirements.txt`. Siga o README correspondente.
 
 #### 4. Inicie o JupyterLab e confira o kernel
 
