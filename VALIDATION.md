@@ -214,6 +214,8 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 
 [Project documentation](./projects/breast_cancer_classification/README.md)
 
+**Clean environment validation.** A separate Linux virtual environment with CPython 3.14.4 and pip 26.2 installed all ten declared dependencies using binary distributions, including JupyterLab 4.6.6. All ten version and import checks passed, `pip check` reported no broken requirements, and both saved-evidence tests passed. The repository remained unchanged.
+
 </details>
 
 ---
@@ -535,6 +537,8 @@ python -B tests/test_saved_evidence.py
 Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c55a8affffc466b8c997ef7dd3da306051`.
 
 [Documentação do projeto](./projects/breast_cancer_classification/README.pt-BR.md)
+
+**Validação do ambiente limpo.** Um ambiente virtual Linux separado, com CPython 3.14.4 e pip 26.2, instalou as dez dependências declaradas utilizando distribuições binárias, incluindo JupyterLab 4.6.6. As dez verificações de versões e importações foram aprovadas, o `pip check` não identificou conflitos e os dois testes de evidências armazenadas foram aprovados. O repositório permaneceu inalterado.
 
 </details>
 
