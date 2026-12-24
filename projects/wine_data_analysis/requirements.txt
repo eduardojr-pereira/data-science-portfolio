@@ -1,4 +1,12 @@
-jupyterlab==4.6.6
+# Wine Data Analysis dependencies
+# Reference interpreter: CPython 3.14.4.
+
+# Interactive Computing
 ipython==9.18.1
+jupyterlab==4.6.6
+
+# Numerical Computing and Data Analysis
 pandas==3.1.1
+
+# Data Visualization
 plotly==7.1.0
