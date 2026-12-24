@@ -105,7 +105,9 @@ The report displays 13 of the 14 native figures. The paired ensemble-difference 
 | Reproduction | **Recorded** | Historical scientific run: 48 code cells, 14 PNGs, 40 reconciliation checks passed; focused tests reconstruct figures without retraining |
 | Coverage | **Recorded** | Selected initial benchmark, ablation and econometric metrics; later experiment tables and probabilities; holdout reproduced |
 | Notebook | **Recorded** | 134 cells, 14 chapters; no error outputs |
-| Limitation | **Not verified** | Local reproduction with the same data and partitions; not external validation |
+| Clean installation | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 65 pinned requirements; wheels only; pip check; JupyterLab 4.6.6 |
+| Saved evidence | **PASS** | 3/3 tests in the clean environment; no refitting |
+| Limitation | **Not verified** | New full scientific execution, external validation and cross-platform installation |
 
 The hashes identify the analytical freeze on 2026-12-06, the original inputs and the distributed notebook. The analytical freeze identifies the recorded execution; the distributed hash identifies the repository artifact.
 
@@ -431,7 +433,9 @@ O relatório exibe 13 das 14 figuras nativas. O gráfico de diferenças pareadas
 | Reprodução | **Registrado** | Execução científica histórica: 48 células de código, 14 PNGs e 40 controles aprovados; testes focados reconstroem figuras sem novo treinamento |
 | Abrangência | **Registrado** | Métricas selecionadas de benchmark inicial, ablação e econometria; tabelas e probabilidades dos experimentos posteriores; holdout reproduzido |
 | Notebook | **Registrado** | 134 células, 14 capítulos; sem outputs de erro |
-| Limitação | **Não verificado** | Reprodução no ambiente local com os mesmos dados e partições; não validação externa |
+| Instalação limpa | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 65 requisitos fixados; apenas wheels; pip check; JupyterLab 4.6.6 |
+| Evidências armazenadas | **PASS** | 3/3 testes no ambiente limpo; sem novo ajuste de modelos |
+| Limitação | **Não verificado** | Nova execução científica integral, validação externa e instalação multiplataforma |
 
 Os hashes identificam o registro analítico de 06/12/2026, as entradas originais e o notebook distribuído. O registro analítico identifica a execução; o hash do notebook distribuído identifica o artefato do repositório.
 

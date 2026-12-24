@@ -1,5 +1,6 @@
 # CPython 3.14.4; Linux; installed dependency closure collected after reproduction.
-# Clean installation and cross-platform resolution are not yet validated.
+# Clean wheel-only installation verified on Linux x86-64; cross-platform resolution not verified.
+jupyterlab==4.6.6
 asttokens==3.0.2
 attrs==26.1.0
 catboost==1.2.10
