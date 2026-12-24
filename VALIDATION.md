@@ -290,6 +290,8 @@ python -B tests/test_saved_evidence.py
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | Eight official indicators match rounding |
+| Saved evidence | **PASS** | 9/9 tests; no private microdata refit |
+| Clean environment | **PASS** | Python 3.14.4; pip 26.2; 6 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 22 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
@@ -622,6 +624,8 @@ python -B tests/test_saved_evidence.py
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | Oito indicadores oficiais coincidem no arredondamento |
+| Evidências salvas | **PASS** | 9/9 testes; sem reajuste com microdados privados |
+| Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 6 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 22 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
