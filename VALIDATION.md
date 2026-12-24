@@ -230,7 +230,9 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | 12 code cells; 38/38 artifact hashes |
-| New execution | **Not verified** | Not performed in this documentation revision |
+| Clean installation | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 12 pinned dependencies; wheels only; pip check; JupyterLab 4.6.6 |
+| Saved-evidence validation | **PASS** | 78 metrics; 2,159 valid ARIs; selection; five cluster summaries; nine chart arrays; six tables; notebook structure; no refit |
+| New full notebook execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 12 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
 
@@ -554,7 +556,9 @@ Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c5
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | 12 células de código; 38/38 hashes de artefatos |
-| Nova execução | **Não verificado** | Não realizada nesta revisão documental |
+| Instalação limpa | **PASS** | Linux x86-64; CPython 3.14.4; pip 26.2; 12 dependências fixadas; somente wheels; pip check; JupyterLab 4.6.6 |
+| Validação de evidências salvas | **PASS** | 78 métricas; 2.159 ARIs válidos; seleção; cinco resumos de grupos; nove arrays de gráficos; seis tabelas; estrutura do notebook; sem reajuste |
+| Nova execução integral do notebook | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 12 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
 
