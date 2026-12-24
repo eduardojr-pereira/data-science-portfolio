@@ -320,6 +320,8 @@ python -B tests/test_saved_evidence.py
 | Verification | Status | Result |
 |---|:---:|---|
 | Historical evidence | **Recorded** | Four notebooks; 6,497 audited predictions |
+| Clean environment | **PASS** | Linux; CPython 3.14.4; pip 26.2; four declared pins installed from wheels; `pip check` passed |
+| Editorial tests | **PASS** | 3/3 in 0.617 s; eight `Pandas4Warning` messages for `float_precision` across three notebooks |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
 **Execution provenance.** The recorded Plotly regeneration executed 34 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebooks preserve their pre-regeneration output and execution-metadata state, including missing counters where applicable; they are not a complete transcript of that later run. Figures were regenerated separately.
@@ -656,6 +658,8 @@ python -B tests/test_saved_evidence.py
 | Verificação | Status | Resultado |
 |---|:---:|---|
 | Evidência histórica | **Registrado** | Quatro notebooks; 6.497 predições auditadas |
+| Ambiente limpo | **PASS** | Linux; CPython 3.14.4; pip 26.2; quatro dependências declaradas instaladas por wheels; `pip check` aprovado |
+| Testes editoriais | **PASS** | 3/3 em 0,617 s; oito avisos `Pandas4Warning` relativos a `float_precision` em três notebooks |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
 **Proveniência da execução.** A regeneração Plotly registrada executou 34 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. Os notebooks distribuídos preservam o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constituem uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
