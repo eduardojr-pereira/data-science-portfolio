@@ -34,7 +34,7 @@ The lab uses the Iris variant bundled with [scikit-learn (`load_iris`)](https://
 2. Group repeated profiles before the stratified split and five development folds.
 3. Explore the training observations; fit preprocessing inside folds.
 4. Compare seven supervised classifiers using mean macro F1, with fixed tie-breaking.
-5. Reproduce the selected model on the reserved test set.
+5. Refit the selected model on the 120 development observations and evaluate it on the 30 reserved observations.
 6. Fit PCA and K-Means on training observations only.
 
 <a id="technologies"></a>
@@ -49,7 +49,7 @@ The lab uses the Iris variant bundled with [scikit-learn (`load_iris`)](https://
 | Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Data Visualization | [Plotly](https://plotly.com/python/) |
-| Interface web | [JavaScript](https://developer.mozilla.org/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/docs/Web/HTML), [CSS](https://developer.mozilla.org/docs/Web/CSS) |
+| Web Interface | [JavaScript](https://developer.mozilla.org/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/docs/Web/HTML), [CSS](https://developer.mozilla.org/docs/Web/CSS) |
 
 Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for environment instructions.
 
@@ -67,7 +67,7 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 | Development mean macro F1 | 0.974967 |
 | Test accuracy | 0.900000 |
 | Test macro F1 | 0.899749 |
-| First two PCA components | 95.9895% |
+| Variance explained by the first two PCA components | 95.9895% |
 | Highest silhouette score | 0.570962 (K=2) |
 
 Logistic regression ties with SVM on development macro F1; the predefined order resolves the tie. The selected classifier correctly identifies 27 of 30 held-out observations. Two clusters maximize the examined silhouette scores; the three-cluster example is educational.
@@ -172,11 +172,11 @@ Select the kernel corresponding to the isolated environment and verify `sys.exec
 
 The notebook independently produces native English Plotly figures from its analytical inputs in an isolated project directory. The report consumes those figures and the corresponding Brazilian Portuguese translations. Historical PNGs are retained in the original evidence archive, not used as inputs. No Design System checkout is required to run the notebook.
 
-Use a compatible existing environment or deliberately provision one from `requirements.txt`. Copy the project outside Git, open the notebook from that isolated project directory and choose **Restart Kernel → Run All Cells**. No dataset download or Design System checkout is required.
+Use a compatible existing environment or deliberately provision one from `requirements.txt`. Copy the project outside Git, open the notebook from that isolated project directory and choose **Restart Kernel → Run All Cells**. No dataset download is required.
 
 The recorded execution uses Python 3.14.4. Library versions are listed in `requirements.txt`. Recomputing exports deliberately writes to `outputs/` in the isolated copy. The builder is a separate validation step; do not publish without release approval.
 
-Compare results before replacing any versioned file. The notebook writes outputs only in the isolated copy. For the website, follow the [builder contract](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md).
+Compare results before replacing any versioned file. For the website, follow the [builder contract](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md).
 
 ---
 
@@ -192,14 +192,14 @@ Compare results before replacing any versioned file. The notebook writes outputs
 <details>
 <summary><strong>Recorded Environment</strong></summary>
 
-Historical execution used Python 3.14.4. The nine original versions were preserved and JupyterLab 4.6.6 added; clean installation is pending.
+Historical execution used Python 3.14.4. The nine original versions were preserved and JupyterLab 4.6.6 added. Clean installation on Linux with Python 3.14.4 and pip 26.2 passed for all ten declared dependencies, with no conflicts reported by `pip check`.
 
 </details>
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-Historical regeneration: 23 cells. In this revision, three evidence tests and five chart tests passed without refitting. The contract declares eight mounted charts and 15 retained figures; the integrated interface was not revalidated.
+Historical regeneration: 23 cells. In this revision, three evidence tests and five chart tests passed without refitting. The contract declares eight figures mounted in the report and 15 retained scientific figures per language; the integrated interface was not revalidated.
 
 </details>
 

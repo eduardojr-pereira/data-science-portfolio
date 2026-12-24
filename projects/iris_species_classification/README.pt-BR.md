@@ -34,7 +34,7 @@ O laboratório utiliza a variante do conjunto Iris distribuída pelo [scikit-lea
 2. Agrupar perfis repetidos antes da separação estratificada e dos cinco folds de desenvolvimento.
 3. Explorar as observações de treinamento; ajustar pré-processamento dentro dos folds.
 4. Comparar sete classificadores supervisionados pelo F1 macro médio, com desempate fixo.
-5. Reproduzir o modelo selecionado no conjunto de teste reservado.
+5. Reajustar o modelo selecionado nas 120 observações de desenvolvimento e avaliá-lo nas 30 observações reservadas.
 6. Ajustar PCA e K-Means somente no treinamento.
 
 <a id="technologies"></a>
@@ -67,7 +67,7 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 | F1 macro médio de desenvolvimento | 0,974967 |
 | Acurácia no teste | 0,900000 |
 | F1 macro no teste | 0,899749 |
-| Dois primeiros componentes da PCA | 95,9895% |
+| Variância explicada pelos dois primeiros componentes da PCA | 95,9895% |
 | Maior índice silhouette | 0,570962 (K=2) |
 
 Regressão logística e SVM empatam no F1 macro de desenvolvimento; a ordem predefinida resolve o empate. O classificador selecionado acerta 27 das 30 observações reservadas. Dois grupos maximizam o silhouette examinado; três grupos são apresentados para fins didáticos.
@@ -87,7 +87,7 @@ Regressão logística e SVM empatam no F1 macro de desenvolvimento; a ordem pred
 | [Gráficos](./outputs/figures/) | 15 figuras nativas e traduções |
 | [Testes](./tests/) | Validação de evidências, gráficos e navegador |
 | [Laboratório Interativo](./content/) | Inferência no navegador e conteúdo |
-| [Metadata](./project.json) · [Translations](./translations.json) | Contratos e traduções do relatório |
+| [Metadados](./project.json) · [Traduções](./translations.json) | Contratos e traduções do relatório |
 
 <a id="contents"></a>
 
@@ -172,11 +172,11 @@ Selecione o kernel correspondente ao ambiente isolado e verifique `sys.executabl
 
 O notebook produz autonomamente figuras Plotly nativas em inglês a partir dos seus insumos analíticos, em um diretório isolado. O relatório consome essas figuras e as traduções correspondentes em português brasileiro. Os PNGs históricos são preservados no arquivo de evidências original, não utilizados como insumos. O notebook não exige checkout do Design System.
 
-Utilize um ambiente Python compatível existente ou configure intencionalmente um conforme `requirements.txt`. Copie o projeto para fora do Git, abra o notebook no diretório isolado e selecione **Restart Kernel → Run All Cells**. Não é necessário baixar o dataset nem utilizar checkout do Design System.
+Utilize um ambiente Python compatível existente ou configure intencionalmente um conforme `requirements.txt`. Copie o projeto para fora do Git, abra o notebook no diretório isolado e selecione **Restart Kernel → Run All Cells**. Não é necessário baixar o conjunto de dados.
 
 A execução registrada utiliza Python 3.14.4. As versões das bibliotecas constam de `requirements.txt`. A reexecução grava em `outputs/` na cópia isolada. O builder constitui etapa de validação separada; a publicação requer aceite.
 
-Compare os resultados antes de substituir qualquer arquivo versionado. O notebook grava os outputs somente na cópia isolada. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
+Compare os resultados antes de substituir qualquer arquivo versionado. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
 
 ---
 
@@ -192,14 +192,14 @@ Compare os resultados antes de substituir qualquer arquivo versionado. O noteboo
 <details>
 <summary><strong>Ambiente Registrado</strong></summary>
 
-A execução histórica utilizou Python 3.14.4. As nove versões originais foram preservadas e JupyterLab 4.6.6 foi acrescentado; instalação limpa pendente.
+A execução histórica utilizou Python 3.14.4. As nove versões originais foram preservadas e JupyterLab 4.6.6 foi acrescentado. A instalação limpa em Linux com Python 3.14.4 e pip 26.2 foi homologada: dez dependências declaradas e `pip check` sem conflitos.
 
 </details>
 
 <details>
 <summary><strong>Detalhes da validação técnica</strong></summary>
 
-Regeneração histórica: 23 células. Nesta revisão, 3 testes de evidências e 5 testes de gráficos passaram sem reajuste. O contrato declara oito gráficos montados e 15 figuras preservadas; a interface integrada não foi revalidada.
+Regeneração histórica: 23 células. Nesta revisão, 3 testes de evidências e 5 testes de gráficos passaram sem reajuste. O contrato declara oito figuras montadas no relatório e 15 figuras científicas preservadas por idioma; a interface integrada não foi revalidada.
 
 </details>
 
