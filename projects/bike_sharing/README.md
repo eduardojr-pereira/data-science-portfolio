@@ -8,7 +8,7 @@
 
 <p align="center"><a href="../../README.md#projects">← Projects</a> | <a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Retrospective analysis of bicycle rental demand, rider behavior and chronological regression models using historical daily and hourly Capital Bikeshare records.*
+*Retrospective analysis of bicycle rental demand, rider behavior and regression models with temporal validation using historical daily and hourly Capital Bikeshare records.*
 
 </div>
 
@@ -39,12 +39,12 @@ Both distributed CSV files were verified byte-identical to the UCI distribution 
 
 The analysis reconciles daily and hourly UCI aggregates and checks record integrity, including the identity `casual + registered = cnt`. Exploratory analysis characterizes seasonality, weather, calendar effects, hourly profiles and differences between casual and registered riders.
 
-Modeling uses `Pipeline` and `ColumnTransformer` fitted within each fold, excluding target components from predictors. Development comprises 584 days and 13,891 hourly records; the chronological holdout begins on 2012-08-07 and comprises 147 days and 3,488 hourly records. Selection compares mean RMSE using `TimeSeriesSplit(n_splits=4, gap=1)` on development data only. The separate GridSearch demonstration does not evaluate tuned estimators on the holdout. The report uses saved results without recomputing predictions.
+Modeling uses `Pipeline` and `ColumnTransformer` fitted within each fold, excluding target components from predictors. Development comprises 584 days and 13,891 hourly records; the chronological test set (holdout) begins on 2012-08-07 and comprises 147 days and 3,488 hourly records. Cross-validation (CV) compares mean RMSE using `TimeSeriesSplit(n_splits=4, gap=1)` on development data only. The separate GridSearch demonstration does not evaluate tuned estimators on the holdout. The report uses saved results without recomputing predictions.
 
 <details>
 <summary><strong>Temporal evaluation protocol</strong></summary>
 
-The protocol uses an 80/20 unique-date split and four expanding CV folds with one intervening calendar day, sample fold-RMSE dispersion (`ddof=1`), training-only preprocessing, and mean, median and calendar-group reference baselines (weekday for daily; hour and working-day type for hourly; unseen groups fall back to the training mean). Reference baselines are reported separately from the predefined candidate comparison (the daily median candidate is retained). Selection never uses holdout results; record RMSE, MAE, R² and signed bias. Hourly CV details follow the daily JSON `candidate_cv` / `fold_rmse` contract; the CSV is a summary.
+The protocol uses an 80/20 unique-date split and four expanding CV folds with one intervening calendar day, sample fold-RMSE dispersion (`ddof=1`), training-only preprocessing, and mean, median and calendar-group reference baselines (weekday for daily; hour and working-day type for hourly; unseen groups fall back to the training mean). Reference baselines are reported separately from the predefined candidate comparison (the daily median candidate is retained). Selection never uses holdout results. Evaluation records RMSE, MAE, R² and signed bias. Hourly CV details follow the daily JSON `candidate_cv` / `fold_rmse` contract; the CSV is a summary.
 
 </details>
 
@@ -61,7 +61,7 @@ The protocol uses an 80/20 unique-date split and four expanding CV folds with on
 | Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
 | Data Visualization | [Plotly](https://plotly.com/python/) |
 
-Python dependencies are listed in [`requirements.txt`](./requirements.txt).
+Python dependencies are listed in [`requirements.txt`](./requirements.txt). See [Setup and Installation](#installation) for environment instructions.
 
 ---
 
@@ -141,9 +141,9 @@ bike_sharing/
 <details>
 <summary><strong>Visualization and integration specifications</strong></summary>
 
-The 16 chart identifiers and definitions are preserved: daily rider selector and date range, monthly/yearly daily means, annual rider totals, weather/weekday means and counts, Pearson correlations, CV means and standard deviations, chronological holdouts, observed-minus-estimated residuals, top 12 illustrative Random Forest impurity importances, hourly profiles, weekday/hour means, working-day profiles and hourly MAE. Missing hours are not imputed; exported predictions are not recomputed. The selected daily model is Polynomial ridge, not the illustrative Random Forest. The hourly heatmap uses localized numerical weekday codes in hover (0=Sunday); the contract does not translate two-dimensional per-cell text. Technical feature identifiers in the correlation and importance charts are preserved.
+The 16 chart identifiers and definitions are preserved: daily rider selector and date range, monthly/yearly daily means, annual rider totals, weather/weekday means and counts, Pearson correlations, CV means and standard deviations, chronological holdouts, observed-minus-estimated residuals, top 12 illustrative Random Forest impurity importances, hourly profiles, weekday/hour means, working-day profiles and hourly MAE. The hourly heatmap uses localized numerical weekday codes in hover (0=Sunday); the contract does not translate two-dimensional per-cell text. Technical feature identifiers in the correlation and importance charts are preserved.
 
-The report consumes 15 of the 16 native notebook figures directly; the correlation matrix remains in the scientific evidence and is not mounted on the website. Technical feature identifiers remain unchanged.
+The report consumes 15 of the 16 native notebook figures directly; the correlation matrix remains in the scientific evidence and is not mounted on the website.
 
 | Palette | Applications |
 |---|---|
@@ -154,7 +154,7 @@ The report consumes 15 of the 16 native notebook figures directly; the correlati
 
 CV text remains in hover rather than on bars; the selected daily model retains a pattern cue. Coordinates, error bars, translations and original outputs are preserved.
 
-#### Showcase integration
+**Showcase integration**
 
 `project.json` selects three original charts and two derived metrics; `translations.json` owns labels and captions. Daily change normalizes annual totals by 365 and 366 days; peak mean uses `hr=17`, column `cnt`, in the hourly CSV. No duplicate results, images or institutional content. Design System owns presentation infrastructure.
 
@@ -164,9 +164,9 @@ CV text remains in hover rather than on bars; the selected daily model retains a
 
 #### References
 
-| Resource | Link |
+| Reference | Access |
 |---|---|
-| Associated scientific paper | Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
+| Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. | [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
 | Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Data Analysis & Visualization | [Knowledge Base — Area 02](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
@@ -236,7 +236,7 @@ These versions document the recorded environment; they are not exact installatio
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-The recorded isolated analytical run executed 25 code cells and verified 22 exports. The 23 saved-evidence tests cover the 16 native figures in both languages, chronological splits, training-only baselines and metrics. The distributed notebook preserves earlier execution metadata; it is not a complete transcript of the later figure regeneration.
+The recorded isolated analytical run executed 25 code cells and verified 22 exports. The 23 saved-evidence tests cover the 16 native figures in both languages, chronological splits, training-only baselines and metrics. On December 23, 2026, all 99 pinned dependencies passed clean installation and `pip check` on Linux (CPython 3.14.4, pip 26.2), and all 23 saved-evidence tests passed. The distributed notebook preserves earlier execution metadata; it is not a complete transcript of the later figure regeneration.
 
 </details>
 
@@ -250,12 +250,12 @@ python -m pip check
 python -B tests/test_chart_specs.py --project .
 ```
 
-These checks read saved evidence without fitting models. For notebook reproduction, use an isolated project copy and the appropriate kernel, then choose **Restart Kernel → Run All Cells**. Inspect assertions, figures and exports. The historical environment included Matplotlib; the current dependency set does not list it, so verify any additional notebook dependencies before rerunning.
+These checks read saved evidence without fitting models. For notebook reproduction, use an isolated project copy and the appropriate kernel, then choose **Restart Kernel → Run All Cells**. Inspect assertions, figures and exports. Matplotlib was present in the historical environment but is not directly imported by the current notebook. Full notebook reproduction in the consolidated environment has not been verified.
 
 </details>
 
 > [!CAUTION]
-> The chronological holdout has been inspected repeatedly. Estimates use contemporaneously observed weather and do not establish independent prospective forecasting or causal effects. Prioritize independent data, features available at prediction time and prospective validation. The consolidated dependencies passed clean installation and compatibility checks on Linux; this does not establish cross-platform compatibility or absence of vulnerabilities.
+> The chronological holdout has been inspected repeatedly. Estimates use contemporaneously observed weather and do not establish independent prospective forecasting or causal effects. Prioritize independent data, features available at prediction time and prospective validation. Dependency validation does not establish cross-platform compatibility or absence of vulnerabilities.
 
 ---
 

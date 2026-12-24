@@ -27,7 +27,7 @@ Os dois arquivos complementares, [`day.csv`](./datasets/day.csv) e [`hour.csv`](
 Em 1º de dezembro de 2026, verificou-se que ambos os CSVs distribuídos eram idênticos, byte a byte, aos arquivos da UCI. O conjunto de dados é licenciado sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); preserve a atribuição e a fonte original ao redistribuí-lo. Consulte a [licença institucional](../../LICENSE.md#portugues) para informações adicionais.
 
 > [!CAUTION]
-> Há 76 dias incompletos e 165 horas sem registro; horas ausentes não são imputadas como demanda zero. Não há registros de disponibilidade por estação, rupturas de estoque, custos de redistribuição ou tempos de espera. As aplicações operacionais são, portanto, hipóteses, não impactos medidos.
+> Há 76 dias incompletos e 165 horas sem registro; horas ausentes não são imputadas como demanda zero. Não há registros de disponibilidade por estação, indisponibilidade de bicicletas, custos de redistribuição ou tempos de espera. As aplicações operacionais são, portanto, hipóteses, não impactos medidos.
 
 ---
 
@@ -37,14 +37,14 @@ Em 1º de dezembro de 2026, verificou-se que ambos os CSVs distribuídos eram id
 
 #### Metodologia
 
-A análise concilia as agregações diária e horária da UCI e verifica a integridade dos registros, incluindo a identidade `casual + registered = cnt`. A exploração caracteriza sazonalidade, condições meteorológicas, calendário, perfis horários e diferenças entre usuários casuais e registrados.
+A análise concilia as agregações diária e horária da UCI e verifica a integridade dos registros, incluindo a identidade `casual + registered = cnt`. A exploração caracteriza sazonalidade, condições meteorológicas, calendário, perfis horários e diferenças entre usuários ocasionais e registrados.
 
-A modelagem utiliza `Pipeline` e `ColumnTransformer`, ajustados dentro de cada fold, excluindo os componentes da variável-alvo das variáveis explicativas. O desenvolvimento compreende 584 dias e 13.891 registros horários; o teste cronológico, iniciado em 07/08/2012, compreende 147 dias e 3.488 registros horários. A seleção compara o RMSE médio em `TimeSeriesSplit(n_splits=4, gap=1)` exclusivamente no desenvolvimento. A demonstração separada de GridSearch não avalia os estimadores ajustados no teste. O relatório utiliza resultados salvos, sem recalcular previsões.
+A modelagem utiliza `Pipeline` e `ColumnTransformer`, ajustados em cada partição de treino, excluindo os componentes da variável-alvo das variáveis explicativas. O desenvolvimento compreende 584 dias e 13.891 registros horários; o conjunto de teste cronológico (holdout), iniciado em 07/08/2012, compreende 147 dias e 3.488 registros horários. A validação cruzada (CV) compara o RMSE médio em `TimeSeriesSplit(n_splits=4, gap=1)` exclusivamente no desenvolvimento. A demonstração separada de GridSearch não avalia os estimadores ajustados no teste. O relatório utiliza resultados salvos, sem recalcular previsões.
 
 <details>
 <summary><strong>Protocolo de avaliação temporal</strong></summary>
 
-O protocolo utiliza uma divisão 80/20 por datas únicas e quatro folds expansivos com um dia de intervalo, dispersão amostral do RMSE dos folds (`ddof=1`), pré-processamento exclusivamente no treino e referências de média, mediana e médias por grupos de calendário (dia da semana no diário; hora e tipo de dia útil no horário; grupos ausentes usam a média do treino). As referências são reportadas separadamente dos candidatos predefinidos (preservado o candidato mediana diário). A seleção nunca utiliza o holdout; registrar RMSE, MAE, R² e viés com sinal. Os detalhes da CV horária seguem o contrato JSON diário `candidate_cv` / `fold_rmse`; o CSV é um resumo.
+O protocolo utiliza uma divisão 80/20 por datas únicas e quatro partições temporais expansivas com um dia de intervalo, dispersão amostral do RMSE das partições (`ddof=1`), pré-processamento exclusivamente no treino e referências de média, mediana e médias por grupos de calendário (dia da semana no diário; hora e tipo de dia útil no horário; grupos ausentes usam a média do treino). As referências são reportadas separadamente dos candidatos predefinidos (preservado o candidato mediana diário). A seleção nunca utiliza o conjunto de teste. A avaliação registra RMSE, MAE, R² e viés com sinal. Os detalhes da CV horária seguem o contrato JSON diário `candidate_cv` / `fold_rmse`; o CSV é um resumo.
 
 </details>
 
@@ -61,7 +61,7 @@ O protocolo utiliza uma divisão 80/20 por datas únicas e quatro folds expansiv
 | Aprendizado de Máquina | [scikit-learn](https://scikit-learn.org/stable/) |
 | Visualização de Dados | [Plotly](https://plotly.com/python/) |
 
-As dependências Python estão listadas em [`requirements.txt`](./requirements.txt).
+As dependências Python estão listadas em [`requirements.txt`](./requirements.txt). Consulte [Instalação e Configuração](#installation) para orientações sobre o ambiente.
 
 ---
 
@@ -83,7 +83,7 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 | Indicador | Diário | Horário |
 |---|---:|---:|
-| Modelo selecionado | Polynomial ridge (degree 2) | Random forest |
+| Modelo selecionado | Regressão ridge polinomial (grau 2) | Floresta aleatória |
 | RMSE médio — CV | 1.427,13 | 102,65 |
 | RMSE — teste | 2.101,41 | 121,83 |
 | MAE — teste | 1.968,90 | 84,95 |
@@ -93,7 +93,7 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 | Melhor referência avaliada somente no treino — RMSE de teste | 2.529,18 | 144,89 |
 | Redução relativa do RMSE frente à referência | 16,91% | 15,92% |
 
-As melhores referências avaliadas exclusivamente no treino são a mediana diária e a média horária agrupada por hora e tipo de dia útil. As reduções de RMSE no holdout são retrospectivas, não nova validação independente. O erro com sinal é estimado menos observado; ambos os modelos subestimam em média. A dispersão amostral dos folds é descritiva, não intervalo de confiança.
+As melhores referências avaliadas exclusivamente no treino são a mediana diária e a média horária agrupada por hora e tipo de dia útil. As reduções de RMSE no teste são retrospectivas, não nova validação independente. O erro com sinal é estimado menos observado; ambos os modelos subestimam em média. A dispersão amostral das partições é descritiva, não intervalo de confiança.
 
 Os erros absolutos têm unidades distintas (aluguéis por dia e por hora). O R² diário negativo indica desempenho inferior à constante igual à média do período de teste; houve subestimação sistemática no final de 2012. O Random Forest diário apresentado nas importâncias é ilustrativo, não o modelo selecionado. Consulte as [métricas diárias](./outputs/metrics.json) e [horárias](./outputs/hourly/metrics.json).
 
@@ -110,7 +110,7 @@ Os erros absolutos têm unidades distintas (aluguéis por dia e por hora). O R²
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./bike_sharing_analysis.ipynb) | Análises diária e horária |
-| [Outputs](./outputs/) | Figuras, métricas e tabelas exportadas; comparações [diária](./outputs/tables/model_comparison.csv) e [horária](./outputs/hourly/tables/hourly_model_comparison.csv) |
+| [Resultados exportados](./outputs/) | Figuras, métricas e tabelas exportadas; comparações [diária](./outputs/tables/model_comparison.csv) e [horária](./outputs/hourly/tables/hourly_model_comparison.csv) |
 | [Especificações dos gráficos](./outputs/figures/) | 16 figuras JSON nativas em inglês e traduções em português |
 | [Testes](./tests/) | Validação das especificações |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
@@ -141,20 +141,20 @@ bike_sharing/
 <details>
 <summary><strong>Especificações de visualização e integração</strong></summary>
 
-São preservados os identificadores e definições dos 16 gráficos: seletor de usuários e intervalo de datas, médias mensais/anuais diárias, totais anuais por segmento, médias e contagens por clima/dia da semana, correlações de Pearson, médias e desvios-padrão da validação cruzada, testes cronológicos, resíduos observado menos estimado, 12 importâncias ilustrativas por impureza de Random Forest, perfis horários, médias por dia/hora, perfis por dia útil e MAE horário. Horas ausentes não são imputadas; previsões exportadas não são recalculadas. O modelo diário selecionado é Polynomial ridge, não o Random Forest ilustrativo. O heatmap horário usa código numérico localizado do dia da semana no hover (0=domingo); o contrato não traduz texto bidimensional por célula. Identificadores técnicos das variáveis em correlações e importâncias são preservados.
+São preservados os identificadores e definições dos 16 gráficos: seletor de usuários e intervalo de datas, médias mensais/anuais diárias, totais anuais por segmento, médias e contagens por clima/dia da semana, correlações de Pearson, médias e desvios-padrão da validação cruzada, testes cronológicos, resíduos observado menos estimado, 12 importâncias ilustrativas por impureza de Random Forest, perfis horários, médias por dia/hora, perfis por dia útil e MAE horário. O mapa de calor horário usa código numérico localizado do dia da semana na informação exibida ao passar o cursor (0=domingo); o contrato não traduz texto bidimensional por célula. Identificadores técnicos das variáveis em correlações e importâncias são preservados.
 
-O relatório consome diretamente 15 das 16 figuras nativas do notebook; a matriz de correlação permanece nas evidências científicas e não é montada no website. Identificadores técnicos de variáveis permanecem inalterados.
+O relatório consome diretamente 15 das 16 figuras nativas do notebook; a matriz de correlação permanece nas evidências científicas e não é montada no website.
 
 | Paleta | Aplicações |
 |---|---|
 | EP Muted Pastel | 7 gráficos categóricos |
-| Nuuk | 6 gráficos: clima (códigos 1–4), RMSE de CV diário e horário, importância, heatmap horário e MAE horário |
+| Nuuk | 6 gráficos: clima (códigos 1–4), RMSE de CV diário e horário, importância, mapa de calor horário e MAE horário |
 | Vik | 2 gráficos: correlação e resíduos com limites simétricos centrados em zero |
 | VikO | 1 gráfico: dia da semana (0–6, domínio periódico 0–7) |
 
-O texto da validação cruzada permanece no hover, não sobre as barras; o modelo diário selecionado conserva a indicação por padrão. As especificações preservam coordenadas, barras de erro, traduções e outputs originais.
+O texto da validação cruzada permanece na informação exibida ao passar o cursor, não sobre as barras; o modelo diário selecionado conserva a indicação por textura. As especificações preservam coordenadas, barras de erro, traduções e resultados exportados originais.
 
-#### Integração com a vitrine
+**Integração com a vitrine**
 
 `project.json` seleciona três gráficos originais e duas métricas derivadas; `translations.json` possui rótulos e legendas. A variação diária normaliza totais anuais por 365 e 366 dias; a média no pico usa `hr=17`, coluna `cnt`, no CSV horário. Não duplica resultados, imagens ou conteúdo institucional. A infraestrutura de apresentação pertence ao Design System.
 
@@ -164,9 +164,9 @@ O texto da validação cruzada permanece no hover, não sobre as barras; o model
 
 #### Referências
 
-| Recurso | Link |
+| Referência | Acesso |
 |---|---|
-| Artigo científico associado | Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
+| Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. | [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
 | Machine Learning | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Data Analysis & Visualization | [Knowledge Base — Área 02](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
@@ -178,7 +178,7 @@ O texto da validação cruzada permanece no hover, não sobre as barras; o model
 <details>
 <summary><strong>Proveniência das evidências</strong></summary>
 
-As três referências de gráficos da vitrine apontam para as especificações do relatório. Os 12 SVGs de estudos com direitos de redistribuição pendentes não são distribuídos. Seus hashes e sua proveniência estão documentados no [registro imutável do Git](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). Não há concessão de direitos decorrente dessa referência. Os dados e outputs analíticos originais permanecem preservados.
+As três referências de gráficos da vitrine apontam para as especificações do relatório. Os 12 SVGs de estudos com direitos de redistribuição pendentes não são distribuídos. Seus hashes e sua proveniência estão documentados no [registro imutável do Git](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). Não há concessão de direitos decorrente dessa referência. Os dados e resultados analíticos originais permanecem preservados.
 
 </details>
 
@@ -214,7 +214,7 @@ python -m jupyterlab bike_sharing_analysis.ipynb
 
 Selecione o kernel do ambiente ativo e confira `sys.executable`. Inspecione os resultados armazenados sem executar células no repositório. Para reprodução analítica, copie o projeto para fora de repositórios Git; a inicialização do notebook protege os resultados versionados. Após instalar as dependências, a análise não exige internet nem checkout do Design System.
 
-Para gerar o site completo, utilize um checkout integral e siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
+Para gerar o site completo, utilize um checkout integral e siga o [contrato de construção do site](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
 
 ---
 
@@ -236,7 +236,7 @@ Essas versões documentam o ambiente registrado; não constituem requisitos exat
 <details>
 <summary><strong>Detalhes técnicos da validação</strong></summary>
 
-A execução analítica isolada registrada executou 25 células de código e verificou 22 arquivos exportados. Os 23 testes de evidências salvas abrangem as 16 figuras nativas nos dois idiomas, divisões cronológicas, referências exclusivas do treino e métricas. O notebook distribuído preserva metadados de execução anteriores; não constitui uma transcrição integral da regeneração posterior das figuras.
+A execução analítica isolada registrada executou 25 células de código e verificou 22 arquivos exportados. Os 23 testes de evidências salvas abrangem as 16 figuras nativas nos dois idiomas, divisões cronológicas, referências exclusivas do treino e métricas. Em 23/12/2026, as 99 dependências com versões fixadas passaram pela instalação limpa e pelo `pip check` em Linux (CPython 3.14.4, pip 26.2), e os 23 testes de evidências armazenadas foram aprovados. O notebook distribuído preserva metadados de execução anteriores; não constitui uma transcrição integral da regeneração posterior das figuras.
 
 </details>
 
@@ -250,12 +250,12 @@ python -m pip check
 python -B tests/test_chart_specs.py --project .
 ```
 
-Essas verificações leem evidências salvas sem ajustar modelos. Para reproduzir o notebook, utilize uma cópia isolada e o kernel apropriado, depois selecione **Restart Kernel → Run All Cells**. Inspecione as asserções, figuras e arquivos exportados. O ambiente histórico incluía Matplotlib; o conjunto atual de dependências não o lista, portanto verifique dependências adicionais do notebook antes da reexecução.
+Essas verificações leem evidências salvas sem ajustar modelos. Para reproduzir o notebook, utilize uma cópia isolada e o kernel apropriado, depois selecione **Restart Kernel → Run All Cells**. Inspecione as asserções, figuras e arquivos exportados. O Matplotlib estava presente no ambiente histórico, mas não é importado diretamente pelo notebook atual. A reprodução integral do notebook no ambiente consolidado ainda não foi verificada.
 
 </details>
 
 > [!CAUTION]
-> O holdout cronológico já foi consultado repetidamente. As estimativas utilizam clima observado no mesmo período e não comprovam previsão prospectiva independente nem efeitos causais. Priorize dados independentes, variáveis disponíveis no momento da previsão e validação prospectiva. As dependências consolidadas passaram por instalação limpa e verificações de compatibilidade em Linux; isso não comprova compatibilidade multiplataforma nem ausência de vulnerabilidades.
+> O conjunto de teste cronológico já foi consultado repetidamente. As estimativas utilizam clima observado no mesmo período e não comprovam previsão prospectiva independente nem efeitos causais. Priorize dados independentes, variáveis disponíveis no momento da previsão e validação prospectiva. A validação das dependências não comprova compatibilidade multiplataforma nem ausência de vulnerabilidades.
 
 ---
 

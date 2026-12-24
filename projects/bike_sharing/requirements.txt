@@ -1,7 +1,7 @@
 # Bike Sharing dependencies
 # Reference interpreter: CPython 3.14.4.
 # Bootstrap pip==26.2 in an isolated virtual environment.
-# Consolidated candidate pins; not historical execution metadata.
+# Consolidated validated pins; not historical execution metadata.
 
 # Interactive Computing
 jupyterlab==4.6.6
