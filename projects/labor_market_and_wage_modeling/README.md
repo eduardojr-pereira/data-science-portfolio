@@ -32,7 +32,7 @@ Source: [IBGE — PNAD Contínua](https://www.ibge.gov.br/estatisticas/sociais/t
 
 #### Methodology
 
-533,366 unique records; 238,460 occupied persons aged 14+ with positive habitual income, 1–120 weekly hours and complete covariates. Income uses all jobs, 52/12 weeks per month, and the 27 verified Habitual deflators. 200 calibrated replicate weights; covariance centered on the full estimate, scale 1/199. Eight official indicators match displayed rounding.
+533,366 unique records; 238,460 employed persons aged 14 or older with positive habitual income, 1–120 weekly hours and complete covariates. Income uses all jobs, 52/12 weeks per month, and the 27 verified Habitual deflators. 200 calibrated replicate weights; covariance centered on the full estimate, scale 1/199. Eight official indicators match displayed rounding.
 
 Weighted Mincer and extended log-income models. Schooling is capped at 16+; potential experience is max(age − schooling − 6, 0). Extended controls include sex, urban residence, region and employment position (VD4009). Estimated associations, not causal returns. Excluding the 21 rare family helpers changes common coefficients by at most 0.00005223 log units; their own coefficient is not emphasized.
 
@@ -58,7 +58,7 @@ UPA denotes a primary sampling unit. Experience enters the model in decades and 
 
 Weighted mean R$22.60/hour and median R$13.85/hour. Percentiles are descriptive: seven replicate standard errors are zero in the discrete distribution, not evidence of certainty. Employee comparisons are contract/statutory proxies only, not an official all-worker informality rate.
 
-Twofold Oaxaca–Blinder on weighted mean log income, with male and female reference structures and core covariates only. The log gap is 0.07038; composition is negative and coefficient structure positive. The unexplained component is not a direct measure of discrimination.
+Twofold Oaxaca–Blinder on weighted mean log income, with male and female reference structures and core covariates only. The difference in weighted mean log income is 0.07038; composition is negative and coefficient structure positive. The unexplained component is not a direct measure of discrimination.
 
 Fixed UPA-disjoint split: 190,298 development and 48,162 holdout, no household overlap. Weighted log RMSE: 0.7981 constant, 0.6912 Mincer, 0.6447 extended. Previously inspected holdout; no new untouched test set, tuning, temporal or external predictive validation.
 
@@ -75,8 +75,8 @@ Eight official indicators match rounding, three pilot covariances are independen
 | Resource | Purpose |
 |---|---|
 | [Notebook](./labor_market_and_wage_modeling.ipynb) | Saved aggregate analysis |
-| [Outputs](./outputs/) | 14 analytical tables |
-| [Plotly](./outputs/figures/) | 7 native figures and Portuguese translations |
+| [Outputs](./outputs/tables/) | 14 analytical tables |
+| [Chart specifications](./outputs/figures/) | 7 native figures and Portuguese translations |
 | [prepare_data.py](./prepare_data.py) | Private reconstruction |
 | [wage_analysis.py](./wage_analysis.py) | Weighted econometrics |
 | [Tests](./tests/) | Saved evidence and synthetic checks |
@@ -90,6 +90,7 @@ labor_market_and_wage_modeling/
 ├── content/
 ├── outputs/
 │   ├── figures/
+│   │   └── pt-BR/
 │   └── tables/
 ├── tests/
 ├── labor_market_and_wage_modeling.ipynb
@@ -98,7 +99,8 @@ labor_market_and_wage_modeling/
 ├── project.json
 ├── translations.json
 ├── requirements.txt
-└── README*.md
+├── README.md
+└── README.pt-BR.md
 ```
 
 </details>
@@ -111,8 +113,8 @@ labor_market_and_wage_modeling/
 |---|---|
 | PNADcIBGE | [PNADcIBGE](https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R) |
 | survey | [survey](https://rdrr.io/cran/survey/src/R/surveyrep.R) |
-| Statistics | [Knowledge Base — 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
-| Machine Learning | [Knowledge Base — 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Statistics | [Knowledge Base — Area 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
@@ -166,7 +168,7 @@ a, weights, factors = reconstruct("/path/to/private/snapshots", "/path/to/new/pr
 results = analyze(a, weights, factors)
 ```
 
-Run the notebook in an isolated copy outside Git. Figure regeneration does not refit models.
+Run the notebook in an isolated copy outside Git. Figure regeneration does not refit models. The cited R packages are methodological references, not runtime dependencies.
 
 ---
 
@@ -182,14 +184,14 @@ Run the notebook in an isolated copy outside Git. Figure regeneration does not r
 <details>
 <summary><strong>Recorded Environment</strong></summary>
 
-Five original versions preserved; JupyterLab 4.6.6 added. Clean installation pending.
+Five original versions preserved; JupyterLab 4.6.6 added. Clean installation on Linux with Python 3.14.4 and pip 26.2 passed for all six declared dependencies, with no conflicts reported by `pip check`.
 
 </details>
 
 <details>
 <summary><strong>Technical validation details</strong></summary>
 
-Historical regeneration: 22 cells; seven retained figures, six mounted in the report. This is not model reproduction.
+Historical regeneration: 22 cells; seven retained figures, six mounted in the report. All nine saved-evidence and synthetic tests passed in the clean environment. This is not model reproduction.
 
 </details>
 

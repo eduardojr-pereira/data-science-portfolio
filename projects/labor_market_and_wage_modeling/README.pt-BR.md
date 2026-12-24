@@ -32,7 +32,7 @@ Fonte: [IBGE — PNAD Contínua](https://www.ibge.gov.br/estatisticas/sociais/tr
 
 #### Metodologia
 
-533.366 registros únicos; 238.460 ocupados com 14+ anos, renda habitual positiva, 1–120 horas semanais e covariáveis completas. Renda de todos os trabalhos, 52/12 semanas por mês e 27 deflatores Habitual verificados. 200 pesos replicados calibrados; covariância centrada na estimativa completa, escala 1/199. Oito indicadores oficiais coincidem no arredondamento publicado.
+533.366 registros únicos; 238.460 pessoas ocupadas com 14 anos ou mais, renda habitual positiva, 1–120 horas semanais e covariáveis completas. Renda de todos os trabalhos, 52/12 semanas por mês e 27 deflatores Habitual verificados. 200 pesos replicados calibrados; covariância centrada na estimativa completa, escala 1/199. Oito indicadores oficiais coincidem no arredondamento publicado.
 
 Modelos ponderados de Mincer e ampliado para log da renda. Escolaridade limitada a 16+; experiência potencial = max(idade − escolaridade − 6, 0). Controles ampliados: sexo, residência urbana, região e posição na ocupação (VD4009). Associações estimadas, não retornos causais. Excluir os 21 trabalhadores familiares auxiliares altera coeficientes comuns em no máximo 0,00005223 unidade log; seu coeficiente não é destacado.
 
@@ -58,7 +58,7 @@ UPA: unidade primária de amostragem. A experiência entra no modelo em décadas
 
 Média ponderada de R$22,60/hora e mediana de R$13,85/hora. Percentis descritivos: sete erros-padrão replicados são zero na distribuição discreta, não evidência de certeza. Comparações de empregados são proxies de carteira/vínculo estatutário, não taxa oficial de informalidade de todos os ocupados.
 
-Oaxaca–Blinder em dois componentes sobre a média ponderada do log da renda, com referências masculina e feminina e covariáveis centrais. Diferença log de 0,07038; composição negativa e estrutura positiva. A parcela não explicada não mede diretamente discriminação.
+Oaxaca–Blinder em dois componentes sobre a média ponderada do log da renda, com referências masculina e feminina e covariáveis centrais. Diferença entre médias ponderadas do log do rendimento de 0,07038; composição negativa e estrutura positiva. A parcela não explicada não mede diretamente discriminação.
 
 Partição fixa por UPA: 190.298 desenvolvimento e 48.162 holdout, sem sobreposição de domicílios. RMSE ponderado log: 0,7981 constante, 0,6912 Mincer, 0,6447 ampliado. Holdout previamente consultado; sem novo teste intocado, ajuste de hiperparâmetros ou validação preditiva temporal/externa.
 
@@ -75,8 +75,8 @@ Oito indicadores oficiais coincidem no arredondamento, três covariâncias do pi
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./labor_market_and_wage_modeling.ipynb) | Análise agregada preservada |
-| [Outputs](./outputs/) | 14 tabelas analíticas |
-| [Plotly](./outputs/figures/) | 7 figuras nativas e traduções em português |
+| [Tabelas](./outputs/tables/) | 14 tabelas analíticas |
+| [Gráficos](./outputs/figures/) | 7 figuras nativas e traduções em português |
 | [prepare_data.py](./prepare_data.py) | Reconstrução privada |
 | [wage_analysis.py](./wage_analysis.py) | Econometria ponderada |
 | [Testes](./tests/) | Evidências salvas e testes sintéticos |
@@ -90,6 +90,7 @@ labor_market_and_wage_modeling/
 ├── content/
 ├── outputs/
 │   ├── figures/
+│   │   └── pt-BR/
 │   └── tables/
 ├── tests/
 ├── labor_market_and_wage_modeling.ipynb
@@ -98,7 +99,8 @@ labor_market_and_wage_modeling/
 ├── project.json
 ├── translations.json
 ├── requirements.txt
-└── README*.md
+├── README.md
+└── README.pt-BR.md
 ```
 
 </details>
@@ -111,8 +113,8 @@ labor_market_and_wage_modeling/
 |---|---|
 | PNADcIBGE | [PNADcIBGE](https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R) |
 | survey | [survey](https://rdrr.io/cran/survey/src/R/surveyrep.R) |
-| Estatística | [Knowledge Base — 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
-| Aprendizado de Máquina | [Knowledge Base — 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
@@ -166,7 +168,7 @@ a, weights, factors = reconstruct("/path/to/private/snapshots", "/path/to/new/pr
 results = analyze(a, weights, factors)
 ```
 
-Execute o notebook em uma cópia isolada fora do Git. A regeneração de figuras não reajusta os modelos.
+Execute o notebook em uma cópia isolada fora do Git. A regeneração de figuras não reajusta os modelos. Os pacotes R citados são referências metodológicas, não dependências de execução.
 
 ---
 
@@ -182,14 +184,14 @@ Execute o notebook em uma cópia isolada fora do Git. A regeneração de figuras
 <details>
 <summary><strong>Ambiente Registrado</strong></summary>
 
-Cinco versões originais preservadas; JupyterLab 4.6.6 acrescentado. Instalação limpa pendente.
+Cinco versões originais preservadas; JupyterLab 4.6.6 acrescentado. A instalação limpa em Linux com Python 3.14.4 e pip 26.2 foi homologada: seis dependências declaradas e `pip check` sem conflitos.
 
 </details>
 
 <details>
 <summary><strong>Detalhes da validação técnica</strong></summary>
 
-Regeneração histórica: 22 células; sete figuras preservadas, seis montadas no relatório. Não equivale a reprodução dos modelos.
+Regeneração histórica: 22 células; sete figuras preservadas, seis montadas no relatório. Os nove testes de evidências salvas e casos sintéticos passaram no ambiente limpo. Isso não equivale à reprodução dos modelos.
 
 </details>
 
