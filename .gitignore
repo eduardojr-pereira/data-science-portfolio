@@ -15,11 +15,14 @@ jupyter-env/
 .env
 .env.*
 !.env.example
-credentials.json
-service-account*.json
-secrets.json
 *.pem
 *.key
+*.p12
+*.pfx
+*.kdbx
+secrets.json
+credentials.json
+service-account*.json
 
 # Editors, operating systems and temporary files
 .DS_Store
