@@ -30,6 +30,8 @@ Contributions to documentation, code and reproducibility are welcome. Respect th
 
 Use a virtual environment and check the requirements for your project. Each project has its own `requirements.txt`; the repository root has none. Consult the project-specific instructions before installation.
 
+Repository-wide CI uses an environment separate from the scientific dependencies. From a complete checkout, use a virtual environment outside the source repositories and install [`.github/validation/requirements.txt`](./.github/validation/requirements.txt) together with the build manifest of the Design System revision identified by [`.github/design-system.sha`](./.github/design-system.sha). Follow the [CI workflow](./.github/workflows/ci.yml) for revision verification, installation and `pip check`.
+
 Already in your project directory? Skip to step 2. Otherwise, choose an option below.
 
 #### 1. Get the project files (Git 2.26 or later)
@@ -110,7 +112,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Bike Sharing includes analytical, interactive and validation dependencies in its `requirements.txt`. Follow its README.
+Bike Sharing includes analytical, interactive and saved-evidence validation dependencies in its `requirements.txt`. Follow its README for local checks; repository-wide CI uses the institutional environment described above.
 
 #### 4. Start JupyterLab and verify the kernel
 
@@ -245,6 +247,8 @@ Contribuições à documentação, ao código e à reprodutibilidade são bem-vi
 
 Use um ambiente virtual e confira as dependências do projeto escolhido. Cada projeto tem seu próprio `requirements.txt`; esse arquivo não existe na raiz. Consulte as instruções específicas antes de instalar.
 
+A CI transversal utiliza um ambiente independente das dependências científicas. A partir de um checkout completo, utilize um ambiente virtual fora dos repositórios-fonte e instale [`.github/validation/requirements.txt`](./.github/validation/requirements.txt) junto com o manifesto de build da revisão do Design System indicada por [`.github/design-system.sha`](./.github/design-system.sha). Siga o [workflow de CI](./.github/workflows/ci.yml) para a verificação das revisões, instalação e `pip check`.
+
 Já está na pasta do projeto? Vá direto para a etapa 2. Caso contrário, escolha uma opção abaixo.
 
 #### 1. Obtenha os arquivos do projeto (Git 2.26 ou posterior)
@@ -325,7 +329,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-O Bike Sharing reúne dependências analíticas, interativas e de validação em seu `requirements.txt`. Siga o README correspondente.
+O Bike Sharing reúne dependências analíticas, interativas e de validação de evidências salvas em seu `requirements.txt`. Siga o README correspondente para as verificações locais; a CI transversal utiliza o ambiente institucional descrito acima.
 
 #### 4. Inicie o JupyterLab e confira o kernel
 

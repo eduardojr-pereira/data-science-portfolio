@@ -96,7 +96,7 @@ D = Dummy. LR = regressão logística. RF = floresta aleatória. S = procediment
 | RF | 0,034693 |
 | S | 0,022094 |
 
-SVM foi selecionado internamente nos cinco partições externos. No limiar fixo, foram 353 verdadeiros negativos, 4 falsos positivos, 10 falsos negativos e 202 verdadeiros positivos; sensibilidade 0,952830 e especificidade 0,988796. A regressão logística teve AP média externa ligeiramente superior. Não há teste de superioridade estatística. A AP é distinta da área trapezoidal sob a curva precision–recall; o desvio-padrão entre partições dependentes não é intervalo de confiança.
+O SVM foi selecionado internamente nas cinco partições externas. No limiar fixo, foram 353 verdadeiros negativos, 4 falsos positivos, 10 falsos negativos e 202 verdadeiros positivos; sensibilidade 0,952830 e especificidade 0,988796. A regressão logística teve AP média externa ligeiramente superior. Não foi demonstrada superioridade estatística. A AP é distinta da área trapezoidal sob a curva precision–recall; o desvio-padrão entre partições dependentes não é intervalo de confiança.
 
 ---
 

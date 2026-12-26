@@ -1,0 +1,8 @@
+# Portfolio-owned saved evidence and synthetic validation; no scientific model training.
+numpy==2.5.4
+pandas==3.1.1
+plotly==7.1.0
+nbformat==5.11.1
+jsonschema==4.26.0
+# The pinned Design System build requirements are installed separately
+# from the checked-out immutable design/requirements.txt.

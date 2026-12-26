@@ -16,6 +16,8 @@
 
 Nine projects and 12 notebooks. The records below were migrated from revision `2ab80213`; they do not represent a new execution. **Recorded** identifies historical claims carried forward from the source documentation, not independently authenticated results. **Not verified** identifies checks not established by the available evidence. Dates and revisions are retained where documented; otherwise they are unspecified.
 
+Across the projects below, distributed notebooks preserve their pre-regeneration outputs and execution metadata, including missing counters where applicable; they are not complete transcripts of the later runs. Figures were regenerated separately. Project-specific execution scopes are stated in each record.
+
 ### Reference Environment
 
 CI uses Python 3.14.4. See the project-specific environments below.
@@ -29,7 +31,7 @@ See the [contribution guide](./CONTRIBUTING.md#setup).
 
 ### Shared Infrastructure Validation
 
-[CI](./.github/workflows/ci.yml) defines schema checks, isolated builds, saved-evidence tests and source preservation. The [publication workflow](./.github/workflows/pages.yml) checks links and requires explicit publication authorization. Configuration alone does not establish a successful run.
+[CI](./.github/workflows/ci.yml) defines schema checks, isolated builds, saved-evidence tests, synthetic controls and source preservation. It uses an institutional environment separate from scientific installations (see the [contribution guide](./CONTRIBUTING.md#setup)); it does not execute notebooks, fit models or deploy. The [publication workflow](./.github/workflows/pages.yml) checks links and requires explicit publication authorization. Configuration alone does not establish a successful run.
 
 ---
 
@@ -40,7 +42,7 @@ See the [contribution guide](./CONTRIBUTING.md#setup).
 
 #### Validation Results
 
-**Execution provenance.** The recorded Plotly regeneration executed 25 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 25 code cells in an isolated full notebook run.
 
 | Verification | Status | Result |
 |---|:---:|---|
@@ -97,7 +99,7 @@ The reference environment is Linux. The 25 code cells executed successfully on 2
 
 The report displays 13 of the 14 native figures. The paired ensemble-difference figure remains saved scientific evidence and is not mounted on the website.
 
-**Execution provenance.** The recorded Plotly regeneration executed 48 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 48 code cells in an isolated full notebook run.
 
 | Verification | Status | Result |
 |---|:---:|---|
@@ -142,7 +144,7 @@ Run `python -B tests/test_saved_evidence.py` from the project directory in a com
 | Clean environment | **PASS** | Python 3.14.4; pip 26.2; 3 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 8 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The 24,000 historical games were not replayed individually. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 8 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The 24,000 historical games were not replayed individually.
 
 ```bash
 python -B -m unittest discover -s tests -p test_hangman.py
@@ -172,7 +174,7 @@ Scientific status: PASS_WITH_LIMITATIONS. No independent human or external valid
 | Clean environment | **PASS** | Python 3.14.4; pip 26.2; 10 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 23 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 23 code cells in an isolated full notebook run.
 
 The local reproduction compares group-aware partition indices, five folds, model selection, metrics, confusion matrix, PCA variance and clustering scores against the validated scientific evidence. Native Plotly figures retain the scientific colors defined by the notebook; historical PNGs are preserved in the original evidence. The public report uses the global theme and language services. Integrated browser and publication acceptance are separate gates.
 
@@ -204,7 +206,7 @@ The web test requires an existing Playwright and Chromium environment. To test t
 | Historical evidence | **Recorded** | 10 code cells; 25 fold records |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 10 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 10 code cells in an isolated full notebook run.
 
 Original execution on 2026-12-09: 10 code cells, 2,845 OOF predictions, 25 fold evaluation records, seven figures and 28 locale/theme combinations. Independent reconciliation of saved artifacts checked 25 partitions, 550 metric/count values and 41 calibration bins without refitting models. The analytical acceptance was limited to these checks. The published notebook preserves all sources, numerical results, figures and execution counts. The 375 identical SVC FutureWarnings in scikit-learn 1.9.1 were condensed into one editorial warning retaining the count and removing the private local path. The original was preserved privately. The announced removal of the probability parameter in 1.11 requires a separate compatibility assessment and scientific revalidation; training code was not changed.
 
@@ -240,7 +242,7 @@ Original executed notebook hash (private): `916dfc5604d306bc1dd0e6067153b1c55a8a
 | Saved-evidence validation | **PASS** | 78 metrics; 2,159 valid ARIs; selection; five cluster summaries; nine chart arrays; six tables; notebook structure; no refit |
 | New full notebook execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 12 code cells in an isolated full notebook run. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 12 code cells in an isolated full notebook run.
 
 Original local execution: 28 cells (12 code), 72 configurations plus six k=1 references, 90 subamples, 51,432 assignments, 2,160 resampling records (2,159 valid ARIs), 11 figures and 44 language/theme bundles. Central reconciliation checked 38/38 artifact hashes, all saved ARI records, 11/11 figure MIME bindings and 10/10 figures derivable from tables; dendrogram geometry, raw inputs, medians and complete refitting were not independently reproduced. B/C sensitivity was recomputed from saved partitions; other sensitivities were checked against the receipt. The published-view candidate preserves the original numerical evidence; display cells and explanatory markdown are editorially edited, not rerun. Nine retained MIME outputs and specs are unchanged; one new aggregate table display is derived from saved summaries. No browser acceptance, independent full reproduction or clinical validity is claimed. The original kernel warned about unencrypted TCP; actual exposure was not established. Private evidence remains unchanged.
 
@@ -268,7 +270,7 @@ python -B tests/test_saved_evidence.py
 | Saved evidence | **PASS** | 7 tests in isolated baseline |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 11 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 11 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments.
 
 Scientific execution on 2026-12-10: 20 configurations, 80 outer folds, six synthetic design tests, benchmark matching three estimates and SEs at displayed precision. Aggregate evidence reconciled before presentation. The following test neither fits predictive models nor accesses the network.
 
@@ -296,7 +298,7 @@ python -B tests/test_saved_evidence.py
 | Clean environment | **PASS** | Python 3.14.4; pip 26.2; 6 declared dependencies; JupyterLab 4.6.6; pip check |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 22 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebook preserves its pre-regeneration output and execution-metadata state, including missing counters where applicable; it is not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 22 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments.
 
 Eight official indicators match rounding, three pilot covariances are independently reproduced, and rare-category sensitivity is negligible for the common coefficients.
 
@@ -324,7 +326,7 @@ python -B tests/test_saved_evidence.py
 | Editorial tests | **PASS** | 3/3 in 0.617 s; eight `Pandas4Warning` messages for `float_precision` across three notebooks |
 | New execution | **Not verified** | Not performed in this documentation revision |
 
-**Execution provenance.** The recorded Plotly regeneration executed 34 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments. The distributed notebooks preserve their pre-regeneration output and execution-metadata state, including missing counters where applicable; they are not a complete transcript of that later run. Figures were regenerated separately.
+**Execution provenance.** The recorded Plotly regeneration executed 34 code cells using preserved aggregate evidence; it did not independently reproduce the original fitted models or experiments.
 
 Four scientific notebooks previously executed; 6,497 audited M02 predictions, 5,318 groups and zero group overlap in grouped folds. Editorial tests concern reading and presentation, not a new scientific evaluation. The integrated candidate passed the canonical Builder and the focused desktop/mobile browser checks in both languages and themes. Visual review is limited to the captured evidence; public delivery remains a separate validation.
 
@@ -354,6 +356,8 @@ Run `python -B tests/test_editorial.py` to check aggregate reading and figure co
 
 Nove projetos e 12 notebooks. Os registros abaixo foram transferidos da revisão `2ab80213`; não representam nova execução. **Registrado** identifica alegações históricas transferidas da documentação de origem, não resultados autenticados independentemente. **Não verificado** identifica verificações não demonstradas pelas evidências disponíveis. Datas e revisões são preservadas quando documentadas; caso contrário, não são especificadas.
 
+Nos projetos abaixo, os notebooks distribuídos preservam as saídas e os metadados de execução anteriores à regeneração, inclusive contadores ausentes quando aplicável; não constituem transcrições integrais das execuções posteriores. As figuras foram regeneradas separadamente. O escopo específico de execução é indicado em cada registro.
+
 ### Ambiente de Referência
 
 O CI utiliza Python 3.14.4. Consulte os ambientes específicos abaixo.
@@ -367,7 +371,7 @@ Consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br).
 
 ### Validação da Infraestrutura Compartilhada
 
-O [CI](./.github/workflows/ci.yml) define verificações de schemas, build isolado, testes de evidências salvas e preservação das fontes. O [workflow de publicação](./.github/workflows/pages.yml) verifica links e exige autorização explícita para publicar. A configuração não comprova uma execução bem-sucedida.
+O [CI](./.github/workflows/ci.yml) define verificações de schemas, build isolado, testes de evidências salvas, controles sintéticos e preservação das fontes. Usa ambiente institucional independente das instalações científicas (consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br)); não executa notebooks, não ajusta modelos nem realiza deploy. O [workflow de publicação](./.github/workflows/pages.yml) verifica links e exige autorização explícita para publicar. A configuração não comprova uma execução bem-sucedida.
 
 ---
 
@@ -378,7 +382,7 @@ O [CI](./.github/workflows/ci.yml) define verificações de schemas, build isola
 
 #### Resultados da Validação
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 25 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 25 células de código em uma execução integral isolada do notebook.
 
 | Verificação | Status | Resultado |
 |---|:---:|---|
@@ -435,7 +439,7 @@ O ambiente de referência é Linux. As 25 células de código foram executadas c
 
 O relatório exibe 13 das 14 figuras nativas. O gráfico de diferenças pareadas do ensemble permanece como evidência científica salva e não é montado no website.
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 48 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 48 células de código em uma execução integral isolada do notebook.
 
 | Verificação | Status | Resultado |
 |---|:---:|---|
@@ -480,7 +484,7 @@ Execute `python -B tests/test_saved_evidence.py` no diretório do projeto, em am
 | Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 3 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 8 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. As 24.000 partidas históricas não foram repetidas individualmente. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 8 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. As 24.000 partidas históricas não foram repetidas individualmente.
 
 ```bash
 python -B -m unittest discover -s tests -p test_hangman.py
@@ -510,7 +514,7 @@ Status científico: PASS_WITH_LIMITATIONS. Não se reivindica validação humana
 | Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 10 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 23 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 23 células de código em uma execução integral isolada do notebook.
 
 A reprodução local compara os índices das partições, os cinco folds, a seleção do modelo, métricas, matriz de confusão, variância da PCA e índices de agrupamento com as evidências científicas validadas. As figuras Plotly nativas preservam as cores científicas definidas pelo notebook; os PNGs históricos permanecem nas evidências originais. O relatório utiliza os serviços globais de tema e idioma. Aceite em navegador e publicação são etapas separadas.
 
@@ -542,7 +546,7 @@ O teste web requer Playwright e Chromium disponíveis no ambiente. Para testar a
 | Evidência histórica | **Registrado** | 10 células de código; 25 registros de folds |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 10 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 10 células de código em uma execução integral isolada do notebook.
 
 Execução original em 09/12/2026: 10 células de código, 2.845 predições OOF, 25 registros de avaliação por fold, sete figuras e 28 combinações de idioma/tema. A reconciliação independente dos artefatos salvos verificou 25 particionamentos, 550 valores de métricas/contagens e 41 bins de calibração, sem reajustar modelos. O aceite analítico limitou-se a essas verificações. O notebook publicado preserva todas as fontes, resultados numéricos, figuras e contagens de execução. As 375 ocorrências idênticas de FutureWarning do SVC em scikit-learn 1.9.1 foram condensadas em um aviso editorial que mantém a contagem e omite o caminho local privado. O original foi preservado privadamente. A remoção anunciada do parâmetro probability em 1.11 exige avaliação específica de compatibilidade e revalidação científica; o código de treino não foi alterado.
 
@@ -578,7 +582,7 @@ Hash do notebook executado original (privado): `916dfc5604d306bc1dd0e6067153b1c5
 | Validação de evidências salvas | **PASS** | 78 métricas; 2.159 ARIs válidos; seleção; cinco resumos de grupos; nove arrays de gráficos; seis tabelas; estrutura do notebook; sem reajuste |
 | Nova execução integral do notebook | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 12 células de código em uma execução integral isolada do notebook. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 12 células de código em uma execução integral isolada do notebook.
 
 Execução local original: 28 células (12 código), 72 configurações mais seis referências k=1, 90 subamostras, 51.432 atribuições, 2.160 registros de reamostragem (2.159 ARIs válidos), 11 gráficos e 44 combinações idioma/tema. Reconciliação central: 38/38 hashes de artefatos, todos os registros ARI salvos, 11/11 vínculos MIME e 10/10 gráficos deriváveis das tabelas; geometria do dendrograma, dados brutos, medianas e reajuste integral não reproduzidos independentemente. Sensibilidade B/C recalculada pelas partições salvas; demais confrontadas com recibo. O candidato à publicação preserva a evidência numérica; células de exibição e Markdown explicativo foram editados editorialmente, não reexecutados. Nove outputs MIME e specs mantidos sem alteração; uma nova exibição agregada deriva de tabelas salvas. Não se alega aceite visual em navegador, reprodução integral independente ou validade clínica. O kernel original alertou sobre TCP sem criptografia; exposição efetiva não determinada. Evidências privadas preservadas.
 
@@ -606,7 +610,7 @@ python -B tests/test_saved_evidence.py
 | Evidências salvas | **PASS** | 7 testes na baseline isolada |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 11 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 11 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais.
 
 Execução científica em 10/12/2026: 20 configurações, 80 folds externos, seis testes sintéticos de desenho, benchmark com três estimativas e erros-padrão na precisão publicada. Evidências agregadas reconciliadas antes da apresentação. O teste abaixo não treina nem acessa a rede.
 
@@ -634,7 +638,7 @@ python -B tests/test_saved_evidence.py
 | Ambiente limpo | **PASS** | Python 3.14.4; pip 26.2; 6 dependências declaradas; JupyterLab 4.6.6; pip check |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 22 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. O notebook distribuído preserva o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constitui uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 22 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais.
 
 Oito indicadores oficiais coincidem no arredondamento, três covariâncias do piloto foram reproduzidas independentemente e a sensibilidade da categoria rara é mínima nos coeficientes comuns.
 
@@ -662,7 +666,7 @@ python -B tests/test_saved_evidence.py
 | Testes editoriais | **PASS** | 3/3 em 0,617 s; oito avisos `Pandas4Warning` relativos a `float_precision` em três notebooks |
 | Nova execução | **Não verificado** | Não realizada nesta revisão documental |
 
-**Proveniência da execução.** A regeneração Plotly registrada executou 34 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais. Os notebooks distribuídos preservam o estado anterior à regeneração dos outputs e metadados de execução, inclusive contadores ausentes quando aplicável; não constituem uma transcrição completa dessa execução posterior. As figuras foram regeneradas separadamente.
+**Proveniência da execução.** A regeneração Plotly registrada executou 34 células de código com evidências agregadas preservadas; não reproduziu independentemente os modelos ajustados ou experimentos originais.
 
 Quatro notebooks científicos executados anteriormente; 6.497 previsões M02 auditadas, 5.318 grupos e zero sobreposição de grupos nos folds agrupados. O candidato editorial possui testes de leitura e apresentação, não uma nova avaliação científica. O candidato integrado passou pelo Builder canônico e pelos testes focados de navegador em desktop e mobile, nos dois idiomas e temas. A revisão visual limita-se às evidências capturadas; a entrega pública permanece uma validação separada.
 

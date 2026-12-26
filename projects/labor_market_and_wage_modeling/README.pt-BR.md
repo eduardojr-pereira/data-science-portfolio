@@ -34,7 +34,7 @@ Fonte: [IBGE — PNAD Contínua](https://www.ibge.gov.br/estatisticas/sociais/tr
 
 533.366 registros únicos; 238.460 pessoas ocupadas com 14 anos ou mais, renda habitual positiva, 1–120 horas semanais e covariáveis completas. Renda de todos os trabalhos, 52/12 semanas por mês e 27 deflatores Habitual verificados. 200 pesos replicados calibrados; covariância centrada na estimativa completa, escala 1/199. Oito indicadores oficiais coincidem no arredondamento publicado.
 
-Modelos ponderados de Mincer e ampliado para log da renda. Escolaridade limitada a 16+; experiência potencial = max(idade − escolaridade − 6, 0). Controles ampliados: sexo, residência urbana, região e posição na ocupação (VD4009). Associações estimadas, não retornos causais. Excluir os 21 trabalhadores familiares auxiliares altera coeficientes comuns em no máximo 0,00005223 unidade log; seu coeficiente não é destacado.
+Modelos ponderados de Mincer e sua versão ampliada para o logaritmo da renda. Escolaridade limitada a 16+; experiência potencial = max(idade − escolaridade − 6, 0). Controles ampliados: sexo, residência urbana, região e posição na ocupação (VD4009). Associações estimadas, não retornos causais. Excluir os 21 trabalhadores familiares auxiliares altera coeficientes comuns em no máximo 0,00005223 unidades logarítmicas; seu coeficiente não é destacado.
 
 UPA: unidade primária de amostragem. A experiência entra no modelo em décadas e seu quadrado.
 
@@ -62,7 +62,7 @@ Média ponderada de R$22,60/hora e mediana de R$13,85/hora. Percentis descritivo
 
 Oaxaca–Blinder em dois componentes sobre a média ponderada do log da renda, com referências masculina e feminina e covariáveis centrais. Diferença entre médias ponderadas do log do rendimento de 0,07038; composição negativa e estrutura positiva. A parcela não explicada não mede diretamente discriminação.
 
-Partição fixa por UPA: 190.298 desenvolvimento e 48.162 holdout, sem sobreposição de domicílios. RMSE ponderado log: 0,7981 constante, 0,6912 Mincer, 0,6447 ampliado. Holdout previamente consultado; sem novo teste intocado, ajuste de hiperparâmetros ou validação preditiva temporal/externa.
+Partição fixa por UPA: 190.298 observações para desenvolvimento e 48.162 para teste reservado (holdout), sem sobreposição de domicílios. RMSE ponderado do logaritmo da renda: 0,7981 constante, 0,6912 Mincer, 0,6447 ampliado. Holdout previamente consultado; sem novo teste intocado, ajuste de hiperparâmetros ou validação preditiva temporal/externa.
 
 Oito indicadores oficiais coincidem no arredondamento, três covariâncias do piloto foram reproduzidas independentemente e a sensibilidade da categoria rara é mínima nos coeficientes comuns.
 

@@ -65,8 +65,8 @@ Python e pandas processam evidências agregadas, JupyterLab e IPython permitem a
 
 | Indicador | Valor |
 |---|---:|
-| Acurácia cultivares | 96,63% |
-| Acurácia exata qualidade (R3) | 57,90% |
+| Acurácia da classificação de cultivares | 96,63% |
+| Acurácia exata na previsão de qualidade (R3) | 57,90% |
 | Erro de até um ponto | 96,29% |
 | MAE ordinal | 0,4613 |
 | Disposição média a pagar (EUR/750 mL) | 10,48 |
