@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -63,10 +63,19 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 NCHS benchmark matched at displayed precision: 11.3% diagnosed, 4.5% undiagnosed and 15.8% total (n=2,938). B2 improved AP and AUC in all six non-Dummy comparisons.
 
-| Cohort / model | AP B1 | AP B2 | AUC B1 | AUC B2 |
-|---|---:|---:|---:|---:|
-| MEC / Random Forest | 0.2426 | 0.3257 | 0.7399 | 0.7939 |
-| Fasting / Logistic | 0.0883 | 0.1740 | 0.6700 | 0.7691 |
+**MEC — Random Forest**
+
+| Metric | B1 | B2 |
+| --- | ---: | ---: |
+| AP | 0.2426 | 0.3257 |
+| AUC | 0.7399 | 0.7939 |
+
+**Fasting — Logistic**
+
+| Metric | B1 | B2 |
+| --- | ---: | ---: |
+| AP | 0.0883 | 0.1740 |
+| AUC | 0.6700 | 0.7691 |
 
 In screening 2,529 participants without reported diagnosis (156 flags), B2 logistic showed 83.87% sensitivity, 57.84% specificity and approximately 9.6% precision. Specificity among ages 60+ was about 21%. No statistical superiority or definitive winner is established.
 

@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html?lang=pt-BR"><strong>Explorar o projeto interativo</strong></a></p>
 
 <a id="overview"></a>
 
@@ -46,13 +46,14 @@ O jogo permite seis erros distintos. Tentativas repetidas ou inválidas não con
 
 #### Tecnologias
 
-| Tecnologia | Finalidade |
+| Categoria | Tecnologias |
 |---|---|
-| [Python](https://docs.python.org/3/) | Motor, processamento lexical e experimentos |
-| [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | Jogo e estratégias no navegador |
-| [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) · [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) | Composição e estilos responsivos |
-| [Plotly](https://plotly.com/python/) | Figuras científicas |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) · [IPython](https://ipython.readthedocs.io/) | Ambiente do notebook |
+| Programação | [Python](https://docs.python.org/3/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/) |
+| Visualização de Dados | [Plotly](https://plotly.com/python/) |
+| Interface web | [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) |
+
+Python é utilizado no motor do jogo, no processamento lexical e nos experimentos. JupyterLab e IPython compõem o ambiente do notebook, Plotly é utilizado nas figuras científicas, JavaScript no jogo e nas estratégias no navegador, e HTML e CSS na composição do relatório e nos estilos responsivos.
 
 ---
 
@@ -62,8 +63,10 @@ O jogo permite seis erros distintos. Tentativas repetidas ou inválidas não con
 
 #### Desempenho experimental
 
-| Estratégia | Conhecido | Desconhecido |
-|---|---:|---:|
+A palavra-alvo está **dentro** (Closed) ou **fora** (Unseen) do vocabulário de referência.
+
+| Estratégia | Dentro | Fora |
+| --- | ---: | ---: |
 | Random | 0,47% | 0,47% |
 | Frequency | 17,83% | 17,83% |
 | Adaptive | 90,47% | 18,60% |

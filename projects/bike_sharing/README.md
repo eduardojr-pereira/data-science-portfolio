@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -81,16 +81,21 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 #### Model evaluation
 
+**Selected model** — daily: Polynomial ridge (degree 2). Hourly: Random forest.
+
+The reference was the strongest one evaluated on training data alone.
+
+SD = standard deviation.
+
 | Indicator | Daily | Hourly |
-|---|---:|---:|
-| Selected model | Polynomial ridge (degree 2) | Random forest |
+| --- | ---: | ---: |
 | Mean RMSE — CV | 1,427.13 | 102.65 |
 | RMSE — holdout | 2,101.41 | 121.83 |
 | MAE — holdout | 1,968.90 | 84.95 |
 | R² — holdout | −0.257 | 0.695 |
 | Sample SD — CV RMSE | 563.99 | 18.11 |
 | Signed mean error — holdout | -1,826.16 | -74.73 |
-| Strongest evaluated training-only reference — holdout RMSE | 2,529.18 | 144.89 |
+| Reference RMSE — holdout | 2,529.18 | 144.89 |
 | Relative RMSE reduction vs reference | 16.91% | 15.92% |
 
 The strongest evaluated training-only references are the daily median and the hourly mean grouped by hour and working-day type. Reductions in holdout RMSE are retrospective, not new independent validation. Signed error is estimated minus observed; both models underestimate on average. Sample fold dispersion is descriptive, not a confidence interval.

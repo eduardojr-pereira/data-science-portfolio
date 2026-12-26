@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html"><strong>Explore o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html?lang=pt-BR"><strong>Explore o projeto interativo</strong></a></p>
 
 ---
 
@@ -42,13 +42,15 @@ UPA: unidade primária de amostragem. A experiência entra no modelo em décadas
 
 #### Tecnologias
 
-| Tecnologia | Finalidade |
+| Categoria | Tecnologias |
 |---|---|
-| [Python](https://docs.python.org/3/) | Execução |
-| [NumPy](https://numpy.org/doc/stable/) | Mínimos quadrados ponderados e inferência numérica |
-| [pandas](https://pandas.pydata.org/docs/) | Tabelas |
-| [Plotly](https://plotly.com/python/) | Figuras científicas |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) | Inspeção do notebook |
+| Programação | [Python](https://docs.python.org/3/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/) |
+| Computação Numérica | [NumPy](https://numpy.org/doc/stable/) |
+| Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
+| Visualização de Dados | [Plotly](https://plotly.com/python/) |
+
+Python é utilizado para execução, JupyterLab para inspeção do notebook, NumPy para mínimos quadrados ponderados e inferência numérica, pandas para tabelas e Plotly para figuras científicas.
 
 ---
 

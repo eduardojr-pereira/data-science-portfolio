@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html?lang=pt-BR"><strong>Explorar o projeto interativo</strong></a></p>
 
 ---
 
@@ -81,16 +81,21 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 #### Avaliação dos modelos
 
+**Modelo selecionado** — diário: Regressão ridge polinomial (grau 2). Horário: Floresta aleatória.
+
+A referência foi a melhor entre as avaliadas apenas no treino.
+
+DP = desvio-padrão.
+
 | Indicador | Diário | Horário |
-|---|---:|---:|
-| Modelo selecionado | Regressão ridge polinomial (grau 2) | Floresta aleatória |
+| --- | ---: | ---: |
 | RMSE médio — CV | 1.427,13 | 102,65 |
 | RMSE — teste | 2.101,41 | 121,83 |
 | MAE — teste | 1.968,90 | 84,95 |
 | R² — teste | −0,257 | 0,695 |
-| Desvio-padrão amostral — RMSE da CV | 563,99 | 18,11 |
+| DP amostral — RMSE da CV | 563,99 | 18,11 |
 | Erro médio com sinal — teste | -1.826,16 | -74,73 |
-| Melhor referência avaliada somente no treino — RMSE de teste | 2.529,18 | 144,89 |
+| RMSE da referência — teste | 2.529,18 | 144,89 |
 | Redução relativa do RMSE frente à referência | 16,91% | 15,92% |
 
 As melhores referências avaliadas exclusivamente no treino são a mediana diária e a média horária agrupada por hora e tipo de dia útil. As reduções de RMSE no teste são retrospectivas, não nova validação independente. O erro com sinal é estimado menos observado; ambos os modelos subestimam em média. A dispersão amostral das partições é descritiva, não intervalo de confiança.

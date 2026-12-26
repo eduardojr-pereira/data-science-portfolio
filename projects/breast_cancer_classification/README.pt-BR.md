@@ -13,7 +13,7 @@
 </div>
 
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html?lang=pt-BR"><strong>Explorar o projeto interativo</strong></a></p>
 
 ---
 
@@ -70,13 +70,31 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 ### Resultados e Interpretação
 
-| Procedimento | AP média externa | AP OOF | ROC-AUC OOF | Acurácia OOF | Brier OOF |
-|---|---:|---:|---:|---:|---:|
-| Dummy | 0,372582 | 0,370324 | 0,495494 | 0,627417 | 0,233774 |
-| Regressão logística | 0,995290 | 0,993783 | 0,995032 | 0,973638 | 0,023117 |
-| SVM | 0,994465 | 0,994018 | 0,995283 | 0,975395 | 0,022094 |
-| Floresta aleatória | 0,987552 | 0,985274 | 0,987613 | 0,952548 | 0,034693 |
-| Seleção interna | 0,994465 | 0,994018 | 0,995283 | 0,975395 | 0,022094 |
+Logística = regressão logística. Floresta = floresta aleatória. Seleção = procedimento escolhido na etapa interna.
+
+| Método | AP média externa | AP OOF |
+| --- | ---: | ---: |
+| Dummy | 0,372582 | 0,370324 |
+| Logística | 0,995290 | 0,993783 |
+| SVM | 0,994465 | 0,994018 |
+| Floresta | 0,987552 | 0,985274 |
+| Seleção | 0,994465 | 0,994018 |
+
+| Método | ROC AUC OOF | Acurácia OOF |
+| --- | ---: | ---: |
+| Dummy | 0,495494 | 0,627417 |
+| Logística | 0,995032 | 0,973638 |
+| SVM | 0,995283 | 0,975395 |
+| Floresta | 0,987613 | 0,952548 |
+| Seleção | 0,995283 | 0,975395 |
+
+| Método | Brier OOF |
+| --- | ---: |
+| Dummy | 0,233774 |
+| Logística | 0,023117 |
+| SVM | 0,022094 |
+| Floresta | 0,034693 |
+| Seleção | 0,022094 |
 
 SVM foi selecionado internamente nos cinco partições externos. No limiar fixo, foram 353 verdadeiros negativos, 4 falsos positivos, 10 falsos negativos e 202 verdadeiros positivos; sensibilidade 0,952830 e especificidade 0,988796. A regressão logística teve AP média externa ligeiramente superior. Não há teste de superioridade estatística. A AP é distinta da área trapezoidal sob a curva precision–recall; o desvio-padrão entre partições dependentes não é intervalo de confiança.
 

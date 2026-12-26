@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 <a id="overview"></a>
 
@@ -46,13 +46,14 @@ The game permits six distinct incorrect guesses. Repeated or invalid guesses do 
 
 #### Technologies
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| [Python](https://docs.python.org/3/) | Game engine, lexical processing and experiments |
-| [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | Browser game and strategies |
-| [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) · [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) | Report composition and responsive styling |
-| [Plotly](https://plotly.com/python/) | Scientific figures |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) · [IPython](https://ipython.readthedocs.io/) | Notebook environment |
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
+| Web Interface | [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) |
+
+Python supports the game engine, lexical processing and experiments. JupyterLab and IPython provide the notebook environment, Plotly produces scientific figures, JavaScript implements the browser game and strategies, and HTML and CSS support report composition and responsive styling.
 
 ---
 

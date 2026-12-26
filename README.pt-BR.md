@@ -8,7 +8,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><strong>Explorar o portfólio interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/?lang=pt-BR"><strong>Explorar o portfólio interativo</strong></a></p>
 
 ---
 
@@ -20,17 +20,17 @@ Os nove projetos integram a coleção Laboratórios de Aprendizado; os destaques
 
 Os projetos combinam análise exploratória de dados, inferência estatística, econometria e modelagem preditiva de acordo com seus objetivos analíticos.
 
-| Projeto | Foco Analítico | Relatório |
-|---|---|:---:|
-| [Análise de Dados de Vinhos](./projects/wine_data_analysis/README.pt-BR.md) | Análise de Qualidade e Mercado | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html) |
-| [Bike Sharing](./projects/bike_sharing/README.pt-BR.md) | Análise de Demanda | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/) |
-| [Classificação de Câncer de Mama](./projects/breast_cancer_classification/README.pt-BR.md) | Classificação Binária | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html) |
-| [Classificação de Espécies de Iris](./projects/iris_species_classification/README.pt-BR.md) | Classificação Multiclasse | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/) |
-| [Jogo da Forca](./projects/python_hangman_game/README.pt-BR.md) | PLN e Probabilidade | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/) |
-| [Mercado de Trabalho e Modelagem de Rendimentos](./projects/labor_market_and_wage_modeling/README.pt-BR.md) | Econometria Aplicada | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html) |
-| [Modelagem de Risco de Crédito](./projects/credit_risk_modeling/README.pt-BR.md) | Avaliação de Risco de Crédito | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/) |
-| [Segmentação de Pacientes Cardiovasculares](./projects/cardiovascular_patient_segmentation/README.pt-BR.md) | Agrupamento de Pacientes | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html) |
-| [Triagem de Diabetes e Análise de Fatores de Risco](./projects/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md) | Análise de Riscos à Saúde | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html) |
+| Projeto | Relatório |
+|---|:---:|
+| **[Análise de Dados de Vinhos](./projects/wine_data_analysis/README.pt-BR.md)**<br>Análise de Qualidade e Mercado | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html?lang=pt-BR) |
+| **[Bike Sharing](./projects/bike_sharing/README.pt-BR.md)**<br>Análise de Demanda | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/?lang=pt-BR) |
+| **[Classificação de Câncer de Mama](./projects/breast_cancer_classification/README.pt-BR.md)**<br>Classificação Binária | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html?lang=pt-BR) |
+| **[Classificação de Espécies de Iris](./projects/iris_species_classification/README.pt-BR.md)**<br>Classificação Multiclasse | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/?lang=pt-BR) |
+| **[Jogo da Forca](./projects/python_hangman_game/README.pt-BR.md)**<br>PLN e Probabilidade | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/?lang=pt-BR) |
+| **[Mercado de Trabalho e Modelagem de Rendimentos](./projects/labor_market_and_wage_modeling/README.pt-BR.md)**<br>Econometria Aplicada | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html?lang=pt-BR) |
+| **[Modelagem de Risco de Crédito](./projects/credit_risk_modeling/README.pt-BR.md)**<br>Avaliação de Risco de Crédito | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/?lang=pt-BR) |
+| **[Segmentação de Pacientes Cardiovasculares](./projects/cardiovascular_patient_segmentation/README.pt-BR.md)**<br>Agrupamento de Pacientes | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html?lang=pt-BR) |
+| **[Triagem de Diabetes e Análise de Fatores de Risco](./projects/diabetes_screening_and_risk_factor_analysis/README.pt-BR.md)**<br>Análise de Riscos à Saúde | [Ver ↗](https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html?lang=pt-BR) |
 
 Consulte os [resultados e limitações da validação](./VALIDATION.md#portugues) de todos os projetos.
 

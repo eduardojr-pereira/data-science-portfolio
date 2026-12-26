@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html"><strong>Explore o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html?lang=pt-BR"><strong>Explore o projeto interativo</strong></a></p>
 
 ---
 
@@ -63,10 +63,19 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 Referência NCHS reproduzida na precisão publicada: 11,3% diagnosticado, 4,5% não diagnosticado e 15,8% total (n=2.938). B2 melhorou AP e AUC nas seis comparações não Dummy.
 
-| Coorte / modelo | AP B1 | AP B2 | AUC B1 | AUC B2 |
-|---|---:|---:|---:|---:|
-| MEC / Random Forest | 0,2426 | 0,3257 | 0,7399 | 0,7939 |
-| Jejum / Logistic | 0,0883 | 0,1740 | 0,6700 | 0,7691 |
+**MEC — Random Forest**
+
+| Métrica | B1 | B2 |
+| --- | ---: | ---: |
+| AP | 0,2426 | 0,3257 |
+| AUC | 0,7399 | 0,7939 |
+
+**Jejum — Logistic**
+
+| Métrica | B1 | B2 |
+| --- | ---: | ---: |
+| AP | 0,0883 | 0,1740 |
+| AUC | 0,6700 | 0,7691 |
 
 Na triagem de 2.529 participantes sem diagnóstico autorrelatado (156 flags), a logística B2 apresentou sensibilidade de 83,87%, especificidade de 57,84% e precisão de aproximadamente 9,6%. A especificidade nos adultos de 60+ foi de cerca de 21%. Não há superioridade estatística demonstrada nem vencedor definitivo.
 

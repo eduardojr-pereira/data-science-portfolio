@@ -13,7 +13,7 @@
 </div>
 
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -70,13 +70,31 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 ### Results and Interpretation
 
-| Procedure | Mean outer AP | OOF AP | OOF ROC-AUC | OOF accuracy | OOF Brier |
-|---|---:|---:|---:|---:|---:|
-| Dummy | 0.372582 | 0.370324 | 0.495494 | 0.627417 | 0.233774 |
-| Logistic regression | 0.995290 | 0.993783 | 0.995032 | 0.973638 | 0.023117 |
-| SVM | 0.994465 | 0.994018 | 0.995283 | 0.975395 | 0.022094 |
-| Random forest | 0.987552 | 0.985274 | 0.987613 | 0.952548 | 0.034693 |
-| Inner-selected procedure | 0.994465 | 0.994018 | 0.995283 | 0.975395 | 0.022094 |
+Logistic = logistic regression. Forest = random forest. Selected = procedure selected in the inner loop.
+
+| Method | Mean outer AP | OOF AP |
+| --- | ---: | ---: |
+| Dummy | 0.372582 | 0.370324 |
+| Logistic | 0.995290 | 0.993783 |
+| SVM | 0.994465 | 0.994018 |
+| Forest | 0.987552 | 0.985274 |
+| Selected | 0.994465 | 0.994018 |
+
+| Method | OOF ROC AUC | OOF accuracy |
+| --- | ---: | ---: |
+| Dummy | 0.495494 | 0.627417 |
+| Logistic | 0.995032 | 0.973638 |
+| SVM | 0.995283 | 0.975395 |
+| Forest | 0.987613 | 0.952548 |
+| Selected | 0.995283 | 0.975395 |
+
+| Method | OOF Brier |
+| --- | ---: |
+| Dummy | 0.233774 |
+| Logistic | 0.023117 |
+| SVM | 0.022094 |
+| Forest | 0.034693 |
+| Selected | 0.022094 |
 
 SVM was internally selected in all five outer folds. At the fixed threshold there were 353 true negatives, 4 false positives, 10 false negatives and 202 true positives; sensitivity 0.952830 and specificity 0.988796. Logistic regression had slightly higher mean outer AP. No statistical superiority is established. AP differs from trapezoidal precision–recall AUC; standard deviation across dependent folds is not a confidence interval.
 

@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/index.html?lang=pt-BR"><strong>Explorar o projeto interativo</strong></a></p>
 
 ---
 
@@ -68,22 +68,34 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 #### Desempenho preditivo
 
-| Métrica | CV de desenvolvimento¹ | Seleção de limiar | Holdout |
-|---|---:|---:|---:|
-| Average Precision | 0,559488 | 0,585994 | 0,574882 |
-| ROC AUC | — | 0,798492 | 0,789218 |
-| Brier Score | — | 0,129251 | 0,132300 |
-| Log Loss | — | 0,414789 | 0,422728 |
+A CV de desenvolvimento¹ informa apenas a Average Precision (0,559488). Seleção corresponde à etapa de seleção do limiar.
+
+| Métrica | Seleção | Holdout |
+| --- | ---: | ---: |
+| Average Precision | 0,585994 | 0,574882 |
+| ROC AUC | 0,798492 | 0,789218 |
+| Brier Score | 0,129251 | 0,132300 |
+| Log Loss | 0,414789 | 0,422728 |
 
 ¹ Média dos folds do ensemble antes da calibração. Não constitui comparação direta entre partições. O melhor classificador individual na CV obteve AP de 0,558396; a combinação apresentou ganho marginal e correlação de 0,995051 entre componentes. No holdout, o segundo componente isolado obteve AP de 0,575722. O ensemble foi mantido por ter sido selecionado antes da avaliação final. A calibração sigmoid elevou marginalmente Brier Score e Log Loss em relação ao ensemble bruto, apesar da PD média de 22,3251% frente a 22,1352% de defaults observados no holdout.
 
 #### Decisão econômica (holdout)
 
-| Política (custo FN:FP de 5:1) | Limiar | FN | FP | Recall | Custo total |
-|---|---:|---:|---:|---:|---:|
-| Convencional | 50% | 839 | 234 | 36,87% | 4.429 |
-| Teórica | 16,67% | 314 | 1.700 | 76,37% | 3.270 |
-| Empírica congelada | 18,0599% | 358 | 1.472 | 73,06% | 3.262 |
+**Decisões econômicas** — razão de custos FN:FP de 5:1. Base indica a política convencional.
+
+| Política | Limiar | Custo total |
+| --- | ---: | ---: |
+| Base | 50% | 4.429 |
+| Teórica | 16,67% | 3.270 |
+| Empírica congelada | 18,0599% | 3.262 |
+
+**Desempenho classificatório**
+
+| Política | FN / FP | Recall |
+| --- | ---: | ---: |
+| Base | 839 / 234 | 36,87% |
+| Teórica | 314 / 1.700 | 76,37% |
+| Empírica congelada | 358 / 1.472 | 73,06% |
 
 A redução de 26,35% refere-se a unidades hipotéticas de custo de classificação, não a perdas monetárias evitadas. O aumento dos falsos positivos e a sinalização de 40,69% da amostra exigem análise de capacidade e custos reais. Com custos iguais, a política empírica teve ligeira piora.
 
@@ -91,11 +103,11 @@ A redução de 26,35% refere-se a unidades hipotéticas de custo de classificaç
 
 CCF designa o fator de conversão de crédito assumido.
 
-| Cenário | LGD | CCF | EL (NT$ milhões) |
-|---|---:|---:|---:|
-| Favorável | 30% | 0% | 19,50 |
-| Referência | 60% | 25% | 55,90 |
-| Adverso | 90% | 50% | 109,20 |
+| Cenário | LGD / CCF | EL (NT$ milhões) |
+| --- | ---: | ---: |
+| Favorável | 30% / 0% | 19,50 |
+| Referência | 60% / 25% | 55,90 |
+| Adverso | 90% / 50% | 109,20 |
 
 No cenário de referência, a EAD aproximada totalizou NT$ 485,67 milhões; a proxy de perda condicionada aos defaults observados foi NT$ 54,66 milhões. Ambas dependem das hipóteses de exposição e severidade. Com capacidade de 600 contatos, ordenar por EL abrangeu NT$ 24,58 milhões dessa proxy, contra NT$ 18,39 milhões ao ordenar por PD (+33,65%), mas identificou menos inadimplentes (301 contra 432). Ordenar pela EL maximiza sua própria soma por construção; a comparação da proxy condicionada aos desfechos é mais informativa, porém não mede perdas efetivamente evitadas.
 
@@ -149,7 +161,7 @@ credit_risk_modeling/
 | Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480. | [DOI](https://doi.org/10.1016/j.eswa.2007.12.020) |
 | scikit-learn — StratifiedGroupKFold | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
 | scikit-learn — Probability calibration | [scikit-learn](https://scikit-learn.org/stable/modules/calibration.html) |
-| statsmodels — Generalized linear models | [statsmodels](https://www.statsmodels.org/stable/glm.html) |
+| statsmodels — Generalized linear models | [GLM](https://www.statsmodels.org/stable/glm.html) |
 | Basel Committee on Banking Supervision — Basel Framework, CRE35 | [BIS](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15) |
 | IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS Foundation](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
 | Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |

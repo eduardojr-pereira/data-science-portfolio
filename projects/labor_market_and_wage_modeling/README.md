@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -42,13 +42,15 @@ UPA denotes a primary sampling unit. Experience enters the model in decades and 
 
 #### Technologies
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| [Python](https://docs.python.org/3/) | Execution |
-| [NumPy](https://numpy.org/doc/stable/) | Weighted least squares and numerical inference |
-| [pandas](https://pandas.pydata.org/docs/) | Tables |
-| [Plotly](https://plotly.com/python/) | Scientific figures |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) | Notebook inspection |
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
+
+Python is used for execution, JupyterLab for notebook inspection, NumPy for weighted least squares and numerical inference, pandas for tables, and Plotly for scientific figures.
 
 ---
 
