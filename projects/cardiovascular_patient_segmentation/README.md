@@ -83,7 +83,9 @@ Only k = 2 and k = 5 were eligible. The selected solution is in bold.
 
 The selected five-cluster solution converged; the smallest group contains 128/920 records (13.91%). Two clusters also qualify; the silhouette difference is small and does not establish superiority. For k=5, ARI ranges from 0.227400 to 1.000000 (Q1 0.555415, Q3 0.719545).
 
-| Cluster (n) | Median age | Observed positive fraction |
+Age is the median. The last column gives the observed positive fraction for each cluster.
+
+| ID (n) | Age | Positive (%) |
 | --- | ---: | ---: |
 | 1 (276) | 54 | 80.43% |
 | 2 (218) | 49 | 28.90% |
@@ -107,9 +109,9 @@ Agreement varies substantially with coverage, missing-data treatment and the hel
 |---|---|
 | [Notebook](./cardiovascular_patient_segmentation.ipynb) | Mixed-type clustering and stability assessment |
 | [Outputs](./outputs/tables/) | Six analytical tables |
-| [Chart specifications](./outputs/figures/) | 9 native English JSON figures and Portuguese translations |
-| [Data preparation](./prepare_data.py) | Source validation and transformation |
-| [Analytical code](./cardio_analysis.py) · [Publication view](./public_outputs.py) | Clustering and privacy-preserving export |
+| [Chart specs](./outputs/figures/) | 9 native English JSON figures and Portuguese translations |
+| [Data prep](./prepare_data.py) | Source validation and transformation |
+| [Analytical code](./cardio_analysis.py) · [Public view](./public_outputs.py) | Clustering and privacy-preserving export |
 | [Tests](./tests/) | Saved-evidence validation |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
@@ -153,7 +155,7 @@ Nine Plotly figures and six tables are retained; four figures are mounted in the
 |---|---|
 | Clustering | [scikit-learn](https://scikit-learn.org/stable/modules/clustering.html) |
 | Scientific Colour Maps | [Official website](https://www.fabiocrameri.ch/colourmaps/) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |

@@ -98,8 +98,8 @@ Transversal, sem incidência futura, validação clínica ou externa; baixa prec
 |---|---|
 | [Notebook](./diabetes_screening_and_risk_factor_analysis.ipynb) | Evidências agregadas |
 | [Resultados](./outputs/tables/) | 13 tabelas analíticas |
-| [Especificações gráficas](./outputs/figures/) | 11 figuras nativas e traduções |
-| [Preparação](./prepare_data.py) | Reconstrução dos dados |
+| [Gráficos JSON](./outputs/figures/) | 11 figuras nativas e traduções |
+| [Preparo](./prepare_data.py) | Reconstrução dos dados |
 | [Análise](./diabetes_analysis.py) · [Desenho amostral](./survey_design.py) | Inferência e classificação |
 | [Testes](./tests/test_saved_evidence.py) | Validação das evidências salvas |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo do relatório bilíngue |
@@ -178,9 +178,9 @@ diabetes_screening_and_risk_factor_analysis/
 
 | Referência | Acesso |
 |---|---|
-| NCHS Data Brief 516 | [Referência publicada](https://www.cdc.gov/nchs/products/databriefs/db516.htm) |
+| NCHS Data Brief 516 | [NCHS](https://www.cdc.gov/nchs/products/databriefs/db516.htm) |
 | NHANES | [Diretrizes analíticas](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
@@ -188,7 +188,7 @@ diabetes_screening_and_risk_factor_analysis/
 | Avaliação de Classificadores | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
 | Interpretabilidade e Reprodutibilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
-| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Estatística | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
 
 ---
 

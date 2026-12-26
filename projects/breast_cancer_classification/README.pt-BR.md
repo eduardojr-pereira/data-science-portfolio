@@ -70,31 +70,31 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 ### Resultados e Interpretação
 
-Logística = regressão logística. Floresta = floresta aleatória. Seleção = procedimento escolhido na etapa interna.
+D = Dummy. LR = regressão logística. RF = floresta aleatória. S = procedimento escolhido na etapa interna. Ac. = acurácia.
 
-| Método | AP média externa | AP OOF |
+| ID | AP média externa | AP OOF |
 | --- | ---: | ---: |
-| Dummy | 0,372582 | 0,370324 |
-| Logística | 0,995290 | 0,993783 |
+| D | 0,372582 | 0,370324 |
+| LR | 0,995290 | 0,993783 |
 | SVM | 0,994465 | 0,994018 |
-| Floresta | 0,987552 | 0,985274 |
-| Seleção | 0,994465 | 0,994018 |
+| RF | 0,987552 | 0,985274 |
+| S | 0,994465 | 0,994018 |
 
-| Método | ROC AUC OOF | Acurácia OOF |
+| ID | ROC AUC OOF | Ac. OOF |
 | --- | ---: | ---: |
-| Dummy | 0,495494 | 0,627417 |
-| Logística | 0,995032 | 0,973638 |
+| D | 0,495494 | 0,627417 |
+| LR | 0,995032 | 0,973638 |
 | SVM | 0,995283 | 0,975395 |
-| Floresta | 0,987613 | 0,952548 |
-| Seleção | 0,995283 | 0,975395 |
+| RF | 0,987613 | 0,952548 |
+| S | 0,995283 | 0,975395 |
 
-| Método | Brier OOF |
+| ID | Brier OOF |
 | --- | ---: |
-| Dummy | 0,233774 |
-| Logística | 0,023117 |
+| D | 0,233774 |
+| LR | 0,023117 |
 | SVM | 0,022094 |
-| Floresta | 0,034693 |
-| Seleção | 0,022094 |
+| RF | 0,034693 |
+| S | 0,022094 |
 
 SVM foi selecionado internamente nos cinco partições externos. No limiar fixo, foram 353 verdadeiros negativos, 4 falsos positivos, 10 falsos negativos e 202 verdadeiros positivos; sensibilidade 0,952830 e especificidade 0,988796. A regressão logística teve AP média externa ligeiramente superior. Não há teste de superioridade estatística. A AP é distinta da área trapezoidal sob a curva precision–recall; o desvio-padrão entre partições dependentes não é intervalo de confiança.
 
@@ -109,9 +109,9 @@ SVM foi selecionado internamente nos cinco partições externos. No limiar fixo,
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./breast_cancer_classification.ipynb) | Classificação diagnóstica e calibração de probabilidades |
-| [Resultados exportados](./outputs/tables/) | Oito tabelas analíticas |
-| [Especificações dos gráficos](./outputs/figures/) | 7 figuras JSON nativas em inglês e traduções em português |
-| [Preparação dos dados](./prepare_data.py) | Validação e transformação da fonte |
+| [Resultados](./outputs/tables/) | Oito tabelas analíticas |
+| [Gráficos JSON](./outputs/figures/) | 7 figuras JSON nativas em inglês e traduções em português |
+| [Preparo](./prepare_data.py) | Validação e transformação da fonte |
 | [Testes](./tests/) | Validação das evidências armazenadas |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
@@ -151,9 +151,9 @@ O relatório bilíngue integra sete figuras Plotly nativas e suas traduções em
 
 | Referência | Acesso |
 |---|---|
-| Validação cruzada aninhada | [scikit-learn — validação cruzada aninhada](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
+| Validação cruzada aninhada (scikit-learn) | [Docs](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
 | Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |

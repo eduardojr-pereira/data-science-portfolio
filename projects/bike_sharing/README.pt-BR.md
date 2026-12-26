@@ -75,7 +75,7 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 | Evidência | Aplicação potencial |
 |---|---|
-| Crescimento de **64,4%** na média diária de 2011 para 2012 | Investigar capacidade em períodos de maior demanda. |
+| Alta de **64,4%** na média diária de 2011 para 2012 | Investigar capacidade em períodos de maior demanda. |
 | Pico médio de **461,5** aluguéis entre 17h e 18h, nas horas registradas | Investigar janelas de redistribuição, sujeitas à validação por estação. |
 | Perfis distintos de usuários ocasionais e registrados | Avaliar necessidades por horário e dia útil, relacionadas a lazer e deslocamento. |
 
@@ -87,16 +87,18 @@ A referência foi a melhor entre as avaliadas apenas no treino.
 
 DP = desvio-padrão.
 
-| Indicador | Diário | Horário |
+Ref. indica a referência do treino.
+
+| Medida | Dia | Hora |
 | --- | ---: | ---: |
 | RMSE médio — CV | 1.427,13 | 102,65 |
 | RMSE — teste | 2.101,41 | 121,83 |
 | MAE — teste | 1.968,90 | 84,95 |
 | R² — teste | −0,257 | 0,695 |
-| DP amostral — RMSE da CV | 563,99 | 18,11 |
+| DP da amostra — RMSE da CV | 563,99 | 18,11 |
 | Erro médio com sinal — teste | -1.826,16 | -74,73 |
-| RMSE da referência — teste | 2.529,18 | 144,89 |
-| Redução relativa do RMSE frente à referência | 16,91% | 15,92% |
+| RMSE da ref. — teste | 2.529,18 | 144,89 |
+| Redução relativa do RMSE (%) | 16,91% | 15,92% |
 
 As melhores referências avaliadas exclusivamente no treino são a mediana diária e a média horária agrupada por hora e tipo de dia útil. As reduções de RMSE no teste são retrospectivas, não nova validação independente. O erro com sinal é estimado menos observado; ambos os modelos subestimam em média. A dispersão amostral das partições é descritiva, não intervalo de confiança.
 
@@ -115,8 +117,8 @@ Os erros absolutos têm unidades distintas (aluguéis por dia e por hora). O R²
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./bike_sharing_analysis.ipynb) | Análises diária e horária |
-| [Resultados exportados](./outputs/) | Figuras, métricas e tabelas exportadas; comparações [diária](./outputs/tables/model_comparison.csv) e [horária](./outputs/hourly/tables/hourly_model_comparison.csv) |
-| [Especificações dos gráficos](./outputs/figures/) | 16 figuras JSON nativas em inglês e traduções em português |
+| [Resultados](./outputs/) | Figuras, métricas e tabelas exportadas; comparações [diária](./outputs/tables/model_comparison.csv) e [horária](./outputs/hourly/tables/hourly_model_comparison.csv) |
+| [Gráficos JSON](./outputs/figures/) | 16 figuras JSON nativas em inglês e traduções em português |
 | [Testes](./tests/) | Validação das especificações |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
@@ -169,16 +171,18 @@ O texto da validação cruzada permanece na informação exibida ao passar o cur
 
 #### Referências
 
+As referências do scikit-learn abordam vazamento de dados e `TimeSeriesSplit`.
+
 | Referência | Acesso |
 |---|---|
-| Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. | [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
-| Machine Learning | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
-| Data Analysis & Visualization | [Knowledge Base — Área 02](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
+| Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. | [DOI](https://doi.org/10.1007/s13748-013-0040-3). |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Data Analysis & Visualization | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
 | Regressão Linear | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/12_regressao_linear.pdf) |
-| Vazamento de dados e pipelines | [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) |
-| Validação cronológica | [scikit-learn TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) |
+| Vazamento de dados e pipelines | [Docs](https://scikit-learn.org/stable/common_pitfalls.html) |
+| Validação cronológica | [Docs](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) |
 
 <details>
 <summary><strong>Proveniência das evidências</strong></summary>

@@ -83,7 +83,9 @@ Apenas k = 2 e k = 5 foram elegíveis. A solução selecionada está em negrito.
 
 A solução de cinco grupos convergiu; o menor contém 128/920 registros (13,91%). Dois grupos também atendem aos critérios; a pequena diferença de silhouette não demonstra superioridade. Para k=5, o ARI varia de 0,227400 a 1,000000 (Q1 0,555415; Q3 0,719545).
 
-| Grupo (n) | Idade mediana | Fração positiva observada |
+A idade é a mediana. A última coluna mostra a fração positiva observada em cada grupo.
+
+| Grupo (n) | Idade | Positivos (%) |
 | --- | ---: | ---: |
 | 1 (276) | 54 | 80,43% |
 | 2 (218) | 49 | 28,90% |
@@ -106,9 +108,9 @@ A concordância varia substancialmente conforme a cobertura, o tratamento de aus
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./cardiovascular_patient_segmentation.ipynb) | Agrupamento de dados mistos e avaliação de estabilidade |
-| [Resultados exportados](./outputs/tables/) | Seis tabelas analíticas |
-| [Especificações dos gráficos](./outputs/figures/) | 9 figuras JSON nativas em inglês e traduções em português |
-| [Preparação dos dados](./prepare_data.py) | Validação e transformação da fonte |
+| [Resultados](./outputs/tables/) | Seis tabelas analíticas |
+| [Gráficos JSON](./outputs/figures/) | 9 figuras JSON nativas em inglês e traduções em português |
+| [Preparo](./prepare_data.py) | Validação e transformação da fonte |
 | [Código analítico](./cardio_analysis.py) · [Versão pública](./public_outputs.py) | Agrupamento e exportação minimizada |
 | [Testes](./tests/) | Validação das evidências armazenadas |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
@@ -151,9 +153,9 @@ Nove figuras Plotly e seis tabelas são preservadas; quatro figuras integram o r
 
 | Referência | Acesso |
 |---|---|
-| Agrupamento | [scikit-learn](https://scikit-learn.org/stable/modules/clustering.html) |
+| Agrupamento (scikit-learn) | [Docs](https://scikit-learn.org/stable/modules/clustering.html) |
 | Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia Experimental | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |

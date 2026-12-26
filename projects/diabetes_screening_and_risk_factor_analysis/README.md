@@ -98,8 +98,8 @@ Cross-sectional; no incident-risk, clinical or external validation; low precisio
 |---|---|
 | [Notebook](./diabetes_screening_and_risk_factor_analysis.ipynb) | Aggregate evidence |
 | [Outputs](./outputs/tables/) | 13 analytical tables |
-| [Chart specifications](./outputs/figures/) | 11 native figures and translations |
-| [Data preparation](./prepare_data.py) | Data reconstruction |
+| [Chart specs](./outputs/figures/) | 11 native figures and translations |
+| [Data prep](./prepare_data.py) | Data reconstruction |
 | [Analysis](./diabetes_analysis.py) · [Survey design](./survey_design.py) | Inference and classification |
 | [Tests](./tests/test_saved_evidence.py) | Saved-evidence validation |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
@@ -180,7 +180,7 @@ diabetes_screening_and_risk_factor_analysis/
 |---|---|
 | NCHS Data Brief 516 | [Published benchmark](https://www.cdc.gov/nchs/products/databriefs/db516.htm) |
 | NHANES | [Analytic guidelines](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Logistic Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
@@ -188,7 +188,7 @@ diabetes_screening_and_risk_factor_analysis/
 | Classifier Evaluation | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
 | Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
 | Interpretability and Reproducibility | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
-| Statistics | [Knowledge Base — Area 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Statistics | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
 
 ---
 

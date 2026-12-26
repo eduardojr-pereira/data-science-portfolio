@@ -63,12 +63,12 @@ Python é utilizado no motor do jogo, no processamento lexical e nos experimento
 
 #### Desempenho experimental
 
-A palavra-alvo está **dentro** (Closed) ou **fora** (Unseen) do vocabulário de referência.
+Sim e Não indicam se a palavra-alvo pertence ao vocabulário de referência (Closed e Unseen, respectivamente). Freq. = Frequency.
 
-| Estratégia | Dentro | Fora |
+| Regra | Sim | Não |
 | --- | ---: | ---: |
 | Random | 0,47% | 0,47% |
-| Frequency | 17,83% | 17,83% |
+| Freq. | 17,83% | 17,83% |
 | Adaptive | 90,47% | 18,60% |
 | Entropy | 90,00% | 17,73% |
 
@@ -121,10 +121,10 @@ python_hangman_game/
 | Referência | Acesso |
 |---|---|
 | Shannon (1948), A Mathematical Theory of Communication | [DOI](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) |
-| Processamento de Linguagem Natural | [Knowledge Base — Área 06](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
+| Processamento de Linguagem Natural | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
 | Fundamentos de PLN | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/01_fundamentos_pln.pdf) |
 | Tokenização e Normalização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/03_tokenizacao_normalizacao.pdf) |
-| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Estatística | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
 | Amostragem e Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/04_amostragem_e_experimentos.pdf) |
 | Fundamentos de Probabilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/05_fundamentos_de_probabilidade.pdf) |
 | Inferência e Intervalos de Confiança | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) |

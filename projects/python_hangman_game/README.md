@@ -119,10 +119,10 @@ python_hangman_game/
 | Reference | Access |
 |---|---|
 | Shannon (1948), A Mathematical Theory of Communication | [DOI](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) |
-| Natural Language Processing | [Knowledge Base — Area 06](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
+| Natural Language Processing | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
 | NLP Foundations | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/01_fundamentos_pln.pdf) |
 | Tokenization and Normalization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/03_tokenizacao_normalizacao.pdf) |
-| Statistics | [Knowledge Base — Area 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Statistics | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
 | Sampling and Experiments | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/04_amostragem_e_experimentos.pdf) |
 | Probability Foundations | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/05_fundamentos_de_probabilidade.pdf) |
 | Inference and Confidence Intervals | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) |

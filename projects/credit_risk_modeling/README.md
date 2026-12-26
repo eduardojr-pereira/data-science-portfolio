@@ -68,14 +68,16 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 #### Predictive performance
 
-Development CV¹ reports only Average Precision (0.559488). Selection refers to threshold selection.
+Development CV¹ reports only Average Precision (0.559488). Sel. denotes threshold selection and Test denotes the holdout.
 
-| Metric | Selection | Holdout |
+AP = Average Precision; AUC = ROC AUC; Brier = Brier Score; LL = Log Loss.
+
+| Metric | Sel. | Test |
 | --- | ---: | ---: |
-| Average Precision | 0.585994 | 0.574882 |
-| ROC AUC | 0.798492 | 0.789218 |
-| Brier Score | 0.129251 | 0.132300 |
-| Log Loss | 0.414789 | 0.422728 |
+| AP | 0.585994 | 0.574882 |
+| AUC | 0.798492 | 0.789218 |
+| Brier | 0.129251 | 0.132300 |
+| LL | 0.414789 | 0.422728 |
 
 ¹ Mean fold AP of the ensemble before calibration. These are not direct cross-partition comparisons. The best individual CV classifier achieved AP 0.558396; the combination yielded a marginal gain and component score correlation of 0.995051. On the holdout, the second component alone achieved AP 0.575722. The ensemble is retained because it was selected before final evaluation. Sigmoid calibration marginally increased Brier score and log loss relative to the raw ensemble, despite a mean PD of 22.3251% versus 22.1352% observed defaults on the holdout.
 
@@ -83,19 +85,21 @@ Development CV¹ reports only Average Precision (0.559488). Selection refers to 
 
 **Economic decisions** — FN:FP cost ratio of 5:1. Base denotes the conventional policy.
 
-| Policy | Threshold | Total cost |
+T = theoretical policy. E = frozen empirical policy.
+
+| Policy | Cutoff | Total cost |
 | --- | ---: | ---: |
 | Base | 50% | 4,429 |
-| Theoretical | 16.67% | 3,270 |
-| Frozen empirical | 18.0599% | 3,262 |
+| T | 16.67% | 3,270 |
+| E | 18.0599% | 3,262 |
 
 **Classification performance**
 
 | Policy | FN / FP | Recall |
 | --- | ---: | ---: |
 | Base | 839 / 234 | 36.87% |
-| Theoretical | 314 / 1,700 | 76.37% |
-| Frozen empirical | 358 / 1,472 | 73.06% |
+| T | 314 / 1,700 | 76.37% |
+| E | 358 / 1,472 | 73.06% |
 
 The 26.35% reduction refers to hypothetical misclassification cost units, not monetary losses avoided. More false positives and flagging 40.69% of the sample require assessment of actual costs and operational capacity. Under equal costs, the empirical policy performed slightly worse.
 
@@ -156,15 +160,17 @@ credit_risk_modeling/
 
 #### References
 
+The scikit-learn links cover grouped stratification with `StratifiedGroupKFold` and probability calibration.
+
 | Reference | Access |
 |---|---|
 | Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480. | [DOI](https://doi.org/10.1016/j.eswa.2007.12.020) |
-| scikit-learn — StratifiedGroupKFold | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
-| scikit-learn — Probability calibration | [scikit-learn](https://scikit-learn.org/stable/modules/calibration.html) |
+| Grouped stratified folds | [Docs](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
+| Probability calibration | [Docs](https://scikit-learn.org/stable/modules/calibration.html) |
 | statsmodels — Generalized linear models | [GLM](https://www.statsmodels.org/stable/glm.html) |
 | Basel Committee on Banking Supervision — Basel Framework, CRE35 | [BIS](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15) |
-| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS Foundation](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Trees and Ensembles | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |

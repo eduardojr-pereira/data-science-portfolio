@@ -68,14 +68,16 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 #### Desempenho preditivo
 
-A CV de desenvolvimento¹ informa apenas a Average Precision (0,559488). Seleção corresponde à etapa de seleção do limiar.
+A CV de desenvolvimento¹ informa apenas a Average Precision (0,559488). Sel. indica a seleção do limiar e Teste indica o holdout.
 
-| Métrica | Seleção | Holdout |
+AP = precisão média; AUC = área sob a curva ROC; Brier = escore de Brier; LL = perda logarítmica.
+
+| Métrica | Sel. | Teste |
 | --- | ---: | ---: |
-| Average Precision | 0,585994 | 0,574882 |
-| ROC AUC | 0,798492 | 0,789218 |
-| Brier Score | 0,129251 | 0,132300 |
-| Log Loss | 0,414789 | 0,422728 |
+| AP | 0,585994 | 0,574882 |
+| AUC | 0,798492 | 0,789218 |
+| Brier | 0,129251 | 0,132300 |
+| LL | 0,414789 | 0,422728 |
 
 ¹ Média dos folds do ensemble antes da calibração. Não constitui comparação direta entre partições. O melhor classificador individual na CV obteve AP de 0,558396; a combinação apresentou ganho marginal e correlação de 0,995051 entre componentes. No holdout, o segundo componente isolado obteve AP de 0,575722. O ensemble foi mantido por ter sido selecionado antes da avaliação final. A calibração sigmoid elevou marginalmente Brier Score e Log Loss em relação ao ensemble bruto, apesar da PD média de 22,3251% frente a 22,1352% de defaults observados no holdout.
 
@@ -83,19 +85,21 @@ A CV de desenvolvimento¹ informa apenas a Average Precision (0,559488). Seleç�
 
 **Decisões econômicas** — razão de custos FN:FP de 5:1. Base indica a política convencional.
 
-| Política | Limiar | Custo total |
+T = política teórica. E = política empírica congelada.
+
+| Regra | Limiar | Custo total |
 | --- | ---: | ---: |
 | Base | 50% | 4.429 |
-| Teórica | 16,67% | 3.270 |
-| Empírica congelada | 18,0599% | 3.262 |
+| T | 16,67% | 3.270 |
+| E | 18,0599% | 3.262 |
 
 **Desempenho classificatório**
 
-| Política | FN / FP | Recall |
+| Regra | FN / FP | Recall |
 | --- | ---: | ---: |
 | Base | 839 / 234 | 36,87% |
-| Teórica | 314 / 1.700 | 76,37% |
-| Empírica congelada | 358 / 1.472 | 73,06% |
+| T | 314 / 1.700 | 76,37% |
+| E | 358 / 1.472 | 73,06% |
 
 A redução de 26,35% refere-se a unidades hipotéticas de custo de classificação, não a perdas monetárias evitadas. O aumento dos falsos positivos e a sinalização de 40,69% da amostra exigem análise de capacidade e custos reais. Com custos iguais, a política empírica teve ligeira piora.
 
@@ -103,7 +107,9 @@ A redução de 26,35% refere-se a unidades hipotéticas de custo de classificaç
 
 CCF designa o fator de conversão de crédito assumido.
 
-| Cenário | LGD / CCF | EL (NT$ milhões) |
+EL em milhões de NT$.
+
+| Cenário | LGD / CCF | EL |
 | --- | ---: | ---: |
 | Favorável | 30% / 0% | 19,50 |
 | Referência | 60% / 25% | 55,90 |
@@ -125,8 +131,8 @@ No cenário de referência, a EAD aproximada totalizou NT$ 485,67 milhões; a pr
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./credit_risk_modeling.ipynb) | Classificação de inadimplência e análise econômica de decisões |
-| [Resultados exportados](./outputs/tables/) | 20 tabelas CSV e proveniência da extração |
-| [Especificações dos gráficos](./outputs/figures/) | 14 figuras JSON nativas em inglês e traduções em português |
+| [Resultados](./outputs/tables/) | 20 tabelas CSV e proveniência da extração |
+| [Gráficos JSON](./outputs/figures/) | 14 figuras JSON nativas em inglês e traduções em português |
 | [Testes](./tests/) | Validação de evidências salvas |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
 
@@ -156,15 +162,17 @@ credit_risk_modeling/
 
 #### Referências
 
+Os links do scikit-learn cobrem a estratificação por grupos com `StratifiedGroupKFold` e a calibração de probabilidades.
+
 | Referência | Acesso |
 |---|---|
 | Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480. | [DOI](https://doi.org/10.1016/j.eswa.2007.12.020) |
-| scikit-learn — StratifiedGroupKFold | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
-| scikit-learn — Probability calibration | [scikit-learn](https://scikit-learn.org/stable/modules/calibration.html) |
+| Partições por grupo e estrato | [Docs](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
+| Calibração de probabilidades | [Docs](https://scikit-learn.org/stable/modules/calibration.html) |
 | statsmodels — Generalized linear models | [GLM](https://www.statsmodels.org/stable/glm.html) |
 | Basel Committee on Banking Supervision — Basel Framework, CRE35 | [BIS](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15) |
-| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS Foundation](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia Experimental | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Árvores e Ensembles | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |
