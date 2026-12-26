@@ -63,10 +63,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pin="$(grep -E '^nbformat==[0-9]+(\.[0-9]+)+$' projects/credit_risk_modeling/requirements.txt)"
-          test "$(printf '%s\n' "$pin" | wc -l)" -eq 1
           python -m pip install -r "$GITHUB_WORKSPACE/design/requirements.txt" \
-            -r projects/bike_sharing/requirements.txt "$pin"
+            -r .github/validation/requirements.txt
           python -m pip check
       - name: Validate formal schemas
         working-directory: design

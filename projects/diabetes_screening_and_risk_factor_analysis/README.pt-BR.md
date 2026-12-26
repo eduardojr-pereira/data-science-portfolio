@@ -32,12 +32,12 @@ A fonte é o [NHANES de agosto de 2021 a agosto de 2023](https://wwwn.cdc.gov/nc
 
 #### Metodologia
 
-1. Autenticar sete XPORTs e sete codebooks, recuperar zeros binários e unir por SEQN sem excluir linhas.
+1. Autenticar sete XPORTs e sete codebooks, recuperar valores zero confirmados nos arquivos binários e unir por SEQN sem excluir linhas.
 2. Estimar prevalências com pesos específicos, estratos e PSU; manter a base de pesos positivos para análise por domínio.
 3. Ajustar regressões logísticas exploratórias por casos completos e covariância de Taylor.
 4. Comparar B1 (idade, sexo, escolaridade, renda/pobreza, tabagismo) e B2 (mais IMC, cintura e pressão arterial), sem biomarcadores ou identificadores como preditores. Raça/etnia apenas na caracterização e avaliação por grupos.
 5. Validação aninhada de 4/3 folds agrupados por PSU; Dummy, logística, Random Forest e HistGradientBoosting; ajuste de hiperparâmetros, calibração e limiar nos folds internos. Limiar experimental com alvo de sensibilidade de 80%.
-6. Avaliar OOF ponderado, importância por permutação externa da logística, subgrupos e sensibilidade à exclusão de borderline.
+6. Avaliar OOF ponderado, importância por permutação externa da logística, subgrupos e sensibilidade à exclusão de respostas limítrofes.
 
 <a id="technologies"></a>
 
@@ -70,7 +70,7 @@ Referência NCHS reproduzida na precisão publicada: 11,3% diagnosticado, 4,5% n
 | AP | 0,2426 | 0,3257 |
 | AUC | 0,7399 | 0,7939 |
 
-**Jejum — Logistic**
+**Jejum — Regressão logística**
 
 | Métrica | B1 | B2 |
 | --- | ---: | ---: |
@@ -239,7 +239,7 @@ frame, quality = reconstruct(os.environ['DIABETES_SNAPSHOT_ROOT'])
 epidemiology, prediction = analyze(frame)
 ```
 
-O run original leu um CSV intermediário privado; diferenças de conversão numérica ou versões podem alterar resultados de uma nova execução. A reconstrução independente não foi executada nesta etapa.
+A execução original leu um CSV intermediário privado; diferenças de conversão numérica ou versões podem alterar resultados de uma nova execução. A reconstrução independente não foi executada nesta etapa.
 
 ---
 

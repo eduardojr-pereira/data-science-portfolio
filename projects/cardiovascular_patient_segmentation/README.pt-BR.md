@@ -37,7 +37,7 @@ O cenário A multicêntrico mantém 920 registros, oito atributos e 234 células
 
 A análise compara métodos de agrupamento para dados mistos. O índice de Rand ajustado (ARI) mede a concordância entre partições, corrigida pelo acaso; a silhueta avalia coesão e separação dos grupos.
 
-A distância de Gower permite comparar atributos numéricos e categóricos. K-Medoids representa grupos por observações reais; a ligação média constrói uma hierarquia de grupos. K-Means fornece uma referência euclidiana e DBSCAN explora regiões densas e ruído.
+A dissimilaridade de Gower permite comparar atributos numéricos e categóricos. K-Medoids representa grupos por observações reais; a ligação média constrói uma hierarquia de grupos. K-Means fornece uma referência euclidiana e DBSCAN explora regiões densas e ruído.
 
 <details>
 <summary><strong>Protocolo de agrupamento e estabilidade</strong></summary>
@@ -234,7 +234,7 @@ Ambiente de referência registrado: Python 3.14.4. As versões declaradas consta
 - Portfolio: `e6d66e6235b117418101cea974e7f261a12ae5cb`
 - EP: `c53eddf3f98fb11c5bdbe3c1604198516b8a4f06`
 - UCI ZIP SHA-256: `b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc`
-- Original executed notebook SHA-256: `0d38f68f81546f44654a983391f08557f420d4236567630a929d3fd8f4ef2cdf`
+- SHA-256 do notebook original executado: `0d38f68f81546f44654a983391f08557f420d4236567630a929d3fd8f4ef2cdf`
 
 A evidência histórica inclui 12 células de código e 38/38 hashes de artefatos reconciliados. Consulte o registro institucional para a proveniência e os limites da execução.
 

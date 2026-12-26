@@ -37,7 +37,7 @@ Das 211.868 entradas retidas, 211.456 são elegíveis para sorteio: 80.056 em in
 
 O jogo permite seis erros distintos. Tentativas repetidas ou inválidas não consomem chances. A implementação de terminal separa estado do jogo, vocabulário e estratégias; a implementação no navegador oferece uma versão interativa.
 
-1. A presença conta cada letra uma vez por entrada; diacríticos são normalizados para comparação. As faixas Zipf descrevem frequência estimada no corpus.
+1. A contagem de presença considera cada letra uma vez por entrada; os diacríticos são normalizados para comparação. As faixas Zipf descrevem frequência estimada no corpus.
 2. Random sorteia letras não tentadas; Frequency ordena a presença global; Adaptive filtra por comprimento, posições reveladas e erros; Entropy maximiza informação esperada sobre padrões de revelação. Familiaridade lexical e dificuldade computacional são proxies distintos.
 3. O experimento balanceado contém 24.000 partidas: 500 palavras por idioma e dificuldade, quatro estratégias e dois cenários. Closed inclui a resposta no vocabulário de referência; Unseen exclui todos os grupos normalizados selecionados. O tempo de decisão exclui inicialização, observação e E/S.
 4. A análise utiliza comparações pareadas contra Random, intervalos de Wilson por estrato e evidências agregadas preservadas.
