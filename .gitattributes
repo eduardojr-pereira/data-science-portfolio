@@ -1,7 +1,7 @@
 # Preserve existing source and data bytes; avoid implicit normalization.
 * -text
 
-# Binary formats (including future analytical exports).
+# Binary formats
 *.xls binary
 *.xlsx binary
 *.pdf binary
