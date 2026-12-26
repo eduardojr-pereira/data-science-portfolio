@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/credit_risk_modeling/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -68,22 +68,38 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 #### Predictive performance
 
-| Metric | Development CV¹ | Threshold selection | Holdout |
-|---|---:|---:|---:|
-| Average Precision | 0.559488 | 0.585994 | 0.574882 |
-| ROC AUC | — | 0.798492 | 0.789218 |
-| Brier Score | — | 0.129251 | 0.132300 |
-| Log Loss | — | 0.414789 | 0.422728 |
+Development CV¹ reports only Average Precision (0.559488). Sel. denotes threshold selection and Test denotes the holdout.
+
+AP = Average Precision; AUC = ROC AUC; Brier = Brier Score; LL = Log Loss.
+
+| Metric | Sel. | Test |
+| --- | ---: | ---: |
+| AP | 0.585994 | 0.574882 |
+| AUC | 0.798492 | 0.789218 |
+| Brier | 0.129251 | 0.132300 |
+| LL | 0.414789 | 0.422728 |
 
 ¹ Mean fold AP of the ensemble before calibration. These are not direct cross-partition comparisons. The best individual CV classifier achieved AP 0.558396; the combination yielded a marginal gain and component score correlation of 0.995051. On the holdout, the second component alone achieved AP 0.575722. The ensemble is retained because it was selected before final evaluation. Sigmoid calibration marginally increased Brier score and log loss relative to the raw ensemble, despite a mean PD of 22.3251% versus 22.1352% observed defaults on the holdout.
 
 #### Economic decisions (holdout)
 
-| Policy (5:1 FN:FP cost) | Threshold | FN | FP | Recall | Total cost |
-|---|---:|---:|---:|---:|---:|
-| Conventional | 50% | 839 | 234 | 36.87% | 4,429 |
-| Theoretical | 16.67% | 314 | 1,700 | 76.37% | 3,270 |
-| Frozen empirical | 18.0599% | 358 | 1,472 | 73.06% | 3,262 |
+**Economic decisions** — FN:FP cost ratio of 5:1. Base denotes the conventional policy.
+
+T = theoretical policy. E = frozen empirical policy.
+
+| Policy | Cutoff | Total cost |
+| --- | ---: | ---: |
+| Base | 50% | 4,429 |
+| T | 16.67% | 3,270 |
+| E | 18.0599% | 3,262 |
+
+**Classification performance**
+
+| Policy | FN / FP | Recall |
+| --- | ---: | ---: |
+| Base | 839 / 234 | 36.87% |
+| T | 314 / 1,700 | 76.37% |
+| E | 358 / 1,472 | 73.06% |
 
 The 26.35% reduction refers to hypothetical misclassification cost units, not monetary losses avoided. More false positives and flagging 40.69% of the sample require assessment of actual costs and operational capacity. Under equal costs, the empirical policy performed slightly worse.
 
@@ -91,11 +107,11 @@ The 26.35% reduction refers to hypothetical misclassification cost units, not mo
 
 CCF denotes the assumed credit conversion factor.
 
-| Scenario | LGD | CCF | EL (NT$ million) |
-|---|---:|---:|---:|
-| Favorable | 30% | 0% | 19.50 |
-| Reference | 60% | 25% | 55.90 |
-| Adverse | 90% | 50% | 109.20 |
+| Scenario | LGD / CCF | EL (NT$ million) |
+| --- | ---: | ---: |
+| Favorable | 30% / 0% | 19.50 |
+| Reference | 60% / 25% | 55.90 |
+| Adverse | 90% / 50% | 109.20 |
 
 Reference estimated EAD totaled NT$ 485.67 million; the default-conditioned loss proxy was NT$ 54.66 million. Both depend on exposure and severity assumptions. With capacity for 600 contacts, ranking by EL covered NT$ 24.58 million of that proxy versus NT$ 18.39 million when ranking by PD (+33.65%), while capturing fewer defaults (301 versus 432). Ranking by EL maximizes its own sum by construction; comparison against the outcome-conditioned proxy is more informative but does not measure losses actually prevented.
 
@@ -144,15 +160,17 @@ credit_risk_modeling/
 
 #### References
 
+The scikit-learn links cover grouped stratification with `StratifiedGroupKFold` and probability calibration.
+
 | Reference | Access |
 |---|---|
 | Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480. | [DOI](https://doi.org/10.1016/j.eswa.2007.12.020) |
-| scikit-learn — StratifiedGroupKFold | [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
-| scikit-learn — Probability calibration | [scikit-learn](https://scikit-learn.org/stable/modules/calibration.html) |
-| statsmodels — Generalized linear models | [statsmodels](https://www.statsmodels.org/stable/glm.html) |
+| Grouped stratified folds | [Docs](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
+| Probability calibration | [Docs](https://scikit-learn.org/stable/modules/calibration.html) |
+| statsmodels — Generalized linear models | [GLM](https://www.statsmodels.org/stable/glm.html) |
 | Basel Committee on Banking Supervision — Basel Framework, CRE35 | [BIS](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15) |
-| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS Foundation](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| IFRS Foundation — IFRIC Update, March 2022 (IFRS 9, paragraph 5.5.17) | [IFRS](https://www.ifrs.org/news-and-events/updates/ifric/2022/ifric-update-march-2022/) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Trees and Ensembles | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/09_arvores_ensembles.pdf) |

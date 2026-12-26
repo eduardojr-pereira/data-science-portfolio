@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -124,7 +124,7 @@ The report uses the canonical EP builder and the shared Plotly adapter. The note
 |---|---|
 | Common pitfalls | [scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) |
 | Scientific Colour Maps | [Official website](https://www.fabiocrameri.ch/colourmaps/) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Logistic Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |

@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html"><strong>Explore o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/diabetes_screening_and_risk_factor_analysis/reports/index.html?lang=pt-BR"><strong>Explore o projeto interativo</strong></a></p>
 
 ---
 
@@ -63,10 +63,19 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 Referência NCHS reproduzida na precisão publicada: 11,3% diagnosticado, 4,5% não diagnosticado e 15,8% total (n=2.938). B2 melhorou AP e AUC nas seis comparações não Dummy.
 
-| Coorte / modelo | AP B1 | AP B2 | AUC B1 | AUC B2 |
-|---|---:|---:|---:|---:|
-| MEC / Random Forest | 0,2426 | 0,3257 | 0,7399 | 0,7939 |
-| Jejum / Logistic | 0,0883 | 0,1740 | 0,6700 | 0,7691 |
+**MEC — Random Forest**
+
+| Métrica | B1 | B2 |
+| --- | ---: | ---: |
+| AP | 0,2426 | 0,3257 |
+| AUC | 0,7399 | 0,7939 |
+
+**Jejum — Logistic**
+
+| Métrica | B1 | B2 |
+| --- | ---: | ---: |
+| AP | 0,0883 | 0,1740 |
+| AUC | 0,6700 | 0,7691 |
 
 Na triagem de 2.529 participantes sem diagnóstico autorrelatado (156 flags), a logística B2 apresentou sensibilidade de 83,87%, especificidade de 57,84% e precisão de aproximadamente 9,6%. A especificidade nos adultos de 60+ foi de cerca de 21%. Não há superioridade estatística demonstrada nem vencedor definitivo.
 
@@ -89,8 +98,8 @@ Transversal, sem incidência futura, validação clínica ou externa; baixa prec
 |---|---|
 | [Notebook](./diabetes_screening_and_risk_factor_analysis.ipynb) | Evidências agregadas |
 | [Resultados](./outputs/tables/) | 13 tabelas analíticas |
-| [Especificações gráficas](./outputs/figures/) | 11 figuras nativas e traduções |
-| [Preparação](./prepare_data.py) | Reconstrução dos dados |
+| [Gráficos JSON](./outputs/figures/) | 11 figuras nativas e traduções |
+| [Preparo](./prepare_data.py) | Reconstrução dos dados |
 | [Análise](./diabetes_analysis.py) · [Desenho amostral](./survey_design.py) | Inferência e classificação |
 | [Testes](./tests/test_saved_evidence.py) | Validação das evidências salvas |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo do relatório bilíngue |
@@ -169,9 +178,9 @@ diabetes_screening_and_risk_factor_analysis/
 
 | Referência | Acesso |
 |---|---|
-| NCHS Data Brief 516 | [Referência publicada](https://www.cdc.gov/nchs/products/databriefs/db516.htm) |
+| NCHS Data Brief 516 | [NCHS](https://www.cdc.gov/nchs/products/databriefs/db516.htm) |
 | NHANES | [Diretrizes analíticas](https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |
@@ -179,7 +188,7 @@ diabetes_screening_and_risk_factor_analysis/
 | Avaliação de Classificadores | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/10_avaliacao_classificadores.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
 | Interpretabilidade e Reprodutibilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/17_interpretabilidade_reprodutibilidade.pdf) |
-| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Estatística | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
 
 ---
 

@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/wine_data_analysis/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -46,12 +46,16 @@ Descriptive standardized PCA and nested cultivar classification (five grouped ou
 
 #### Technologies
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| [Python](https://docs.python.org/3/) · [pandas](https://pandas.pydata.org/docs/) | Aggregate evidence processing |
-| [Plotly](https://plotly.com/python/) | Native interactive figures |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) · [IPython](https://ipython.readthedocs.io/) | Notebook execution |
-| [NumPy](https://numpy.org/doc/stable/) · [scikit-learn](https://scikit-learn.org/stable/) | Historical analytical technologies; no refitting in the public notebooks |
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Machine Learning | [scikit-learn](https://scikit-learn.org/stable/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
+
+Python and pandas process aggregate evidence, JupyterLab and IPython support notebook execution, and Plotly produces native interactive figures. NumPy and scikit-learn are historical analytical technologies; no refitting is performed in the public notebooks.
 
 ---
 
@@ -79,14 +83,14 @@ The separate random-fold diagnostic gives 98.17% accuracy for profiles present i
 #### Project Resources
 
 | Resource | Purpose |
-|---|---|
-| [01_composition_quality.ipynb](./01_composition_quality.ipynb) | Composition and quality |
-| [02_sensory_consumer.ipynb](./02_sensory_consumer.ipynb) | Sensory and consumer analysis |
-| [03_wine_economics.ipynb](./03_wine_economics.ipynb) | Wine economics |
-| [04_market_insights.ipynb](./04_market_insights.ipynb) | Integrated market insights |
+| --- | --- |
+| [Notebook 01](./01_composition_quality.ipynb) | Composition and quality |
+| [Notebook 02](./02_sensory_consumer.ipynb) | Sensory and consumer analysis |
+| [Notebook 03](./03_wine_economics.ipynb) | Wine economics |
+| [Notebook 04](./04_market_insights.ipynb) | Integrated market insights |
 | [tables](./outputs/tables/) | 20 analytical tables |
 | [figures](./outputs/figures/) | Nine native figures per language |
-| [scientific_protocol.md](./docs/scientific_protocol.md) | Scientific protocol and provenance |
+| [Protocol](./docs/scientific_protocol.md) | Scientific protocol and provenance |
 | [tests](./tests/) | Editorial validation |
 
 <details>

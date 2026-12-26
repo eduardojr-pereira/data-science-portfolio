@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/python_hangman_game/reports/index.html?lang=pt-BR"><strong>Explorar o projeto interativo</strong></a></p>
 
 <a id="overview"></a>
 
@@ -46,13 +46,14 @@ O jogo permite seis erros distintos. Tentativas repetidas ou inválidas não con
 
 #### Tecnologias
 
-| Tecnologia | Finalidade |
+| Categoria | Tecnologias |
 |---|---|
-| [Python](https://docs.python.org/3/) | Motor, processamento lexical e experimentos |
-| [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) | Jogo e estratégias no navegador |
-| [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) · [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) | Composição e estilos responsivos |
-| [Plotly](https://plotly.com/python/) | Figuras científicas |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) · [IPython](https://ipython.readthedocs.io/) | Ambiente do notebook |
+| Programação | [Python](https://docs.python.org/3/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/), [IPython](https://ipython.readthedocs.io/) |
+| Visualização de Dados | [Plotly](https://plotly.com/python/) |
+| Interface web | [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) |
+
+Python é utilizado no motor do jogo, no processamento lexical e nos experimentos. JupyterLab e IPython compõem o ambiente do notebook, Plotly é utilizado nas figuras científicas, JavaScript no jogo e nas estratégias no navegador, e HTML e CSS na composição do relatório e nos estilos responsivos.
 
 ---
 
@@ -62,10 +63,12 @@ O jogo permite seis erros distintos. Tentativas repetidas ou inválidas não con
 
 #### Desempenho experimental
 
-| Estratégia | Conhecido | Desconhecido |
-|---|---:|---:|
+Sim e Não indicam se a palavra-alvo pertence ao vocabulário de referência (Closed e Unseen, respectivamente). Freq. = Frequency.
+
+| Regra | Sim | Não |
+| --- | ---: | ---: |
 | Random | 0,47% | 0,47% |
-| Frequency | 17,83% | 17,83% |
+| Freq. | 17,83% | 17,83% |
 | Adaptive | 90,47% | 18,60% |
 | Entropy | 90,00% | 17,73% |
 
@@ -118,10 +121,10 @@ python_hangman_game/
 | Referência | Acesso |
 |---|---|
 | Shannon (1948), A Mathematical Theory of Communication | [DOI](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) |
-| Processamento de Linguagem Natural | [Knowledge Base — Área 06](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
+| Processamento de Linguagem Natural | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/06_natural_language_processing) |
 | Fundamentos de PLN | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/01_fundamentos_pln.pdf) |
 | Tokenização e Normalização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/06_natural_language_processing/reference_materials/03_tokenizacao_normalizacao.pdf) |
-| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Estatística | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
 | Amostragem e Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/04_amostragem_e_experimentos.pdf) |
 | Fundamentos de Probabilidade | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/05_fundamentos_de_probabilidade.pdf) |
 | Inferência e Intervalos de Confiança | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/03_statistics/reference_materials/07_inferencia_e_intervalos_de_confianca.pdf) |

@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html"><strong>Explore o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/iris_species_classification/reports/index.html?lang=pt-BR"><strong>Explore o projeto interativo</strong></a></p>
 
 ---
 
@@ -61,10 +61,12 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 ### Resultados e Interpretação
 
+Dev. = desenvolvimento.
+
 | Métrica | Valor |
 |---|---:|
 | Classificador selecionado | Regressão logística |
-| F1 macro médio de desenvolvimento | 0,974967 |
+| F1 macro médio no conjunto de dev. | 0,974967 |
 | Acurácia no teste | 0,900000 |
 | F1 macro no teste | 0,899749 |
 | Variância explicada pelos dois primeiros componentes da PCA | 95,9895% |
@@ -122,9 +124,9 @@ O relatório utiliza o builder canônico EP e o adaptador Plotly compartilhado. 
 
 | Referência | Acesso |
 |---|---|
-| Cuidados metodológicos | [scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) |
+| Cuidados metodológicos (scikit-learn) | [Docs](https://scikit-learn.org/stable/common_pitfalls.html) |
 | Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Regressão Logística | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |

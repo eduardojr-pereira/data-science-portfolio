@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -42,13 +42,15 @@ UPA denotes a primary sampling unit. Experience enters the model in decades and 
 
 #### Technologies
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| [Python](https://docs.python.org/3/) | Execution |
-| [NumPy](https://numpy.org/doc/stable/) | Weighted least squares and numerical inference |
-| [pandas](https://pandas.pydata.org/docs/) | Tables |
-| [Plotly](https://plotly.com/python/) | Scientific figures |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) | Notebook inspection |
+| Programming | [Python](https://docs.python.org/3/) |
+| Interactive Computing | [JupyterLab](https://jupyterlab.readthedocs.io/) |
+| Numerical Computing | [NumPy](https://numpy.org/doc/stable/) |
+| Data Analysis | [pandas](https://pandas.pydata.org/docs/) |
+| Data Visualization | [Plotly](https://plotly.com/python/) |
+
+Python is used for execution, JupyterLab for notebook inspection, NumPy for weighted least squares and numerical inference, pandas for tables, and Plotly for scientific figures.
 
 ---
 
@@ -76,11 +78,11 @@ Eight official indicators match rounding, three pilot covariances are independen
 |---|---|
 | [Notebook](./labor_market_and_wage_modeling.ipynb) | Saved aggregate analysis |
 | [Outputs](./outputs/tables/) | 14 analytical tables |
-| [Chart specifications](./outputs/figures/) | 7 native figures and Portuguese translations |
-| [prepare_data.py](./prepare_data.py) | Private reconstruction |
-| [wage_analysis.py](./wage_analysis.py) | Weighted econometrics |
+| [Chart specs](./outputs/figures/) | 7 native figures and Portuguese translations |
+| [Data prep](./prepare_data.py) | Private reconstruction |
+| [Wage analysis](./wage_analysis.py) | Weighted econometrics |
 | [Tests](./tests/) | Saved evidence and synthetic checks |
-| [project.json](./project.json) · [translations.json](./translations.json) · [content](./content/project_content.html) | Bilingual report contracts and content |
+| [Metadata](./project.json) · [Translations](./translations.json) · [content](./content/project_content.html) | Bilingual report contracts and content |
 
 <details>
 <summary><strong>Project Structure</strong></summary>
@@ -111,10 +113,10 @@ labor_market_and_wage_modeling/
 
 | Reference | Access |
 |---|---|
-| PNADcIBGE | [PNADcIBGE](https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R) |
+| PNADcIBGE | [R code](https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R) |
 | survey | [survey](https://rdrr.io/cran/survey/src/R/surveyrep.R) |
-| Statistics | [Knowledge Base — Area 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Statistics | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |

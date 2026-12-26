@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/bike_sharing/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -81,17 +81,24 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 #### Model evaluation
 
-| Indicator | Daily | Hourly |
-|---|---:|---:|
-| Selected model | Polynomial ridge (degree 2) | Random forest |
+**Selected model** — daily: Polynomial ridge (degree 2). Hourly: Random forest.
+
+The reference was the strongest one evaluated on training data alone.
+
+SD = standard deviation.
+
+Ref. denotes the training-only reference.
+
+| Metric | Day | Hour |
+| --- | ---: | ---: |
 | Mean RMSE — CV | 1,427.13 | 102.65 |
 | RMSE — holdout | 2,101.41 | 121.83 |
 | MAE — holdout | 1,968.90 | 84.95 |
 | R² — holdout | −0.257 | 0.695 |
 | Sample SD — CV RMSE | 563.99 | 18.11 |
 | Signed mean error — holdout | -1,826.16 | -74.73 |
-| Strongest evaluated training-only reference — holdout RMSE | 2,529.18 | 144.89 |
-| Relative RMSE reduction vs reference | 16.91% | 15.92% |
+| Ref. RMSE — holdout | 2,529.18 | 144.89 |
+| Relative RMSE reduction (%) | 16.91% | 15.92% |
 
 The strongest evaluated training-only references are the daily median and the hourly mean grouped by hour and working-day type. Reductions in holdout RMSE are retrospective, not new independent validation. Signed error is estimated minus observed; both models underestimate on average. Sample fold dispersion is descriptive, not a confidence interval.
 
@@ -164,16 +171,18 @@ CV text remains in hover rather than on bars; the selected daily model retains a
 
 #### References
 
+The scikit-learn references cover leakage and `TimeSeriesSplit`.
+
 | Reference | Access |
 |---|---|
-| Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. | [DOI: 10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3). |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
-| Data Analysis & Visualization | [Knowledge Base — Area 02](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
+| Fanaee-T, H.; Gama, J. (2014). *Event labeling combining ensemble detectors and background knowledge*. Progress in Artificial Intelligence, 2, 113–127. | [DOI](https://doi.org/10.1007/s13748-013-0040-3). |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Data Analysis & Visualization | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/02_data_analysis_visualization) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validation and Optimization | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
 | Linear Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/12_regressao_linear.pdf) |
-| Data leakage and pipelines | [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) |
-| Time-aware cross-validation | [scikit-learn TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) |
+| Data leakage and pipelines | [Docs](https://scikit-learn.org/stable/common_pitfalls.html) |
+| Time-aware cross-validation | [Docs](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) |
 
 <details>
 <summary><strong>Evidence provenance</strong></summary>

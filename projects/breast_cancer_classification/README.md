@@ -13,7 +13,7 @@
 </div>
 
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html"><strong>Explore the interactive project</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/breast_cancer_classification/reports/index.html?lang=en"><strong>Explore the interactive project</strong></a></p>
 
 ---
 
@@ -70,13 +70,31 @@ Python dependencies are listed in [`requirements.txt`](./requirements.txt). See 
 
 ### Results and Interpretation
 
-| Procedure | Mean outer AP | OOF AP | OOF ROC-AUC | OOF accuracy | OOF Brier |
-|---|---:|---:|---:|---:|---:|
-| Dummy | 0.372582 | 0.370324 | 0.495494 | 0.627417 | 0.233774 |
-| Logistic regression | 0.995290 | 0.993783 | 0.995032 | 0.973638 | 0.023117 |
-| SVM | 0.994465 | 0.994018 | 0.995283 | 0.975395 | 0.022094 |
-| Random forest | 0.987552 | 0.985274 | 0.987613 | 0.952548 | 0.034693 |
-| Inner-selected procedure | 0.994465 | 0.994018 | 0.995283 | 0.975395 | 0.022094 |
+D = Dummy. LR = logistic regression. RF = random forest. S = procedure selected in the inner loop. Acc. = accuracy.
+
+| ID | Mean outer AP | OOF AP |
+| --- | ---: | ---: |
+| D | 0.372582 | 0.370324 |
+| LR | 0.995290 | 0.993783 |
+| SVM | 0.994465 | 0.994018 |
+| RF | 0.987552 | 0.985274 |
+| S | 0.994465 | 0.994018 |
+
+| ID | OOF ROC AUC | OOF Acc. |
+| --- | ---: | ---: |
+| D | 0.495494 | 0.627417 |
+| LR | 0.995032 | 0.973638 |
+| SVM | 0.995283 | 0.975395 |
+| RF | 0.987613 | 0.952548 |
+| S | 0.995283 | 0.975395 |
+
+| ID | OOF Brier |
+| --- | ---: |
+| D | 0.233774 |
+| LR | 0.023117 |
+| SVM | 0.022094 |
+| RF | 0.034693 |
+| S | 0.022094 |
 
 SVM was internally selected in all five outer folds. At the fixed threshold there were 353 true negatives, 4 false positives, 10 false negatives and 202 true positives; sensitivity 0.952830 and specificity 0.988796. Logistic regression had slightly higher mean outer AP. No statistical superiority is established. AP differs from trapezoidal precision–recall AUC; standard deviation across dependent folds is not a confidence interval.
 
@@ -92,8 +110,8 @@ SVM was internally selected in all five outer folds. At the fixed threshold ther
 |---|---|
 | [Notebook](./breast_cancer_classification.ipynb) | Diagnostic classification and probability calibration |
 | [Outputs](./outputs/tables/) | Eight analytical tables |
-| [Chart specifications](./outputs/figures/) | 7 native English JSON figures and Portuguese translations |
-| [Data preparation](./prepare_data.py) | Source validation and transformation |
+| [Chart specs](./outputs/figures/) | 7 native English JSON figures and Portuguese translations |
+| [Data prep](./prepare_data.py) | Source validation and transformation |
 | [Tests](./tests/) | Saved-evidence validation |
 | [Metadata](./project.json) · [Translations](./translations.json) · [Content](./content/project_content.html) | Bilingual report contracts and content |
 
@@ -135,7 +153,7 @@ The bilingual report integrates seven native Plotly figures and their Portuguese
 |---|---|
 | Nested cross-validation | [scikit-learn nested cross-validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) |
 | Scientific Colour Maps | [Official website](https://www.fabiocrameri.ch/colourmaps/) |
-| Machine Learning | [Knowledge Base — Area 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Machine Learning | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Experimental Methodology | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Data Preparation and Pipelines | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Logistic Regression | [Technical Guide](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/07_regressao_logistica.pdf) |

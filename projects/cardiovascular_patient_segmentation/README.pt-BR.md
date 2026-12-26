@@ -12,7 +12,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html"><strong>Explorar o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/cardiovascular_patient_segmentation/reports/index.html?lang=pt-BR"><strong>Explorar o projeto interativo</strong></a></p>
 
 ---
 
@@ -71,23 +71,27 @@ As dependências Python estão listadas em [`requirements.txt`](./requirements.t
 
 ### Resultados e Interpretação
 
-| k | Silhouette Gower | ARI mediano | Elegível |
-|---:|---:|---:|:---:|
-| 2 | 0,294050 | 0,683653 | Sim |
-| 3 | 0,245455 | 0,589122 | Não |
-| 4 | 0,283949 | 0,248636 | Não |
-| **5** | **0,296362** | **0,634921** | Selecionado |
-| 6 | 0,300536 | 0,585397 | Não |
+Apenas k = 2 e k = 5 foram elegíveis. A solução selecionada está em negrito.
+
+| k | Silhouette Gower | ARI mediano |
+| --- | ---: | ---: |
+| 2 | 0,294050 | 0,683653 |
+| 3 | 0,245455 | 0,589122 |
+| 4 | 0,283949 | 0,248636 |
+| **5** | **0,296362** | **0,634921** |
+| 6 | 0,300536 | 0,585397 |
 
 A solução de cinco grupos convergiu; o menor contém 128/920 registros (13,91%). Dois grupos também atendem aos critérios; a pequena diferença de silhouette não demonstra superioridade. Para k=5, o ARI varia de 0,227400 a 1,000000 (Q1 0,555415; Q3 0,719545).
 
-| Grupo | Registros | Idade mediana | Fração positiva observada |
-|---:|---:|---:|---:|
-| 1 | 276 | 54 | 80,43% |
-| 2 | 218 | 49 | 28,90% |
-| 3 | 128 | 58 | 75,00% |
-| 4 | 142 | 58 | 76,76% |
-| 5 | 156 | 52,5 | 12,18% |
+A idade é a mediana. A última coluna mostra a fração positiva observada em cada grupo.
+
+| Grupo (n) | Idade | Positivos (%) |
+| --- | ---: | ---: |
+| 1 (276) | 54 | 80,43% |
+| 2 (218) | 49 | 28,90% |
+| 3 (128) | 58 | 75,00% |
+| 4 (142) | 58 | 76,76% |
+| 5 (156) | 52,5 | 12,18% |
 
 V de Cramér: centro 0,3774; desfecho binário observado 0,5672. São associações descritivas, não riscos individuais ou efeitos causais. ARI de sensibilidade: B 0,7020; C 0,2356; casos completos 0,2740; imputação conjunta 0,2532; colapso de duplicados 0,5592. Concordância com referência conjunta nas linhas do centro excluído: Cleveland 0,3025, Hungary 0,3748, Switzerland 0,8822, VA Long Beach 0,1070.
 
@@ -104,9 +108,9 @@ A concordância varia substancialmente conforme a cobertura, o tratamento de aus
 | Recurso | Finalidade |
 |---|---|
 | [Notebook](./cardiovascular_patient_segmentation.ipynb) | Agrupamento de dados mistos e avaliação de estabilidade |
-| [Resultados exportados](./outputs/tables/) | Seis tabelas analíticas |
-| [Especificações dos gráficos](./outputs/figures/) | 9 figuras JSON nativas em inglês e traduções em português |
-| [Preparação dos dados](./prepare_data.py) | Validação e transformação da fonte |
+| [Resultados](./outputs/tables/) | Seis tabelas analíticas |
+| [Gráficos JSON](./outputs/figures/) | 9 figuras JSON nativas em inglês e traduções em português |
+| [Preparo](./prepare_data.py) | Validação e transformação da fonte |
 | [Código analítico](./cardio_analysis.py) · [Versão pública](./public_outputs.py) | Agrupamento e exportação minimizada |
 | [Testes](./tests/) | Validação das evidências armazenadas |
 | [Metadados](./project.json) · [Traduções](./translations.json) · [Conteúdo](./content/project_content.html) | Contratos e conteúdo bilíngue do relatório |
@@ -149,9 +153,9 @@ Nove figuras Plotly e seis tabelas são preservadas; quatro figuras integram o r
 
 | Referência | Acesso |
 |---|---|
-| Agrupamento | [scikit-learn](https://scikit-learn.org/stable/modules/clustering.html) |
+| Agrupamento (scikit-learn) | [Docs](https://scikit-learn.org/stable/modules/clustering.html) |
 | Scientific Colour Maps | [Site oficial](https://www.fabiocrameri.ch/colourmaps/) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia Experimental | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |

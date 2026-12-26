@@ -10,7 +10,7 @@
 
 </div>
 
-<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html"><strong>Explore o projeto interativo</strong></a></p>
+<p align="center"><a href="https://eduardojr-pereira.github.io/data-science-portfolio/projects/labor_market_and_wage_modeling/reports/index.html?lang=pt-BR"><strong>Explore o projeto interativo</strong></a></p>
 
 ---
 
@@ -42,13 +42,15 @@ UPA: unidade primária de amostragem. A experiência entra no modelo em décadas
 
 #### Tecnologias
 
-| Tecnologia | Finalidade |
+| Categoria | Tecnologias |
 |---|---|
-| [Python](https://docs.python.org/3/) | Execução |
-| [NumPy](https://numpy.org/doc/stable/) | Mínimos quadrados ponderados e inferência numérica |
-| [pandas](https://pandas.pydata.org/docs/) | Tabelas |
-| [Plotly](https://plotly.com/python/) | Figuras científicas |
-| [JupyterLab](https://jupyterlab.readthedocs.io/) | Inspeção do notebook |
+| Programação | [Python](https://docs.python.org/3/) |
+| Computação Interativa | [JupyterLab](https://jupyterlab.readthedocs.io/) |
+| Computação Numérica | [NumPy](https://numpy.org/doc/stable/) |
+| Análise de Dados | [pandas](https://pandas.pydata.org/docs/) |
+| Visualização de Dados | [Plotly](https://plotly.com/python/) |
+
+Python é utilizado para execução, JupyterLab para inspeção do notebook, NumPy para mínimos quadrados ponderados e inferência numérica, pandas para tabelas e Plotly para figuras científicas.
 
 ---
 
@@ -77,10 +79,10 @@ Oito indicadores oficiais coincidem no arredondamento, três covariâncias do pi
 | [Notebook](./labor_market_and_wage_modeling.ipynb) | Análise agregada preservada |
 | [Tabelas](./outputs/tables/) | 14 tabelas analíticas |
 | [Gráficos](./outputs/figures/) | 7 figuras nativas e traduções em português |
-| [prepare_data.py](./prepare_data.py) | Reconstrução privada |
-| [wage_analysis.py](./wage_analysis.py) | Econometria ponderada |
+| [Preparo](./prepare_data.py) | Reconstrução privada |
+| [Salários](./wage_analysis.py) | Econometria ponderada |
 | [Testes](./tests/) | Evidências salvas e testes sintéticos |
-| [project.json](./project.json) · [translations.json](./translations.json) · [content](./content/project_content.html) | Contratos e conteúdo bilíngue |
+| [Metadados](./project.json) · [Traduções](./translations.json) · [content](./content/project_content.html) | Contratos e conteúdo bilíngue |
 
 <details>
 <summary><strong>Estrutura do Projeto</strong></summary>
@@ -111,10 +113,10 @@ labor_market_and_wage_modeling/
 
 | Referência | Acesso |
 |---|---|
-| PNADcIBGE | [PNADcIBGE](https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R) |
+| PNADcIBGE | [Código R](https://rdrr.io/cran/PNADcIBGE/src/R/pnadc_design.R) |
 | survey | [survey](https://rdrr.io/cran/survey/src/R/surveyrep.R) |
-| Estatística | [Knowledge Base — Área 03](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
-| Aprendizado de Máquina | [Knowledge Base — Área 05](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
+| Estatística | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/03_statistics) |
+| Aprendizado de Máquina | [Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base/tree/main/05_machine_learning) |
 | Metodologia de Experimentos | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/03_metodologia_experimentos.pdf) |
 | Preparação de Dados e Pipelines | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/04_preparacao_pipelines.pdf) |
 | Validação e Otimização | [Guia Técnico](https://github.com/eduardojr-pereira/data-science-knowledge-base/blob/main/05_machine_learning/reference_materials/11_validacao_otimizacao.pdf) |
