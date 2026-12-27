@@ -167,7 +167,7 @@ python -B hangman.py --language pt-BR
 python -B hangman.py --language pt-BR --vocabulary-dir content/vocabulary
 ```
 
-O jogo no terminal utiliza a biblioteca padrão. O modo de dois jogadores dispensa léxico; os modos individual e computador exigem o vocabulário correspondente. Execute o notebook em cópia isolada com os léxicos incluídos e tabelas agregadas salvas. Ele regenera figuras Plotly nativas em inglês; as traduções em português são preservadas separadamente. Não é necessário checkout do Design System nem repetir o benchmark para executar o notebook. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
+O jogo no terminal utiliza a biblioteca padrão. O modo de dois jogadores dispensa léxico; os modos individual e computador exigem o vocabulário correspondente. Execute o notebook em cópia isolada com os léxicos incluídos e tabelas agregadas salvas. Ele regenera figuras Plotly nativas em inglês; as traduções em português são preservadas separadamente. Não é necessário checkout do Design System nem repetir o benchmark para executar o notebook. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md#portugues).
 
 ---
 
