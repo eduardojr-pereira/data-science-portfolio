@@ -178,7 +178,7 @@ Utilize um ambiente Python compatível existente ou configure intencionalmente u
 
 A execução registrada utiliza Python 3.14.4. As versões das bibliotecas constam de `requirements.txt`. A reexecução grava em `outputs/` na cópia isolada. O builder constitui etapa de validação separada; a publicação requer aceite.
 
-Compare os resultados antes de substituir qualquer arquivo versionado. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
+Compare os resultados antes de substituir qualquer arquivo versionado. Para o site, siga o [contrato do builder](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md#portugues).
 
 ---
 

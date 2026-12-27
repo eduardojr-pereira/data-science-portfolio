@@ -223,7 +223,7 @@ python -m jupyterlab bike_sharing_analysis.ipynb
 
 Selecione o kernel do ambiente ativo e confira `sys.executable`. Inspecione os resultados armazenados sem executar células no repositório. Para reprodução analítica, copie o projeto para fora de repositórios Git; a inicialização do notebook protege os resultados versionados. Após instalar as dependências, a análise não exige internet nem checkout do Design System.
 
-Para gerar o site completo, utilize um checkout integral e siga o [contrato de construção do site](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.pt-BR.md).
+Para gerar o site completo, utilize um checkout integral e siga o [contrato de construção do site](https://github.com/eduardojr-pereira/design-system/blob/main/docs/builder.md#portugues).
 
 ---
 
