@@ -58,8 +58,7 @@
           "en": "How can we anticipate demand for shared bicycles?",
           "pt-BR": "Como antecipar a demanda por bicicletas compartilhadas?"
         }
-      },
-      "featured_order": 4
+      }
     },
     {
       "id": "credit_risk_modeling",
@@ -226,8 +225,7 @@
           "en": "What shapes wine value, quality and consumer preferences?",
           "pt-BR": "O que explica o valor, a qualidade e as preferências no mercado de vinhos?"
         }
-      },
-      "featured_order": 3
+      }
     }
   ],
   "topics": [

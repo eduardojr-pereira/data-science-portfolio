@@ -161,10 +161,6 @@ O relatório consome diretamente 15 das 16 figuras nativas do notebook; a matriz
 
 O texto da validação cruzada permanece na informação exibida ao passar o cursor, não sobre as barras; o modelo diário selecionado conserva a indicação por textura. As especificações preservam coordenadas, barras de erro, traduções e resultados exportados originais.
 
-**Integração com a vitrine**
-
-`project.json` seleciona três gráficos originais e duas métricas derivadas; `translations.json` possui rótulos e legendas. A variação diária normaliza totais anuais por 365 e 366 dias; a média no pico usa `hr=17`, coluna `cnt`, no CSV horário. Não duplica resultados, imagens ou conteúdo institucional. A infraestrutura de apresentação pertence ao Design System.
-
 </details>
 
 <a id="references"></a>
@@ -187,7 +183,7 @@ As referências do scikit-learn abordam vazamento de dados e `TimeSeriesSplit`.
 <details>
 <summary><strong>Proveniência das evidências</strong></summary>
 
-As três referências de gráficos da vitrine apontam para as especificações do relatório. Os 12 SVGs de estudos com direitos de redistribuição pendentes não são distribuídos. Seus hashes e sua proveniência estão documentados no [registro imutável do Git](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). Não há concessão de direitos decorrente dessa referência. Os dados e resultados analíticos originais permanecem preservados.
+Os 12 SVGs de estudos com direitos de redistribuição pendentes não são distribuídos. Seus hashes e sua proveniência estão documentados no [registro imutável do Git](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). Não há concessão de direitos decorrente dessa referência. Os dados e resultados analíticos originais permanecem preservados.
 
 </details>
 
