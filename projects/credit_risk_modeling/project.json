@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "translation_namespace": "credit_risk",
   "title": "content.credit_risk.metadata.title",
   "subtitle": "content.credit_risk.metadata.subtitle",
@@ -342,25 +342,6 @@
     }
   },
   "showcase": {
-    "frames": [
-      {
-        "chart": "plot-odds-ratios",
-        "caption": "content.credit_risk.chart.odds_ratios.title"
-      },
-      {
-        "chart": "plot-reliability",
-        "caption": "content.credit_risk.chart.reliability.title"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "content.credit_risk.report.holdout_records",
-        "metric": "content.credit_risk.report.holdout_records_value"
-      },
-      {
-        "label": "content.credit_risk.report.ap",
-        "metric": "content.credit_risk.report.ap_value"
-      }
-    ]
+    "chart": "plot-odds-ratios"
   }
 }

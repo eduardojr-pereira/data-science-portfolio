@@ -1,49 +1,13 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "legal": {
     "privacy": "legal/privacy.html",
     "terms": "legal/terms.html"
   },
-  "collections": [
-    {
-      "id": "selected",
-      "label": {
-        "en": "Selected Project",
-        "pt-BR": "Projeto Selecionado"
-      },
-      "filter_label": {
-        "en": "Selected",
-        "pt-BR": "Selecionados"
-      }
-    },
-    {
-      "id": "learning",
-      "label": {
-        "en": "Learning Lab",
-        "pt-BR": "Laboratório"
-      },
-      "filter_label": {
-        "en": "Learning Labs",
-        "pt-BR": "Laboratórios"
-      }
-    },
-    {
-      "id": "independent",
-      "label": {
-        "en": "Independent Experiment",
-        "pt-BR": "Experimento Independente"
-      },
-      "filter_label": {
-        "en": "Independent",
-        "pt-BR": "Independentes"
-      }
-    }
-  ],
   "projects": [
     {
       "id": "bike_sharing",
       "source_path": "projects/bike_sharing",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "data_analytics",
       "secondary_domain_ids": [
@@ -58,13 +22,11 @@
           "en": "How can we anticipate demand for shared bicycles?",
           "pt-BR": "Como antecipar a demanda por bicicletas compartilhadas?"
         }
-      },
-      "featured_order": 4
+      }
     },
     {
       "id": "credit_risk_modeling",
       "source_path": "projects/credit_risk_modeling",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
@@ -86,7 +48,6 @@
     {
       "id": "python_hangman_game",
       "source_path": "projects/python_hangman_game",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "natural_language_processing",
       "secondary_domain_ids": [
@@ -106,7 +67,6 @@
     {
       "id": "iris_species_classification",
       "source_path": "projects/iris_species_classification",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
@@ -126,7 +86,6 @@
     {
       "id": "breast_cancer_classification",
       "source_path": "projects/breast_cancer_classification",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
@@ -146,7 +105,6 @@
     {
       "id": "cardiovascular_patient_segmentation",
       "source_path": "projects/cardiovascular_patient_segmentation",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "machine_learning",
       "secondary_domain_ids": [
@@ -167,7 +125,6 @@
     {
       "id": "diabetes_screening_and_risk_factor_analysis",
       "source_path": "projects/diabetes_screening_and_risk_factor_analysis",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "statistics_probability",
       "secondary_domain_ids": [
@@ -188,7 +145,6 @@
     {
       "id": "labor_market_and_wage_modeling",
       "source_path": "projects/labor_market_and_wage_modeling",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "econometrics",
       "secondary_domain_ids": [
@@ -210,7 +166,6 @@
     {
       "id": "wine_data_analysis",
       "source_path": "projects/wine_data_analysis",
-      "collection_id": "learning",
       "published": true,
       "primary_domain_id": "market_intelligence",
       "secondary_domain_ids": [
@@ -226,8 +181,7 @@
           "en": "What shapes wine value, quality and consumer preferences?",
           "pt-BR": "O que explica o valor, a qualidade e as preferências no mercado de vinhos?"
         }
-      },
-      "featured_order": 3
+      }
     }
   ],
   "topics": [

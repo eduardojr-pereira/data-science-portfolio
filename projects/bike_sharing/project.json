@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "translation_namespace": "bike",
   "description": "content.bike.metadata.description",
   "technologies": [
@@ -342,32 +342,6 @@
         ]
       }
     }
-  },
-  "showcase": {
-    "frames": [
-      {
-        "chart": "plot-hourly-profile",
-        "caption": "content.bike.showcase.frame.0"
-      },
-      {
-        "chart": "plot-seasonality",
-        "caption": "content.bike.showcase.frame.1"
-      },
-      {
-        "chart": "plot-holdout",
-        "caption": "content.bike.showcase.frame.2"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "content.bike.showcase.metric.0",
-        "metric": "content.bike.metric.mean_daily_growth"
-      },
-      {
-        "label": "content.bike.showcase.metric.1",
-        "metric": "content.bike.metric.mean_rentals_at_17"
-      }
-    ]
   },
   "topic_ids": [
     "data_analytics",

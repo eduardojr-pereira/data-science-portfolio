@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "translation_namespace": "wine",
   "title": "content.wine.metadata.title",
   "subtitle": "content.wine.metadata.subtitle",
@@ -343,27 +343,5 @@
         ]
       }
     }
-  },
-  "showcase": {
-    "frames": [
-      {
-        "chart": "plot-wtp-distribution",
-        "caption": "content.wine.chart.wtp_distribution.title"
-      },
-      {
-        "chart": "plot-retail-class-summary",
-        "caption": "content.wine.chart.retail_class_summary.title"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "content.wine.report.wtp_label",
-        "metric": "content.wine.metric.wtp"
-      },
-      {
-        "label": "content.wine.report.retail_label",
-        "metric": "content.wine.metric.retail"
-      }
-    ]
   }
 }

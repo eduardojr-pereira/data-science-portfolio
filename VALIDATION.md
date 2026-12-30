@@ -14,7 +14,7 @@
 
 ### Validation Scope
 
-Nine projects and 12 notebooks. The records below were migrated from revision `2ab80213`; they do not represent a new execution. **Recorded** identifies historical claims carried forward from the source documentation, not independently authenticated results. **Not verified** identifies checks not established by the available evidence. Dates and revisions are retained where documented; otherwise they are unspecified.
+Nine projects and 12 notebooks. The project-specific historical records below were migrated from revision `2ab80213`; they do not represent a new execution. **Recorded** identifies historical claims carried forward from the source documentation, not independently authenticated results. **Not verified** identifies checks not established by the available evidence. Dates and revisions are retained where documented; otherwise they are unspecified.
 
 Across the projects below, distributed notebooks preserve their pre-regeneration outputs and execution metadata, including missing counters where applicable; they are not complete transcripts of the later runs. Figures were regenerated separately. Project-specific execution scopes are stated in each record.
 
@@ -32,6 +32,19 @@ See the [contribution guide](./CONTRIBUTING.md#setup).
 ### Shared Infrastructure Validation
 
 [CI](./.github/workflows/ci.yml) defines schema checks, isolated builds, saved-evidence tests, synthetic controls and source preservation. It uses an institutional environment separate from scientific installations (see the [contribution guide](./CONTRIBUTING.md#setup)); it does not execute notebooks, fit models or deploy. The [publication workflow](./.github/workflows/pages.yml) checks links and requires explicit publication authorization. Configuration alone does not establish a successful run.
+
+#### Integrated site acceptance — 2026-12-30
+
+Local acceptance of the isolated Landing and Design System candidate was consolidated from the complementary R2, R3 and R4 validation records. All 18 technical gates passed cumulatively; the recorded failures and their corrections remain part of the evidence.
+
+| Verification | Result |
+|---|---|
+| Build and integrity | 12 HTML pages (Landing, nine reports and two legal pages); 180 resources; 193 generated files verified against the accepted hash manifest. |
+| Technical validation | 18/18 accumulated gates: shared components and browser behavior, schemas, real reports and shared pages, snapshot and saved-evidence contracts, synthetic controls and the Hangman and Iris web tests. |
+| Visual acceptance | 36/36 combinations approved by the owner: nine Landing sections in EN/PT-BR and Light/Dark, reviewed at desktop, tablet and mobile sizes. |
+| Local environment | Python 3.14.4, Jinja2 3.1.6, Playwright 1.65.2, Node.js 26.15.0 and Chrome 156.0.8078.47. Existing environment with declared dependency versions verified; no clean installation or hosted CI execution is implied. |
+
+The source and generated-file manifests identify the accepted candidate. The existing Design System pin was preserved at this checkpoint. The tests did not rerun notebooks, refit models, establish scientific validity or authorize deployment. Contact was tested locally, including simulated service responses; production activation, delivery and operational acceptance remain separate. The visual review does not certify other browsers or accessibility conformance.
 
 ---
 
@@ -354,7 +367,7 @@ Run `python -B tests/test_editorial.py` to check aggregate reading and figure co
 
 ### Escopo da Validação
 
-Nove projetos e 12 notebooks. Os registros abaixo foram transferidos da revisão `2ab80213`; não representam nova execução. **Registrado** identifica alegações históricas transferidas da documentação de origem, não resultados autenticados independentemente. **Não verificado** identifica verificações não demonstradas pelas evidências disponíveis. Datas e revisões são preservadas quando documentadas; caso contrário, não são especificadas.
+Nove projetos e 12 notebooks. Os registros históricos específicos dos projetos abaixo foram transferidos da revisão `2ab80213`; não representam nova execução. **Registrado** identifica alegações históricas transferidas da documentação de origem, não resultados autenticados independentemente. **Não verificado** identifica verificações não demonstradas pelas evidências disponíveis. Datas e revisões são preservadas quando documentadas; caso contrário, não são especificadas.
 
 Nos projetos abaixo, os notebooks distribuídos preservam as saídas e os metadados de execução anteriores à regeneração, inclusive contadores ausentes quando aplicável; não constituem transcrições integrais das execuções posteriores. As figuras foram regeneradas separadamente. O escopo específico de execução é indicado em cada registro.
 
@@ -372,6 +385,19 @@ Consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br).
 ### Validação da Infraestrutura Compartilhada
 
 O [CI](./.github/workflows/ci.yml) define verificações de schemas, build isolado, testes de evidências salvas, controles sintéticos e preservação das fontes. Usa ambiente institucional independente das instalações científicas (consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br)); não executa notebooks, não ajusta modelos nem realiza deploy. O [workflow de publicação](./.github/workflows/pages.yml) verifica links e exige autorização explícita para publicar. A configuração não comprova uma execução bem-sucedida.
+
+#### Aceite do site integrado — 30/12/2026
+
+O aceite local do candidato isolado da Landing e do Design System foi consolidado a partir dos registros complementares de validação R2, R3 e R4. Os 18 grupos de verificações técnicas foram aprovados de forma acumulada; as falhas registradas e suas correções permanecem nas evidências.
+
+| Verificação | Resultado |
+|---|---|
+| Build e integridade | 12 páginas HTML (Landing, nove relatórios e duas páginas legais); 180 recursos; 193 arquivos gerados conferidos com o manifesto de hashes aceito. |
+| Validação técnica | 18/18 grupos acumulados: componentes compartilhados e comportamento no navegador, schemas, relatórios reais e páginas compartilhadas, contratos de snapshots e evidências salvas, controles sintéticos e testes web de Hangman e Iris. |
+| Aceite visual | 36/36 combinações aprovadas pelo titular: nove seções da Landing em EN/PT-BR e nos temas claro/escuro, revisadas em dimensões de desktop, tablet e mobile. |
+| Ambiente local | Python 3.14.4, Jinja2 3.1.6, Playwright 1.65.2, Node.js 26.15.0 e Chrome 156.0.8078.47. Ambiente existente com versões declaradas das dependências verificadas; não implica instalação limpa nem execução do CI hospedado. |
+
+Os manifestos de fontes e arquivos gerados identificam o candidato aceito. O pin existente do Design System foi preservado neste checkpoint. Os testes não reexecutaram notebooks, não reajustaram modelos, não comprovaram validade científica nem autorizaram deploy. Contact foi testado localmente, inclusive com respostas simuladas do serviço; ativação, entrega e aceite operacional em produção permanecem separados. A revisão visual não certifica outros navegadores nem conformidade de acessibilidade.
 
 ---
 

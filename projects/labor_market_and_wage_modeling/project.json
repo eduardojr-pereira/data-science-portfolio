@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "translation_namespace": "wage",
   "title": "content.wage.metadata.title",
   "subtitle": "content.wage.metadata.subtitle",
@@ -225,25 +225,6 @@
     }
   },
   "showcase": {
-    "frames": [
-      {
-        "chart": "plot-hourly-means",
-        "caption": "content.wage.chart.hourly_means.title"
-      },
-      {
-        "chart": "plot-schooling",
-        "caption": "content.wage.chart.schooling.title"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "content.wage.report.eligible_label",
-        "metric": "content.wage.metric.eligible"
-      },
-      {
-        "label": "content.wage.report.hourly_mean_label",
-        "metric": "content.wage.metric.hourly_mean"
-      }
-    ]
+    "chart": "plot-schooling"
   }
 }

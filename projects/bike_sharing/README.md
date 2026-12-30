@@ -161,10 +161,6 @@ The report consumes 15 of the 16 native notebook figures directly; the correlati
 
 CV text remains in hover rather than on bars; the selected daily model retains a pattern cue. Coordinates, error bars, translations and original outputs are preserved.
 
-**Showcase integration**
-
-`project.json` selects three original charts and two derived metrics; `translations.json` owns labels and captions. Daily change normalizes annual totals by 365 and 366 days; peak mean uses `hr=17`, column `cnt`, in the hourly CSV. No duplicate results, images or institutional content. Design System owns presentation infrastructure.
-
 </details>
 
 <a id="references"></a>
@@ -187,7 +183,7 @@ The scikit-learn references cover leakage and `TimeSeriesSplit`.
 <details>
 <summary><strong>Evidence provenance</strong></summary>
 
-The three showcase chart references resolve to the report specifications. The 12 study SVGs with unresolved redistribution rights are excluded from distribution. Their hashes and provenance are documented in the [immutable Git record](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). This reference grants no rights. Original analytical data and outputs remain preserved.
+The 12 study SVGs with unresolved redistribution rights are excluded from distribution. Their hashes and provenance are documented in the [immutable Git record](https://github.com/eduardojr-pereira/data-science-portfolio/blob/57860c8260603b1fa9207e16c6facb2d7cd67e86/selected_projects/bike_sharing/docs/selected-evidence-provenance.md). This reference grants no rights. Original analytical data and outputs remain preserved.
 
 </details>
 
