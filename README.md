@@ -16,8 +16,6 @@
 
 ### Projects
 
-All nine projects belong to Learning Labs; website features are independent of that classification.
-
 The projects combine exploratory data analysis, statistical inference, econometrics, and predictive modeling according to their analytical objectives.
 
 | Project | Report |

@@ -16,8 +16,6 @@
 
 ### Projetos
 
-Os nove projetos integram a coleção Laboratórios de Aprendizado; os destaques do website são independentes dessa classificação.
-
 Os projetos combinam análise exploratória de dados, inferência estatística, econometria e modelagem preditiva de acordo com seus objetivos analíticos.
 
 | Projeto | Relatório |
