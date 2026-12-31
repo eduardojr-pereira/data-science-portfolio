@@ -6,15 +6,14 @@ import json
 import math
 import unittest
 from pathlib import Path
+import sys
 import plotly.graph_objects as go
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _test_support import assert_scientific_fields
+from chart_inventory import chart_contract
 
-def assert_scientific_fields(*traces):
-    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
-        assert all((field in trace) == (field in traces[0]) for trace in traces), field
-        if field in traces[0]:
-            assert all(trace[field] == traces[0][field] for trace in traces), field
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def read(name):
@@ -84,22 +83,5 @@ class ChartTests(unittest.TestCase):
             self.assertEqual([len(trace(name,i)['x']) for i in range(3)],[40,40,40])
         self.assertEqual(sum(len(trace('cluster_projection',i)['x']) for i in range(3)),120)
 
-
-
-def chart_contract(root):
-    # The report selection is independent of the complete saved scientific inventory.
-    mounted_names = ('feature_boxplots', 'petal_scatter', 'model_comparison', 'confusion_matrix', 'pca_explained_variance', 'pca_projection_2d', 'cluster_evaluation', 'cluster_projection')
-    retained_only = ('feature_distributions', 'correlation_matrix', 'knn_validation', 'decision_tree', 'pca_projection_3d', 'decision_boundaries', 'pairplot')
-    def descriptor(name):
-        return {'id': 'plot-' + name.replace('_', '-'),
-                'path': f'outputs/figures/{name}.json',
-                'label': f'content.iris.chart.{name}.title_text'}
-    mounted = [descriptor(name) for name in mounted_names]
-    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
-    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
-    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
-    assert len({item['id'] for item in saved}) == len(saved)
-    assert len({item['path'] for item in saved}) == len(saved)
-    return mounted, saved
 
 if __name__ == '__main__': unittest.main(verbosity=2)

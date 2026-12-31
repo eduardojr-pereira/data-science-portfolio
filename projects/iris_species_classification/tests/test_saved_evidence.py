@@ -7,7 +7,11 @@ import json
 import math
 import unittest
 from pathlib import Path
+import sys
 import nbformat
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from chart_inventory import chart_contract
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -67,22 +71,5 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(set(artifacts)|expected,{f.relative_to(ROOT).as_posix() for f in (ROOT/'outputs').rglob('*') if f.is_file()})
         for f in p['report']['files']: self.assertTrue((ROOT/f['path']).is_file(),f['path'])
 
-
-
-def chart_contract(root):
-    # The report selection is independent of the complete saved scientific inventory.
-    mounted_names = ('feature_boxplots', 'petal_scatter', 'model_comparison', 'confusion_matrix', 'pca_explained_variance', 'pca_projection_2d', 'cluster_evaluation', 'cluster_projection')
-    retained_only = ('feature_distributions', 'correlation_matrix', 'knn_validation', 'decision_tree', 'pca_projection_3d', 'decision_boundaries', 'pairplot')
-    def descriptor(name):
-        return {'id': 'plot-' + name.replace('_', '-'),
-                'path': f'outputs/figures/{name}.json',
-                'label': f'content.iris.chart.{name}.title_text'}
-    mounted = [descriptor(name) for name in mounted_names]
-    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
-    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
-    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
-    assert len({item['id'] for item in saved}) == len(saved)
-    assert len({item['path'] for item in saved}) == len(saved)
-    return mounted, saved
 
 if __name__=='__main__': unittest.main(verbosity=2)

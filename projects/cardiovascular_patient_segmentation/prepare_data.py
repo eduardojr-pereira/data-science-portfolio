@@ -14,7 +14,6 @@ import stat
 import zipfile
 
 SOURCE = 'https://archive.ics.uci.edu/static/public/45/heart%2Bdisease.zip'
-LANDING = 'https://archive.ics.uci.edu/dataset/45/heart+disease'
 TERMS = 'https://creativecommons.org/licenses/by/4.0/'
 ATTRIBUTION = ('Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1989). '
                'Heart Disease [Dataset]. UCI Machine Learning Repository. '

@@ -17,6 +17,7 @@
 | Component | Responsibility |
 |---|---|
 | `projects/` | Notebooks, code, evidence and documentation |
+| `projects/_test_support.py` | Shared saved-evidence assertions used only by project tests |
 | `config/registry.json` | Catalog and classification |
 | `data_acquisition/` | Explicit acquisition and snapshot integrity |
 | `.github/` | CI, pinned revision and publication |
@@ -57,6 +58,7 @@ The [acquisition contract](./data_acquisition/contract.md) does not authorize ri
 | Componente | Responsabilidade |
 |---|---|
 | `projects/` | Notebooks, código, evidências e documentação |
+| `projects/_test_support.py` | Verificações compartilhadas de evidências salvas, exclusivas dos testes dos projetos |
 | `config/registry.json` | Catálogo e classificação |
 | `data_acquisition/` | Aquisição explícita e integridade de snapshots |
 | `.github/` | CI, revisão fixada e publicação |

@@ -3,7 +3,7 @@ Boundaries: Explicit invocation only; never called by the report or saved-eviden
 """
 from pathlib import Path
 from hashlib import sha256
-import re, zipfile, os, shutil
+import re, zipfile, shutil
 import numpy as np
 from data_acquisition.snapshots import Resource, acquire, verify_snapshot
 WIDTH, ROWS, CHUNK = 3478, 533366, 4096
