@@ -13,12 +13,8 @@ sys.path.insert(0, str(ROOT))
 import ast
 import plotly.graph_objects as go
 
-
-def assert_scientific_fields(*traces):
-    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
-        assert all((field in trace) == (field in traces[0]) for trace in traces), field
-        if field in traces[0]:
-            assert all(trace[field] == traces[0][field] for trace in traces), field
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _test_support import assert_scientific_fields, assert_chart_inventory
 
 
 def rows(name):
@@ -128,21 +124,11 @@ class SavedEvidence(unittest.TestCase):
                 self.assertNotIn('/home/' + 'eduardo',p.read_text(encoding='utf-8'),p.name)
 
 
-
 def chart_contract(root):
     # The report selection is independent of the complete saved scientific inventory.
     mounted_names = ('benchmark', 'prevalence_age', 'prevalence_bmi', 'odds_ratios', 'mec_ap', 'fasting_ap', 'fasting_pr', 'fasting_calibration', 'fasting_age_performance')
     retained_only = ('fasting_importance', 'fasting_roc')
-    def descriptor(name):
-        return {'id': 'plot-' + name.replace('_', '-'),
-                'path': f'outputs/figures/{name}.json',
-                'label': f'content.diabetes.chart.{name}.title'}
-    mounted = [descriptor(name) for name in mounted_names]
-    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
-    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
-    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
-    assert len({item['id'] for item in saved}) == len(saved)
-    assert len({item['path'] for item in saved}) == len(saved)
-    return mounted, saved
+    return assert_chart_inventory(
+        root, mounted_names, retained_only, label_prefix='content.diabetes.chart')
 
 if __name__=='__main__': unittest.main()

@@ -53,6 +53,8 @@ Do not post vulnerabilities, credentials, personal data, or exploit details in p
 
 CodeQL and Dependabot support the review of code and dependencies. Findings are assessed according to impact, affected components and available remediation, including workflows and Design System integration.
 
+Dependabot proposes Python version updates monthly, with at most one open Python version-update pull request per repository. Compatible updates for the same dependency are grouped across configured directories when supported. Security updates are handled separately. Review proposed changes in pull requests and validate compatibility and reproducibility before merging; do not merge automatically.
+
 ---
 
 ### Responsible Disclosure
@@ -104,6 +106,8 @@ Use o [relato privado do GitHub](https://github.com/eduardojr-pereira/data-scien
 ### Gestão de Vulnerabilidades
 
 CodeQL e Dependabot apoiam a revisão do código e das dependências. Os achados são avaliados conforme impacto, componentes afetados e opções de correção, incluindo workflows e integração com o Design System.
+
+O Dependabot propõe atualizações de versões de dependências Python mensalmente, com no máximo um pull request aberto de atualização de versão Python por repositório. Atualizações compatíveis da mesma dependência são agrupadas entre os diretórios configurados quando houver suporte. As atualizações de segurança são tratadas separadamente. Revise as alterações propostas em pull requests e valide a compatibilidade e a reprodutibilidade antes do merge; não faça merge automático.
 
 ---
 

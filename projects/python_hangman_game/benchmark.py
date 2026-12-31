@@ -9,7 +9,6 @@ import math
 from pathlib import Path
 import random
 import sqlite3
-import statistics
 import time
 
 from engine import Game, Outcome, fold

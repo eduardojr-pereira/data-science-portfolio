@@ -14,6 +14,9 @@ import unittest
 
 import nbformat
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _test_support import assert_scientific_fields
+
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_SHA = 'c60a3c244e0472ab16e6deae067410cb16012e24d55a1de0101616b66b6262fa'
 DATASET_SHA = '30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933'
@@ -21,11 +24,6 @@ FIGURES = ('monthly_finances', 'status_rates', 'odds_ratios', 'initial_benchmark
            'ablation', 'class_weights', 'ensemble_differences', 'permutation_importance',
            'reliability', 'policy_costs', 'sensitivity', 'rating_diagnostics',
            'capacity_tradeoff', 'subgroup_gaps')
-def assert_scientific_fields(*traces):
-    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
-        assert all((field in trace) == (field in traces[0]) for trace in traces), field
-        if field in traces[0]:
-            assert all(trace[field] == traces[0][field] for trace in traces), field
 
 
 def digest(path):

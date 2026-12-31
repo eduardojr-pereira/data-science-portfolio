@@ -11,11 +11,8 @@ P=Path(__file__).resolve().parents[1];sys.path.insert(0,str(P))
 import ast
 from wage_analysis import fit,inference,decomposition,quantiles_sorted,split_group
 
-def assert_scientific_fields(*traces):
-    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
-        assert all((field in trace) == (field in traces[0]) for trace in traces), field
-        if field in traces[0]:
-            assert all(trace[field] == traces[0][field] for trace in traces), field
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _test_support import assert_scientific_fields, assert_chart_inventory
 
 
 def read(n):return pd.read_csv(P/'outputs/tables'/f'{n}.csv')
@@ -76,16 +73,7 @@ def chart_contract(root):
     # The report selection is independent of the complete saved scientific inventory.
     mounted_names = ('hourly_means', 'employee_proxy', 'model_rmse', 'schooling', 'decomposition', 'quantiles')
     retained_only = ('sample_flow',)
-    def descriptor(name):
-        return {'id': 'plot-' + name.replace('_', '-'),
-                'path': f'outputs/figures/{name}.json',
-                'label': f'content.wage.chart.{name}.title'}
-    mounted = [descriptor(name) for name in mounted_names]
-    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
-    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
-    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
-    assert len({item['id'] for item in saved}) == len(saved)
-    assert len({item['path'] for item in saved}) == len(saved)
-    return mounted, saved
+    return assert_chart_inventory(
+        root, mounted_names, retained_only, label_prefix='content.wage.chart')
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -33,6 +33,12 @@ See the [contribution guide](./CONTRIBUTING.md#setup).
 
 [CI](./.github/workflows/ci.yml) defines schema checks, isolated builds, saved-evidence tests, synthetic controls and source preservation. It uses an institutional environment separate from scientific installations (see the [contribution guide](./CONTRIBUTING.md#setup)); it does not execute notebooks, fit models or deploy. The [publication workflow](./.github/workflows/pages.yml) checks links and requires explicit publication authorization. Configuration alone does not establish a successful run.
 
+#### Complementary CLA audit — Lot I local acceptance (2026-12-30)
+
+The candidate removes two unused imports and an unreferenced local constant, consolidates shared saved-evidence assertions across nine test entry points, and removes duplicated and unreachable Hangman template branches. A targeted check compared all existing scientific test bodies (except the extracted helpers), 49 trace cases and 35 chart-contract cases against the baseline, including negative controls. Twenty-five synthetic Hangman tests passed. The shared test module remained available in a cone-mode sparse-checkout fixture; both localized Hangman template renders were byte-identical to the baseline with the verified Design System components and a controlled report context.
+
+The preliminary checks used Python 3.13.5 and Jinja2 3.1.6 on a partial, blob-verified source copy. Subsequent isolated validation in the pinned Python 3.14.4 environment passed all nine complete suites for both the baseline and candidate, the absolute-path and sparse-checkout controls, and two complete-site builds with identical generated-file SHA-256 manifests (12 pages and 180 resource files per build). Source and scientific-file preservation checks passed. No scientific output was regenerated; no deployment or repository commit was performed. The locally accepted Lot I changes were applied under the controlled CLA-I.02 receipt; the cumulative validation record and the exact candidate file hashes were verified. Integration and publication remain separate.
+
 #### Integrated site acceptance — 2026-12-30
 
 Local acceptance of the isolated Landing and Design System candidate was consolidated from the complementary R2, R3 and R4 validation records. All 18 technical gates passed cumulatively; the recorded failures and their corrections remain part of the evidence.
@@ -351,6 +357,12 @@ Run `python -B tests/test_editorial.py` to check aggregate reading and figure co
 
 ---
 
+### CLA-IV — local acceptance and controlled application (2026-12-30)
+
+The isolated candidate adds a shared CSP meta, substitutes two owner-approved Q82 WebP assets and consolidates catalog test helpers without removing tests. The initial browser gate exposed a blocked blob image during native Plotly PNG export; R2 permits blob images solely in img-src on the nine chart reports. Cumulative IV-V01–V08 passed in Python 3.14.4 with the approved Chromium: 38/38 catalog tests in both versions (14 subTest sites), 12/12 resource checks, 12 HTML pages identical except CSP, 193 generated files and only the two expected image resource changes. Browser checks covered 64 charts, PNG export, locale/theme, Lottie, synthetic contact and negative controls, with zero real transmissions. CLA-IV.04 applied 11/11 files locally, preserving 29/29 previous paths (28 byte-identical and this cumulative record additive), branches, refs, HEADs and indexes; no unexpected source changes. Checkpoint: CLA_IV_R2_LOCAL_APPLIED. Evidence archive SHA-256: `ec3d7cd2bea0f83d1455fc39ffaa349e3b720033f2d2c09c3c4e6c52dd6740b2`. No notebooks were rerun, models refitted, commits made or deployment performed; integration, Contact production acceptance, distribution rights and publication remain separate.
+
+---
+
 <a id="portugues"></a>
 
 <div align="center">
@@ -385,6 +397,12 @@ Consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br).
 ### Validação da Infraestrutura Compartilhada
 
 O [CI](./.github/workflows/ci.yml) define verificações de schemas, build isolado, testes de evidências salvas, controles sintéticos e preservação das fontes. Usa ambiente institucional independente das instalações científicas (consulte o [guia de contribuição](./CONTRIBUTING.md#setup-pt-br)); não executa notebooks, não ajusta modelos nem realiza deploy. O [workflow de publicação](./.github/workflows/pages.yml) verifica links e exige autorização explícita para publicar. A configuração não comprova uma execução bem-sucedida.
+
+#### Auditoria complementar CLA — aceite local do Lote I (30/12/2026)
+
+O candidato elimina dois imports sem uso e uma constante sem referência local, consolida verificações compartilhadas de evidências salvas em nove entradas de teste e remove blocos duplicados e inalcançáveis do template Hangman. A verificação direcionada comparou todos os corpos de testes científicos existentes (exceto os auxiliares extraídos), 49 casos de traços e 35 casos de contratos gráficos com a baseline, incluindo controles negativos. Vinte e cinco testes sintéticos do Hangman passaram. O módulo compartilhado permaneceu disponível em uma fixture de checkout seletivo em modo cone; as duas renderizações localizadas do template Hangman foram idênticas à baseline, byte a byte, com os componentes verificados do Design System e um contexto de relatório controlado.
+
+As verificações preliminares utilizaram Python 3.13.5 e Jinja2 3.1.6 em cópia parcial das fontes, verificada por hashes dos blobs. A validação isolada posterior no ambiente fixado Python 3.14.4 aprovou as nove suítes completas tanto na baseline quanto no candidato, os controles de caminhos absolutos e checkout seletivo e dois builds integrais com manifestos SHA-256 idênticos dos arquivos gerados (12 páginas e 180 arquivos de recursos por build). As verificações de preservação das fontes e dos arquivos científicos foram aprovadas. Nenhum resultado científico foi regenerado; não houve deployment nem commit no repositório. As alterações aceitas do Lote I foram aplicadas localmente conforme o recibo controlado CLA-I.02; o registro cumulativo de validação e os hashes exatos dos arquivos do candidato foram verificados. Integração e publicação permanecem separadas.
 
 #### Aceite do site integrado — 30/12/2026
 
@@ -701,3 +719,7 @@ Execute `python -B tests/test_editorial.py` para verificar a leitura dos agregad
 [Documentação do projeto](./projects/wine_data_analysis/README.pt-BR.md)
 
 </details>
+
+### CLA-IV — aceite e aplicação local controlada (30/12/2026)
+
+O candidato isolado adiciona meta CSP compartilhada, substitui dois recursos WebP Q82 aprovados pelo titular e consolida auxiliares dos testes de catálogo sem remover testes. O primeiro gate de navegador identificou o bloqueio de imagem blob durante a exportação PNG nativa do Plotly; R2 permite imagens blob exclusivamente em img-src nos nove relatórios com gráficos. IV-V01–V08 passaram cumulativamente em Python 3.14.4 com o Chromium homologado: 38/38 testes do catálogo nas duas versões (14 locais subTest), 12/12 verificações de recursos, 12 páginas HTML idênticas exceto pela CSP, 193 arquivos gerados e somente as duas alterações esperadas de imagens. As verificações de navegador abrangeram 64 gráficos, exportação PNG, idioma/tema, Lottie, contato sintético e controles negativos, com zero transmissões reais. CLA-IV.04 aplicou 11/11 arquivos localmente, preservando 29/29 caminhos anteriores (28 idênticos byte a byte e este registro cumulativo aditivo), branches, refs, HEADs e índices, sem alterações inesperadas nas fontes. Checkpoint: CLA_IV_R2_LOCAL_APPLIED. SHA-256 do pacote de evidências: `ec3d7cd2bea0f83d1455fc39ffaa349e3b720033f2d2c09c3c4e6c52dd6740b2`. Não houve reexecução de notebooks, reajuste de modelos, commits ou deployment; integração, aceite do Contact em produção, direitos de distribuição e publicação permanecem separados.

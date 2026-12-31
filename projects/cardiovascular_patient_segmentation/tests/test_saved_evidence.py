@@ -4,6 +4,10 @@ Boundaries: No fit, network, notebook execution or writes.
 import csv,json,math,hashlib,ast
 import plotly.graph_objects as go
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _test_support import assert_chart_inventory
 P=Path(__file__).resolve().parents[1]
 
 def rows(name):
@@ -56,21 +60,11 @@ def main():
     print('PASS | 78 metrics, 2159 valid ARIs (saved summaries), selection, 5 cluster summaries, 9 chart arrays, 6 tables, notebook structure; no refit')
 
 
-
 def chart_contract(root):
     # The report selection is independent of the complete saved scientific inventory.
     mounted_names = ('center_coverage', 'silhouette_gower', 'median_ari_gower', 'dbscan_noise')
     retained_only = ('kmeans_objective', 'kmedoids_objective', 'silhouette_euclidean', 'median_ari_euclidean', 'hierarchical_dendrogram')
-    def descriptor(name):
-        return {'id': 'plot-' + name.replace('_', '-'),
-                'path': f'outputs/figures/{name}.json',
-                'label': f'content.cardiovascular.chart.{name}.title'}
-    mounted = [descriptor(name) for name in mounted_names]
-    saved = [descriptor(name) for name in (*mounted_names, *retained_only)]
-    declared = json.loads((root / 'project.json').read_text(encoding='utf-8'))['report']['charts']
-    assert declared == mounted, 'Mounted report chart selection or descriptor differs'
-    assert len({item['id'] for item in saved}) == len(saved)
-    assert len({item['path'] for item in saved}) == len(saved)
-    return mounted, saved
+    return assert_chart_inventory(
+        root, mounted_names, retained_only, label_prefix='content.cardiovascular.chart')
 
 if __name__=='__main__':main()

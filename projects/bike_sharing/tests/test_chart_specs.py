@@ -12,12 +12,8 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-
-def assert_scientific_fields(*traces):
-    for field in ('x', 'y', 'z', 'customdata', 'error_x', 'error_y', 'type'):
-        assert all((field in trace) == (field in traces[0]) for trace in traces), field
-        if field in traces[0]:
-            assert all(trace[field] == traces[0][field] for trace in traces), field
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from _test_support import assert_scientific_fields
 
 
 def figure_inventory(charts, actual, translated):
